@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Кровельный инженер · исследовательская раскладка</title>
+<style>
+:root{--ink:#223548;--muted:#536779;--blue:#205a7d;--blue-dark:#16435e;--wash:#e5f0f6;--line:#ccd9e2;--paper:#fff;--ground:#f3f6f8;--amber:#784316;--amber-wash:#fff3e5;--error:#9f2828}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}button,input,select{font:inherit}a{color:var(--blue);text-underline-offset:4px}::selection{background:#c4dfed;color:#173a50}:focus-visible{outline:3px solid #227da9;outline-offset:3px}input{caret-color:var(--blue)}button{cursor:pointer}button:disabled{cursor:default;opacity:.6}h1{font-size:26px;line-height:1.2;letter-spacing:-.025em;margin:0 0 10px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}p{margin:0 0 12px;max-width:75ch}small,.hint{font-size:14px;color:var(--muted)}header{background:var(--paper);border-bottom:1px solid var(--line);padding:22px 30px}.top{max-width:1500px;margin:auto}.brand{font-size:18px;font-weight:650;margin-bottom:12px}.banner{background:var(--amber-wash);color:var(--amber);padding:14px 30px;border-bottom:1px solid #ead4b9;font-weight:650}.banner div{max-width:1500px;margin:auto}.page{max-width:1560px;margin:auto;padding:24px 30px 40px}.workspace{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0}.input-panel{padding:20px}.intro{margin-bottom:20px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}button{min-height:46px;padding:9px 15px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--blue);font-weight:600}button:hover{background:var(--wash)}button.primary{background:var(--blue);color:white;border-color:var(--blue);width:100%}button.primary:hover{background:var(--blue-dark)}fieldset{min-width:0;padding:0;border:0;margin:0 0 22px}legend{font-weight:650;margin-bottom:8px;padding:0}label{display:block;font-size:14px;margin-bottom:5px;color:var(--ink)}input:not([type=checkbox]),select{width:100%;min-width:0;min-height:45px;border:1px solid #a9bdca;border-radius:6px;padding:8px 10px;background:white;color:var(--ink);font-variant-numeric:tabular-nums}input::placeholder{color:#5a6b78}input[aria-invalid=true]{border-color:var(--error)}input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.check input{flex:none}.check label{margin:0}.field{margin-bottom:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}details{margin-top:10px}summary{cursor:pointer;color:var(--blue);padding:10px 0;font-size:14px}details[open]>summary{margin-bottom:8px}.options{padding-top:8px}.separator{border-top:1px solid var(--line);padding-top:20px}.results{display:grid;gap:20px;min-width:0}.state-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.state{font-weight:700;color:var(--amber)}.state.invalid{color:var(--error)}.metrics{margin:12px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;font-variant-numeric:tabular-nums}.metrics div{border-top:1px solid var(--line);padding-top:10px}.metrics dt{color:var(--muted);font-size:14px}.metrics dd{margin:4px 0 0;font-size:20px;font-weight:650;overflow-wrap:anywhere}.conditional{margin-top:18px;padding:14px;background:var(--amber-wash);color:var(--amber);border-radius:7px}.conditional p:last-child{margin-bottom:0}.diagnostics{margin:12px 0 0;padding-left:20px}.diagnostics li{padding:4px 0;overflow-wrap:anywhere}.control-result{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}.control-result p{margin-bottom:6px}.canvas-scroll{overflow-x:auto;scrollbar-color:#86a8bd #edf3f7}.canvas-scroll svg{display:block;font:15px "Segoe UI",Arial,sans-serif}.strip rect{fill:#d5e7f1;stroke:#77a5be;stroke-width:1}.strip.partial rect{fill:url(#partial);stroke-dasharray:5 3}.strip text{fill:#235575;font-weight:650;pointer-events:none}.strip:hover rect{fill:#b7d4e5}.strip[aria-pressed=true] rect{fill:#205a7d;stroke:#102f46;stroke-width:3}.strip[aria-pressed=true] text{fill:white}.strip:focus-visible{outline:none}.strip:focus-visible rect{stroke:#112e43;stroke-width:4}.diagram-title{font-weight:650;fill:var(--ink)}.diagram-caption{fill:var(--muted);font-size:14px}.selected-detail{padding:12px;background:var(--wash);margin-top:12px;min-height:48px;overflow-wrap:anywhere}.table-scroll{overflow:auto;max-height:540px;scrollbar-color:#86a8bd #edf3f7}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#edf3f7;color:#41596b;font-weight:600;position:sticky;top:0}td button{min-width:70px;min-height:44px;padding:7px 10px}tr[data-selected=true]{background:var(--wash)}tr[data-selected=true] button{background:var(--blue);color:white}.empty{padding:26px 0;color:var(--muted)}[hidden]{display:none!important}.footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.skip{position:absolute;top:-100px;left:20px;background:white;padding:10px;z-index:2}.skip:focus{top:10px}
+@media(min-width:1250px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:850px){.workspace{grid-template-columns:1fr}.page{padding:18px 14px 30px}header{padding:20px 16px}.banner{padding:14px 16px}.panel{padding:18px}.input-panel{padding:18px}.dim-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.dim-fields details{grid-column:1/-1}.dim-fields fieldset{margin-bottom:8px}.dim-fields legend{min-height:48px}.dim-fields .pair{grid-template-columns:1fr}.dim-fields .options{min-width:0}.actions{margin-bottom:16px}}@media(max-width:570px){.dim-fields{display:block}.dim-fields legend{min-height:0}.dim-fields fieldset{margin-bottom:20px}.dim-fields .pair{grid-template-columns:1fr 1fr}h1{font-size:24px}.metrics dd{font-size:18px}}
+@media print{body:before{content:"ИССЛЕДОВАТЕЛЬСКИЙ РАСЧЁТ • НЕ ДЛЯ ЗАКАЗА";display:block;font-size:24px;font-weight:bold}.input-panel{display:none}.workspace{display:block}.table-scroll{max-height:none}.canvas-scroll{overflow:visible}header,.banner{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#results">К результату</a>
+<header><div class="top"><div class="brand">Кровельный инженер</div><h1>Два ската: исследовательская раскладка</h1><p class="hint">Путь A: общая длина вдоль карниза L и истинные наклонные длины a / b. Прямоугольность обеих поверхностей пока является гипотезой.</p></div></header>
+<div class="banner"><div>ИССЛЕДОВАТЕЛЬСКИЙ РАСЧЁТ — НЕ ДЛЯ ЗАКАЗА · TEST_ONLY</div></div>
+<main class="page"><div class="workspace">
+<section class="panel input-panel" aria-labelledby="input-title">
+<h2 id="input-title">Размеры и контроль</h2><p class="hint">Все размеры в мм, без разделителей тысяч. Длины по скату уже наклонные: пересчёт по углу не применяется.</p>
+<div class="actions"><button id="example" type="button">Пример S19</button><button id="reset" type="button">Сбросить</button></div>
+<form id="input-form" novalidate><div id="dimensions" class="dim-fields"></div>
+<div class="separator"><h3>Контрольные диагонали</h3><p class="hint">Необязательные независимые измерения. Одна совместимая диагональ не доказывает прямоугольность.</p><div id="diagonals"></div></div>
+<p class="hint">«Заявленная жёсткая граница» означает только ваше условие для проверки. Ввод ±5 мм не сертифицирует обмер. Статистическая точность не заменяет жёсткий предел.</p>
+<button class="primary" type="submit">Рассчитать черновик</button></form>
+<noscript>Для локального расчёта нужен JavaScript. Заказный результат здесь недоступен.</noscript>
+</section>
+<div class="results" id="results">
+<section class="panel" aria-labelledby="result-title"><div class="state-line"><h2 id="result-title">Результат проверки</h2><span id="state" class="state" role="status" aria-live="polite">Ввод размеров</span></div>
+<p id="result-note">Заполните размеры или загрузите синтетический пример S19.</p><dl class="metrics" id="metrics" hidden></dl><div id="uncertainty" class="conditional" hidden></div>
+<div id="checks" class="control-result" hidden></div></section>
+<section class="panel" aria-labelledby="drawing-title"><h2 id="drawing-title">Виртуальные полосы по скатам</h2>
+<p class="hint">TEST_ONLY virtual profile: полная ширина 1150 мм, рабочая 1100 мм, условный шаг длины 10 мм. Это учебная модель, не заводской SKU.</p>
+<div id="drawing-empty" class="empty">После расчёта здесь появятся два ската и номера полос.</div><div id="drawing" class="canvas-scroll" tabindex="0" aria-label="Прокручиваемая схема виртуальных полос"></div>
+<p class="hint">Развёртка схематичная, без единого масштаба по осям. Пунктир отмечает неполную расчётную ширину, а не разрешённую подрезку физического замка. Выберите номер на схеме или в ведомости.</p>
+<div id="selection" class="selected-detail" role="status" aria-live="polite">Полоса не выбрана.</div></section>
+<section class="panel" aria-labelledby="schedule-title"><h2 id="schedule-title">Исследовательская ведомость</h2><p class="hint">Условные заготовки из того же снимка, что и SVG. Для передачи заводу непригодна. Рабочая ширина виртуального профиля: 1100 мм.</p>
+<div id="schedule-empty" class="empty">Нет рассчитанного снимка.</div><div class="table-scroll" id="schedule-wrap" hidden tabindex="0" aria-label="Прокручиваемая исследовательская ведомость"><table><thead><tr><th scope="col">Полоса</th><th scope="col">Скат</th><th scope="col">Положение, мм</th><th scope="col">Расчётная ширина, мм</th><th scope="col">Номинальная полная, мм</th><th scope="col">Истинная длина, мм</th><th scope="col">Условно округлено, мм</th></tr></thead><tbody id="schedule"></tbody></table></div></section>
+<section class="panel" aria-labelledby="limits-title"><h2 id="limits-title">Почему заказ заблокирован</h2><p>Кромки и замок, заводские длины, свесы и монтажная ориентация неизвестны. Условная арифметика этих пробелов не устраняет.</p><ul id="diagnostics" class="diagnostics"><li>Геометрическая гипотеза и натурные измерения не подтверждены.</li><li>Физические кромки, контур покрытия и применимые правила exact SKU отсутствуют.</li></ul><p class="hint" style="margin-top:14px">Заказный экспорт: запрещён во всех состояниях. Составные ряды, диагональные края, ендовы, отверстия и повторное использование обрезков не поддержаны.</p></section>
+</div></div><footer class="footer">Локальный исследовательский POC 04. Данные остаются в памяти этой страницы до сброса или закрытия; сохранения, аккаунтов и облачного обмена нет.</footer></main>
+<script type="module">
+import { calculateGablePreview, s19Input } from '/poc/gable-preview.mjs';
+const $=id=>document.getElementById(id);
+const el=(tag,attrs={},content)=>{const n=document.createElement(tag);for(const [key,value] of Object.entries(attrs)) n.setAttribute(key,value);if(content!==undefined)n.textContent=content;return n;};
+const svg=(tag,attrs={},content)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value] of Object.entries(attrs))n.setAttribute(key,value);if(content!==undefined)n.textContent=content;return n;};
+const fmt=(x,d=3,roundingMode='halfExpand')=>new Intl.NumberFormat('ru-RU',
+  x!==0&&(Math.abs(x)<10**(-d)||Math.abs(x)>=1e12)
+    ?{notation:'scientific',maximumSignificantDigits:12,roundingMode}
+    :{maximumFractionDigits:d,roundingMode}).format(x);
+const range=x=>x?`[${fmt(x[0],9,'floor')}; ${fmt(x[1],9,'ceil')}] мм`:'не установлен';
+let result=null;
+function field(parent,id,label,{placeholder='',mode='decimal'}={}) {
+  const box=el('div',{class:'field'});box.append(el('label',{for:id},label),el('input',{id,name:id,type:'text',inputmode:mode,placeholder,maxlength:'512',autocomplete:'off'}));parent.append(box);
+}
+const definitions=[['L','Вдоль карниза L'],['a','Истинный скат a'],['b','Истинный скат b'],['dA','Диагональ ската A'],['dB','Диагональ ската B']];
+for(const [id,label] of definitions) {
+  const group=el('fieldset');group.append(el('legend',{},label+' · мм'));
+  field(group,id,id[0]==='d'?'Измеренная диагональ, необязательно':'Номинальный размер',{placeholder:id==='L'?'12000':id==='a'?'5000':id==='b'?'5830,951895':'Не измерена'});
+  const details=el('details');details.append(el('summary',{},'Источник и неопределённость '+id));
+  const opts=el('div',{class:'options'});field(opts,id+'-source','Источник размера '+id,{mode:'text',placeholder:'Метод / точки / дата или UNKNOWN'});
+  const pair=el('div',{class:'pair'});field(pair,id+'-min','Нижняя граница '+id+', мм');field(pair,id+'-max','Верхняя граница '+id+', мм');opts.append(pair);
+  const status=el('div',{class:'field'}),select=el('select',{id:id+'-status',name:id+'-status'});status.append(el('label',{for:id+'-status'},'Статус границ '+id));
+  for(const [value,label] of [['UNKNOWN','Неизвестны / не обоснованы'],['STATISTICAL','Статистическая оценка'],['DECLARED_HARD_BOUND','Заявленная жёсткая граница']]) select.append(el('option',{value},label));status.append(select);opts.append(status);
+  field(opts,id+'-bound-source','Основание границ '+id,{mode:'text',placeholder:'Источник и область применимости'});
+  if(id[0]==='d') {const c=el('div',{class:'check'});c.append(el('input',{id:id+'-independent',type:'checkbox'}),el('label',{for:id+'-independent'},'Измерена независимо, не вычислена из L и длины ската'));opts.append(c);}
+  details.append(opts);group.append(details);$(id[0]==='d'?'diagonals':'dimensions').append(group);
+}
+function number(id) {
+  const value=$(id).value.trim().replace(',','.');
+  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value)?Number(value):NaN;
+}
+function measurement(id) {
+  const m={valueMm:number(id),source:$(id+'-source').value};
+  if($(id+'-min').value.trim()||$(id+'-max').value.trim()) m.bound={minMm:number(id+'-min'),maxMm:number(id+'-max'),status:$(id+'-status').value,source:$(id+'-bound-source').value};
+  if(id[0]==='d')m.independent=$(id+'-independent').checked;
+  return m;
+}
+function readInput() {
+  const input={dimensions:{L:measurement('L'),a:measurement('a'),b:measurement('b')},diagonals:{}};
+  for(const [id,slope] of [['dA','A'],['dB','B']]) if(['','-source','-min','-max','-bound-source'].some(s=>$(id+s).value.trim())||$(id+'-independent').checked) input.diagonals[slope]=measurement(id);
+  return input;
+}
+function clearResult(note='Данные изменены. Рассчитайте черновик заново.') {
+  result=null;$('state').textContent='Нет актуального расчёта';$('state').className='state';$('result-note').textContent=note;
+  for(const id of ['metrics','uncertainty','checks']){$(id).hidden=true;$(id).replaceChildren();}
+  $('drawing').replaceChildren();$('schedule').replaceChildren();$('schedule-wrap').hidden=true;$('drawing-empty').hidden=false;$('schedule-empty').hidden=false;
+  $('drawing').scrollLeft=0;$('schedule-wrap').scrollTop=0;$('schedule-wrap').scrollLeft=0;
+  $('selection').textContent='Полоса не выбрана.';$('diagnostics').replaceChildren(el('li',{},'Актуального снимка нет. Геометрия, интервалы и физические правила не подтверждены.'));
+  for(const n of document.querySelectorAll('[aria-invalid]'))n.removeAttribute('aria-invalid');
+}
+function selectStrip(id) {
+  if(!result?.summary)return;
+  const s=result.slopes.flatMap(x=>x.strips).find(x=>x.id===id);if(!s)return;
+  for(const n of document.querySelectorAll('[data-strip-id]')) {
+    const active=n.dataset.stripId===id;
+    if(n.tagName.toLowerCase()==='tr') n.dataset.selected=String(active); else n.setAttribute('aria-pressed',String(active));
+  }
+  $('selection').textContent=`${s.id} · скат ${s.slopeId} · позиция ${fmt(s.startMm,9)}–${fmt(s.endMm,9)} мм · расчётная ширина ${fmt(s.coverageWidthMm,9)} мм · полная номинальная ${s.nominalGrossWidthMm} мм · условная длина ${s.roundedLengthMm} мм. Право подрезки не подтверждено.`;
+}
+function draw(snapshot) {
+  const count=snapshot.summary.stripCountPerSlope,w=Math.max(720,count*48+100),band=w-100;
+  const heights=snapshot.slopes.map(s=>Math.max(120,Math.min(310,s.trueLengthMm/s.spanMm*band)));
+  const h=heights[0]+heights[1]+190;
+  const root=svg('svg',{viewBox:`0 0 ${w} ${h}`,width:w,height:h,role:'group','aria-labelledby':'svg-title svg-desc'});
+  root.append(svg('title',{id:'svg-title'},'Два условно прямоугольных ската, виртуальные полосы'),svg('desc',{id:'svg-desc'},'Выберите полосу клавишей Enter или пробелом. Номера согласованы с исследовательской ведомостью. Рисунок не доказывает физический монтаж.'));
+  const defs=svg('defs'),pattern=svg('pattern',{id:'partial',width:9,height:9,patternUnits:'userSpaceOnUse'});pattern.append(svg('rect',{width:9,height:9,fill:'#edf4f8'}),svg('path',{d:'M0 9 9 0',stroke:'#a6c5d7','stroke-width':1}));defs.append(pattern);root.append(defs);
+  let y=44;
+  for(const [idx,slope] of snapshot.slopes.entries()) {
+    root.append(svg('text',{x:44,y:y-14,class:'diagram-title'},`Скат ${slope.id} · истинная длина ${fmt(slope.trueLengthMm,6)} мм`));
+    for(const s of slope.strips) {
+      const x=44+(s.startMm/slope.spanMm)*band,width=(s.coverageWidthMm/slope.spanMm)*band;
+      const g=svg('g',{class:'strip'+(s.coverageWidthMm<s.nominalWorkingWidthMm?' partial':''),role:'button',tabindex:0,'aria-pressed':'false','data-strip-id':s.id,'aria-label':`${s.id}, скат ${s.slopeId}, длина ${s.roundedLengthMm} мм, расчётная ширина ${fmt(s.coverageWidthMm,9)} мм`});
+      g.append(svg('title',{},`${s.id}: позиция ${s.startMm}–${s.endMm} мм; полная номинальная ширина ${s.nominalGrossWidthMm} мм; условная длина ${s.roundedLengthMm} мм; подрезка не разрешена`),svg('rect',{x,y,width,height:heights[idx]}),svg('text',{x:x+width/2,y:y+heights[idx]/2,'text-anchor':'middle','dominant-baseline':'middle'},String(s.sequence)));
+      root.append(g);
+    }
+    root.append(svg('text',{x:44,y:y+heights[idx]+24,class:'diagram-caption'},`L = ${fmt(slope.spanMm,6)} мм · ${slope.strips.length} виртуальных полос · условная длина ${slope.strips[0].roundedLengthMm} мм`));
+    y+=heights[idx]+84;
+  }
+  $('drawing').append(root);
+  for(const slope of snapshot.slopes)for(const s of slope.strips) {
+    const row=el('tr',{'data-strip-id':s.id,'data-selected':'false'}),first=el('td');first.append(el('button',{type:'button','data-strip-id':s.id,'aria-pressed':'false','aria-label':'Выбрать полосу '+s.id},s.id));row.append(first);
+    for(const value of [s.slopeId,`${fmt(s.startMm,9)}–${fmt(s.endMm,9)}`,fmt(s.coverageWidthMm,9),s.nominalGrossWidthMm,fmt(s.trueLengthMm,9),s.roundedLengthMm])row.append(el('td',{},String(value)));
+    $('schedule').append(row);
+  }
+}
+function calculate() {
+  clearResult();const snapshot=calculateGablePreview(readInput());result=snapshot;
+  $('state').textContent=snapshot.status+' / TEST_ONLY';$('state').className='state'+(snapshot.status==='INVALID'?' invalid':'');
+  $('result-note').textContent=snapshot.status==='INVALID'?'Кандидат или входные данные отклонены. Исправьте указанную причину; схема и ведомость не выдаются.':'Номинальный черновик при прямоугольной гипотезе. Форма и физическая пригодность не подтверждены.';
+  $('diagnostics').replaceChildren(...snapshot.diagnostics.map(x=>el('li',{'data-code':x.code},x.message)));
+  for(const diagnostic of snapshot.diagnostics) if(diagnostic.code.startsWith('INVALID_')) {
+    const parts=diagnostic.path.split('.'),id=parts[0]==='dimensions'?parts[1]:parts[0]==='diagonals'?'d'+parts[1]:null;
+    if(id&&$(id))$(id).setAttribute('aria-invalid','true');
+  }
+  if(snapshot.shapeChecks.length) {
+    $('checks').hidden=false;
+    for(const c of snapshot.shapeChecks) {
+      const description=c.status==='REFUTED_CANDIDATE'?'Кандидат прямоугольника опровергнут':c.status==='COMPATIBLE_NOT_PROVEN'?'Совместимо, форма не доказана':'Форма не доказана';
+      $('checks').append(el('p',{},`Скат ${c.slopeId}: ${description}. Предсказанная диагональ: ${range(c.predictedMm)}. Контрольная: ${range(c.observedMm)}.`));
+    }
+  }
+  if(!snapshot.summary)return;
+  const s=snapshot.summary;$('metrics').hidden=false;
+  for(const [label,value] of [['Математическая площадь',fmt(s.surfaceAreaM2,9)+' м²'],['Виртуальные заготовки',s.totalStrips+' ('+s.stripCountPerSlope+' на скат)'],['Условные погонные метры',fmt(s.runningLengthM,6)+' м'],['Номинальная брутто-площадь',fmt(s.nominalGrossAreaM2,6)+' м²']]) {
+    const item=el('div');item.append(el('dt',{},label),el('dd',{},value));$('metrics').append(item);
+  }
+  $('uncertainty').hidden=false;
+  if(snapshot.uncertainty) {
+    const u=snapshot.uncertainty;
+    $('uncertainty').append(el('p',{},u.surfaceAreaM2?`Условная консервативная площадь: [${fmt(u.surfaceAreaM2[0],9,'floor')}; ${fmt(u.surfaceAreaM2[1],9,'ceil')}] м².`:'Интервал площади реальной крыши не доказан: нужны жёсткие границы и основания для всех L / a / b.'),el('p',{},`Количество ${u.quantityAmbiguous?'неоднозначно':'устойчиво в заданном диапазоне'}: ${u.stripCountPerSlope[0]}–${u.stripCountPerSlope[1]} виртуальных полос на скат.`),el('p',{},'Только при корректности заявленных границ и прямоугольной гипотезы. Это внешняя огибающая, не сертификация реальной крыши.'));
+  } else $('uncertainty').append(el('p',{},'Интервал площади реальной крыши не доказан: для всех L / a / b нужны числовые жёсткие границы с отдельным обоснованием. Показан только номинал.'));
+  draw(snapshot);$('drawing-empty').hidden=true;$('schedule-empty').hidden=true;$('schedule-wrap').hidden=false;
+}
+$('input-form').addEventListener('submit',event=>{event.preventDefault();calculate();});
+for(const event of ['input','change'])$('input-form').addEventListener(event,()=>clearResult());
+$('reset').addEventListener('click',()=>{$('input-form').reset();clearResult('Введите размеры или загрузите синтетический пример S19.');$('L').focus();});
+$('example').addEventListener('click',()=>{$('input-form').reset();for(const [id,m] of Object.entries(s19Input().dimensions)){$(id).value=String(m.valueMm);$(id+'-source').value=m.source;}calculate();});
+for(const id of ['drawing','schedule']) {
+  $(id).addEventListener('click',event=>{const n=event.target.closest('[data-strip-id]');if(n)selectStrip(n.dataset.stripId);});
+  $(id).addEventListener('keydown',event=>{if(id==='drawing'&&['Enter',' '].includes(event.key)){const n=event.target.closest('[data-strip-id]');if(n){event.preventDefault();selectStrip(n.dataset.stripId);}}});
+}
+</script>
+</body>
+</html>

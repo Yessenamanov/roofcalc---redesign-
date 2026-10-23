@@ -1,0 +1,226 @@
+{
+  "cases": [
+    {
+      "device": "desktop",
+      "id": "S19",
+      "sheets": 55,
+      "joints": 33,
+      "coverage": true
+    },
+    {
+      "device": "desktop",
+      "id": "S20",
+      "sheets": 53,
+      "joints": 23,
+      "coverage": true
+    },
+    {
+      "device": "desktop",
+      "id": "S11",
+      "sheets": 62,
+      "joints": 24,
+      "coverage": true
+    },
+    {
+      "device": "desktop",
+      "id": "S12",
+      "sheets": 61,
+      "joints": 23,
+      "coverage": true
+    },
+    {
+      "device": "desktop",
+      "id": "S13",
+      "sheets": 64,
+      "joints": 24,
+      "coverage": true
+    },
+    {
+      "device": "desktop",
+      "negativeMaxMissingLapHipMetal": true,
+      "legacyRectangleTrapezoid": true,
+      "offline": true
+    },
+    {
+      "device": "mobile",
+      "id": "S19",
+      "sheets": 55,
+      "joints": 33,
+      "coverage": true
+    },
+    {
+      "device": "mobile",
+      "id": "S20",
+      "sheets": 53,
+      "joints": 23,
+      "coverage": true
+    },
+    {
+      "device": "mobile",
+      "id": "S11",
+      "sheets": 62,
+      "joints": 24,
+      "coverage": true
+    },
+    {
+      "device": "mobile",
+      "id": "S12",
+      "sheets": 61,
+      "joints": 23,
+      "coverage": true
+    },
+    {
+      "device": "mobile",
+      "id": "S13",
+      "sheets": 64,
+      "joints": 24,
+      "coverage": true
+    },
+    {
+      "device": "mobile",
+      "negativeMaxMissingLapHipMetal": true,
+      "legacyRectangleTrapezoid": true,
+      "offline": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "print": [
+    {
+      "height": 607.4375,
+      "title": "Параметры и границы расчёта1 / 27",
+      "warning": true
+    },
+    {
+      "height": 507.46875,
+      "title": "Все исходные параметры · мм, если не указано иное2 / 27",
+      "warning": true
+    },
+    {
+      "height": 320.4375,
+      "title": "Все исходные параметры · мм, если не указано иное · продолжение3 / 27",
+      "warning": true
+    },
+    {
+      "height": 254.6875,
+      "title": "Проверка, предупреждения и происхождение4 / 27",
+      "warning": true
+    },
+    {
+      "height": 645.90625,
+      "title": "Общий план крыши5 / 27",
+      "warning": true
+    },
+    {
+      "height": 645.90625,
+      "title": "Развёртка ската F16 / 27",
+      "warning": true
+    },
+    {
+      "height": 645.90625,
+      "title": "Развёртка ската F27 / 27",
+      "warning": true
+    },
+    {
+      "height": 645.90625,
+      "title": "Развёртка ската F38 / 27",
+      "warning": true
+    },
+    {
+      "height": 645.90625,
+      "title": "Развёртка ската F49 / 27",
+      "warning": true
+    },
+    {
+      "height": 507.46875,
+      "title": "Ведомость ската F1 · 20 листов10 / 27",
+      "warning": true
+    },
+    {
+      "height": 186.84375,
+      "title": "Ведомость ската F1 · 20 листов · продолжение11 / 27",
+      "warning": true
+    },
+    {
+      "height": 388.28125,
+      "title": "Ведомость ската F2 · 11 листов12 / 27",
+      "warning": true
+    },
+    {
+      "height": 507.46875,
+      "title": "Ведомость ската F3 · 20 листов13 / 27",
+      "warning": true
+    },
+    {
+      "height": 186.84375,
+      "title": "Ведомость ската F3 · 20 листов · продолжение14 / 27",
+      "warning": true
+    },
+    {
+      "height": 388.28125,
+      "title": "Ведомость ската F4 · 11 листов15 / 27",
+      "warning": true
+    },
+    {
+      "height": 334.84375,
+      "title": "Торцевые стыки · скат F116 / 27",
+      "warning": true
+    },
+    {
+      "height": 203.34375,
+      "title": "Торцевые стыки · скат F217 / 27",
+      "warning": true
+    },
+    {
+      "height": 334.84375,
+      "title": "Торцевые стыки · скат F318 / 27",
+      "warning": true
+    },
+    {
+      "height": 203.34375,
+      "title": "Торцевые стыки · скат F419 / 27",
+      "warning": true
+    },
+    {
+      "height": 322.53125,
+      "title": "Группы одинаковых длин20 / 27",
+      "warning": true
+    },
+    {
+      "height": 293.71875,
+      "title": "Группы одинаковых длин · продолжение21 / 27",
+      "warning": true
+    },
+    {
+      "height": 186.84375,
+      "title": "Баланс по скатам · м²22 / 27",
+      "warning": true
+    },
+    {
+      "height": 507.46875,
+      "title": "Лучшие среди проверенных кандидатов · глобальный оптимум не доказан23 / 27",
+      "warning": true
+    },
+    {
+      "height": 507.46875,
+      "title": "Лучшие среди проверенных кандидатов · глобальный оптимум не доказан · продолжение24 / 27",
+      "warning": true
+    },
+    {
+      "height": 240.28125,
+      "title": "Лучшие среди проверенных кандидатов · глобальный оптимум не доказан · продолжение25 / 27",
+      "warning": true
+    },
+    {
+      "height": 133.40625,
+      "title": "Причины отклонения кандидатов · сводка26 / 27",
+      "warning": true
+    },
+    {
+      "height": 234.3125,
+      "title": "Пример сравнения · F1-R0227 / 27",
+      "warning": true
+    }
+  ],
+  "browser": "155.0.8059.85"
+}

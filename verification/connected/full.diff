@@ -1,0 +1,1027 @@
+--- a/PROJECT_CONTEXT.md
++++ b/PROJECT_CONTEXT.md
+@@ -1,17 +1,17 @@
+ # PROJECT_CONTEXT — Кровельный инженер
+ 
+-**Версия:** 3.7 · **Обновлён:** 23.10.2026 · **Статус:** единый действующий контекст; архивные этапы не восстанавливать.
++**Версия:** 3.8 · **Обновлён:** 23.10.2026 · **Статус:** единый действующий контекст; архивные этапы не восстанавливать.
+ 
+ **Приоритет доказательств и решений:** последнее явное решение владельца → Project Instructions → этот файл → утверждённые материалы; для состояния реализации — фактические checkout/код/тесты/артефакт. Если старый текст противоречит новому решению владельца, отмечать факт замены, не подменять одно другим молча. `UNIVERSAL_NEW_PROJECT_PROTOCOL_v1.1.md` — справочник; рабочие Main/CTO × GSD × Codex правила здесь в §11.
+ 
+ ## 0. Оперативная сводка — читать первой
+ 
+-- **CURRENT GOAL / WIP=1:** завершён локальный **DRAFT-раскрой одного трапециевидного ската с геометрическими диагональными резами**; следующий **один крупный outcome / PROPOSED** — единый пользовательский сценарий **связанной крыши из 2–4 скатов** (прямоугольники, треугольники, трапеции) с профлистом: общие физические рёбра, листы и cut-contour на каждом скате, общий snapshot, единая SVG-схема/ведомость и сводный баланс. Не создавать по одному отдельному UI-режиму на каждую форму/число скатов. Металлочерепица — следующий отдельный крупный материалозависимый блок, НЕ часть текущего геометрического задания.
+-- **MAIN VERIFIED / evidence:** проверены `full(5).diff` SHA-256 `2496d0000dd2f9055173e323b57f85a3cb4878ffeff0242f744f9bb75cf6cbfc`, точный набор 3 изменённых + 2 добавленных путей, синтаксис выделенных из diff нового `trapezoid-draft.mjs` и теста, геометрическая формула и материальный баланс контрольной трапеции; просмотрены desktop/mobile изображения. Пример `B6000,T4500,X500,H4000,G1150,W1100`: 6 листов, `5×4000 + 1×2000 мм`, 22 пог. м, **25,3 = 21 + 0,895 + 3,405 м²**. **Codex REPORTED**, не воспроизведено Main из Windows: `387 PASS / 1 SKIP / 0 FAIL`, Chrome desktop/mobile, нулевые внешние запросы, SHA baseline/integrity всех защищённых путей.
+-- **LOCKED OWNER DECISIONS:** v1 — **2–4 связанных ската**, прямоугольник/треугольник/трапеция, профлист и металлочерепица. Реальный предварительный DRAFT допустим без паспортов каждой капиллярной кромки и 3 внешних заказов; монтажный заказ — другой gate. Нет самостоятельных обращений Main к людям. **23.10.2026 владелец потребовал более крупные законченные шаги:** следующий WIP объединяет формы и связную крышу, а не очередную одиночную фигуру. Прежние разовые локальные разрешения исчерпаны; на новое локальное задание требуется отдельный GO.
+-- **CURRENT STATUS:** `TRAPEZOID_DRAFT_ACCEPTED_LIMITED_SCOPE` по присланному source diff, числам и изображениям, **не** независимый Windows/browser PASS Main. В локальном UI два режима: два прямоугольных ската, один трапециевидный; S19 — отдельная TEST_ONLY регрессия. Трапеция: целые мм; контур `(0,0),(B,0),(X+T,H),(X,H)`, верхнее основание внутри нижнего; диагональные резы и баланс номинального материала. `DRAFT / UNVERIFIED_PROFILE`, `orderExportAllowed=false`, `DESIGN COMPLETE=NO` для заказного продукта; reuse OFF.
+-- **OPEN MATERIAL RISKS:** ни один UI/TEST_ONLY сценарий не доказывает заводской допуск или монтаж; нет реального поля и внешних подтверждённых заказов; реальный физический замок и диагональные резы не подтверждены. Трапеция сейчас **один изолированный скат**, нет единого расчёта 2–4 связанных физических граней, нет металлочерепичной фазы, end-lap, реального order export. Main не запускал полный проект Windows, браузерная/ресурсная проверка относится к отчёту исполнителя.
+-- **NEXT ONE OUTCOME / PROPOSED, НЕ CODE GO:** интеграция **2–4 связанных граней всех трёх форм для профлиста** в один DRAFT workflow на базе POC05 + текущих физических DRAFT-моделей, с независимой проверкой общих рёбер, полного покрытия, геометрических диагоналей и суммы листов/длин/отходов. Начать с одного bounded design/implementation contract, одного read-only preflight и одного законченного Codex-задания; без новых производственных исследований, POC07, фреймворка и Git/публикации. Неподдержанная топология → `UNSUPPORTED`, не разобщённые листы под видом одной крыши.
++- **CURRENT GOAL / WIP=1:** реализован единый локальный **DRAFT-расчёт связной крыши из 2–4 скатов**: двухскатная S19, трёхскатная S20, вальмовая S11/S12, шатровая S13. Все шаблоны пересчитываются по изменяемым размерам; общие вершины/рёбра, полные прямоугольные заготовки, геометрические диагонали, развёртки и одна ведомость используют общий frozen snapshot.
++- **CURRENT STATUS:** `VERIFIED LOCALLY / MAIN ACCEPTANCE PENDING`. Локальное исполнение Codex: **399 PASS / 1 SKIP / 0 FAIL**; старый browser-тест POC06 со старыми селекторами оставлен SKIP, актуальный POC06 покрыт browser-регрессией адаптера. Новый Chrome desktop + mobile emulation: **12 сценариев PASS**, внешних запросов/ошибок страницы 0; независимый Python oracle: **13 снимков PASS**. Это локальные доказательства исполнителя, не независимая приёмка владельца/Main и не проверка реального телефона.
++- **EVIDENCE:** `verification/connected/verification.md`, `tests.txt`, `browser-results.json`, `independent-results.json`, `snapshots.json`, desktop/mobile PNG и `full.diff`. Общая ведомость по исходным S11/S12/S13/S19/S20 получена непосредственно из неизменённых JSON; нормали/планарность/связность, полные полосы, длины, покрытие и баланс независимо пересчитаны Python Fraction/Decimal без вызова генератора.
++- **LOCKED OWNER DECISIONS:** 23.10.2026 дан отдельный GO на этот единый локальный DRAFT. Нет нового framework, внешних сервисов, production или публикации. Профлист сейчас; металлочерепица остаётся отдельным будущим блоком. Сохранены два прямоугольника по истинным обмерам, одиночная трапеция и TEST_ONLY POC06.
++- **OPEN MATERIAL RISKS:** `DRAFT / UNVERIFIED_PROFILE`, `orderExportAllowed=false`, reuse и составные ряды OFF. Явный max может дать `EXPLICIT_LENGTH_RULES_FAILED`: ведомость тогда показывает диагностическую потребность, а не допустимый цельный лист. План/высота не являются натурным обмером; номинальная рабочая ширина, монтажная сторона, замки и допустимость диагоналей не аттестованы. `DESIGN COMPLETE=NO` для заказного продукта.
++- **SUPPORTED BOUNDARY:** горизонтальные карнизы одного уровня, прямоугольный план, осевой горизонтальный конёк либо центральная вершина. Целые размеры 1–100 000 мм, не более 512 заготовок на скат; верхние вершины внутри карниза. Отступы/выпуски в связном режиме не добавляются. Сложные ендовы, косой/ступенчатый конёк, отверстия, произвольные 3D-модели и металлочерепица не реализованы. За пределами шаблонов выдаётся конкретный отказ. Следующий outcome без нового решения не назначен.
+ 
+ ## 1. Продукт и границы (LOCKED)
+ 
+@@ -110,6 +110,7 @@
+ | POC04 `poc/gable-preview.mjs`, `prototype/gable-preview.html` | **299 PASS / 1 browser SKIP**, локальный HTTP; геометрические виртуальные полосы и исследовательский двухскатный экран | Заказная ведомость и личный Chrome PASS Main |
+ | POC05 `poc/multi-slope-preview.mjs`, `prototype/multi-slope-preview.html` | **325 PASS / 2 browser SKIP**, отдельно 400 синтетических крыш/16092 полос; 2–4 связанных ската, треугольники и трапеции в математической TEST_ONLY модели | Физическая применимость этих фигур и произвольные ориентации карниза |
+ | POC06 `poc/physical-sheet-sim.mjs`, `poc/physical-sheet-validator.mjs`, `prototype/physical-sheet-sim.html` | **360 PASS / 3 browser SKIP**, дважды; 200 синтетических двухскатных крыш/2240 физических заготовок/380 отрицательных мутаций. `SIMULATED_CANDIDATE_VALID` только TEST_ONLY; безопасный `UNVERIFIED_PROFILE` для реального МП-20-R | Физические листы реального профиля, реальные обмеры, 3–4 ската с физическими листами, end-lap/диагонали/отходы реального заказа |
++| **Связный DRAFT (23.10.2026)** `prototype/connected-roof-draft.mjs` | Codex локально: 399 PASS / 1 SKIP; 13 независимых Python снимков и 12 новых Chrome desktop/mobile сценариев PASS; Main acceptance pending | Реальные заказы, монтаж и производство не подтверждены |
+ | **Интеграция локального UI (23.10.2026)** `prototype/physical-sheet-sim.html`, `prototype/physical-sheet-adapter.mjs`, `prototype/serve-preview.mjs` | По артефактам Codex: меняется общий карниз 1–140800 мм, один проверяемый снимок, схема/22 строки ведомости для S19, корректный сброс после изменения, отказы. Независимо Main: diff SHA, синтаксис добавленного адаптера/теста, Decimal-сверка S19 и скриншоты. 369 PASS / 1 SKIP — **отчёт Codex**, не повторён Main | Истинные длины скатов/свесы не редактируются; настоящий материал/заказ и физический mobile device не проверены; не полная локальная независимая приёмка Windows |
+ | **Практический DRAFT двух скатов (23.10.2026)** `prototype/rectangular-draft.mjs` + тест и адаптер/экран | Main: SHA `full(4).diff`, проверка diff (4 изменены + 2 новых), синтаксис новых JS и inline HTML, независимый Decimal для 4300 / 4200,5 / 5300 и баланс 43,93 м², просмотр 2 экранов. Codex сообщает **378 PASS / 1 SKIP / 0 FAIL**, Chrome desktop/mobile и только локальные GET — это evidence исполнителя. В исходном POC03–POC06 patch изменений нет | Main не запускал полный Windows checkout/browser suite, нет подтверждения байтов всех неизменённых файлов до/после, реальные кромки/монтаж и реальные заказы не аттестованы; `DRAFT`, `orderExportAllowed=false` |
+ | **Трапеция DRAFT (23.10.2026)** `prototype/trapezoid-draft.mjs` + тест, существующий экран и allowlist сервера | Main: проверен SHA diff `2496d000…`, 3 изменённых + 2 новых пути, JS-синтаксис, формула контура, контрольные длины и баланс 25,3=21+0,895+3,405 м², desktop/mobile изображения. Codex: 387 PASS / 1 SKIP, независимые Fraction-сечения, Chrome/сетевые журналы и SHA до/после — evidence исполнителя | `ACCEPTED_LIMITED_SCOPE`, **не** независимый Windows/browser gate Main, не производственный/монтажный допуск и не реальный телефон; export/reuse OFF |
+@@ -148,15 +149,15 @@
+ 
+ **PROPOSED architecture, не существующая production-система:** чистое ядро вычислений отдельно от UI; `Survey → Geometry → ProfileRules → Candidates → IndependentValidation → BoundedOptimization → ImmutableResult → SVG/Print`. Старые POC — JS ESM `.mjs`, `node:test`, Node ≥20 без внешних runtime-пакетов; стек production веб/PWA пока не утверждён. Не создавать новый framework, БД, CI, сервис или независимый движок без необходимости.
+ 
+-**FACT / актуальный локальный UI:** текущий экран `/` использует один рендерер и три разграниченные модели: трапецию `prototype/trapezoid-draft.mjs` в DRAFT (один скат, контур без добавок), синтетический POC06/S19 для регрессий и `prototype/rectangular-draft.mjs` для произвольных прямоугольных DRAFT-скатов. Редактируются общий карниз, истинные F1/F2, полная/рабочая ширины (профиль CUSTOM либо номинальный MP20), явно задаваемые выпуск/отступ, опциональные min/max/шаг (сетка `k×step` от нуля). Схема SVG, ведомость, группы длин и метрики привязаны к одному frozen snapshot. Изменение ввода сбрасывает результаты. Для MP20 остаётся `UNVERIFIED_PROFILE`, для явно превышенного max — `EXPLICIT_LENGTH_RULES_FAILED`; в обоих случаях экспорт заказа запрещён.
++**FACT / актуальный локальный UI:** единый экран `/` по умолчанию открывает связную крышу `prototype/connected-roof-draft.mjs`. Выбор S19/S20/S11/S12/S13, размеры L/W/h и применимые r/a/c; общие вершины и EDGE IDs берутся из POC05, истинные длины вычисляются из 3D. Полная физическая полоса G, шаг поперёк W, min/max/сетка от нуля задаются отдельно. Длины по максимуму полосы, диагональные контуры, группы и метрики связаны общими IDs. Изменение любого параметра очищает все результаты. Старые прямоугольный DRAFT, трапеция и POC06 доступны в том же UI; защищённые ядра и JSON не менялись. Истинные длины старого прямоугольного режима повторно через уклон не пересчитываются.
+ 
+ **Ограниченная номинальная геометрия DRAFT:** по карнизу `E`, полной ширине `G`, рабочей `W`: `N=1` при `E≤G`, иначе `N=1+ceil((E−G)/W)`; первый лист номинально использует G, последующие идут с шагом W, последний подрезается справа. По каждому скату `required=trueSlope+eave−ridge`; условная длина выбирается по **явно заданным** min/max/step. Боковые перекрытия, подрезка по ширине, остаток по длине и истинная площадь ската отделены в учёте. Это не физическая модель реальной кромки и не гарантия изготовления; все три редактируемые длины — номинально заданные пользователем, их исходное натурное происхождение не доказано. Для двухскатного DRAFT необязательна реконструкция 3D-уклона.
+ 
+ **Подтверждённый арифметический пример Main:** `E=4300, F1=4200,5, F2=5300, G=1150, W=1100, eave=50, ridge=30, min=500, step=10, max=UNKNOWN` (мм) → `4×4230 + 4×5320`, 8 листов, 38,2 пог. м; исходные скаты 40,85215 м²; покрытие 41,02415 м²; брутто 43,93 м²; нахлёсты 1,431075 м²; боковые обрезки 1,431075 м²; округление 0,0437 м². Баланс точный по математической модели. Исторический S19 остаётся отдельной синтетической регрессией, его `Z[√34]` не подменять десятичным 5830,952 мм.
+ 
+-**RISK / текущий предел:** независимый модуль POC06 factory validator не доказывает DRAFT-ввод, поскольку использует другую точную синтетическую модель; не писать на экране `VERIFIED_LAYOUT`. При явно превышенном max программа сохраняет диагностическую математическую ведомость — это **не** допустимый цельный лист. Визуальный Chrome gate и регрессии — отчёт исполнителя, не лично воспроизведённый Main. Скриншоты показывают корректное desktop/mobile представление, но не реальный мобильный браузер на телефоне. Производственные правила, монтажная допустимость диагоналей, 3–4 физические грани, металлочерепица/фаза, end-lap, reuse и подтверждённый заказ отсутствуют. Геометрические диагональные резы одного ската теперь реализованы в DRAFT, см. §0.
+-
+-**Текущий этап закрыт в ограниченном объёме** (§0). Следующий **крупный** предлагаемый результат — единая модель 2–4 **связанных** скатов (прямоугольные, треугольные, трапециевидные) и физическая DRAFT-раскладка профлиста по всей крыше со сводной спецификацией. Это не разрешение на неограниченную архитектуру: применять POC05 для общей топологии и геометрии, существующие DRAFT-листы/рендерер, отдельные измеримые отрицательные критерии и `UNSUPPORTED` за пределами доказуемых комбинаций. Металлочерепицу и её фазовые ограничения выполнить следующим самостоятельным **крупным** вертикальным этапом, не «обобщать» через фиктивное правило профлиста. Новый GO на код пока не выдан.
++**RISK / текущий предел:** связный DRAFT проверяет номинальную геометрию и учёт материала, не производство/монтаж. POC05 переиспользуется для топологии и chart; его виртуальные 1150/1100/10 и искусственные разрешения POC06 не назначают правила профиля. В новом модуле точны рациональные предикаты в плане и сравнения квадратов для сетки; surface sqrt и площади сериализуются Number с явным `numericAreaErrorBoundMm2`, отдельно от погрешности обмера. На схемах дробные длины показываются с ≈ и округлением до мм, в таблице до 6 знаков. Общее брутто = покрытие + металл боковых нахлёстов + геометрическая подрезка + лишнее от min/шага. Подтверждённый заказ, end-lap/reuse и металлочерепица отсутствуют.
++
++**Локальный GO на связный DRAFT исполнен; независимая приёмка Main ожидается.** Следующее крупное задание, Git и публикация требуют отдельного решения. Полный перечень воспроизводимых проверок и неподдержанного scope: `verification/connected/verification.md`.
+ 
+ ## 10. Независимая приёмка реального заказа: пока не выполнено
+ 
+@@ -222,7 +223,7 @@
+ - **Без отдельного OWNER GO:** `git init`, commit, push, merge, deploy, выпуск/публикация, production writes, удаление и миграции, платные API, секреты/доступы, реальные клиентские данные во внешних сервисах — **STOP**. Не делать полный запуск production или выдачу заказного документа под видом исследования.
+ - Не начинать новый Git, CI, БД, MCP/RAG, Agents SDK, Graphify, многопроцессного оркестратора, AI runtime, новый framework или дублирующие файлы без конкретного выигрыша для текущего outcome.
+ - Не добавлять в канонический контекст секреты, реальные адреса и персональные данные. Передавать внешним источникам только разрешённые обезличенные данные. Main не инициирует контакт с людьми без отдельного OWNER GO; вопросы, которые владелец задаёт самостоятельно, не означают разрешение Main на исходящие обращения.
+-- **Предыдущие разрешённые локальные этапы завершены:** интеграция POC06 и практический двухскатный DRAFT. Разрешение «Дальше» от 23.10.2026 использовано только для последнего. Оно **не** является разрешением на следующий скат, production, Git/публикацию или изменение защищённого ядра. Отдельный GO на один трапециевидный DRAFT исполнен и ограниченно принят Main (§0). Новое крупное расширение связной крышей требует отдельного GO. Никакого наследования прав на production. Read-only preflight/базовая проверка/diff обязательны.
++- **Предыдущие разрешённые локальные этапы завершены:** интеграция POC06 и практический двухскатный DRAFT. Разрешение «Дальше» от 23.10.2026 использовано только для последнего. Оно **не** является разрешением на следующий скат, production, Git/публикацию или изменение защищённого ядра. Отдельный GO на один трапециевидный DRAFT исполнен и ограниченно принят Main (§0). Отдельный GO на связный DRAFT от 23.10.2026 исполнен в локальном scope (§0); следующее расширение требует нового задания. Никакого наследования прав на production. Read-only preflight/базовая проверка/diff обязательны.
+ 
+ ### 11.6. Одна правда, короткая память проекта и приёмка
+ 
+--- a/prototype/physical-sheet-sim.html
++++ b/prototype/physical-sheet-sim.html
+@@ -3,12 +3,18 @@
+ <style>
+ :root{--ink:#223548;--muted:#536779;--blue:#205a7d;--line:#ccd9e2;--paper:#fff;--ground:#f3f6f8;--amber:#784316;--error:#9f2828;--lap:#316878;--cut:#b64032}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--ground);font:15px/1.5 "Segoe UI",Arial,sans-serif}::selection{background:#c6dfe9;color:#17394e}button,input,select{font:inherit;font-size:16px}button,select,input{min-height:48px;border:1px solid #9db3c2;border-radius:6px;background:white;color:var(--ink);padding:9px 11px;width:100%}button{cursor:pointer;color:var(--blue);font-weight:650}button:hover{background:#e5f0f6}.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:#174561}a{color:var(--blue);text-underline-offset:4px}:focus-visible{outline:3px solid #237ea7;outline-offset:3px}header{padding:22px 30px;background:white;border-bottom:1px solid var(--line)}header>div,.banner>div{max-width:1500px;margin:auto}h1{font-size:27px;line-height:1.2;letter-spacing:-.025em;margin:7px 0 10px}h2{font-size:20px;line-height:1.3;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}p{margin:0 0 12px;max-width:75ch}.banner{position:sticky;top:0;z-index:5;background:#fff1df;color:var(--amber);border-bottom:1px solid #dcc6aa;padding:13px 30px;font-size:14px;font-weight:700}.page{max-width:1560px;margin:auto;padding:24px 30px 48px}.workspace{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}.panel{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0}.results{display:grid;gap:20px;min-width:0}.field{margin-bottom:15px}label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}.hint{font-size:14px;color:var(--muted)}.secondary{margin-top:10px}.state{font-weight:700;color:var(--amber);overflow-wrap:anywhere}.invalid{color:var(--error)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 0;font-variant-numeric:tabular-nums}.metrics>div{border-top:1px solid var(--line);padding-top:9px}.metrics dt{font-size:14px;color:var(--muted)}.metrics dd{font-size:21px;font-weight:650;margin:2px 0 0}.legend{display:flex;flex-wrap:wrap;gap:10px 20px;margin:12px 0;font-size:14px}.legend span{display:flex;align-items:center;gap:7px}.swatch{width:18px;height:12px;display:inline-block;border:1px solid #5a829a;background:#d8e7ef}.swatch.lap{background:var(--lap)}.swatch.removed{background:#f3c4bb;border-color:var(--cut)}.cut-key{width:20px;border-top:2px dashed var(--cut)}.drawing{overflow:auto;scrollbar-color:#789aac #edf3f6}.drawing svg{display:block;width:100%;min-width:440px;height:auto;max-height:480px;font-family:"Segoe UI",Arial,sans-serif}.sheet .metal{fill:#d8e7ef;stroke:#7c9daf;stroke-width:1;vector-effect:non-scaling-stroke}.sheet:nth-of-type(even) .metal{fill:#e7eff4}.sheet:hover .metal{fill:#bad4e2}.sheet[aria-pressed=true] .metal{fill:#9bc4d9;stroke:#153c53;stroke-width:3}.sheet:focus-visible{outline:none}.sheet:focus-visible .metal{stroke:#153c53;stroke-width:3}.sheet text{fill:#183e55;text-anchor:middle;pointer-events:none}.sheet .number{font-weight:750;font-size:210px}.sheet .length{font-size:182px}.roof-plan{display:block;width:100%;max-width:460px;margin:12px 0 22px}.test-options{margin:12px 0}.test-options select{font-size:14px}.test-options summary{font-size:14px}button:disabled{opacity:.6;cursor:wait}.fixed{border-top:1px solid var(--line);padding-top:12px}.jump{display:inline-block;min-height:44px;padding:10px 0}.overlap{fill:var(--lap);fill-opacity:.8;pointer-events:none}.removed{fill:#f3c4bb;stroke:var(--cut);stroke-width:.7;vector-effect:non-scaling-stroke;pointer-events:none}.cutline{stroke:var(--cut);stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke;pointer-events:none}.coverline{fill:none;stroke:#173c51;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}.direction{stroke:#205a7d;stroke-width:2;vector-effect:non-scaling-stroke}.face{padding-top:15px;border-top:1px solid var(--line);margin-top:15px}.tablewrap{overflow:auto;max-height:490px;scrollbar-color:#789aac #edf3f6}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{position:sticky;top:0;background:#eef4f7;font-weight:650}td button{min-width:90px;padding:6px 10px}tr[aria-selected=true]{background:#d8e9f2}details{margin-top:16px}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}code{font-size:14px;overflow-wrap:anywhere}.diagnostics{margin:8px 0 0;padding-left:20px}.diagnostics li{margin:5px 0;font-size:14px}.proof{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:14px}.rules{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2fr);gap:8px 14px;font-size:14px}.rules dt{color:var(--muted)}.rules dd{margin:0;overflow-wrap:anywhere}.empty{padding:20px 0;color:var(--muted)}.selection{padding:10px 0;font-size:14px;min-height:42px;font-weight:600}.sub{margin-top:14px}input[aria-invalid=true]{border-color:var(--error)}
+ .blank-outline{fill:none;stroke:#536779;stroke-width:1;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}[hidden]{display:none!important}.group{overflow-wrap:anywhere}.controls>div,.controls>details{min-width:0}input[readonly]{background:#eef4f7;color:#536779}#draft-summary{margin:12px 0}#length-groups{margin-bottom:18px}@media(max-width:900px){.workspace{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.controls h2,.controls .action,.controls>p{grid-column:1/-1}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){header{padding:20px 16px}.banner{padding:10px 16px;font-size:14px}.page{padding:16px 12px 32px}.panel{padding:18px}.controls{display:block}h1{font-size:24px}.metrics dd{font-size:20px}.rules{grid-template-columns:1fr}.rules dd{margin-bottom:8px}.legend{gap:8px 14px}}@media print{body:before{content:"DRAFT / НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА.";display:block;font-size:24px}.controls{display:none}.banner{position:static}}
++.connected-plan{max-width:760px;margin:12px 0}.connected-plan svg{display:block;width:100%;height:auto;max-height:460px}.plan-face{fill:#e7eff4;stroke:#537b95;stroke-width:1.5;cursor:pointer;vector-effect:non-scaling-stroke}.plan-face:hover,.plan-face[aria-pressed=true]{fill:#9bc4d9}.plan-face:focus-visible{outline:none;stroke:#153c53;stroke-width:3}.plan-label{fill:#183e55;font-size:15px;font-weight:700;pointer-events:none}.plan-vertex{fill:#223548;font-size:12px;pointer-events:none}.plan-edge{stroke:#173c51;stroke-width:2;pointer-events:none}.edge-list{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0;font-size:14px}.face[aria-current=true]{outline:2px solid #205a7d;outline-offset:8px}.face-title{width:auto;text-align:left;min-height:44px;padding:6px 9px}.face-dimensions{margin:7px 0 14px}.face-current td{background:#f0f6f9}tr[aria-selected=true] td{background:#d8e9f2}#connected-fields{min-width:0}#connected-help{margin-bottom:18px}@media(max-width:900px){#connected-fields{grid-column:1/-1}#connected-params{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}@media(max-width:520px){#connected-params{display:block}.edge-list{display:block}.edge-list span{display:block;margin-bottom:5px}}
+ </style></head><body>
+-<header><div><h1>Калькулятор кровли</h1><p class="hint">Два прямоугольных ската или один трапециевидный. Размеры по поверхности, листы, резы и предварительная ведомость. Все вычисления на этом компьютере.</p></div></header>
++<header><div><h1>Калькулятор кровли</h1><p class="hint">Связная крыша из 2–4 скатов: общая геометрия, заготовки с подрезками и единая предварительная ведомость. Все вычисления на этом компьютере.</p></div></header>
+ <div class="banner"><div>DRAFT / НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА · локальный предварительный расчёт</div></div>
+ <main class="page"><div class="workspace"><section class="panel controls" aria-label="Параметры исследования">
+ <h2>Размеры и профиль</h2>
+-<div class="field"><label for="shape">Форма кровли</label><select id="shape"><option value="RECTANGLE">Два прямоугольных ската</option><option value="TRAPEZOID">Трапеция · один скат</option></select></div>
++<div class="field"><label for="shape">Форма кровли</label><select id="shape"><option value="CONNECTED">Связная крыша · 2–4 ската</option><option value="RECTANGLE">Два прямоугольных ската · по обмеру</option><option value="TRAPEZOID">Трапеция · один скат</option></select></div>
++<div id="connected-fields">
++<div class="field"><label for="family">Тип связной крыши</label><select id="family"></select></div>
++<div id="connected-params"></div>
++<p class="hint" id="connected-help">Размеры в плане и высота задаются целыми миллиметрами, от 1 до 100 000. Истинные длины скатов вычисляются по геометрии. Покрытие по контуру, без добавок; составные ряды и повторное применение обрезков выключены.</p>
++</div>
+ <div class="field"><label for="mode">Профиль</label><select id="mode"><option value="CUSTOM">Пользовательские параметры</option><option value="MP20">МП-20×1100-R · номинальные ширины</option><option value="TEST">S19 · регрессия POC06</option><option value="REAL">POC06 · проверка отказа реального SKU</option></select></div>
+ <div class="field"><label for="width">Общий карниз, мм</label><input id="width" type="text" inputmode="decimal" value="12000" aria-describedby="width-help"><p id="width-help" class="hint">Одна длина вдоль обоих карнизов и общего конька.</p></div>
+ <div id="draft-fields">
+@@ -41,33 +47,55 @@
+ <noscript><p>Для расчёта включите JavaScript. Без него результатов нет.</p></noscript>
+ </section><div class="results"><section class="panel" aria-labelledby="result-title"><h2 id="result-title">Результат · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА</h2><p class="state" id="status" role="status" aria-live="polite">DRAFT · результат ещё не рассчитан</p><p id="explanation" class="hint">Генератор предложит физические заготовки. Валидатор отдельно проверит их габариты, резы, кромки и покрытие.</p><div id="proof" class="proof"></div><dl id="metrics" class="metrics"></dl><ul id="diagnostics" class="diagnostics"></ul><details><summary>Профиль и доказательность</summary><div id="profile"></div></details></section>
+ <section class="panel" aria-labelledby="drawing-title"><h2 id="drawing-title">Схема листов · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА</h2><p class="hint" id="drawing-help">Развёртки F1/F2 с общей длиной конька. Длина листа направлена от карниза к коньку. Контур покрытия учитывает выпуск и отступ; это не план крыши. Масштаб по осям одинаковый внутри каждого ската.</p><div class="legend"><span><i class="swatch"></i>Сохранённый металл</span><span><i class="swatch lap"></i>Боковое перекрытие</span><span><i class="swatch removed"></i>Удалённый металл</span><span><i class="cut-key"></i>Линия реза</span></div><p class="hint">На узком экране схему можно прокрутить по горизонтали. Выберите лист на схеме или в ведомости.</p><div id="drawing"><p class="empty">После проверки здесь появятся прямоугольники физических заготовок.</p></div><div id="selection" class="selection" aria-live="polite"></div></section>
+-<section class="panel"><h2>Ведомость · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА</h2><p class="hint" id="schedule-note">Длины условны. Это не заводская спецификация и не подтверждение SKU.</p><div id="draft-summary"></div><div id="length-groups"></div><div class="tablewrap"><table><thead><tr><th scope="col">Лист</th><th scope="col">Скат / позиция</th><th scope="col">Начало u / v, мм</th><th scope="col">Ширина, мм</th><th scope="col">Длина листа, мм</th><th scope="col">Резы</th></tr></thead><tbody id="schedule"></tbody></table></div><p class="hint sub">Повторное использование обрезков выключено. END-стыки и составные ряды не разрешены. Экспорт заказа отсутствует.</p><details><summary>Граница доказательства и числовой домен</summary><p class="hint">Предварительный режим: два прямоугольника либо одна трапеция с верхним основанием внутри нижнего, до 512 листов на скат. Для трапеции все размеры целые 1–1 000 000 мм, смещение от 0; для прямоугольников размеры 0,001–1 000 000 мм, до 6 знаков после запятой. Пороги и сетка вычисляются точно в миллионных долях мм. Геометрия кромок, несущая способность и заводская допустимость не аттестованы. Режим S19 отдельно использует неизменённый POC06 и Z[√34].</p><p class="hint">Брутто = требуемое покрытие + боковые нахлёсты + геометрическая подрезка + лишний материал длины. Для трапеции подрезка включает диагональные края, покрытие совпадает с заданным контуром. Верхняя полоса от min/шага считается на полной ширине, боковой обрезок только ниже неё: двойного счёта нет. Площадь скатов показывается отдельно от покрытия с выпуском/отступом. Числа округлены только для отображения.</p></details></section>
++<section class="panel"><h2>Ведомость · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА</h2><p class="hint" id="schedule-note">Длины условны. Это не заводская спецификация и не подтверждение SKU.</p><div id="draft-summary"></div><div id="length-groups"></div><div class="tablewrap"><table><thead><tr><th scope="col">Лист</th><th scope="col">Скат / позиция</th><th scope="col">Начало u / v, мм</th><th scope="col">Ширина, мм</th><th scope="col">Длина листа, мм</th><th scope="col">Резы</th></tr></thead><tbody id="schedule"></tbody></table></div><p class="hint sub">Повторное использование обрезков выключено. END-стыки и составные ряды не разрешены. Экспорт заказа отсутствует.</p><details><summary>Граница доказательства и числовой домен</summary><p class="hint">Связная крыша: поддержаны S19, S20, S11/S12, S13; план и высота задаются целыми 1–100 000 мм. Для симметричных семейств есть условия чётности и расположения конька; неподдержанные сочетания отклоняются с причиной. Также сохранены отдельные режимы двух прямоугольников по обмеру и одной трапеции. Для трапеции размеры целые 1–1 000 000 мм, смещение от 0; для прямоугольников размеры 0,001–1 000 000 мм, до 6 знаков после запятой. Геометрия кромок, несущая способность и заводская допустимость не аттестованы. Регрессия S19 POC06 отдельно использует неизменённую тестовую модель.</p><p class="hint">Брутто = требуемое покрытие + боковые нахлёсты + геометрическая подрезка + лишний материал длины. Для связных скатов и трапеции подрезка включает диагональные края, покрытие совпадает с заданным контуром. Верхняя полоса от min/шага считается на полной ширине, геометрический обрезок только ниже неё: двойного счёта нет. Числа округлены только для отображения.</p></details></section>
+ </div></div></main>
+ <script type="module">
+ import {createPhysicalSession,PhysicalInputError,createDraftSession,draftDefaults,DraftInputError} from '/prototype/physical-sheet-adapter.mjs';
+ import {createTrapezoidSession,trapezoidDefaults,TrapezoidInputError} from '/prototype/trapezoid-draft.mjs';
+-const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';let snapshot=null;const session=createPhysicalSession(),draftSession=createDraftSession(),trapezoidSession=createTrapezoidSession();
++import {createConnectedSession,connectedTemplates,connectedDefaults,ConnectedInputError} from '/prototype/connected-roof-draft.mjs';
++const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';let snapshot=null;const session=createPhysicalSession(),draftSession=createDraftSession(),trapezoidSession=createTrapezoidSession(),connectedSession=createConnectedSession();
+ const format=(n,d=3)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(n);
+ const number=q=>Number(q.a)+Number(q.b)*Math.sqrt(34);
+ function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+ function svg(tag,attrs={},text){const n=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n;}
+-function select(id){if(!snapshot)return;const row=snapshot.schedule.find(r=>r.id===id);if(!row)return;
++function select(id,scroll=false){if(!snapshot)return;const row=snapshot.schedule.find(r=>r.id===id);if(!row)return;
++  if(snapshot.kind==='CONNECTED_ROOF_DRAFT')selectFace(row.faceId,scroll);
+   $('drawing').querySelectorAll('[data-sheet-id]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.sheetId===id)));
+   $('schedule').querySelectorAll('tr').forEach(n=>n.setAttribute('aria-selected',String(n.dataset.sheetId===id)));
+   $('selection').textContent=id+' · '+format(row.lengthMm,6)+' мм · монтажная позиция '+row.sequence+' · '+(row.cuts.map(c=>cutText(c)).join(', ')||'без резов');
++}
++function selectFace(faceId,scroll=true){if(!snapshot||snapshot.kind!=='CONNECTED_ROOF_DRAFT')return;
++  $('drawing').querySelectorAll('[data-plan-face]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.planFace===faceId)));
++  $('drawing').querySelectorAll('.face').forEach(n=>n.setAttribute('aria-current',String(n.dataset.faceId===faceId)));
++  $('drawing').querySelectorAll('.face-title').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.faceId===faceId)));
++  $('schedule').querySelectorAll('tr').forEach(n=>n.classList.toggle('face-current',n.dataset.faceId===faceId));
++  const face=snapshot.faces.find(f=>f.faceId===faceId);$('selection').textContent=faceId+' · '+face.count+' листов · площадь '+format((face.metrics.coverAreaMm2??face.metrics.roofAreaMm2)/1e6,6)+' м²';
++  if(scroll){$('drawing').querySelectorAll('[data-sheet-id]').forEach(n=>n.setAttribute('aria-pressed','false'));$('schedule').querySelectorAll('tr').forEach(n=>n.setAttribute('aria-selected','false'));document.getElementById('unwrap-'+faceId)?.scrollIntoView({block:'start',behavior:'auto'});}
+ }
+ const cutText=c=>c.edge==='DIAGONAL'?'диагональный ('+format(c.x1,6)+', '+format(c.y1,6)+') → ('+format(c.x2,6)+', '+format(c.y2,6)+') мм':c.edge==='RIGHT'?'правый':'верхний';
+ function controls(){return {widthMm:$('width').value,profile:$('mode').value,rule:$('rule').value,fault:$('fault').value};}
+ const fields={widthMm:'width',slope1Mm:'slope1',slope2Mm:'slope2',grossWidthMm:'gross-width',workingWidthMm:'working-width',eaveMm:'eave',ridgeMm:'ridge',minMm:'min-length',maxMm:'max-length',stepMm:'step-length'};
+ const trapezoidFields={bottomMm:'trap-bottom',topMm:'trap-top',heightMm:'trap-height',offsetMm:'trap-offset',grossWidthMm:'gross-width',workingWidthMm:'working-width',minMm:'min-length',maxMm:'max-length',stepMm:'step-length'};
++const connected=()=>practical()&&$('shape').value==='CONNECTED';
++const paramLabels={L:'Длина в плане L, мм',W:'Ширина в плане W, мм',h:'Высота над карнизами h, мм',r:'Положение конька по ширине r, мм',a:'Отступ начала конька a, мм',c:'Отступ конца конька c, мм'};
++for(const t of connectedTemplates){const option=node('option',t.name+' · '+t.id);option.value=t.id;$('family').append(option);}
++$('family').value=connectedDefaults.template;
++function setupConnectedParams(){const t=connectedTemplates.find(t=>t.id===$('family').value);$('connected-params').replaceChildren();
++  for(const [key,value]of Object.entries(t.defaults)){const field=node('div',undefined,'field'),label=node('label',paramLabels[key]),input=node('input');label.htmlFor='connected-'+key;input.id='connected-'+key;input.type='text';input.inputMode='numeric';input.value=String(value);input.setAttribute('aria-describedby','connected-help');field.append(label,input);$('connected-params').append(field);for(const event of ['input','change'])input.addEventListener(event,invalidate);input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();calculate();}});}
++  const constraint=t.id==='S13'?' Для шатра L и W должны быть чётными, вершина по центру.':t.id==='S11'?' Для симметричной вальмы W должна быть чётной; 2a < L.':' Конёк внутри ширины: 0 < r < W. Сумма торцевых отступов меньше L.';
++  $('connected-help').textContent='Размеры в плане и высота: целые 1–100 000 мм. Истинные длины скатов вычисляются по геометрии.'+constraint+' Покрытие по контуру, без добавок.';
++}
++setupConnectedParams();
++function connectedControls(){const t=connectedTemplates.find(t=>t.id===$('family').value);return {template:t.id,params:Object.fromEntries(Object.keys(t.defaults).map(key=>[key,$('connected-'+key).value])),...Object.fromEntries(['grossWidthMm','workingWidthMm','minMm','maxMm','stepMm'].map(key=>[key,$(fields[key]).value])),profile:$('mode').value};}
+ const trap=()=>practical()&&$('shape').value==='TRAPEZOID';
+ function trapezoidControls(){return {...Object.fromEntries(Object.entries(trapezoidFields).map(([key,id])=>[key,$(id).value])),profile:$('mode').value};}
+ const practical=()=>['CUSTOM','MP20'].includes($('mode').value);
+ function draftControls(){return {...Object.fromEntries(Object.entries(fields).map(([key,id])=>[key,$(id).value])),profile:$('mode').value};}
+-function syncMode(){const active=practical();$('draft-fields').hidden=!active;$('trapezoid-fields').hidden=!trap();$('rectangle-surface').hidden=trap();$('rectangle-boundaries').hidden=trap();$('width').closest('.field').hidden=trap();$('drawing-help').textContent=trap()?'Один скат по заданному контуру. Пунктирная рамка показывает прямоугольную заготовку, красные линии показывают геометрические резы. Их монтажная допустимость не подтверждена.':'Развёртки F1/F2 по поверхности. Контур учитывает явно заданные выпуск и отступ. Это не план крыши.';$('legacy-note').hidden=active;document.querySelector('.test-options').hidden=active;for(const id of ['gross-width','working-width'])$(id).readOnly=$('mode').value==='MP20';}
+-function invalidate(){session.update(controls());draftSession.update(draftControls());trapezoidSession.update(trapezoidControls());snapshot=null;window.physicalSnapshot=null;$('drawing').replaceChildren(node('p','Изменились условия. Повторите проверку.','empty'));$('schedule').replaceChildren();$('metrics').replaceChildren();$('draft-summary').replaceChildren();$('length-groups').replaceChildren();document.querySelectorAll('input').forEach(n=>n.removeAttribute('aria-invalid'));$('diagnostics').replaceChildren();$('proof').replaceChildren();$('profile').replaceChildren();$('selection').textContent='';$('schedule-note').textContent='Результата нет. Проверьте изменённые условия.';$('width').removeAttribute('aria-invalid');$('status').textContent='DRAFT · снимок устарел · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА';$('status').className='state';$('explanation').textContent='Старая схема, числа и ведомость недействительны.';}
++function syncMode(){const active=practical();$('draft-fields').hidden=!active;$('connected-fields').hidden=!connected();$('trapezoid-fields').hidden=!trap();$('rectangle-surface').hidden=trap()||connected();$('rectangle-boundaries').hidden=trap()||connected();$('width').closest('.field').hidden=trap()||connected();$('drawing-help').textContent=connected()?'План показывает одну связную крышу. Выберите скат на плане, чтобы перейти к его развёртке. Общие вершины и рёбра имеют единые идентификаторы. Длины скатов рассчитаны по поверхности.':trap()?'Один скат по заданному контуру. Пунктирная рамка показывает прямоугольную заготовку, красные линии показывают геометрические резы. Их монтажная допустимость не подтверждена.':'Развёртки F1/F2 по поверхности. Контур учитывает явно заданные выпуск и отступ. Это не план крыши.';$('legacy-note').hidden=active;document.querySelector('.test-options').hidden=active;for(const id of ['gross-width','working-width'])$(id).readOnly=$('mode').value==='MP20';}
++function invalidate(){session.update(controls());draftSession.update(draftControls());trapezoidSession.update(trapezoidControls());connectedSession.update(connectedControls());snapshot=null;window.physicalSnapshot=null;$('drawing').replaceChildren(node('p','Изменились условия. Повторите проверку.','empty'));$('schedule').replaceChildren();$('metrics').replaceChildren();$('draft-summary').replaceChildren();$('length-groups').replaceChildren();document.querySelectorAll('input').forEach(n=>n.removeAttribute('aria-invalid'));$('diagnostics').replaceChildren();$('proof').replaceChildren();$('profile').replaceChildren();$('selection').textContent='';$('schedule-note').textContent='Результата нет. Проверьте изменённые условия.';$('width').removeAttribute('aria-invalid');$('status').textContent='DRAFT · снимок устарел · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА';$('status').className='state';$('explanation').textContent='Старая схема, числа и ведомость недействительны.';}
+ function draw(r){$('drawing').replaceChildren();
+-  if(!['RECTANGULAR_DRAFT','TRAPEZOID_DRAFT'].includes(r.kind)){const plan=svg('svg',{viewBox:'0 0 360 210',class:'roof-plan',role:'img','aria-label':'Связность двух скатов: общий конёк R0–R1. План без масштаба.'});
++  if(r.kind==='CONNECTED_ROOF_DRAFT')drawConnectedPlan(r);
++  else if(!['RECTANGULAR_DRAFT','TRAPEZOID_DRAFT'].includes(r.kind)){const plan=svg('svg',{viewBox:'0 0 360 210',class:'roof-plan',role:'img','aria-label':'Связность двух скатов: общий конёк R0–R1. План без масштаба.'});
+   plan.append(svg('title',{},'Одна крыша, две грани, общие вершины конька. План без масштаба.'));
+   const vertices=r.input.model.vertices,width=vertices.E1[0];
+   const point=id=>[20+vertices[id][0]/width*320,35+vertices[id][1]/vertices.E2[1]*140];
+@@ -76,11 +104,13 @@
+   for(const [x,y,text]of [[25,22,'Карниз F1'],[25,67,'F1'],[25,148,'F2'],[25,195,'Карниз F2'],[45,107,'Общий конёк R0–R1']])plan.append(svg('text',{x,y,'font-size':14,fill:'#223548'},text));
+   $('drawing').append(node('p','Связность одной крыши · план без масштаба','hint'),plan);}
+   for(const face of r.drawings){
+-  const section=node('div',undefined,'face');section.append(node('h3',face.faceId+' · покрытие '+format(face.cover.height,6)+' мм · '+face.sheets.length+' листов'));
++  const section=node('div',undefined,'face');section.id='unwrap-'+face.faceId;section.dataset.faceId=face.faceId;section.setAttribute('aria-current','false');
++  const heading=node('h3');if(r.kind==='CONNECTED_ROOF_DRAFT'){const button=node('button',face.faceId+' · '+face.sheets.length+' листов','face-title');button.dataset.faceId=face.faceId;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>selectFace(face.faceId));heading.append(button);}else heading.textContent=face.faceId+' · покрытие '+format(face.cover.height,6)+' мм · '+face.sheets.length+' листов';section.append(heading);
++  if(r.kind==='CONNECTED_ROOF_DRAFT')section.append(node('p','Размер развёртки: '+format(face.cover.width,6)+' × '+format(face.cover.height,6)+' мм. Направление листа от карниза внутрь ската; длины на схеме округлены до мм для чтения, точнее в ведомости.','hint face-dimensions'));
+   const wrap=node('div',undefined,'drawing'),h=face.cover.height,top=Math.max(h,...face.sheets.map(s=>s.blank.height)),root=svg('svg',{viewBox:`-250 ${h-top-480} ${Math.max(face.cover.width,...face.sheets.map(s=>s.blank.x+s.blank.width))+700} ${top+1350}`,role:'group','aria-label':face.faceId+' физические заготовки, нижняя граница покрытия снизу, направление к коньку вверх'});
+   root.style.minWidth=Math.max(440,face.sheets.length*86)+'px';
+   const defs=svg('defs'),marker=svg('marker',{id:'arrow-'+face.faceId,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'});marker.append(svg('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#205a7d'}));defs.append(marker);root.append(defs);
+-  root.append(svg('text',{x:0,y:h-top-210,'font-size':190,fill:'#536779'},r.kind==='TRAPEZOID_DRAFT'?'Верх ската · геометрические резы':r.kind==='RECTANGULAR_DRAFT'?'К общему коньку · верх заготовок':'Общий конёк R0–R1 · длина листа к коньку'));
++  root.append(svg('text',{x:0,y:h-top-210,'font-size':190,fill:'#536779'},['TRAPEZOID_DRAFT','CONNECTED_ROOF_DRAFT'].includes(r.kind)?'Верх ската · геометрические резы':r.kind==='RECTANGULAR_DRAFT'?'К общему коньку · верх заготовок':'Общий конёк R0–R1 · длина листа к коньку'));
+   const pp=(points,cls)=>svg('polygon',{points:points.map(([x,y])=>x+','+(h-y)).join(' '),class:cls});
+   const rr=(box,cls)=>svg('rect',{x:box.x,y:h-box.y-box.height,width:box.width,height:box.height,class:cls});
+   for(const sheet of face.sheets){const g=svg('g',{'data-sheet-id':sheet.id,role:'button',tabindex:0,'aria-pressed':false,'aria-label':sheet.id+', длина '+sheet.lengthMm+' мм',class:'sheet'});
+@@ -88,12 +118,25 @@
+     if(sheet.keptPolygon){sheet.overlapPolygons.forEach(p=>g.append(pp(p,'overlap')));sheet.removedPolygons.forEach(p=>g.append(pp(p,'removed')));}else{sheet.overlaps.forEach(b=>g.append(rr(b,'overlap')));sheet.removed.forEach(b=>g.append(rr(b,'removed')));}
+     sheet.cuts.forEach(c=>g.append(svg('line',{x1:c.x1,x2:c.x2,y1:h-c.y1,y2:h-c.y2,class:'cutline'})));
+     const mid=sheet.label?.x??sheet.kept.x+sheet.kept.width/2,ly=sheet.label?h-sheet.label.y:h*.47;
+-    g.append(svg('text',{x:mid,y:ly,class:'number'},sheet.id));g.append(svg('text',{x:mid,y:ly+310,class:'length'},format(sheet.lengthMm,6)+' мм'));
++    g.append(svg('text',{x:mid,y:ly,class:'number'},sheet.id));g.append(svg('text',{x:mid,y:ly+310,class:'length'},(Number.isInteger(sheet.lengthMm)?'':'≈ ')+format(sheet.lengthMm,0)+' мм'));
+     g.addEventListener('click',()=>select(sheet.id));g.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(sheet.id);}});root.append(g);
+   }
+   root.append(face.coverPolygon?pp(face.coverPolygon,'coverline'):rr(face.cover,'coverline'));root.append(svg('line',{x1:50,x2:Math.max(60,face.cover.width-200),y1:h+350,y2:h+350,class:'direction','marker-end':'url(#arrow-'+face.faceId+')'}));root.append(svg('text',{x:50,y:h+650,'font-size':190,fill:'#205a7d'},(r.kind==='RECTANGULAR_DRAFT'?'Низ покрытия':'Карниз')+' · слева направо · '+format(face.cover.width,6)+' мм'));
+   wrap.append(root);section.append(wrap);$('drawing').append(section);
+ }}
++function drawConnectedPlan(r){
++  const {vertices,faces}=r.geometryInput.model,points=Object.values(vertices),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
++  const minX=Math.min(...xs),minY=Math.min(...ys),spanX=Math.max(...xs)-minX,spanY=Math.max(...ys)-minY,scale=Math.min(620/spanX,340/spanY),width=spanX*scale+100,height=spanY*scale+90;
++  const point=id=>[50+(vertices[id][0]-minX)*scale,45+(vertices[id][1]-minY)*scale];
++  const wrap=node('div',undefined,'connected-plan'),plan=svg('svg',{viewBox:`0 0 ${width} ${height}`,role:'group','aria-label':'Общий план '+r.input.template+' с выбором скатов и едиными рёбрами'});
++  plan.append(svg('title',{},'План связной крыши. Размеры в миллиметрах; высота учитывается в длинах рёбер и развёртках.'));
++  faces.forEach((ids,index)=>{const faceId=r.drawings[index].faceId,g=svg('polygon',{points:ids.map(id=>point(id).join(',')).join(' '),class:'plan-face','data-plan-face':faceId,'data-face-id':faceId,role:'button',tabindex:0,'aria-pressed':'false','aria-label':'Выбрать скат '+faceId});g.append(svg('title',{},faceId+' · '+ids.join(' → ')));g.addEventListener('click',()=>selectFace(faceId));g.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();selectFace(faceId);}});plan.append(g);});
++  for(const edge of r.edges){const [a,b]=edge.vertexIds.map(point),line=svg('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'plan-edge','data-edge-id':edge.id});if(edge.faceIds.length>1)line.setAttribute('stroke-width','3');line.append(svg('title',{},edge.id+' · '+edge.vertexIds.join('–')+' · '+format(edge.lengthMm,6)+' мм'));plan.append(line);const exteriorVertical=edge.faceIds.length===1&&a[0]===b[0],left=exteriorVertical&&a[0]===50;plan.append(svg('text',{x:(a[0]+b[0])/2+(exteriorVertical?(left?-8:8):5),y:(a[1]+b[1])/2-7,'text-anchor':left?'end':'start',class:'plan-vertex'},edge.id));}
++  faces.forEach((ids,index)=>{const p=ids.map(point);plan.append(svg('text',{x:p.reduce((s,p)=>s+p[0],0)/p.length,y:p.reduce((s,p)=>s+p[1],0)/p.length,'text-anchor':'middle',class:'plan-label'},r.drawings[index].faceId));});
++  for(const id of Object.keys(vertices)){const [x,y]=point(id);plan.append(svg('circle',{cx:x,cy:y,r:3,fill:'#173c51'}),svg('text',{x:x+6,y:y+16,class:'plan-vertex'},id));}
++  wrap.append(node('h3','Общий план · '+r.input.template),plan,node('p','L = '+format(r.input.params.L)+' мм · W = '+format(r.input.params.W)+' мм · h = '+format(r.input.params.h)+' мм. Длины рёбер ниже измерены в пространстве, не в проекции.','hint'));
++  const edgeList=node('div',undefined,'edge-list');for(const edge of r.edges)edgeList.append(node('span',edge.id+' · '+edge.vertexIds.join('–')+' · '+format(edge.lengthMm,6)+' мм · '+edge.faceIds.join(' / ')));wrap.append(edgeList);$('drawing').append(wrap);
++}
+ const messages={COVERAGE_GAP:'Есть доказанная дыра положительной площади.',RULE_UNKNOWN:'Применимое правило неизвестно или не подтверждено.',RULE_CONFLICT:'Редакции правил конфликтуют; автоматический выбор запрещён.',SYNTHETIC_AUTHORITY_REQUIRED:'Реальный профиль не допускается к положительной тестовой симуляции.',CUT_FORBIDDEN:'Подрезка запрещена тестовой таблицей.',LENGTH_NOT_ALLOWED:'Заказная длина не входит в явный список.',EDGE_PAIR_FORBIDDEN:'Сопрягаемые кромки не образуют разрешённую пару.',CRITICAL_EDGE_CUT:'Удалена обязательная монтажная кромка.',SIDE_OVERLAP_MISMATCH:'Геометрическое перекрытие не соответствует правилу.',FOOTPRINT_MISMATCH:'Отпечаток не соответствует заготовке, резу и положению.',BOUNDARY_UNKNOWN:'Не установлен обязательный свес, отступ или примыкание.',NUMERIC_DOMAIN_UNPROVEN:'Эта длина вне доказанного числового домена.',DIAGONAL_CUT_UNPROVEN:'Диагональный рез не подтверждён.',METRIC_MISMATCH:'Заявленный баланс не совпадает с независимым пересчётом.',SHEET_IDENTITY_MISMATCH:'Нарушена связь заготовки, положения, реза или отпечатка.',JOINT_GEOMETRY_MISMATCH:'Стыки не совпадают с фактическими пересечениями.',INSTALL_SEQUENCE_INVALID:'Последовательность монтажа нарушена.',TOPOLOGY_INVALID:'Изменение нарушило связную геометрию крыши.'};
+ function profile(r){const dl=node('dl',undefined,'rules');for(const [key,title]of [['manufacturer','Производитель'],['sku','SKU'],['line','Производственная линия'],['revision','Редакция'],['fullWidth','Полная ширина'],['advance','Продвижение / опубликованная рабочая ширина'],['capillary','Сторона капиллярной канавки'],['lengths','Разрешённые длины'],['publishedRange','Опубликованный общий диапазон'],['topTrim','Верхняя подрезка'],['rightTrim','Правая подрезка']]){const f=r.rules[key];if(!f)continue;dl.append(node('dt',title),node('dd',(f.value===null?'Неизвестно':typeof f.value==='object'?JSON.stringify(f.value):String(f.value))+' · '+f.state));}$('profile').replaceChildren(dl);}
+ function render(r){snapshot=r;window.physicalSnapshot=r;$('selection').textContent='';$('status').textContent=r.status+' · '+r.simulationStatus+' · TEST_ONLY / НЕ ДЛЯ ЗАКАЗА';$('status').className='state'+(r.status==='INVALID'?' invalid':'');
+@@ -107,36 +150,38 @@
+   if(!valid)$('drawing').append(node('p','Нет подтверждённого физического кандидата.','empty'));
+ }
+ function renderDraft(r){
+-  const isTrap=r.kind==='TRAPEZOID_DRAFT';$('status').className='state';
++  const isConnected=r.kind==='CONNECTED_ROOF_DRAFT',isTrap=r.kind==='TRAPEZOID_DRAFT',hasContour=isTrap||isConnected;$('status').className='state';
+   snapshot=r;window.physicalSnapshot=r;
+   $('status').textContent='DRAFT / НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА · '+r.factoryStatus;
+   $('explanation').textContent=r.source+' '+r.lengthRules+' Обмер и монтаж не проверены.';
+   $('proof').replaceChildren(node('span','Геометрическое покрытие рассчитано'),node('span','Заказный экспорт запрещён'));
+   const m=r.metrics;
+-  for(const [title,value,unit]of [['Цельные листы',m.blankCount,'шт.'],['Погонный метраж',m.runningLengthMm/1000,'м'],['Площадь скатов',m.roofAreaMm2/1e6,'м²'],['Требуемое покрытие',m.coverAreaMm2/1e6,'м²'],['Номинальное брутто',m.grossAreaMm2/1e6,'м²'],['Боковые нахлёсты',m.lapAreaMm2/1e6,'м²'],[isTrap?'Подрезка контура, включая диагонали':'Боковая обрезка',(isTrap?m.geometricCutAreaMm2:m.sideCutAreaMm2)/1e6,'м²'],['Лишнее от min / шага',m.roundingAreaMm2/1e6,'м²']]){const d=node('div');d.append(node('dt',title),node('dd',format(value,6)+' '+unit));$('metrics').append(d);}
++  for(const [title,value,unit]of [['Цельные листы',m.blankCount,'шт.'],['Погонный метраж',m.runningLengthMm/1000,'м'],['Площадь скатов',m.roofAreaMm2/1e6,'м²'],['Требуемое покрытие',m.coverAreaMm2/1e6,'м²'],['Номинальное брутто',m.grossAreaMm2/1e6,'м²'],['Боковые нахлёсты',m.lapAreaMm2/1e6,'м²'],[hasContour?'Подрезка контура, включая диагонали':'Боковая обрезка',(hasContour?m.geometricCutAreaMm2:m.sideCutAreaMm2)/1e6,'м²'],['Лишнее от min / шага',m.roundingAreaMm2/1e6,'м²']]){const d=node('div');d.append(node('dt',title),node('dd',format(value,6)+' '+unit));$('metrics').append(d);}
+   $('diagnostics').replaceChildren(...r.diagnostics.map(d=>node('li',d.message)));
+   if(r.diagnostics.length)$('diagnostics').append(node('li','Ведомость ниже показывает математическую потребность. Не выбирайте лист длиннее явно заданного max. Составные ряды не поддержаны.'));
+-  $('profile').replaceChildren(node('p',r.source,'hint'),node('p',isTrap?'Прямоугольные заготовки идут слева направо с шагом рабочей ширины. Длина по максимуму ВСЕЙ физической полосы, контур содержит диагональные резы. Покрытие по контуру без добавок. Повторное применение обрезков выключено. Монтаж и допустимость резов не подтверждены.':'Первый лист покрывает полную ширину, следующие идут на рабочую ширину слева направо. Последний подрезается справа. Это геометрическое допущение, право на рез/кромки не подтверждено.','hint'),node('p',r.lengthRules,'hint'));
+-  const summary=$('draft-summary');if(isTrap)summary.append(node('p','F1: '+r.schedule.length+' листов. Длины ниже вычислены для каждой полосы; геометрическое покрытие и баланс проверены.','hint'));else for(const f of r.faces)summary.append(node('p',f.faceId+': '+f.count+' шт. · минимум '+format(f.requiredLengthMm,6)+' мм · '+(r.schedule[0].conditionalLength?'условно выбрано ':'без заводской сетки ')+format(f.lengthMm,6)+' мм'+(f.exceedsMax?' · ПРЕВЫШЕН MAX':''),'hint'));
++  $('profile').replaceChildren(node('p',r.source,'hint'),node('p',hasContour?'Прямоугольные заготовки идут слева направо с шагом рабочей ширины. Длина по максимуму ВСЕЙ физической полосы, контур содержит геометрические резы. Покрытие по контуру без добавок. Повторное применение обрезков выключено. Монтаж и допустимость резов не подтверждены.':'Первый лист покрывает полную ширину, следующие идут на рабочую ширину слева направо. Последний подрезается справа. Это геометрическое допущение, право на рез/кромки не подтверждено.','hint'),node('p',r.lengthRules,'hint'));
++  const summary=$('draft-summary');if(isConnected){for(const f of r.faces){const rows=r.schedule.filter(row=>row.faceId===f.faceId),lengths=rows.map(row=>row.lengthMm);summary.append(node('p',f.faceId+': '+f.count+' шт. · длины '+format(Math.min(...lengths),6)+'–'+format(Math.max(...lengths),6)+' мм · площадь '+format((f.metrics.coverAreaMm2??f.metrics.roofAreaMm2)/1e6,6)+' м²'+(rows.some(row=>row.exceedsMax)?' · ПРЕВЫШЕН MAX':''),'hint'));}}else if(isTrap)summary.append(node('p','F1: '+r.schedule.length+' листов. Длины ниже вычислены для каждой полосы; геометрическое покрытие и баланс проверены.','hint'));else for(const f of r.faces)summary.append(node('p',f.faceId+': '+f.count+' шт. · минимум '+format(f.requiredLengthMm,6)+' мм · '+(r.schedule[0].conditionalLength?'условно выбрано ':'без заводской сетки ')+format(f.lengthMm,6)+' мм'+(f.exceedsMax?' · ПРЕВЫШЕН MAX':''),'hint'));
+   $('length-groups').append(node('h3','Группы одинаковых длин'));
+   for(const g of r.groups)$('length-groups').append(node('p',format(g.lengthMm,6)+' мм × '+g.count+' шт. · '+g.ids.join(', '),'hint group'));
+-  draw(r);$('schedule').replaceChildren();for(const row of r.schedule){const tr=node('tr');tr.dataset.sheetId=row.id;tr.setAttribute('aria-selected','false');const td=node('td'),b=node('button',row.id);b.addEventListener('click',()=>select(row.id));td.append(b);tr.append(td,node('td',row.faceId+' / '+row.sequence),node('td',format(row.origin.u,6)+' / 0'),node('td',format(row.widthMm,6)),node('td',format(row.lengthMm,6)+(row.exceedsMax?' > MAX':'')),node('td',row.cuts.map(c=>cutText(c)).join(', ')||'без резов'));$('schedule').append(tr);}
++  draw(r);$('schedule').replaceChildren();for(const row of r.schedule){const tr=node('tr');tr.dataset.sheetId=row.id;tr.dataset.faceId=row.faceId;tr.setAttribute('aria-selected','false');const td=node('td'),b=node('button',row.id);b.addEventListener('click',()=>select(row.id,true));td.append(b);tr.append(td,node('td',row.faceId+' / '+row.sequence),node('td',format(row.origin.u,6)+' / 0'),node('td',format(row.widthMm,6)),node('td',format(row.lengthMm,6)+(row.exceedsMax?' > MAX':'')),node('td',row.cuts.map(c=>cutText(c)).join(', ')||'без резов'));$('schedule').append(tr);}
+   $('schedule-note').textContent='Каждый лист в SVG и ведомости взят из одного снимка. Длины без сетки означают математический минимум, с min/шагом: условный выбор. Номинальное брутто не равно оплачиваемой площади.';
+ }
+ function calculate(){invalidate();$('calculate').disabled=true;try{
+-  if(trap())renderDraft(trapezoidSession.calculate());else if(practical())renderDraft(draftSession.calculate());else render(session.calculate());
++  if(connected())renderDraft(connectedSession.calculate());else if(trap())renderDraft(trapezoidSession.calculate());else if(practical())renderDraft(draftSession.calculate());else render(session.calculate());
+ }catch(error){
+-  invalidate();$('status').textContent=(error instanceof TrapezoidInputError?error.status:'INVALID')+' · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА';$('status').className='state invalid';
+-  $('explanation').textContent=(error instanceof PhysicalInputError||error instanceof DraftInputError||error instanceof TrapezoidInputError)?error.message:'Расчёт не завершён. '+String(error?.message??error)+'. Верните S19 и повторите проверку.';
++  invalidate();$('status').textContent=(error instanceof TrapezoidInputError||error instanceof ConnectedInputError?error.status:'INVALID')+' · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА';$('status').className='state invalid';
++  $('explanation').textContent=(error instanceof PhysicalInputError||error instanceof DraftInputError||error instanceof TrapezoidInputError||error instanceof ConnectedInputError)?error.message:'Расчёт не завершён. '+String(error?.message??error)+'. Верните начальный черновик и повторите проверку.';
+   if(error instanceof PhysicalInputError)$('width').setAttribute('aria-invalid','true');if(error instanceof DraftInputError&&fields[error.field])$(fields[error.field]).setAttribute('aria-invalid','true');
+   if(error instanceof TrapezoidInputError&&trapezoidFields[error.field])$(trapezoidFields[error.field]).setAttribute('aria-invalid','true');
++  if(error instanceof ConnectedInputError){const key=error.field?.replace(/^params\./,''),input=$('connected-'+key)??$(fields[error.field]);input?.setAttribute('aria-invalid','true');}
+ }finally{$('calculate').disabled=false;}}
+ for(const id of new Set(['shape','mode','rule','fault',...Object.values(fields),...Object.values(trapezoidFields)]))for(const event of ['input','change'])$(id).addEventListener(event,invalidate);
+ $('shape').addEventListener('change',()=>{if(!practical())$('mode').value='CUSTOM';syncMode();invalidate();});
++for(const event of ['input','change'])$('family').addEventListener(event,()=>{setupConnectedParams();invalidate();});
+ $('mode').addEventListener('change',()=>{if(!practical())$('shape').value='RECTANGLE';if($('mode').value==='MP20'){$('gross-width').value='1150';$('working-width').value='1100';}syncMode();invalidate();});
+ $('calculate').addEventListener('click',calculate);
+ for(const id of new Set([...Object.values(fields),...Object.values(trapezoidFields)]))$(id).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();calculate();}});
+ $('reset').addEventListener('click',()=>{$('shape').value='RECTANGLE';$('mode').value='TEST';$('width').value='12000';$('rule').value='BASE';$('fault').value='NONE';syncMode();calculate();});
+-$('draft-reset').addEventListener('click',()=>{for(const [key,id]of Object.entries(trap()?trapezoidFields:fields))$(id).value=(trap()?trapezoidDefaults:draftDefaults)[key];$('mode').value='CUSTOM';syncMode();calculate();});
++$('draft-reset').addEventListener('click',()=>{if(connected()){$('family').value=connectedDefaults.template;setupConnectedParams();for(const [key,value]of Object.entries(connectedDefaults.params))$('connected-'+key).value=value;for(const key of ['grossWidthMm','workingWidthMm','minMm','maxMm','stepMm'])$(fields[key]).value=connectedDefaults[key];}else for(const [key,id]of Object.entries(trap()?trapezoidFields:fields))$(id).value=(trap()?trapezoidDefaults:draftDefaults)[key];$('mode').value='CUSTOM';syncMode();calculate();});
+ syncMode();calculate();
+ </script></body></html>
+--- a/prototype/rectangular-draft.test.mjs
++++ b/prototype/rectangular-draft.test.mjs
+@@ -101,7 +101,7 @@
+       const context=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'}),page=await context.newPage();
+       const external=[],errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));
+       await context.route('**/*',route=>{const req=route.request();requests.push({url:req.url(),method:req.method()});if(new URL(req.url()).origin!==origin){external.push(req.url());return route.abort();}return route.continue();});
+-      await page.goto(origin);await page.waitForFunction(()=>window.physicalSnapshot?.kind==='RECTANGULAR_DRAFT');
++      await page.goto(origin);await page.locator('#shape').selectOption('RECTANGLE');await page.locator('#calculate').click();await page.waitForFunction(()=>window.physicalSnapshot?.kind==='RECTANGULAR_DRAFT');
+       async function empty(){assert.equal(await page.evaluate(()=>window.physicalSnapshot),null);assert.equal(await page.locator('#drawing svg').count(),0);assert.equal(await page.locator('#schedule tr').count(),0);assert.equal(await page.locator('#length-groups p').count(),0);}
+       async function compare(){const r=await page.evaluate(()=>window.physicalSnapshot);audit(r);
+         assert.deepEqual(await page.locator('#schedule tr').evaluateAll(ns=>ns.map(n=>n.dataset.sheetId)),r.schedule.map(s=>s.id));
+--- a/prototype/serve-preview.mjs
++++ b/prototype/serve-preview.mjs
+@@ -13,6 +13,7 @@
+   ['/prototype/physical-sheet-sim.html',[new URL('./physical-sheet-sim.html',import.meta.url),'text/html; charset=utf-8']],
+   ['/prototype/physical-sheet-adapter.mjs',[new URL('./physical-sheet-adapter.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/prototype/trapezoid-draft.mjs',[new URL('./trapezoid-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
++  ['/prototype/connected-roof-draft.mjs',[new URL('./connected-roof-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/prototype/rectangular-draft.mjs',[new URL('./rectangular-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/poc/physical-sheet-sim.mjs',[new URL('../poc/physical-sheet-sim.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/poc/physical-sheet-validator.mjs',[new URL('../poc/physical-sheet-validator.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+--- a/prototype/trapezoid-draft.test.mjs
++++ b/prototype/trapezoid-draft.test.mjs
+@@ -117,7 +117,7 @@
+       const context=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'}),page=await context.newPage();
+       const requests=[],external=[],errors=[];page.on('pageerror',e=>errors.push(e.message));
+       await context.route('**/*',route=>{const req=route.request();requests.push({url:req.url(),method:req.method()});if(new URL(req.url()).origin!==origin){external.push(req.url());return route.abort();}return route.continue();});
+-      await page.goto(origin);await page.waitForFunction(()=>window.physicalSnapshot?.kind==='RECTANGULAR_DRAFT');
++      await page.goto(origin);await page.locator('#shape').selectOption('RECTANGLE');await page.locator('#calculate').click();await page.waitForFunction(()=>window.physicalSnapshot?.kind==='RECTANGULAR_DRAFT');
+       await page.locator('#shape').selectOption('TRAPEZOID');
+       async function empty(){assert.equal(await page.evaluate(()=>window.physicalSnapshot),null);assert.equal(await page.locator('#drawing svg').count(),0);assert.equal(await page.locator('#schedule tr').count(),0);}
+       async function compare(){const r=await page.evaluate(()=>window.physicalSnapshot);audit(r);
+--- /dev/null
++++ b/prototype/connected-roof-draft.mjs
+@@ -0,0 +1,148 @@
++// Connected, nominal profiled-sheet DRAFT. POC05 owns topology and surface charts.
++// Its virtual profile/strips carry NO physical authority into this module.
++import {templateInput, templateDefinitions, calculateMultiSlopePreview} from '../poc/multi-slope-preview.mjs';
++import {isPhysicalDTO, freezeSnapshot} from '../poc/physical-sheet-validator.mjs';
++
++export const connectedTemplates=templateDefinitions;
++export const connectedDefaults=freezeSnapshot({template:'S19',params:Object.fromEntries(Object.entries(templateDefinitions[0].defaults).map(([k,v])=>[k,String(v)])),
++  profile:'CUSTOM',grossWidthMm:'1150',workingWidthMm:'1100',minMm:'',maxMm:'',stepMm:''});
++export class ConnectedInputError extends Error {
++  constructor(message,field,status='INVALID'){super(message);this.field=field;this.status=status;}
++}
++const fail=(message,field,status)=>{throw new ConnectedInputError(message,field,status);};
++const keys=(v,expected)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join()===expected.slice().sort().join();
++const gcd=(a,b)=>{a=a<0n?-a:a;while(b)[a,b]=[b,a%b];return a;};
++function q(n,d=1n){if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
++const Q=n=>q(BigInt(n)),add=(a,b)=>q(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>q(a.n*b.d-b.n*a.d,a.d*b.d),
++  mul=(a,b)=>q(a.n*b.n,a.d*b.d),div=(a,b)=>q(a.n*b.d,a.d*b.n),cmp=(a,b)=>a.n*b.d-b.n*a.d,
++  num=a=>Number(a.n)/Number(a.d),dto=a=>({n:String(a.n),d:String(a.d)}),parse=a=>q(BigInt(a.n),BigInt(a.d));
++function area(p){let sum=Q(0);for(let i=0;i<p.length;i++){const b=p[(i+1)%p.length];sum=add(sum,sub(mul(p[i][0],b[1]),mul(b[0],p[i][1])));}return q(sum.n<0n?-sum.n:sum.n,sum.d*2n);}
++const clean=p=>p.filter((a,i)=>i===0||cmp(a[0],p[i-1][0])!==0n||cmp(a[1],p[i-1][1])!==0n);
++function closedClean(p){const out=clean(p);if(out.length>1&&cmp(out[0][0],out.at(-1)[0])===0n&&cmp(out[0][1],out.at(-1)[1])===0n)out.pop();return out;}
++function normalize(raw){
++  if(!isPhysicalDTO(raw)||!keys(raw,Object.keys(connectedDefaults)))fail('Повреждённый ввод связной крыши. Верните начальные размеры.');
++  const def=connectedTemplates.find(t=>t.id===raw.template);
++  if(!def)fail('UNSUPPORTED: поддержаны двухскатная, трёхскатная, вальмовая и шатровая крыши.','template','UNSUPPORTED');
++  if(!keys(raw.params,Object.keys(def.defaults)))fail('Нужен полный набор размеров выбранной крыши без дополнительных полей.','params');
++  if(!['CUSTOM','MP20'].includes(raw.profile))fail('Неизвестный профиль.','profile');
++  const integer=(s,key,optional=false)=>{
++    if(optional&&s==='')return null;
++    if(typeof s!=='string'||!/^\d{1,6}$/.test(s.trim())||Number(s)<1||Number(s)>100000)
++      fail('Размер '+key+': введите целые миллиметры от 1 до 100 000.',key);
++    return Number(s);
++  };
++  const params=Object.fromEntries(Object.entries(raw.params).map(([k,s])=>[k,integer(s,k)]));
++  const values=Object.fromEntries(['grossWidthMm','workingWidthMm','minMm','maxMm','stepMm'].map(k=>[k,integer(raw[k],k,['minMm','maxMm','stepMm'].includes(k))]));
++  if(values.workingWidthMm>values.grossWidthMm)fail('Рабочая ширина не может быть больше полной.','workingWidthMm');
++  if(values.minMm!==null&&values.maxMm!==null&&values.minMm>values.maxMm)fail('Минимальная длина больше максимальной.','minMm');
++  if(raw.profile==='MP20'&&(values.grossWidthMm!==1150||values.workingWidthMm!==1100))fail('Номинальные ширины МП-20-R: 1150 / 1100 мм.','profile');
++  const geometryInput=templateInput(raw.template,params);
++  if(geometryInput.templateError)fail('UNSUPPORTED: конёк должен находиться внутри плана, его отступы в сумме меньше длины. Для симметричного шаблона нужны чётные размеры плана.','params','UNSUPPORTED');
++  return {...values,params,geometryInput};
++}
++// Exact squared comparisons choose the smallest k*step >= true required length.
++// No float ceil at an irrational/grid boundary. Unknown step stays unrounded.
++function chooseLength(square,min,step){
++  const lower=Math.max(1,min??1);
++  if(step===null)return Math.max(min??0,Math.sqrt(num(square)));
++  let lo=BigInt(Math.ceil(lower/step)),hi=lo;
++  const enough=k=>k*k*BigInt(step)*BigInt(step)*square.d>=square.n;
++  while(!enough(hi))hi*=2n;
++  while(lo<hi){const m=(lo+hi)/2n;if(enough(m))hi=m;else lo=m+1n;}
++  return Number(lo)*step;
++}
++const metricKeys=['blankCount','runningLengthMm','roofAreaMm2','coverAreaMm2','grossAreaMm2','retainedAreaMm2','lapAreaMm2','geometricCutAreaMm2','roundingAreaMm2','removedAreaMm2'];
++const emptyMetrics=()=>Object.fromEntries(metricKeys.map(k=>[k,0]));
++
++export function calculateConnectedRoofDraft(raw){
++  const v=normalize(raw),{geometryInput,grossWidthMm:G,workingWidthMm:W,minMm:min,maxMm:max,stepMm:step}=v;
++  const topology=calculateMultiSlopePreview(geometryInput);
++  if(topology.geometry?.geometryStatus!=='GEOMETRY_VALID'||!topology.validation.coverageProven)
++    fail('Геометрия не подтверждена: '+topology.diagnostics.at(-1)?.code,'params','UNSUPPORTED');
++  const faces=[],drawings=[],schedule=[],diagnostics=[],metrics=emptyMetrics();
++  for(const chart of topology.faces){
++    const polygon=chart.polygonUw.map(p=>[parse(p.u),parse(p.w)]),factor=parse(chart.vScaleSquared),scale=Math.sqrt(num(factor));
++    const B=Math.max(...polygon.map(p=>num(p[0]))),H=Math.max(...polygon.map(p=>num(p[1])));
++    const upper=polygon.filter(p=>p[1].n>0n).sort((a,b)=>cmp(a[0],b[0])<0n?-1:1);
++    const X=num(upper[0][0]),T=num(upper.at(-1)[0])-X;
++    // Templates have a level external eave and one level contained top/apex.
++    // Fail closed if a future POC template changes that narrower contract.
++    if(!Number.isSafeInteger(B)||!Number.isSafeInteger(H)||!Number.isSafeInteger(X)||!Number.isSafeInteger(T)||X<0||X+T>B||
++       polygon.some(p=>p[1].n!==0n&&cmp(p[1],Q(H))!==0n)||polygon.filter(p=>p[1].n===0n).length!==2)
++      fail('UNSUPPORTED: нужен горизонтальный карниз и одно верхнее основание либо вершина внутри его ширины.','params','UNSUPPORTED');
++    const count=B<=G?1:1+Math.ceil((B-G)/W);
++    if(count>512)fail(chart.id+': больше 512 листов. Увеличьте рабочую ширину.','workingWidthMm','UNSUPPORTED');
++    const height=x=>x<0||x>B?Q(0):x<X?div(Q(H*x),Q(X)):x>X+T?div(Q(H*(B-x)),Q(B-X-T)):Q(H);
++    // At a vertical end, add its drop to zero before extending beyond the roof.
++    const chain=(a,b)=>[...new Set([a,...[X,X+T,B].filter(x=>x>a&&x<b),b])]
++      .flatMap(x=>x===B&&b>B?[[Q(x),height(x)],[Q(x),Q(0)]]:[[Q(x),height(x)]]);
++    const contour=(a,b)=>closedClean([[Q(a),Q(0)],[Q(b),Q(0)],...chain(a,b).reverse()]);
++    const surface=p=>p.map(pt=>[num(pt[0]),num(pt[1])*scale]);
++    const faceMetrics=emptyMetrics(),sheets=[];let retainedPlan=Q(0),lapPlan=Q(0),coverPlan=Q(0),right=0;
++    for(let i=0;i<count;i++){
++      const a=i*W,b=Math.min(a+G,B),kept=contour(a,b),ar=area(kept),top=chain(a,b);
++      if(ar.n<=0n||a>right)throw Error('Positive-area coverage gap');
++      const maxW=top.map(p=>p[1]).reduce((a,b)=>cmp(a,b)>0n?a:b),square=mul(mul(maxW,maxW),factor);
++      const required=Math.sqrt(num(square)),length=chooseLength(square,min,step),id=chart.id+'-'+String(i+1).padStart(2,'0');
++      const exceedsMax=max!==null&&(step!==null?length>max:cmp(square,Q(max*max))>0n||(min!==null&&min>max));
++      if(exceedsMax)diagnostics.push({code:'MAX_LENGTH_EXCEEDED',faceId:chart.id,sheetId:id,message:id+': требуется '+length+' мм, больше max '+max+' мм. Цельный лист по этим ограничениям недопустим; составные ряды выключены.'});
++      const overlap=i?[contour(a,Math.min(b,right))]:[],overlapArea=overlap.reduce((s,p)=>add(s,area(p)),Q(0));
++      const addedArea=area(contour(right,b));coverPlan=add(coverPlan,addedArea);right=b;
++      retainedPlan=add(retainedPlan,ar);lapPlan=add(lapPlan,overlapArea);
++      const cutPlan=sub(mul(Q(G),maxW),ar),cutArea=num(cutPlan)*scale;
++      // This subtraction uses numeric sqrt, never a geometric predicate. Its
++      // explicit arithmetic bound is returned below, distinct from survey error.
++      const roundingArea=G*Math.max(0,length-required),cuts=[];
++      for(let j=1;j<top.length;j++){
++        const p=top[j-1],t=top[j];
++        if(cmp(p[0],t[0])===0n)continue;
++        if(cmp(p[1],t[1])!==0n||num(p[1])*scale<length)cuts.push({edge:cmp(p[1],t[1])!==0n?'DIAGONAL':'TOP',x1:num(p[0]),y1:num(p[1])*scale,x2:num(t[0]),y2:num(t[1])*scale});
++      }
++      if(b<a+G&&height(b).n>0n)cuts.push({edge:'RIGHT',x1:b,y1:0,x2:b,y2:num(height(b))*scale});
++      const removed=[];
++      const removedShape=closedClean([[Q(a),maxW],[Q(a+G),maxW],...chain(a,a+G).reverse()]);
++      if(cmp(area(removedShape),cutPlan)!==0n||cutPlan.n<0n)throw Error('Exact cut balance failed');
++      if(cutPlan.n)removed.push(surface(removedShape));
++      if(roundingArea>0)removed.push([[a,required],[a+G,required],[a+G,length],[a,length]]);
++      const row={id,faceId:chart.id,sequence:i+1,origin:{u:a,v:0},widthMm:G,requiredLengthMm:required,lengthMm:length,
++        requiredLengthSquaredMm2:dto(square),conditionalLength:min!==null||step!==null,exceedsMax,cuts,
++        cut_contour:surface(kept),retainedAreaMm2:num(ar)*scale,lapAreaMm2:num(overlapArea)*scale,cutAreaMm2:cutArea,roundingAreaMm2:roundingArea};
++      schedule.push(row);sheets.push({...row,blank:{x:a,y:0,width:G,height:length},keptPolygon:surface(kept),overlapPolygons:overlap.map(surface),removedPolygons:removed,
++        label:{x:(a+b)/2,y:required*.3}});
++      for(const [k,n]of Object.entries({blankCount:1,runningLengthMm:length,grossAreaMm2:G*length,retainedAreaMm2:row.retainedAreaMm2,
++        lapAreaMm2:row.lapAreaMm2,geometricCutAreaMm2:cutArea,roundingAreaMm2:roundingArea,removedAreaMm2:cutArea+roundingArea}))faceMetrics[k]+=n;
++    }
++    const expected=area(polygon);
++    if(right!==B||cmp(coverPlan,expected)!==0n||cmp(retainedPlan,add(expected,lapPlan))!==0n)throw Error('Exact per-face coverage/accounting failed');
++    faceMetrics.roofAreaMm2=faceMetrics.coverAreaMm2=num(expected)*scale;
++    faces.push({faceId:chart.id,count,requiredLengthMm:H*scale,lengthMm:Math.max(...sheets.map(s=>s.lengthMm)),exceedsMax:sheets.some(s=>s.exceedsMax),metrics:faceMetrics});
++    drawings.push({faceId:chart.id,cover:{x:0,y:0,width:B,height:H*scale},coverPolygon:surface(polygon),polygonUw:polygon.map(pt=>pt.map(dto)),vScaleSquared:chart.vScaleSquared,
++      vertexIds:chart.vertexIds,eave:chart.eave,sheets,validation:{exactProjectedCoverAreaMm2:dto(expected),exactProjectedLapAreaMm2:dto(lapPlan),exactProjectedRetainedAreaMm2:dto(retainedPlan)}});
++    for(const k of metricKeys)metrics[k]+=faceMetrics[k];
++  }
++  const edges=topology.edges.map((e,i)=>{
++    const [a,b]=e.vertexIds,points=[geometryInput.model.vertices[a],geometryInput.model.vertices[b]];
++    const faceIds=geometryInput.model.faces.flatMap((f,j)=>f.some((x,k)=>x===a&&f[(k+1)%f.length]===b||x===b&&f[(k+1)%f.length]===a)?['F'+(j+1)]:[]);
++    return {id:'EDGE-'+(i+1),vertexIds:e.vertexIds,kind:e.kind,faceIds,lengthMm:Math.hypot(...points[0].map((n,j)=>n-points[1][j]))};
++  });
++  const groups=[];for(const row of schedule){
++    // Equality of unrounded radicals is exact equality of rational squared
++    // lengths, not equality of their rounded display strings.
++    const minChosen=min!==null&&cmp(parse(row.requiredLengthSquaredMm2),Q(min*min))<=0n;
++    const key=step!==null||minChosen?'MM:'+row.lengthMm:'SQ:'+row.requiredLengthSquaredMm2.n+'/'+row.requiredLengthSquaredMm2.d;
++    let group=groups.find(g=>g.key===key);if(!group){group={key,lengthMm:row.lengthMm,count:0,ids:[]};groups.push(group);}group.count++;group.ids.push(row.id);
++  }
++  const numericAreaErrorBoundMm2=512*Number.EPSILON*Math.max(1,metrics.grossAreaMm2,metrics.roofAreaMm2)*schedule.length;
++  if(Math.abs(metrics.roofAreaMm2-topology.geometry.areaM2*1e6)>numericAreaErrorBoundMm2||
++     Math.abs(metrics.grossAreaMm2-metrics.coverAreaMm2-metrics.lapAreaMm2-metrics.removedAreaMm2)>numericAreaErrorBoundMm2)
++    throw Error('Numeric surface accounting outside declared arithmetic bound');
++  return freezeSnapshot({kind:'CONNECTED_ROOF_DRAFT',status:'DRAFT',factoryStatus:diagnostics.length?'EXPLICIT_LENGTH_RULES_FAILED':'UNVERIFIED_PROFILE',
++    geometryStatus:'CONNECTED_NOMINAL_COVERAGE_CHECKED',orderExportAllowed:false,offcutReuseAllowed:false,compoundRowsAllowed:false,
++    input:structuredClone(raw),geometryInput,edges,faces,drawings,schedule,groups,metrics,diagnostics,
++    validation:{coverageProven:true,materialBalanceProven:true,sharedTopologyProven:true,numericAreaErrorBoundMm2,coreAreaBoundsM2:topology.geometry.numericBounds.areaM2},
++    source:raw.profile==='MP20'?'МП-20-R: номинальные ширины 1150/1100 мм, PRODUCT_CARD. Exact SKU, монтаж и диагональные резы не подтверждены.':'Пользовательские ширины. Связная номинальная геометрия по плану, обмер и монтаж не подтверждены.',
++    lengthRules:step!==null?'Явная сетка k × '+step+' мм от 0; min/max заданы пользователем.':'Сетка неизвестна: математический минимум'+(min!==null?' с явно заданным min.':', доступность заводских длин не подтверждена.')});
++}
++export function createConnectedSession(){let raw=structuredClone(connectedDefaults),result=null;
++  return Object.freeze({get result(){return result;},update(next){result=null;raw=isPhysicalDTO(next)?structuredClone(next):null;},calculate(){result=null;result=calculateConnectedRoofDraft(raw);return result;}});
++}
+--- /dev/null
++++ b/prototype/connected-roof-draft.test.mjs
+@@ -0,0 +1,126 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {calculateConnectedRoofDraft as calculate,connectedDefaults,connectedTemplates,createConnectedSession,ConnectedInputError} from './connected-roof-draft.mjs';
++import {calculateMultiSlopePreview} from '../poc/multi-slope-preview.mjs';
++const fixtures=JSON.parse(readFileSync(new URL('../ROOF_GEOMETRY_ORACLES.json',import.meta.url))).positives;
++const input=(id='S19',params={},patch={})=>({...connectedDefaults,template:id,
++  params:Object.fromEntries(Object.entries({...connectedTemplates.find(t=>t.id===id).defaults,...params}).map(([k,v])=>[k,String(v)])),...patch});
++const near=(a,b)=>assert.ok(Math.abs(a-b)<=Math.max(1e-6,Math.abs(b)*2e-12),`${a} != ${b}`);
++const area=p=>Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1];},0))/2;
++// Independent edge equations + integration at every u event. Does not use core
++// clipping/envelope helpers, surface charts, or the reported per-strip maximum.
++function section(poly,x){const ys=[];for(let i=0;i<poly.length;i++){
++  const a=poly[i],b=poly[(i+1)%poly.length];if(x<Math.min(a[0],b[0])||x>Math.max(a[0],b[0]))continue;
++  if(a[0]===b[0])ys.push(a[1],b[1]);else ys.push(a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]));
++}return ys.length?[Math.min(...ys),Math.max(...ys)]:[0,0];}
++function integrate(poly,a,b){
++  const lo=Math.max(a,Math.min(...poly.map(p=>p[0]))),hi=Math.min(b,Math.max(...poly.map(p=>p[0])));
++  if(lo>=hi)return {area:0,max:0};
++  const xs=[...new Set([lo,hi,...poly.map(p=>p[0]).filter(x=>x>lo&&x<hi)])].sort((a,b)=>a-b);
++  let total=0,max=0;for(let i=0;i<xs.length;i++){
++    const s=section(poly,xs[i]);max=Math.max(max,s[1]);
++    if(i){const p=section(poly,xs[i-1]);total+=(xs[i]-xs[i-1])*((s[1]-s[0])+(p[1]-p[0]))/2;}
++  }return {area:total,max};
++}
++function audit(r){
++  const totals={count:0,run:0,area:0,gross:0,retained:0,lap:0,removed:0};
++  for(const f of r.drawings){
++    const points=r.geometryInput.model.faces[Number(f.faceId.slice(1))-1].map(id=>r.geometryInput.model.vertices[id]);
++    // Fan cross products from 3D, independent of chart, area fields and POC03.
++    let trueArea=0;for(let k=1;k<points.length-1;k++){
++      const a=points[k].map((x,j)=>x-points[0][j]),b=points[k+1].map((x,j)=>x-points[0][j]);
++      trueArea+=Math.hypot(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])/2;
++    }
++    near(trueArea,area(f.coverPolygon));let kept=0,gross=0,waste=0;
++    for(const s of f.sheets){
++      const ref=integrate(f.coverPolygon,s.blank.x,s.blank.x+s.blank.width);
++      near(ref.max,s.requiredLengthMm);near(ref.area,s.retainedAreaMm2);
++      near(area(s.keptPolygon),ref.area);near(s.removedPolygons.reduce((v,p)=>v+area(p),0)+ref.area,s.widthMm*s.lengthMm);
++      near(s.overlapPolygons.reduce((v,p)=>v+area(p),0),s.lapAreaMm2);
++      assert.deepEqual(s.keptPolygon,s.cut_contour);assert.ok(s.lengthMm>=s.requiredLengthMm);
++      const row=r.schedule.find(x=>x.id===s.id);assert.equal(row.lengthMm,s.blank.height);
++      assert.equal(s.blank.x,(s.sequence-1)*Number(r.input.workingWidthMm));
++      for(const [x,y]of s.keptPolygon){assert.ok(x>=s.blank.x&&x<=s.blank.x+s.blank.width);assert.ok(y>=0&&y<=s.blank.height+1e-8);}
++      kept+=ref.area;gross+=s.widthMm*s.lengthMm;waste+=s.cutAreaMm2+s.roundingAreaMm2;
++      totals.run+=s.lengthMm;totals.count++;
++    }
++    const fm=r.faces.find(x=>x.faceId===f.faceId).metrics;
++    near(fm.roofAreaMm2,trueArea);near(fm.retainedAreaMm2,kept);near(fm.grossAreaMm2,gross);near(fm.lapAreaMm2,kept-trueArea);near(gross,trueArea+fm.lapAreaMm2+waste);
++    totals.area+=trueArea;totals.gross+=gross;totals.retained+=kept;totals.lap+=kept-trueArea;totals.removed+=waste;
++  }
++  const m=r.metrics;for(const [key,metric]of [['count','blankCount'],['run','runningLengthMm'],['area','roofAreaMm2'],['gross','grossAreaMm2'],['retained','retainedAreaMm2'],['lap','lapAreaMm2'],['removed','removedAreaMm2']])near(m[metric],totals[key]);
++  assert.equal(new Set(r.schedule.map(s=>s.id)).size,r.schedule.length);
++  assert.deepEqual(r.groups.flatMap(g=>g.ids).sort(),r.schedule.map(s=>s.id).sort());
++  for(const g of r.groups){assert.equal(g.count,g.ids.length);for(const id of g.ids)near(r.schedule.find(s=>s.id===id).lengthMm,g.lengthMm);}
++  assert.equal(r.orderExportAllowed,false);assert.equal(r.offcutReuseAllowed,false);assert.equal(r.compoundRowsAllowed,false);assert.equal(r.status,'DRAFT');
++}
++for(const def of connectedTemplates)test(def.id+': unmodified JSON, full gross-strip lengths, per-face and roof ledger',()=>{
++  const raw=input(def.id),before=structuredClone(raw),r=calculate(raw),fixture=fixtures.find(f=>f.id===def.id);
++  assert.deepEqual(r.geometryInput.model,{vertices:fixture.vertices,faces:fixture.faces});
++  near(r.metrics.roofAreaMm2/1e6,fixture.expected.areaM2);audit(r);assert.deepEqual(raw,before);
++  assert.equal(r.edges.filter(e=>e.faceIds.length===2).length,{S19:1,S20:3,S11:5,S12:5,S13:4}[def.id]);
++  assert.ok(Object.isFrozen(r));assert.ok(Object.isFrozen(r.drawings[0].sheets[0].blank));
++});
++test('all families recalculate sizes; reflected asymmetric hips preserve area but change strips',()=>{
++  for(const def of connectedTemplates){const original=calculate(input(def.id)),changed=calculate(input(def.id,{L:14000,W:10000,h:3700}));
++    assert.notDeepEqual(original.geometryInput,changed.geometryInput);assert.notDeepEqual(original.metrics,changed.metrics);audit(changed);
++  }
++  const a=calculate(input('S12')),b=calculate(input('S12',{a:2400,c:2000,r:4500}));near(a.metrics.roofAreaMm2,b.metrics.roofAreaMm2);
++  assert.notDeepEqual(a.schedule.map(s=>s.requiredLengthMm),b.schedule.map(s=>s.requiredLengthMm));audit(b);
++});
++test('edge strips, peak inside gross width, exact grid ceiling, multi-overlaps and no-lap',()=>{
++  for(const patch of [{grossWidthMm:'12000'}, {grossWidthMm:'1100'}, {grossWidthMm:'3100',workingWidthMm:'100'},
++    {grossWidthMm:'1150',workingWidthMm:'1'}, {grossWidthMm:'6000',workingWidthMm:'5000'}]){
++    if(patch.workingWidthMm==='1'){assert.throws(()=>calculate(input('S13',{},patch)),e=>e.status==='UNSUPPORTED');continue;}
++    audit(calculate(input('S13',{},patch)));
++  }
++  const grid=calculate(input('S19',{}, {minMm:'5001',stepMm:'10'}));assert.equal(grid.schedule[0].lengthMm,5010);assert.equal(grid.schedule.at(-1).lengthMm,5840);audit(grid);
++  const peaked=calculate(input('S13',{}, {grossWidthMm:'7000',workingWidthMm:'6000'}));assert.equal(peaked.drawings[0].sheets[0].requiredLengthMm,5000);audit(peaked);
++});
++test('max and impossible grids diagnose exact failing leaves; MP20 gains no authority',()=>{
++  for(const patch of [{maxMm:'5000'},{minMm:'4999',maxMm:'5001',stepMm:'3000'},{profile:'MP20',maxMm:'1'}]){
++    const r=calculate(input('S12',{},patch));audit(r);assert.equal(r.factoryStatus,'EXPLICIT_LENGTH_RULES_FAILED');
++    assert.equal(r.schedule.filter(s=>s.exceedsMax).length,r.diagnostics.length);assert.ok(r.diagnostics.every(d=>r.schedule.some(s=>s.id===d.sheetId&&s.faceId===d.faceId&&s.exceedsMax)));
++  }
++  assert.equal(calculate(input('S19',{}, {profile:'MP20'})).factoryStatus,'UNVERIFIED_PROFILE');
++});
++test('degenerate geometry, uncontained ridge, strict DTO/constraints fail closed before arithmetic',()=>{
++  for(const raw of [null,[],{},false,{...input(),params:[]},{...input(),params:{L:'12000'}},
++    {...input(),params:{...input().params,foo:'1'}},{...input(),geometryInput:{}},
++    input('S19',{h:0}),input('S19',{r:9000}),input('S11',{a:6000}),input('S13',{W:8001}),
++    input('S19',{}, {grossWidthMm:'100',workingWidthMm:'101'}),input('S19',{}, {minMm:'100',maxMm:'99'}),
++    input('S19',{}, {profile:'TEST'}),input('S19',{}, {profile:'MP20',grossWidthMm:'1200'}),
++    input('S19',{}, {maxMm:NaN}),input('S19',{}, {stepMm:'0'}),input('S19',{}, {minMm:false}),input('S19',{}, {workingWidthMm:'Infinity'}),
++    input('S19',{L:'1.5'}),input('S19',{L:100001}),{...input(),template:'VALLEY'}])assert.throws(()=>calculate(raw),ConnectedInputError);
++  let accessed=false;const raw=input();Object.defineProperty(raw.params,'L',{get(){accessed=true;return '12000';},enumerable:true});assert.throws(()=>calculate(raw),ConnectedInputError);assert.equal(accessed,false);
++  const cycle=input();cycle.params.L=cycle;assert.throws(()=>calculate(cycle),ConnectedInputError);
++});
++test('shared topology defects cannot hide as disconnected valid faces',()=>{
++  const base=calculate(input('S12')).geometryInput;
++  for(const mutate of [x=>{x.model.vertices.R1[2]++;},x=>{x.model.faces[1].reverse();},x=>{x.model.faces.pop();x.eaves.pop();},x=>{
++    x.model.vertices.COPY=[...x.model.vertices.R1];x.model.faces[1]=x.model.faces[1].map(v=>v==='R1'?'COPY':v);
++  }]){
++    const raw=structuredClone(base);mutate(raw);const result=calculateMultiSlopePreview(raw);
++    // Missing a side is a valid three-face topological surface to POC03, so the
++    // UI cannot accept arbitrary models: strict template DTO rejects it above.
++    if(raw.model.faces.length===4)assert.notEqual(result.geometry?.geometryStatus,'GEOMETRY_VALID');
++    assert.throws(()=>calculate({...input('S12'),geometryInput:raw}),ConnectedInputError);
++  }
++});
++test('session removes stale snapshot on every geometry/profile update and after failure',()=>{
++  const session=createConnectedSession();const first=session.calculate();assert.equal(first.kind,'CONNECTED_ROOF_DRAFT');
++  for(const raw of [input('S20'),input('S19',{L:14000}),input('S19',{}, {grossWidthMm:'1200'}),input('S19',{}, {stepMm:'10'})]){
++    session.update(raw);assert.equal(session.result,null);const next=session.calculate();assert.notEqual(next,first);
++  }
++  session.update({...input(),params:null});assert.equal(session.result,null);assert.throws(()=>session.calculate(),ConnectedInputError);assert.equal(session.result,null);
++});
++test('bounded deterministic parameter changes retain global accounting and numerical core area',()=>{
++  for(let i=0;i<35;i++){
++    const def=connectedTemplates[i%5],params={L:12000+2*i*23,W:8000+2*i*11,h:2000+i*31};
++    if(Object.hasOwn(def.defaults,'r'))params.r=2500+i*17;
++    if(Object.hasOwn(def.defaults,'a'))params.a=1000+i*13;
++    if(Object.hasOwn(def.defaults,'c'))params.c=1500+i*7;
++    audit(calculate(input(def.id,params,{grossWidthMm:String(1000+i*17),workingWidthMm:String(900+i*7),stepMm:i%2?'10':''})));
++  }
++});
+--- /dev/null
++++ b/verification/connected/independent-check.py
+@@ -0,0 +1,356 @@
++"""Independent connected-roof oracle: integer 3D normals and Fraction sections.
++
++Run with Python 3 (standard library only). Reads snapshots.json next to this file,
++never imports a production JS module, and writes independent-results.json.
++The five original records must match the unmodified source JSON. Extra records
++are checked from their own geometryInput, so dimensional edits are audited too.
++Floating output comparisons use an explicit numerical error budget, not a roof
++measurement/installation tolerance. All geometric predicates in the oracle and
++the maxima/grid decisions use exact fractions or integers.
++"""
++from collections import defaultdict
++from decimal import Decimal, localcontext
++from fractions import Fraction as F
++from math import isqrt
++from pathlib import Path
++import json
++import sys
++
++
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parent.parent
++ORIGINAL_IDS = ("S11", "S12", "S13", "S19", "S20")
++D = Decimal
++
++
++def dec(value):
++    if isinstance(value, F):
++        return D(value.numerator) / D(value.denominator)
++    return D(str(value))
++
++
++def rational(value):
++    if isinstance(value, dict):
++        return F(int(value["n"]), int(value["d"]))
++    return F(str(value))
++
++
++def near(actual, expected, label, absolute="0.00001", relative="0.0000000000002"):
++    actual, expected = dec(actual), dec(expected)
++    error = abs(actual - expected)
++    budget = max(D(absolute), abs(expected) * D(relative))
++    assert actual.is_finite() and error <= budget, (
++        f"{label}: {actual} != {expected}; error={error}, budget={budget}"
++    )
++
++
++def area2(points):
++    return sum(a[0] * b[1] - a[1] * b[0]
++               for a, b in zip(points, points[1:] + points[:1]))
++
++
++def cross3(a, b):
++    return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2],
++            a[0]*b[1]-a[1]*b[0]]
++
++
++def has_positive_overlap(a, b):
++    # Separating-axis theorem for convex polygons, with exact Fraction axes.
++    for poly in (a, b):
++        for p, q in zip(poly, poly[1:] + poly[:1]):
++            axis = (q[1]-p[1], p[0]-q[0])
++            aa = [v[0]*axis[0]+v[1]*axis[1] for v in a]
++            bb = [v[0]*axis[0]+v[1]*axis[1] for v in b]
++            if max(aa) <= min(bb) or max(bb) <= min(aa):
++                return False
++    return True
++
++
++def check_topology(model, original=None):
++    vertices, faces = model["vertices"], model["faces"]
++    assert 2 <= len(faces) <= 4
++    assert all(len(p) == 3 and all(type(x) is int for x in p)
++               for p in vertices.values()), "Noninteger geometry in oracle"
++    incidence, neighbours = defaultdict(list), defaultdict(set)
++    true_areas, plans = [], []
++    for fi, ids in enumerate(faces):
++        assert len(ids) in (3, 4) and len(set(ids)) == len(ids)
++        p = [vertices[k] for k in ids]
++        normal = [sum(cross3(a, b)[j] for a, b in zip(p, p[1:]+p[:1]))
++                  for j in range(3)]
++        assert sum(x*x for x in normal) > 0, "Degenerate face"
++        for q in p:
++            assert sum(normal[j]*(q[j]-p[0][j]) for j in range(3)) == 0, "Nonplanar face"
++        true_areas.append(D(sum(x*x for x in normal)).sqrt()/2)
++        plan = [[F(q[0]), F(q[1])] for q in p]
++        assert area2(plan) > 0, "Inconsistent projected face orientation"
++        plans.append(plan)
++        for a, b in zip(ids, ids[1:]+ids[:1]):
++            incidence[tuple(sorted((a, b)))].append((fi, a, b))
++    for edge, uses in incidence.items():
++        assert len(uses) in (1, 2), f"Nonmanifold edge {edge}"
++        if len(uses) == 2:
++            x, y = uses
++            assert x[1:] == tuple(reversed(y[1:])), "Shared orientation mismatch"
++            neighbours[x[0]].add(y[0]); neighbours[y[0]].add(x[0])
++    visited, pending = set(), [0]
++    while pending:
++        face = pending.pop()
++        if face not in visited:
++            visited.add(face); pending.extend(neighbours[face]-visited)
++    assert len(visited) == len(faces), "Disconnected roof"
++    for fi in range(len(plans)):
++        for fj in range(fi):
++            assert not has_positive_overlap(plans[fi], plans[fj]), "Projected face overlap"
++    xs = [p[0] for p in vertices.values()]; ys = [p[1] for p in vertices.values()]
++    rectangle_area = F((max(xs)-min(xs))*(max(ys)-min(ys)))
++    projected = sum(area2(p)/2 for p in plans)
++    assert rectangle_area == projected, "Hole or unsupported nonrectangular footprint"
++    # Faces are inside the rectangle, nonoverlapping, and have its exact area.
++    # Consequently no positive-area hole can remain in this supported footprint.
++    if original:
++        exp = original["expected"]
++        assert len(vertices) == exp["vertexCount"]
++        assert len(incidence) == exp["edgeCount"]
++        assert sum(len(x) == 2 for x in incidence.values()) == exp["interiorEdgeCount"]
++        assert sum(len(x) == 1 for x in incidence.values()) == exp["exteriorEdgeCount"]
++        assert len(faces) == exp["faceCount"]
++        near(projected/1000000, exp["projectedAreaM2"], "Fixture plan area")
++        near(sum(true_areas)/1000000, exp["areaM2"], "Fixture 3D area", "0.00000000051")
++    return true_areas, projected, incidence
++
++
++def chart(model, ids, eave):
++    vertices = model["vertices"]
++    a, b = (vertices[k] for k in eave)
++    assert a[2] == b[2], "Eave is not horizontal"
++    axis = 0 if a[0] != b[0] else 1
++    other = 1-axis
++    assert a[other] == b[other] and a[axis] != b[axis], "Eave not axis aligned"
++    direction = 1 if b[axis] > a[axis] else -1
++    p = next(vertices[k] for k in ids if vertices[k][other] != a[other])
++    inward = 1 if p[other] > a[other] else -1
++    run, rise = (p[other]-a[other])*inward, p[2]-a[2]
++    factor = F(run*run+rise*rise, run*run)
++    points = []
++    for key in ids:
++        q = vertices[key]
++        u, w = F((q[axis]-a[axis])*direction), F((q[other]-a[other])*inward)
++        assert w >= 0 and F(q[2]-a[2])*run == w*rise, "Inconsistent surface chart"
++        points.append([u, w])
++    span = F(abs(b[axis]-a[axis]))
++    assert min(p[0] for p in points) == 0 and max(p[0] for p in points) == span
++    return points, factor, span
++
++
++def section(poly, w):
++    values = []
++    for a, b in zip(poly, poly[1:]+poly[:1]):
++        if min(a[1], b[1]) <= w <= max(a[1], b[1]):
++            if a[1] == b[1]:
++                if w == a[1]:
++                    values.extend((a[0], b[0]))
++            else:
++                values.append(a[0]+(b[0]-a[0])*(w-a[1])/(b[1]-a[1]))
++    return (min(values), max(values)) if values else (F(0), F(0))
++
++
++def section_integral(poly, left, right):
++    """Exact horizontal-section integral; no polygon clipping construction."""
++    if left >= right:
++        return F(0)
++    levels = {p[1] for p in poly}
++    for a, b in zip(poly, poly[1:]+poly[:1]):
++        if a[0] != b[0]:
++            for x in (left, right):
++                if min(a[0], b[0]) < x < max(a[0], b[0]):
++                    levels.add(a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]))
++    levels = sorted(levels)
++    def width(w):
++        lo, hi = section(poly, w)
++        return max(F(0), min(right, hi)-max(left, lo))
++    return sum((hi-lo)*(width(lo)+width(hi))/2
++               for lo, hi in zip(levels, levels[1:]))
++
++
++def maximum_w(poly, left, right):
++    # Linear edge equations can attain strip maxima only at vertices or at
++    # either physical strip boundary. This includes the whole gross width.
++    candidates = [p[1] for p in poly if left <= p[0] <= right]
++    for a, b in zip(poly, poly[1:]+poly[:1]):
++        if a[0] != b[0]:
++            for x in (left, right):
++                if min(a[0], b[0]) <= x <= max(a[0], b[0]):
++                    candidates.append(a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]))
++    return max(candidates, default=F(0))
++
++
++def ceil_fraction(q):
++    return -(-q.numerator//q.denominator)
++
++
++def ceiling_sqrt(q):
++    k = isqrt(q.numerator//q.denominator)
++    return k if k*k*q.denominator == q.numerator else k+1
++
++
++def polygon_numeric_area(poly):
++    return abs(area2([[dec(x), dec(y)] for x, y in poly]))/2
++
++
++def check_snapshot(key, snap, fixtures):
++    assert snap["kind"] == "CONNECTED_ROOF_DRAFT"
++    assert snap["status"] == "DRAFT" and snap["orderExportAllowed"] is False
++    assert snap.get("offcutReuseAllowed", False) is False
++    original = fixtures.get(key) if key in ORIGINAL_IDS else None
++    geo = snap["geometryInput"]; model = geo["model"]
++    if original:
++        assert model == {"vertices": original["vertices"], "faces": original["faces"]}, "Fixture was substituted"
++    areas, plan_area, incidence = check_topology(model, original)
++    raw = snap["input"]
++    gross_width, working_width = F(raw["grossWidthMm"]), F(raw["workingWidthMm"])
++    assert 0 < working_width <= gross_width
++    minimum = F(raw["minMm"]) if raw.get("minMm") else F(0)
++    maximum = F(raw["maxMm"]) if raw.get("maxMm") else None
++    step = F(raw["stepMm"]) if raw.get("stepMm") else None
++    assert minimum >= 0 and (step is None or step > 0)
++    assert maximum is None or maximum > 0 and maximum >= minimum
++    totals = defaultdict(Decimal)
++    expected_rows, face_reports, seen = {}, [], set()
++    assert len(snap["faces"]) == len(snap["drawings"]) == len(model["faces"])
++    for fi, ids in enumerate(model["faces"]):
++        face_id = f"F{fi+1}"
++        drawing = next(d for d in snap["drawings"] if d["faceId"] == face_id)
++        face = next(f for f in snap["faces"] if f["faceId"] == face_id)
++        eave = geo["eaves"][fi]
++        assert len(incidence[tuple(sorted(eave))]) == 1, "Interior eave"
++        poly, factor, span = chart(model, ids, eave)
++        scale = dec(factor).sqrt()
++        parent_area = area2(poly)/2
++        assert parent_area > 0
++        near(dec(parent_area)*scale, areas[fi], f"{key}/{face_id} area from two independent paths")
++        if "polygonUw" in drawing:
++            assert [[rational(x), rational(y)] for x, y in drawing["polygonUw"]] == poly
++        if "vScaleSquared" in drawing:
++            assert rational(drawing["vScaleSquared"]) == factor
++        for actual, p in zip(drawing["coverPolygon"], poly):
++            near(actual[0], p[0], "Cover polygon u", "0.0000001")
++            near(actual[1], dec(p[1])*scale, "Cover polygon v", "0.0000001")
++        assert len(drawing["coverPolygon"]) == len(poly)
++        count = 1 if span <= gross_width else 1+ceil_fraction((span-gross_width)/working_width)
++        assert len(drawing["sheets"]) == count
++        local = defaultdict(Decimal); covered_right = F(0)
++        expected_lengths = []
++        for j, sheet in enumerate(drawing["sheets"]):
++            sheet_id = sheet["id"]
++            assert sheet_id not in seen and sheet["faceId"] == face_id
++            seen.add(sheet_id)
++            assert sheet["sequence"] == j+1
++            left, right = j*working_width, j*working_width+gross_width
++            maximum_run = maximum_w(poly, left, right)
++            square = maximum_run*maximum_run*factor
++            assert square > 0 and rational(sheet["requiredLengthSquaredMm2"]) == square
++            required = dec(square).sqrt()
++            length = max(required, dec(minimum))
++            if step:
++                k = max(ceiling_sqrt(square/(step*step)), ceil_fraction(minimum/step))
++                length = dec(k*step)
++            exceeds = maximum is not None and length > dec(maximum)
++            assert sheet["exceedsMax"] is exceeds
++            near(sheet["origin"]["u"], left, "Sheet origin", "0.0000001")
++            assert sheet["origin"]["v"] == 0 and sheet["blank"]["y"] == 0
++            near(sheet["widthMm"], gross_width, "Gross sheet width", "0.0000001")
++            near(sheet["requiredLengthMm"], required, "Full-strip required length", "0.0000001")
++            near(sheet["lengthMm"], length, "Selected length", "0.0000001")
++            for field, expected in (("x", left), ("width", gross_width), ("height", length)):
++                near(sheet["blank"][field], expected, "Blank "+field, "0.0000001")
++            retained = dec(section_integral(poly, left, right))*scale
++            lap = dec(section_integral(poly, left, min(right, covered_right)))*scale
++            covered_right = min(span, max(covered_right, right))
++            gross = dec(gross_width)*length
++            geometric_cut = dec(gross_width)*required-retained
++            rounding = dec(gross_width)*(length-required)
++            expected = dict(retainedAreaMm2=retained, lapAreaMm2=lap,
++                            cutAreaMm2=geometric_cut, roundingAreaMm2=rounding)
++            for field, value in expected.items():
++                near(sheet[field], value, f"{sheet_id}/{field}")
++                local[field] += value
++            local["grossAreaMm2"] += gross; local["runningLengthMm"] += length
++            kept = sheet.get("keptPolygon", sheet["cut_contour"])
++            near(polygon_numeric_area(kept), retained, sheet_id+" kept polygon")
++            near(polygon_numeric_area(sheet["cut_contour"]), retained, sheet_id+" cut contour")
++            near(sum((polygon_numeric_area(p) for p in sheet["overlapPolygons"]), D(0)), lap, sheet_id+" overlap polygons")
++            near(sum((polygon_numeric_area(p) for p in sheet["removedPolygons"]), D(0)), geometric_cut+rounding, sheet_id+" removed polygons")
++            # The retained contour is contained in both the input face and the
++            # physical sheet. Its independently integrated area then proves it
++            # is the whole intersection rather than a forged subset.
++            for u, v in kept:
++                u, w = dec(u), dec(v)/scale
++                assert dec(left)-D("0.0000001") <= u <= dec(right)+D("0.0000001")
++                assert -D("0.0000001") <= dec(v) <= length+D("0.0000001")
++                for a, b in zip(poly, poly[1:]+poly[:1]):
++                    determinant = dec(b[0]-a[0])*(w-dec(a[1]))-dec(b[1]-a[1])*(u-dec(a[0]))
++                    assert determinant >= -D("0.01"), "Kept contour outside roof"
++            expected_rows[sheet_id] = sheet
++            expected_lengths.append(str(length))
++        assert covered_right == span, "Uncovered trailing strip"
++        cover = dec(parent_area)*scale
++        local["blankCount"] = D(count)
++        local["roofAreaMm2"] = local["coverAreaMm2"] = cover
++        local["geometricCutAreaMm2"] = local.pop("cutAreaMm2")
++        local["removedAreaMm2"] = local["geometricCutAreaMm2"]+local["roundingAreaMm2"]
++        near(local["retainedAreaMm2"], cover+local["lapAreaMm2"], "Face coverage/lap")
++        near(local["grossAreaMm2"], cover+local["lapAreaMm2"]+local["removedAreaMm2"], "Face material balance")
++        for metric, expected in local.items():
++            near(face["metrics"][metric], expected, face_id+"/"+metric)
++            totals[metric] += expected
++        face_reports.append(dict(faceId=face_id, count=count, areaM2=str(cover/1000000),
++                                 requiredAndRoundedLengthsChecked=True, lengthsMm=expected_lengths))
++    assert len(snap["schedule"]) == len(expected_rows)
++    assert {r["id"] for r in snap["schedule"]} == seen
++    assert len({r["id"] for r in snap["schedule"]}) == len(snap["schedule"])
++    for row in snap["schedule"]:
++        sheet = expected_rows[row["id"]]
++        for field in ("faceId", "sequence", "origin", "widthMm", "requiredLengthMm", "lengthMm",
++                      "requiredLengthSquaredMm2", "cut_contour", "retainedAreaMm2", "lapAreaMm2", "cuts"):
++            assert row[field] == sheet[field], "Schedule/drawing divergence: "+row["id"]+"/"+field
++    grouped_ids, grouped_lengths = [], set()
++    for group in snap["groups"]:
++        assert group["count"] == len(group["ids"]) > 0
++        assert group["lengthMm"] not in grouped_lengths, "Duplicate length group"
++        grouped_lengths.add(group["lengthMm"])
++        for sheet_id in group["ids"]:
++            assert expected_rows[sheet_id]["lengthMm"] == group["lengthMm"]
++            grouped_ids.append(sheet_id)
++    assert len(grouped_ids) == len(seen) and set(grouped_ids) == seen, "Grouped schedule omitted/duplicated sheet"
++    for metric, expected in totals.items():
++        near(snap["metrics"][metric], expected, key+"/total/"+metric)
++    near(totals["roofAreaMm2"], sum(areas), "True 3D total")
++    return dict(id=key, classification="MATHEMATICAL_DRAFT_NOT_REAL_ORDER", passed=True,
++                originalFixtureMatched=bool(original), connected=True, sharedEdgesOrientationChecked=True,
++                planar=True, noProjectedHolesOrOverlaps=True, coverageChecked=True,
++                scheduleAndGroupsChecked=True, materialBalanceChecked=True,
++                totalAreaM2=str(sum(areas)/1000000), planAreaM2=str(dec(plan_area)/1000000),
++                metrics={k: str(v) for k, v in totals.items()}, faces=face_reports)
++
++
++def main():
++    snapshots_path = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE/"snapshots.json"
++    snapshots = json.loads(snapshots_path.read_text(encoding="utf-8-sig"))
++    assert isinstance(snapshots, dict) and set(ORIGINAL_IDS) <= set(snapshots), "Missing original JSON fixtures"
++    fixture_file = json.loads((ROOT/"ROOF_GEOMETRY_ORACLES.json").read_text(encoding="utf-8-sig"))
++    fixtures = {r["id"]: r for r in fixture_file["positives"] if r["id"] in ORIGINAL_IDS}
++    with localcontext() as context:
++        context.prec = 60
++        reports = [check_snapshot(key, value, fixtures) for key, value in snapshots.items()]
++    report = dict(method="Independent exact integer Newell normals, Fraction separating-axis topology, horizontal-section integrals, full-strip edge maxima, exact squared-root grid selection; Decimal 60-digit areas. No production helpers imported.",
++                  numericalComparisonBudget=dict(absoluteMm2="0.00001", relative="0.0000000000002", positionMm="0.0000001", scope="Floating output serialization only, not installation or survey tolerance"),
++                  snapshotCount=len(reports), allPassed=True, cases=reports)
++    (HERE/"independent-results.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
++    for case in reports:
++        print(f"PASS {case['id']}: {case['totalAreaM2']} m2, {case['metrics']['blankCount']} sheets; geometry, full-strip lengths, coverage, balance, groups")
++    print(f"Independent oracle: {len(reports)} PASS; output {HERE/'independent-results.json'}")
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ b/verification/connected/capture-snapshots.mjs
+@@ -0,0 +1,23 @@
++// Reproducible evidence: source fixtures are imported, never rewritten.
++import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
++import {calculateConnectedRoofDraft as calculate,connectedDefaults,connectedTemplates} from '../../prototype/connected-roof-draft.mjs';
++const result={},fixtures=JSON.parse(readFileSync(new URL('../../ROOF_GEOMETRY_ORACLES.json',import.meta.url))).positives;
++for(const t of connectedTemplates){
++  const fixture=fixtures.find(x=>x.id===t.id),v=fixture.vertices;
++  // Recover dimensions from the original shared coordinates, rather than copied
++  // area/strip answers or the module's example dimension constants.
++  const params={L:v.E1[0],W:v.E2[1],h:(v.R0??v.A)[2]};
++  for(const key of Object.keys(t.defaults)){
++    if(key==='r')params.r=v.R0[1];if(key==='a')params.a=v.R0[0];if(key==='c')params.c=v.E1[0]-v.R1[0];
++  }
++  const raw={...connectedDefaults,template:t.id,params:Object.fromEntries(Object.entries(params).map(([k,v])=>[k,String(v)]))};
++  result[t.id]=calculate(raw);
++  result[t.id+'_EDITED']=calculate({...raw,params:{...raw.params,L:'14000',W:'10000',h:'3500'},minMm:'501',stepMm:'10'});
++}
++const raw=result.S12.input;
++result.S12_MIRROR=calculate({...raw,params:{...raw.params,a:'2400',c:'2000',r:'4500'}});
++result.S13_MULTILAP=calculate({...result.S13.input,grossWidthMm:'3100',workingWidthMm:'100'});
++result.S19_MAX=calculate({...result.S19.input,maxMm:'5000',stepMm:'10'});
++const dir=new URL('./',import.meta.url);mkdirSync(dir,{recursive:true});
++writeFileSync(new URL('snapshots.json',dir),JSON.stringify(result,null,2)+'\n');
++console.log('Captured '+Object.keys(result).length+' connected DRAFT snapshots from source JSON.');
+--- /dev/null
++++ b/verification/connected/browser-check.mjs
+@@ -0,0 +1,87 @@
++// Real installed Chrome, desktop and mobile emulation; no downloads or services.
++import assert from 'node:assert/strict';
++import {createRequire} from 'node:module';
++import {mkdirSync,writeFileSync} from 'node:fs';
++import {fileURLToPath} from 'node:url';
++import {createPreviewServer} from '../../prototype/serve-preview.mjs';
++const {chromium}=createRequire(import.meta.url)(process.env.GABLE_PLAYWRIGHT_MODULE);
++const output=fileURLToPath(new URL('./',import.meta.url));mkdirSync(output,{recursive:true});
++const server=createPreviewServer();await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
++const origin='http://127.0.0.1:'+server.address().port,report={browser:'',cases:[],requests:[],external:[],errors:[]};let browser;
++try{
++  browser=await chromium.launch({headless:true,executablePath:process.env.GABLE_BROWSER_EXE});report.browser=browser.version();
++  for(const [device,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]]){
++    const context=await browser.newContext({viewport,isMobile:device==='mobile',hasTouch:device==='mobile'}),page=await context.newPage();
++    page.on('pageerror',e=>report.errors.push({device,message:e.message}));
++    page.on('console',m=>{if(m.type()==='error')report.errors.push({device,message:m.text()});});
++    await context.route('**/*',route=>{const r=route.request();report.requests.push({device,url:r.url(),method:r.method()});
++      if(new URL(r.url()).origin!==origin){report.external.push(r.url());return route.abort();}return route.continue();});
++    async function stale(){assert.equal(await page.evaluate(()=>window.physicalSnapshot),null);for(const selector of ['#drawing svg','#schedule tr','#metrics dd','#length-groups p'])assert.equal(await page.locator(selector).count(),0,selector);}
++    async function compare(id){
++      const r=await page.evaluate(()=>window.physicalSnapshot);assert.equal(r.kind,'CONNECTED_ROOF_DRAFT');assert.equal(r.input.template,id);assert.equal(r.orderExportAllowed,false);
++      const ids=r.schedule.map(s=>s.id);assert.deepEqual(await page.locator('svg [data-sheet-id]').evaluateAll(ns=>ns.map(n=>n.dataset.sheetId)),ids);
++      assert.deepEqual(await page.locator('#schedule tr').evaluateAll(ns=>ns.map(n=>n.dataset.sheetId)),ids);
++      assert.equal(await page.locator('[data-plan-face]').count(),r.faces.length);assert.equal(await page.locator('[data-edge-id]').count(),r.edges.length);
++      assert.equal(await page.locator('.cutline').count(),r.schedule.reduce((s,row)=>s+row.cuts.length,0));
++      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'document overflow');
++      const points=await page.locator('svg .metal').evaluateAll(ns=>ns.map(n=>n.getAttribute('points')));
++      assert.deepEqual(points,r.drawings.flatMap(f=>f.sheets.map(s=>s.cut_contour.map(([x,y])=>x+','+(f.cover.height-y)).join(' '))));
++      assert.equal(await page.locator('#drawing .drawing svg').evaluateAll(nodes=>nodes.every(svg=>{
++        const b=svg.viewBox.baseVal;return [...svg.querySelectorAll('.removed,.metal,.blank-outline')].every(n=>{const r=n.getBBox();return r.x>=b.x-.001&&r.y>=b.y-.001&&r.x+r.width<=b.x+b.width+.001&&r.y+r.height<=b.y+b.height+.001;});
++      })),true,'sheet geometry clipped by SVG viewBox');
++      return r;
++    }
++    await page.goto(origin);await page.waitForFunction(()=>window.physicalSnapshot?.kind==='CONNECTED_ROOF_DRAFT');
++    for(const id of ['S19','S20','S11','S12','S13']){
++      await page.locator('#family').selectOption(id);await stale();await page.locator('#calculate').click();const r=await compare(id);
++      const face=r.faces.at(-1).faceId,sheet=r.schedule.at(-1).id;
++      await page.locator('[data-plan-face="'+face+'"]').focus();await page.keyboard.press('Enter');
++      assert.equal(await page.locator('#unwrap-'+face).getAttribute('aria-current'),'true');
++      await page.locator('svg [data-sheet-id="'+sheet+'"]').focus();await page.keyboard.press('Enter');
++      assert.equal(await page.locator('#schedule tr[data-sheet-id="'+sheet+'"]').getAttribute('aria-selected'),'true');
++      const first=r.schedule[0];await page.locator('#schedule tr[data-sheet-id="'+first.id+'"] button').click();
++      assert.equal(await page.locator('[data-plan-face="'+first.faceId+'"]').getAttribute('aria-pressed'),'true');
++      assert.equal(await page.locator('svg [data-sheet-id="'+first.id+'"]').getAttribute('aria-pressed'),'true');
++      await page.evaluate(()=>{scrollTo(0,0);document.querySelectorAll('.drawing,.tablewrap').forEach(n=>{n.scrollLeft=0;n.scrollTop=0;});});
++      await page.screenshot({path:output+device+'-'+id+'.png',fullPage:true});
++      if(id!=='S12')await page.locator('#drawing').screenshot({path:output+device+'-'+id+'-drawing.png'});
++      for(const [key,value]of [['L','14000'],['W','10000'],['h','3500']]){
++        await page.locator('#connected-'+key).fill(value);await stale();await page.locator('#calculate').click();
++        const changed=await compare(id);assert.notEqual(changed.metrics.roofAreaMm2,r.metrics.roofAreaMm2);assert.equal(changed.input.params[key],value);
++      }
++      if(id==='S12')for(const [key,value]of [['r','4200'],['a','2100'],['c','2600']]){
++        await page.locator('#connected-'+key).fill(value);await stale();await page.locator('#calculate').click();await compare(id);
++      }
++      report.cases.push({device,template:id,passed:true,sheets:r.schedule.length,areaM2:r.metrics.roofAreaMm2/1e6,editedDimensionsChecked:true,linkedIdsAndSelectionChecked:true});
++    }
++    // Resource/schema errors and geometry that cannot form the requested family.
++    await page.locator('#connected-L').fill('1');await page.locator('#calculate').click();await stale();assert.match(await page.locator('#status').textContent(),/UNSUPPORTED/);
++    await page.locator('#draft-reset').click();await compare('S19');
++    await page.locator('#connected-h').fill('0');await page.locator('#calculate').click();await stale();assert.match(await page.locator('#status').textContent(),/INVALID/);
++    await page.locator('#draft-reset').click();
++    for(const [key,value]of [['gross-width','1200'],['working-width','1000']]){
++      await page.locator('#'+key).fill(value);await stale();await page.locator('#calculate').click();await compare('S19');
++    }
++    await page.locator('#mode').selectOption('MP20');await stale();await page.locator('#calculate').click();assert.equal((await compare('S19')).factoryStatus,'UNVERIFIED_PROFILE');
++    assert.equal(await page.locator('#gross-width').getAttribute('readonly'),'');
++    await page.locator('#draft-fields details summary').click();
++    await page.locator('#min-length').fill('5001');await stale();await page.locator('#step-length').fill('10');await stale();
++    await page.locator('#max-length').fill('5000');await page.locator('#calculate').click();await stale();assert.match(await page.locator('#explanation').textContent(),/больше/);
++    await page.locator('#max-length').fill('5500');await page.locator('#calculate').click();const maxResult=await compare('S19');
++    assert.equal(maxResult.factoryStatus,'EXPLICIT_LENGTH_RULES_FAILED');assert.ok(maxResult.schedule.some(s=>s.exceedsMax));assert.match(await page.locator('#diagnostics').textContent(),/max/);
++    await page.locator('#draft-reset').click();await context.setOffline(true);await page.locator('#connected-h').fill('3001');await page.locator('#calculate').click();await compare('S19');
++    // Previous modes remain accessible on the same screen and run while offline.
++    await page.locator('#shape').selectOption('RECTANGLE');await page.locator('#calculate').click();assert.equal(await page.evaluate(()=>window.physicalSnapshot.kind),'RECTANGULAR_DRAFT');
++    await page.locator('#shape').selectOption('TRAPEZOID');await page.locator('#calculate').click();assert.equal(await page.evaluate(()=>window.physicalSnapshot.kind),'TRAPEZOID_DRAFT');
++    await page.locator('#reset').click();assert.equal(await page.evaluate(()=>window.physicalSnapshot.simulationStatus),'SIMULATED_CANDIDATE_VALID');
++    await page.locator('#mode').selectOption('REAL');await page.locator('#calculate').click();assert.equal(await page.locator('#schedule tr').count(),0);
++    await page.locator('#mode').selectOption('CUSTOM');await page.locator('#shape').selectOption('CONNECTED');await page.locator('#calculate').click();await compare('S19');
++    assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);assert.equal((await context.cookies()).length,0);
++    report.cases.push({device,negativeStaleMaxProfileOfflineAndLegacy:true,passed:true});await context.close();
++  }
++  assert.deepEqual(report.external,[]);assert.deepEqual(report.errors,[]);assert.ok(report.requests.every(r=>r.method==='GET'));
++  report.allPassed=true;console.log('Chrome '+report.browser+': '+report.cases.length+' cases PASS, external requests 0, page errors 0.');
++}finally{
++  writeFileSync(output+'browser-results.json',JSON.stringify(report,null,2)+'\n');
++  await browser?.close();await new Promise(resolve=>server.close(resolve));
++}

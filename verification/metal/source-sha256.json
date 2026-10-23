@@ -1,0 +1,13 @@
+{
+  "prototype/physical-sheet-sim.html": "d14cac61821d0f41f8a0a01c9a634e92e1d2aad3b093fb0cbe1bbe2622b733cf",
+  "prototype/serve-preview.mjs": "d6569cba05aea35029034cdab485faf1662c4d9b05ef50938fc5abadf7daeaa9",
+  "prototype/metal-tile-rules.mjs": "bbced17b6f283e341772d3e55234e6d1cdc1920ce94ef1991dc74f88fdab532f",
+  "prototype/metal-tile-rules.test.mjs": "20087885e22bf6c04deb62e946a825ec690ecbe30c4ec78aceed814e43ea17ea",
+  "prototype/metal-tile-draft.mjs": "eb0623dc8ef35115cf39e90a780159e9068aac00c1b9f661130121c69c2b5e87",
+  "prototype/metal-tile-draft.test.mjs": "101e4ccdf6e85cf0d4033fa22dbc1e4df050fa14d2b2f020cc8f331640f07028",
+  "prototype/metal-tile-ui.mjs": "17b659bdaf0f1828bcc999271b6e16357186ead268bca1ff03272afb13accc39",
+  "verification/metal/capture-snapshots.mjs": "ce05b41556dedada6880dfde97a6f567a95d7797e59d152c4f1c72a602b4ebc0",
+  "verification/metal/independent-check.py": "e0d9783b2d3622de40e3c1888283dc364cb70b8683e2ed50bd1fa5f0a4432f85",
+  "verification/metal/browser-check.mjs": "08ce47b7c5fa5bf21052c43f12cc46b56d00cce4dffde1b7ff880ed86716ee50",
+  "verification/metal/full.diff": "790fad97fb05f840b8a970454665084bfd88d01da4bed42ba2d8e9e1ff1a36aa"
+}

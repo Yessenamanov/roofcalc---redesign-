@@ -1,0 +1,23 @@
+{
+  "method": "Fraction horizontal-section integral; independent of strip clipper and output ledger",
+  "retainedPerSheetM2": [
+    "18/5",
+    "23/5",
+    "23/5",
+    "23/5",
+    "799/200",
+    "1/2"
+  ],
+  "values": {
+    "coverAreaMm2": "21000000",
+    "grossAreaMm2": "25300000",
+    "retainedAreaMm2": "21895000",
+    "lapAreaMm2": "895000",
+    "geometricCutAreaMm2": "3405000",
+    "runningLengthMm": "22000",
+    "roundingAreaMm2": "0"
+  },
+  "centerOnlyMissingAreaMm2": "125000",
+  "balanceExact": true,
+  "snapshotMatches": true
+}

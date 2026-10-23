@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1280" height="70" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<line x1="0" y1="70" x2="1280" y2="70" stroke="#D6E0E6" stroke-width="1.5"/>
+<rect x="28" y="21" width="32" height="32" rx="9" fill="#205A7D" stroke="none" stroke-width="1"/>
+<text x="44" y="43" fill="#FFFFFF" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">K</text>
+<text x="77" y="43" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="start">Кровельный инженер</text>
+<text x="1130" y="42" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start">ДЕМО / TEST_ONLY</text>
+<rect x="22" y="102" width="243" height="646" rx="15" fill="#FFFFFF" stroke="#D6E0E6" stroke-width="1"/>
+<text x="44" y="138" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start">ЭТАПЫ РАСЧЁТА</text>
+<text x="51" y="172" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">1. Тип крыши</text>
+<text x="51" y="232" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">2. Обмеры</text>
+<text x="51" y="292" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">3. Профиль</text>
+<text x="51" y="352" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">4. Раскладка</text>
+<rect x="36" y="388" width="213" height="42" rx="9" fill="#E6F1F7" stroke="none" stroke-width="1"/>
+<text x="51" y="412" fill="#205A7D" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start">5. Печать</text>
+<line x1="37" y1="492" x2="248" y2="492" stroke="#D6E0E6" stroke-width="1.5"/>
+<text x="46" y="528" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">Статус проекта:</text>
+<rect x="46" y="543" width="180" height="30" rx="15" fill="#FFF5E9" stroke="none" stroke-width="1"/><text x="136" y="563" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">НЕ ДЛЯ ЗАКАЗА</text>
+<text x="306" y="126" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="27" font-weight="bold" text-anchor="start">Печать и заказная ведомость</text>
+<text x="306" y="155" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start">Печатная форма формируется из того же неизменяемого снимка расчёта</text>
+<rect x="307" y="188" width="520" height="552" rx="3" fill="#FFFFFF" stroke="#AEBCC8" stroke-width="1"/>
+<text x="332" y="221" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start">ВЕДОМОСТЬ КРОВЕЛЬНОГО МАТЕРИАЛА</text>
+<text x="332" y="246" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start">ОБРАЗЕЦ / НЕ ДЛЯ ЗАКАЗА</text>
+<line x1="330" y1="263" x2="801" y2="263" stroke="#D6E0E6" stroke-width="1.5"/>
+<text x="332" y="288" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Проект:</text>
+<text x="466" y="288" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">TEST-ONLY S19</text>
+<text x="332" y="314" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Профиль:</text>
+<text x="466" y="314" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Не подтверждён для заказа</text>
+<text x="332" y="344" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Количество скатов:</text>
+<text x="466" y="344" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">2</text>
+<text x="332" y="373" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Площадь поверхности:</text>
+<text x="510" y="373" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">129,971423 м²</text>
+<line x1="330" y1="402" x2="801" y2="402" stroke="#D6E0E6" stroke-width="1.5"/>
+<rect x="332" y="419" width="469" height="34" rx="0" fill="#EDF2F5" stroke="none" stroke-width="1"/>
+<text x="343" y="442" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start">ID листа</text>
+<text x="475" y="442" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start">Длина</text>
+<text x="575" y="442" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start">Шт.</text>
+<text x="654" y="442" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start">Статус</text>
+<text x="343" y="478" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">—</text>
+<text x="475" y="478" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">—</text>
+<text x="575" y="478" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">—</text>
+<text x="654" y="478" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Нет расчёта</text>
+<line x1="332" y1="490" x2="801" y2="490" stroke="#D6E0E6" stroke-width="1.5"/>
+<text x="343" y="518" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">—</text>
+<text x="475" y="518" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">—</text>
+<text x="575" y="518" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">—</text>
+<text x="654" y="518" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Нет расчёта</text>
+<line x1="332" y1="530" x2="801" y2="530" stroke="#D6E0E6" stroke-width="1.5"/>
+<text x="343" y="558" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">—</text>
+<text x="475" y="558" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">—</text>
+<text x="575" y="558" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">—</text>
+<text x="654" y="558" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Нет расчёта</text>
+<line x1="332" y1="570" x2="801" y2="570" stroke="#D6E0E6" stroke-width="1.5"/>
+<text x="343" y="598" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">—</text>
+<text x="475" y="598" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">—</text>
+<text x="575" y="598" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">—</text>
+<text x="654" y="598" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Нет расчёта</text>
+<line x1="332" y1="610" x2="801" y2="610" stroke="#D6E0E6" stroke-width="1.5"/>
+<rect x="332" y="662" width="469" height="51" rx="4" fill="#FFF2E5" stroke="none" stroke-width="1"/>
+<text x="347" y="682" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start">Заказная спецификация отключена.</text>
+<text x="347" y="701" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start">Требуются подтверждённые правила и эталоны.</text>
+<rect x="856" y="193" width="344" height="290" rx="12" fill="#FFFFFF" stroke="#D6E0E6" stroke-width="1"/>
+<text x="879" y="227" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start">Требования к печати</text>
+<text x="881" y="264" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">• A4/A3, читаемые размеры</text>
+<text x="881" y="301" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">• ID листа ↔ чертёж ↔ таблица</text>
+<text x="881" y="338" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">• Источники и редакции правил</text>
+<text x="881" y="375" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">• Никакого устаревшего экспорта</text>
+<text x="881" y="412" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">• Две единицы: мм и м²</text>
+<rect x="878" y="502" width="180" height="30" rx="15" fill="#FFF5E9" stroke="none" stroke-width="1"/><text x="968" y="522" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">НЕ ДЛЯ ЗАКАЗА</text>
+<text x="306" y="770" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">UI-референс (предложение), не скриншот работающей программы. Все числа TEST_ONLY.</text>
+</svg>

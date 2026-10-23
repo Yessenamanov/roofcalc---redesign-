@@ -1,0 +1,27 @@
+{
+  "asOf":"2026-10-20",
+  "scope":"RESEARCH_ONLY_NOT_ORDER_READY",
+  "factoryProfileCandidates":[
+    {
+      "key":"MP_KZ_MP20_R_FAMILY",
+      "manufacturer":"Металл Профиль","family":"МП-20x1100-R","exactSku":"UNKNOWN_FOR_PILOT","market":"Kazakhstan","productionLine":"UNKNOWN",
+      "publicNominalDimensions":{"grossWidthMm":1150,"workingWidthMm":1100,"profileHeightMm":18},
+      "dimensionEvidence":"PRODUCT_CARD_FAMILY_ONLY",
+      "roofSideNote":{"statement":"R имеет капиллярную канавку","tier":"PUBLISHED_GENERIC","source":"https://pavlodar.metallprofil.kz/shop/catalog/krovlya/profilirovannye-listy/height-21-brown/"},
+      "retailSku410189":{"thickness":"0.35 mm or less","status":"NOT_LOCKED_PILOT","source":"https://almaty.metallprofil.kz/shop/catalog/krovlya/profilirovannye-listy/profilirovannyy-list-mp20x1100r-retail-pe015005st--410189/"},
+      "publishedGenericInstructions":{"sheetEaveExtensionMm":50,"profiledSheetEndLapMm":200,"jointSealantBelowDegrees":12,"tier":"PUBLISHED_GENERIC_UNVERIFIED_SKU_SCOPE","source":"https://metallprofil.kz/about/documents/instruktsii/instruktsiya-po-montazhu-krovelnoy-sistemy--.pdf","fullPdfVerified":false},
+      "orderLengthRule":"UNKNOWN","roofPitchAllowed":"UNKNOWN_FOR_EXACT_SKU","allowedLayDirections":"UNKNOWN_FOR_EXACT_SKU","capillarySideGeometry":"UNKNOWN","firstAndLastStripCoverage":"UNKNOWN","supportForEndJoints":"UNKNOWN","diagonalCutPermission":"UNKNOWN_FOR_SELECTED_SCOPE","offcutReuse":"OFF_BY_DEFAULT","verifiableOrder":false
+    },
+    {
+      "key":"MP_KZ_LAMONTERRA_X_SKU312533",
+      "manufacturer":"Металл Профиль","family":"Ламонтерра X","exactSku":"312533","market":"Kazakhstan","productionLine":"UNKNOWN",
+      "publicNominalDimensions":{"grossWidthMm":1190,"workingWidthMm":1100,"modulePitchMm":350,"stepHeightMm":21,"profileHeightMm":46},
+      "dimensionEvidence":"PRODUCT_CARD","cutTypeLabel":"2D","source":"https://almaty.metallprofil.kz/shop/catalog/krovlya/metallocherepitsa/supermonterray/metallocherepitsa-mp-supermonterrey-pe016005045--312533/",
+      "lengthSelectorObservation":{"presentMm":[720,790,1070,1140],"notVisibleMm":[730,740,750,760,770,780,1080,1090,1100,1110,1120,1130],"tier":"OBSERVED_UI_ONLY_NOT_FACTORY_PROHIBITION"},
+      "orderLengthRule":"UNKNOWN","factoryCutPhase":"UNKNOWN","factoryEndGeometry":"UNKNOWN","allowedLayDirections":"UNKNOWN_EXACT_SKU","endLap":"UNKNOWN_EXACT_SKU","firstAndLastStripCoverage":"UNKNOWN","hipCutRules":"UNKNOWN","offcutReuse":"OFF_BY_DEFAULT","verifiableOrder":false
+    }
+  ],
+  "sourceAccess":{"kazakhstanInstallationPdf":{"status":"HTTP_429","date":"2026-10-20"},"technicalAlbum2019Pdf":{"status":"HTTP_429","date":"2026-10-20"}},
+  "independentFullExternalOrders":{"have":0,"minimumTarget":3},
+  "nextMissingEvidence":"Exact KZ SKU, line, revision, allowed order lengths/cut phases, side/end joints, supports and independent full order examples"
+}

@@ -1,0 +1,11 @@
+{
+  "PROJECT_CONTEXT.md": "3be2190a156b020f9509449e09c99926decd633acebf466a298453a8202d17d1",
+  "prototype/physical-sheet-sim.html": "89700162dcc7920f0ec5e975d860b76e6334decd25022a4bda7cd442e0653380",
+  "prototype/serve-preview.mjs": "3982656a925329c5407a7b516098d39fff252931824eb5964699bde8db17a021",
+  "prototype/cover-layout.mjs": "50385f234a3a4a2d8150c99a9171da19e86c00abc2f6fbae6fe908bfe3bc602b",
+  "prototype/cover-layout.test.mjs": "a3c439ca0025d8d6d7d87949685fec68f2e8f424479512a3c34156749fc79b14",
+  "prototype/cover-print.mjs": "e5fa9fdae9e41da3774da6b9c1ae9c681ce8d2c824dc92378231f3e924d7b029",
+  "prototype/cover-ui.mjs": "853009e6b1cfd956b6f9574653588c8ba13f3777b9ee29ed5ab3f71ff497c52b",
+  "prototype/required-cover.mjs": "1228fb19b904d0051d9b410ebc81295996b60594c701ebfdc330e37f28c47ae4",
+  "prototype/required-cover.test.mjs": "c965f9f046827092c92f0cb388abca904a5a44580e50c6637fb2ec1482ab0c94"
+}

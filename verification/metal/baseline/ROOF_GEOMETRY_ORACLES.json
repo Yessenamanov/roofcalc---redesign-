@@ -1,0 +1,468 @@
+{
+  "schemaVersion": "GEOMETRY_RESEARCH_FIXTURES_V1",
+  "classification": "REFERENCE_ONLY_NO_FACTORY_RULES",
+  "units": "mm",
+  "positives": [
+    {
+      "id": "S01",
+      "kind": "TWO_INDEPENDENT_RECTANGLES",
+      "input": {
+        "ridgeSpanMm": 16000,
+        "onSlopeLengthsMm": [
+          4500,
+          5000
+        ],
+        "TEST_ONLY_EffectiveWidthMm": 1100
+      },
+      "expected": {
+        "totalSurfaceAreaM2": 152,
+        "nominalStripCountPerSlope": 15
+      },
+      "orderExportAllowed": false
+    },
+    {
+      "id": "S02",
+      "kind": "TRUE_LENGTH",
+      "input": {
+        "horizontalRunMm": 4000,
+        "riseMm": 2000
+      },
+      "expected": {
+        "trueLengthMm": 4472.13595499958
+      },
+      "orderExportAllowed": false
+    },
+    {
+      "id": "S03",
+      "kind": "TRIANGLE_STRIP",
+      "input": {
+        "verticesUvMm": [
+          [
+            0,
+            0
+          ],
+          [
+            6000,
+            0
+          ],
+          [
+            2000,
+            4000
+          ]
+        ],
+        "stripUMm": [
+          0,
+          1100
+        ]
+      },
+      "expected": {
+        "areaM2": 12,
+        "maximumRequiredVmm": 2200,
+        "midpointVmm": 1100
+      },
+      "orderExportAllowed": false
+    },
+    {
+      "id": "S04",
+      "kind": "TRAPEZOID",
+      "input": {
+        "verticesUvMm": [
+          [
+            0,
+            0
+          ],
+          [
+            6000,
+            0
+          ],
+          [
+            5000,
+            4000
+          ],
+          [
+            500,
+            4000
+          ]
+        ]
+      },
+      "expected": {
+        "areaM2": 21,
+        "topOffsetMm": 500
+      },
+      "orderExportAllowed": false
+    },
+    {
+      "id": "S05",
+      "kind": "WIDTH_MISMATCH",
+      "input": {
+        "bottomWidthMm": 6000,
+        "topWidthMm": 6040,
+        "testOnlyStripWidthMm": 1100,
+        "firstFiveStrips": 5
+      },
+      "expected": {
+        "bottomRemnantMm": 500,
+        "topRemnantMm": 540
+      },
+      "orderExportAllowed": false
+    },
+    {
+      "id": "S06",
+      "kind": "RECTANGLE_DIAGONAL",
+      "input": {
+        "widthMm": 6000,
+        "heightMm": 4000,
+        "measuredDiagonalMm": 7225
+      },
+      "expected": {
+        "predictedDiagonalMm": 7211.102550928,
+        "residualMm": 13.897449072
+      },
+      "orderExportAllowed": false
+    },
+    {
+      "id": "S11",
+      "kind": "CONNECTED_ROOF_3D",
+      "description": "symmetrical hip",
+      "units": "mm",
+      "vertices": {
+        "E0": [
+          0,
+          0,
+          0
+        ],
+        "E1": [
+          12000,
+          0,
+          0
+        ],
+        "E2": [
+          12000,
+          8000,
+          0
+        ],
+        "E3": [
+          0,
+          8000,
+          0
+        ],
+        "R0": [
+          3000,
+          4000,
+          3000
+        ],
+        "R1": [
+          9000,
+          4000,
+          3000
+        ]
+      },
+      "faces": [
+        [
+          "E0",
+          "E1",
+          "R1",
+          "R0"
+        ],
+        [
+          "E1",
+          "E2",
+          "R1"
+        ],
+        [
+          "E2",
+          "E3",
+          "R0",
+          "R1"
+        ],
+        [
+          "E3",
+          "E0",
+          "R0"
+        ]
+      ],
+      "expected": {
+        "areaM2": 123.941125497,
+        "faceCount": 4,
+        "projectedAreaM2": 96,
+        "vertexCount": 6,
+        "edgeCount": 9,
+        "interiorEdgeCount": 5,
+        "exteriorEdgeCount": 4
+      },
+      "rulesOrigin": "GEOMETRY_ONLY_TEST",
+      "orderExportAllowed": false
+    },
+    {
+      "id": "S12",
+      "kind": "CONNECTED_ROOF_3D",
+      "description": "asymmetrical hip",
+      "units": "mm",
+      "vertices": {
+        "E0": [
+          0,
+          0,
+          0
+        ],
+        "E1": [
+          12000,
+          0,
+          0
+        ],
+        "E2": [
+          12000,
+          8000,
+          0
+        ],
+        "E3": [
+          0,
+          8000,
+          0
+        ],
+        "R0": [
+          2000,
+          3500,
+          2800
+        ],
+        "R1": [
+          9600,
+          3500,
+          2800
+        ]
+      },
+      "faces": [
+        [
+          "E0",
+          "E1",
+          "R1",
+          "R0"
+        ],
+        [
+          "E1",
+          "E2",
+          "R1"
+        ],
+        [
+          "E2",
+          "E3",
+          "R0",
+          "R1"
+        ],
+        [
+          "E3",
+          "E0",
+          "R0"
+        ]
+      ],
+      "expected": {
+        "areaM2": 124.380423828,
+        "faceCount": 4,
+        "projectedAreaM2": 96,
+        "vertexCount": 6,
+        "edgeCount": 9,
+        "interiorEdgeCount": 5,
+        "exteriorEdgeCount": 4
+      },
+      "rulesOrigin": "GEOMETRY_ONLY_TEST",
+      "orderExportAllowed": false
+    },
+    {
+      "id": "S13",
+      "kind": "CONNECTED_ROOF_3D",
+      "description": "tent",
+      "units": "mm",
+      "vertices": {
+        "E0": [
+          0,
+          0,
+          0
+        ],
+        "E1": [
+          12000,
+          0,
+          0
+        ],
+        "E2": [
+          12000,
+          8000,
+          0
+        ],
+        "E3": [
+          0,
+          8000,
+          0
+        ],
+        "A": [
+          6000,
+          4000,
+          3000
+        ]
+      },
+      "faces": [
+        [
+          "E0",
+          "E1",
+          "A"
+        ],
+        [
+          "E1",
+          "E2",
+          "A"
+        ],
+        [
+          "E2",
+          "E3",
+          "A"
+        ],
+        [
+          "E3",
+          "E0",
+          "A"
+        ]
+      ],
+      "expected": {
+        "areaM2": 113.66563146,
+        "faceCount": 4,
+        "projectedAreaM2": 96,
+        "vertexCount": 5,
+        "edgeCount": 8,
+        "interiorEdgeCount": 4,
+        "exteriorEdgeCount": 4
+      },
+      "rulesOrigin": "GEOMETRY_ONLY_TEST",
+      "orderExportAllowed": false
+    },
+    {
+      "id": "S19",
+      "kind": "CONNECTED_ROOF_3D",
+      "description": "connected asymmetric gable",
+      "units": "mm",
+      "vertices": {
+        "E0": [
+          0,
+          0,
+          0
+        ],
+        "E1": [
+          12000,
+          0,
+          0
+        ],
+        "E2": [
+          12000,
+          9000,
+          0
+        ],
+        "E3": [
+          0,
+          9000,
+          0
+        ],
+        "R0": [
+          0,
+          4000,
+          3000
+        ],
+        "R1": [
+          12000,
+          4000,
+          3000
+        ]
+      },
+      "faces": [
+        [
+          "E0",
+          "E1",
+          "R1",
+          "R0"
+        ],
+        [
+          "E2",
+          "E3",
+          "R0",
+          "R1"
+        ]
+      ],
+      "expected": {
+        "areaM2": 129.971422738,
+        "faceCount": 2,
+        "projectedAreaM2": 108,
+        "vertexCount": 6,
+        "edgeCount": 7,
+        "interiorEdgeCount": 1,
+        "exteriorEdgeCount": 6
+      },
+      "rulesOrigin": "GEOMETRY_ONLY_TEST",
+      "orderExportAllowed": false
+    },
+    {
+      "id": "S20",
+      "kind": "CONNECTED_ROOF_3D",
+      "description": "connected three slopes",
+      "units": "mm",
+      "vertices": {
+        "E0": [
+          0,
+          0,
+          0
+        ],
+        "E1": [
+          12000,
+          0,
+          0
+        ],
+        "E2": [
+          12000,
+          8000,
+          0
+        ],
+        "E3": [
+          0,
+          8000,
+          0
+        ],
+        "R0": [
+          0,
+          4000,
+          3000
+        ],
+        "R1": [
+          9000,
+          4000,
+          3000
+        ]
+      },
+      "faces": [
+        [
+          "E0",
+          "E1",
+          "R1",
+          "R0"
+        ],
+        [
+          "E1",
+          "E2",
+          "R1"
+        ],
+        [
+          "E2",
+          "E3",
+          "R0",
+          "R1"
+        ]
+      ],
+      "expected": {
+        "areaM2": 121.970562748,
+        "faceCount": 3,
+        "projectedAreaM2": 96,
+        "vertexCount": 6,
+        "edgeCount": 8,
+        "interiorEdgeCount": 3,
+        "exteriorEdgeCount": 5
+      },
+      "rulesOrigin": "GEOMETRY_ONLY_TEST",
+      "orderExportAllowed": false
+    }
+  ],
+  "warning": "Numerical oracle checks are not tests of an app. No physical order/layout implied."
+}

@@ -1,0 +1,1444 @@
+{
+  "allPassed": true,
+  "snapshotCount": 27,
+  "method": "Independent Python integer topology, exact Fraction chart/integrals/full-strip maxima, Decimal 60-digit balance; exhaustive integer length scan and explicit modular phase checks. No production module imported.",
+  "numericalComparisonBudget": {
+    "absoluteMm2": "0.00001",
+    "relative": "0.0000000000002",
+    "scope": "JS float serialization only"
+  },
+  "cases": [
+    {
+      "id": "S19",
+      "passed": true,
+      "originalFixtureMatched": true,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "129.9714227381436056504898345305469969182567800186316634534",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 11,
+          "lengthsMm": [
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 11,
+          "lengthsMm": [
+            "5830.95189484530047087415287754558307652139833488597195445001",
+            "5830.95189484530047087415287754558307652139833488597195445001",
+            "5830.95189484530047087415287754558307652139833488597195445001",
+            "5830.95189484530047087415287754558307652139833488597195445001",
+            "5830.95189484530047087415287754558307652139833488597195445001",
+            "5830.95189484530047087415287754558307652139833488597195445001",
+            "5830.95189484530047087415287754558307652139833488597195445001",
+            "5830.95189484530047087415287754558307652139833488597195445001",
+            "5830.95189484530047087415287754558307652139833488597195445001",
+            "5830.95189484530047087415287754558307652139833488597195445001",
+            "5830.95189484530047087415287754558307652139833488597195445001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S19_EDITED",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "171.658128615291177415021682691705080558992603346372294657913",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 13,
+          "lengthsMm": [
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 13,
+          "lengthsMm": [
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S19_RTL",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "129.9714227381436056504898345305469969182567800186316634534",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 11,
+          "lengthsMm": [
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 11,
+          "lengthsMm": [
+            "5840",
+            "5840",
+            "5840",
+            "5840",
+            "5840",
+            "5840",
+            "5840",
+            "5840",
+            "5840",
+            "5840",
+            "5840"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "passed": true,
+      "originalFixtureMatched": true,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "121.97056274847714058562026469051637694283606250452337687812",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 11,
+          "lengthsMm": [
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "3500",
+            "1666.66666666666666666666666666666666666666666666666666666667"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 8,
+          "lengthsMm": [
+            "1219.75919754679447959145652463086459276634199251261771311489",
+            "2386.48538650459789485284972210386550758632128969859987348565",
+            "3553.21157546240131011424291957686642240630058688458203385641",
+            "4242.64068711928514640506617262909423570901562613084421953004",
+            "3818.37661840735663176455955536618481213811406351775979757704",
+            "2651.65042944955321650316635789318389731813476633177763720627",
+            "1484.92424049174980124177316042018298249815546914579547683551",
+            "318.198051533946385980379962947182067678176171959813316464753"
+          ]
+        },
+        {
+          "faceId": "F3",
+          "count": 11,
+          "lengthsMm": [
+            "1916.66666666666666666666666666666666666666666666666666666667",
+            "3750",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S20_EDITED",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "176.315047406885055252703616679143661963646122752495708821727",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 13,
+          "lengthsMm": [
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "5323",
+            "3373",
+            "1423"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 10,
+          "lengthsMm": [
+            "1333",
+            "2593",
+            "3863",
+            "4613",
+            "4303",
+            "3463",
+            "2613",
+            "1773",
+            "923",
+            "503"
+          ]
+        },
+        {
+          "faceId": "F3",
+          "count": 13,
+          "lengthsMm": [
+            "2663",
+            "5213",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953",
+            "6953"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S20_RTL",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "121.97056274847714058562026469051637694283606250452337687812",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 11,
+          "lengthsMm": [
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "3500",
+            "1670"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 8,
+          "lengthsMm": [
+            "1220",
+            "2390",
+            "3560",
+            "4250",
+            "3820",
+            "2660",
+            "1490",
+            "320"
+          ]
+        },
+        {
+          "faceId": "F3",
+          "count": 11,
+          "lengthsMm": [
+            "1920",
+            "3750",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "passed": true,
+      "originalFixtureMatched": true,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "123.94112549695428117124052938103275388567212500904675375624",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 11,
+          "lengthsMm": [
+            "1916.66666666666666666666666666666666666666666666666666666667",
+            "3750",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "3500",
+            "1666.66666666666666666666666666666666666666666666666666666667"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 8,
+          "lengthsMm": [
+            "1219.75919754679447959145652463086459276634199251261771311489",
+            "2386.48538650459789485284972210386550758632128969859987348565",
+            "3553.21157546240131011424291957686642240630058688458203385641",
+            "4242.64068711928514640506617262909423570901562613084421953004",
+            "3818.37661840735663176455955536618481213811406351775979757704",
+            "2651.65042944955321650316635789318389731813476633177763720627",
+            "1484.92424049174980124177316042018298249815546914579547683551",
+            "318.198051533946385980379962947182067678176171959813316464753"
+          ]
+        },
+        {
+          "faceId": "F3",
+          "count": 11,
+          "lengthsMm": [
+            "1916.66666666666666666666666666666666666666666666666666666667",
+            "3750",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "3500",
+            "1666.66666666666666666666666666666666666666666666666666666667"
+          ]
+        },
+        {
+          "faceId": "F4",
+          "count": 8,
+          "lengthsMm": [
+            "1219.75919754679447959145652463086459276634199251261771311489",
+            "2386.48538650459789485284972210386550758632128969859987348565",
+            "3553.21157546240131011424291957686642240630058688458203385641",
+            "4242.64068711928514640506617262909423570901562613084421953004",
+            "3818.37661840735663176455955536618481213811406351775979757704",
+            "2651.65042944955321650316635789318389731813476633177763720627",
+            "1484.92424049174980124177316042018298249815546914579547683551",
+            "318.198051533946385980379962947182067678176171959813316464753"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S11_EDITED",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "180.369834059535169020887779231666461283192431267801586507981",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 13,
+          "lengthsMm": [
+            "2343",
+            "4583",
+            "6113",
+            "6113",
+            "6113",
+            "6113",
+            "6113",
+            "6113",
+            "6113",
+            "6113",
+            "6113",
+            "3873",
+            "1633"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 10,
+          "lengthsMm": [
+            "1063",
+            "2083",
+            "3093",
+            "4103",
+            "4613",
+            "4153",
+            "3143",
+            "2123",
+            "1113",
+            "503"
+          ]
+        },
+        {
+          "faceId": "F3",
+          "count": 13,
+          "lengthsMm": [
+            "2343",
+            "4583",
+            "6113",
+            "6113",
+            "6113",
+            "6113",
+            "6113",
+            "6113",
+            "6113",
+            "6113",
+            "6113",
+            "3873",
+            "1633"
+          ]
+        },
+        {
+          "faceId": "F4",
+          "count": 10,
+          "lengthsMm": [
+            "1063",
+            "2083",
+            "3093",
+            "4103",
+            "4613",
+            "4153",
+            "3143",
+            "2123",
+            "1113",
+            "503"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S11_RTL",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "123.94112549695428117124052938103275388567212500904675375624",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 11,
+          "lengthsMm": [
+            "1920",
+            "3750",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "3500",
+            "1670"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 8,
+          "lengthsMm": [
+            "1220",
+            "2390",
+            "3560",
+            "4250",
+            "3820",
+            "2660",
+            "1490",
+            "320"
+          ]
+        },
+        {
+          "faceId": "F3",
+          "count": 11,
+          "lengthsMm": [
+            "1920",
+            "3750",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "5000",
+            "3500",
+            "1670"
+          ]
+        },
+        {
+          "faceId": "F4",
+          "count": 8,
+          "lengthsMm": [
+            "1220",
+            "2390",
+            "3560",
+            "4250",
+            "3820",
+            "2660",
+            "1490",
+            "320"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "passed": true,
+      "originalFixtureMatched": true,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "124.380423827726164520079969754805649857449027079401308958756",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 11,
+          "lengthsMm": [
+            "2577.25750556672159631150761403527983896946910337996010142553",
+            "4482.18696620299408054175237223526928516429409283471321987049",
+            "4482.18696620299408054175237223526928516429409283471321987049",
+            "4482.18696620299408054175237223526928516429409283471321987049",
+            "4482.18696620299408054175237223526928516429409283471321987049",
+            "4482.18696620299408054175237223526928516429409283471321987049",
+            "4482.18696620299408054175237223526928516429409283471321987049",
+            "4482.18696620299408054175237223526928516429409283471321987049",
+            "4482.18696620299408054175237223526928516429409283471321987049",
+            "3921.91359542761982047403332570586062451875733123037406738668",
+            "1867.57790258458086689239682176469553548512253868113050827937"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 8,
+          "lengthsMm": [
+            "1211.71155724420804645744176274596710066672294926066669819530",
+            "2370.74000330388530828629910102471824043489272681434788777342",
+            "3529.76844936356257011515643930346938020306250436802907735154",
+            "3687.81778291715492400090971270511726289872201948898560320310",
+            "2950.25422633372393920072777016409381031897761559118848256248",
+            "2048.78765717619718000050539594728736827706778860499200177950",
+            "1147.32108801867042080028302173048092623515796161879552099652",
+            "245.854518861143661600060647513674484193248134632599040213540"
+          ]
+        },
+        {
+          "faceId": "F3",
+          "count": 11,
+          "lengthsMm": [
+            "2539.58333333333333333333333333333333333333333333333333333333",
+            "4968.75",
+            "5300",
+            "5300",
+            "5300",
+            "5300",
+            "5300",
+            "5300",
+            "5300",
+            "5300",
+            "2650"
+          ]
+        },
+        {
+          "faceId": "F4",
+          "count": 8,
+          "lengthsMm": [
+            "879.348805075468514443457294693970726829481412523052974438600",
+            "1720.46505340852535434589470700994272640550711145814712390161",
+            "2561.58130174158219424833211932591472598153281039324127336462",
+            "3402.69755007463903415076953164188672555755850932833542282763",
+            "3440.93010681705070869178941401988545281101422291629424780322",
+            "2457.80721915503622049413529572848960915072444494021017700230",
+            "1376.37204272682028347671576560795418112440568916651769912129",
+            "294.936866298604346459296235487418753098086933392825221240276"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S12_EDITED",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "186.894215726055207676442602461456454760101054310207188183014",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 13,
+          "lengthsMm": [
+            "2853",
+            "4953",
+            "4953",
+            "4953",
+            "4953",
+            "4953",
+            "4953",
+            "4953",
+            "4953",
+            "4953",
+            "4953",
+            "3923",
+            "1653"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 10,
+          "lengthsMm": [
+            "1403",
+            "2733",
+            "4063",
+            "4253",
+            "3663",
+            "2943",
+            "2223",
+            "1503",
+            "793",
+            "503"
+          ]
+        },
+        {
+          "faceId": "F3",
+          "count": 13,
+          "lengthsMm": [
+            "3543",
+            "6923",
+            "7383",
+            "7383",
+            "7383",
+            "7383",
+            "7383",
+            "7383",
+            "7383",
+            "7383",
+            "7383",
+            "7023",
+            "2953"
+          ]
+        },
+        {
+          "faceId": "F4",
+          "count": 10,
+          "lengthsMm": [
+            "723",
+            "1403",
+            "2083",
+            "2763",
+            "3443",
+            "4033",
+            "3923",
+            "2653",
+            "1383",
+            "503"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S12_RTL",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "124.380423827726164520079969754805649857449027079401308958756",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 11,
+          "lengthsMm": [
+            "2580",
+            "4490",
+            "4490",
+            "4490",
+            "4490",
+            "4490",
+            "4490",
+            "4490",
+            "4490",
+            "3930",
+            "1870"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 8,
+          "lengthsMm": [
+            "1220",
+            "2380",
+            "3530",
+            "3690",
+            "2960",
+            "2050",
+            "1150",
+            "250"
+          ]
+        },
+        {
+          "faceId": "F3",
+          "count": 11,
+          "lengthsMm": [
+            "2540",
+            "4970",
+            "5300",
+            "5300",
+            "5300",
+            "5300",
+            "5300",
+            "5300",
+            "5300",
+            "5300",
+            "2650"
+          ]
+        },
+        {
+          "faceId": "F4",
+          "count": 8,
+          "lengthsMm": [
+            "880",
+            "1730",
+            "2570",
+            "3410",
+            "3450",
+            "2460",
+            "1380",
+            "300"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "passed": true,
+      "originalFixtureMatched": true,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "113.665631459994952713820168049550629650574840630676617382502",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 11,
+          "lengthsMm": [
+            "958.333333333333333333333333333333333333333333333333333333333",
+            "1875",
+            "2791.66666666666666666666666666666666666666666666666666666667",
+            "3708.33333333333333333333333333333333333333333333333333333333",
+            "4625",
+            "5000",
+            "4500",
+            "3583.33333333333333333333333333333333333333333333333333333334",
+            "2666.66666666666666666666666666666666666666666666666666666667",
+            "1750",
+            "833.333333333333333333333333333333333333333333333333333333333"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 8,
+          "lengthsMm": [
+            "1928.60863059356861315291228928072575306753333516494093718365",
+            "3773.36471203089511269048056598402864730604348184444965970714",
+            "5618.12079346822161222804884268733154154455362852395838223063",
+            "6708.20393249936908922752100619382870632185507883457717281269",
+            "6037.38353924943218030476890557444583568966957095111945553142",
+            "4192.62745781210568076720062887114294145115942427161073300793",
+            "2347.87137637477918122963235216784004721264927759210201048444",
+            "503.115294937452681692064075464537152974139130912593287960952"
+          ]
+        },
+        {
+          "faceId": "F3",
+          "count": 11,
+          "lengthsMm": [
+            "958.333333333333333333333333333333333333333333333333333333333",
+            "1875",
+            "2791.66666666666666666666666666666666666666666666666666666667",
+            "3708.33333333333333333333333333333333333333333333333333333333",
+            "4625",
+            "5000",
+            "4500",
+            "3583.33333333333333333333333333333333333333333333333333333334",
+            "2666.66666666666666666666666666666666666666666666666666666667",
+            "1750",
+            "833.333333333333333333333333333333333333333333333333333333333"
+          ]
+        },
+        {
+          "faceId": "F4",
+          "count": 8,
+          "lengthsMm": [
+            "1928.60863059356861315291228928072575306753333516494093718365",
+            "3773.36471203089511269048056598402864730604348184444965970714",
+            "5618.12079346822161222804884268733154154455362852395838223063",
+            "6708.20393249936908922752100619382870632185507883457717281269",
+            "6037.38353924943218030476890557444583568966957095111945553142",
+            "4192.62745781210568076720062887114294145115942427161073300793",
+            "2347.87137637477918122963235216784004721264927759210201048444",
+            "503.115294937452681692064075464537152974139130912593287960952"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S13_EDITED",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "163.708268522628560037606065201955347193031537329069297192718",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 13,
+          "lengthsMm": [
+            "1003",
+            "1963",
+            "2923",
+            "3883",
+            "4843",
+            "5803",
+            "6113",
+            "5493",
+            "4543",
+            "3583",
+            "2623",
+            "1663",
+            "703"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 10,
+          "lengthsMm": [
+            "1803",
+            "3523",
+            "5253",
+            "6973",
+            "7833",
+            "7053",
+            "5323",
+            "3603",
+            "1883",
+            "503"
+          ]
+        },
+        {
+          "faceId": "F3",
+          "count": 13,
+          "lengthsMm": [
+            "1003",
+            "1963",
+            "2923",
+            "3883",
+            "4843",
+            "5803",
+            "6113",
+            "5493",
+            "4543",
+            "3583",
+            "2623",
+            "1663",
+            "703"
+          ]
+        },
+        {
+          "faceId": "F4",
+          "count": 10,
+          "lengthsMm": [
+            "1803",
+            "3523",
+            "5253",
+            "6973",
+            "7833",
+            "7053",
+            "5323",
+            "3603",
+            "1883",
+            "503"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S13_RTL",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "113.665631459994952713820168049550629650574840630676617382502",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 11,
+          "lengthsMm": [
+            "960",
+            "1880",
+            "2800",
+            "3710",
+            "4630",
+            "5000",
+            "4500",
+            "3590",
+            "2670",
+            "1750",
+            "840"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 8,
+          "lengthsMm": [
+            "1930",
+            "3780",
+            "5620",
+            "6710",
+            "6040",
+            "4200",
+            "2350",
+            "510"
+          ]
+        },
+        {
+          "faceId": "F3",
+          "count": 11,
+          "lengthsMm": [
+            "960",
+            "1880",
+            "2800",
+            "3710",
+            "4630",
+            "5000",
+            "4500",
+            "3590",
+            "2670",
+            "1750",
+            "840"
+          ]
+        },
+        {
+          "faceId": "F4",
+          "count": 8,
+          "lengthsMm": [
+            "1930",
+            "3780",
+            "5620",
+            "6710",
+            "6040",
+            "4200",
+            "2350",
+            "510"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LENGTH_720",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "3.456",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 3,
+          "lengthsMm": [
+            "810",
+            "810",
+            "810"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 3,
+          "lengthsMm": [
+            "810",
+            "810",
+            "810"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LENGTH_740",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "3.552",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 3,
+          "lengthsMm": [
+            "810",
+            "810",
+            "810"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 3,
+          "lengthsMm": [
+            "810",
+            "810",
+            "810"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LENGTH_800",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "3.84",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 3,
+          "lengthsMm": [
+            "810",
+            "810",
+            "810"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 3,
+          "lengthsMm": [
+            "810",
+            "810",
+            "810"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LENGTH_810",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "3.888",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 3,
+          "lengthsMm": [
+            "810",
+            "810",
+            "810"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 3,
+          "lengthsMm": [
+            "810",
+            "810",
+            "810"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GRID_ORIGIN",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "3.552",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 3,
+          "lengthsMm": [
+            "743",
+            "743",
+            "743"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 3,
+          "lengthsMm": [
+            "743",
+            "743",
+            "743"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PHASE_ALIGNED",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "3.552",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 3,
+          "lengthsMm": [
+            "750",
+            "750",
+            "750"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 3,
+          "lengthsMm": [
+            "750",
+            "750",
+            "750"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PHASE_INCOMPATIBLE",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 6,
+      "areaM2": "3.552",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 3,
+          "lengthsMm": [
+            "740",
+            "740",
+            "740"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 3,
+          "lengthsMm": [
+            "740",
+            "740",
+            "740"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LOWER_INCOMPATIBLE",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 6,
+      "areaM2": "3.552",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 3,
+          "lengthsMm": [
+            "740",
+            "740",
+            "740"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 3,
+          "lengthsMm": [
+            "740",
+            "740",
+            "740"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAX_FAILED",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 6,
+      "areaM2": "3.552",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 3,
+          "lengthsMm": [
+            "740",
+            "740",
+            "740"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 3,
+          "lengthsMm": [
+            "740",
+            "740",
+            "740"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GRID_UNKNOWN_ORIGIN",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "3.552",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 3,
+          "lengthsMm": [
+            "740",
+            "740",
+            "740"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 3,
+          "lengthsMm": [
+            "740",
+            "740",
+            "740"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MODULE_UNKNOWN_PHASE",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "3.552",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 3,
+          "lengthsMm": [
+            "740",
+            "740",
+            "740"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 3,
+          "lengthsMm": [
+            "740",
+            "740",
+            "740"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TRIM_WAIVES_UPPER",
+      "passed": true,
+      "originalFixtureMatched": false,
+      "independentGeometry": true,
+      "noHolesOrUnaccountedOverlap": true,
+      "materialBalance": true,
+      "exhaustiveLengthSearch": true,
+      "phaseAndEndConstraints": true,
+      "failedSheets": 0,
+      "areaM2": "3.552",
+      "faces": [
+        {
+          "faceId": "F1",
+          "count": 3,
+          "lengthsMm": [
+            "740",
+            "740",
+            "740"
+          ]
+        },
+        {
+          "faceId": "F2",
+          "count": 3,
+          "lengthsMm": [
+            "740",
+            "740",
+            "740"
+          ]
+        }
+      ]
+    }
+  ]
+}

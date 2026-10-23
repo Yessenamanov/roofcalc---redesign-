@@ -1,0 +1,194 @@
+{
+  "modified": [
+    {
+      "path": "PROJECT_CONTEXT.md",
+      "beforeSha256": "0C777A83E1ACA446E3EA40846DF8D601F4D3788B2CAF7A5F682EE51201FDA044",
+      "afterSha256": "F06F5C12BCC753E047CBD5A3F99F359ED1D65CEFD08383535767A07BE743C891"
+    },
+    {
+      "path": "prototype/physical-sheet-sim.html",
+      "beforeSha256": "4949812C9ECDAC1D91612BE793968197D4992CEFBF5E873950E8C3EA501C4BCB",
+      "afterSha256": "F794EC756A24BAE9811A67B72A9D1799147C49E04FAD9BBD5C3BD040EC01D783"
+    },
+    {
+      "path": "prototype/rectangular-draft.test.mjs",
+      "beforeSha256": "F58472F9E1756042904AF906DD2DB918803657D1FEB74587DDC2C3593050C110",
+      "afterSha256": "9B2BDA24BDEC39DE04E2A05B7DB5609A9E5E62DE636781B7E7AEE160D77E7436"
+    },
+    {
+      "path": "prototype/serve-preview.mjs",
+      "beforeSha256": "2E7687E27FD7265C3CFEF28593800FA2FBEA986454F563731302FA2C4AB60CA4",
+      "afterSha256": "33260B14DB60D91DEEAA221249AE5FBC518D6BDA5B78D5A58E0A395AB24D4627"
+    },
+    {
+      "path": "prototype/trapezoid-draft.test.mjs",
+      "beforeSha256": "6F567F2C0B282EEF7BFCCBA2B6E6FAA1A0F1707A0F4999C0920298FCBC575EAE",
+      "afterSha256": "AC893A30EBD3A9E18E03C14F788D8FDE31FF8A44FB8D2A2C54A851F8D1A92989"
+    }
+  ],
+  "added": [
+    {
+      "path": "prototype/connected-roof-draft.mjs",
+      "sha256": "65F58E824BDCF32200A55A0F2658ECA960825EB95F51BE34038A04982799C91C",
+      "bytes": 14126
+    },
+    {
+      "path": "prototype/connected-roof-draft.test.mjs",
+      "sha256": "8D9F1E86D3F6EDB937751BF7593AB25C1993F7D7324827B556EF267FD5663AC8",
+      "bytes": 10327
+    },
+    {
+      "path": "verification/connected/baseline-sha256.json",
+      "sha256": "3AB8885BBE400C89FF1A8D87EA396012473F6D4CBDE1F982B3E382C6EA4917A0",
+      "bytes": 16900
+    },
+    {
+      "path": "verification/connected/browser-check.mjs",
+      "sha256": "952C9ED02952DEA1E71D0D0677E7AD023628D85C5BF979D7D622D334008FD2A3",
+      "bytes": 9065
+    },
+    {
+      "path": "verification/connected/browser-results.json",
+      "sha256": "BF41C67C803BDA0CECA3ECB555F7AB621958BEF7CC792C84C6E66288C2D10750",
+      "bytes": 5135
+    },
+    {
+      "path": "verification/connected/capture-snapshots.mjs",
+      "sha256": "DB6902D430C076ED533875473B804CA73D3347A89E345AD7A593E89DC30A1F0B",
+      "bytes": 1675
+    },
+    {
+      "path": "verification/connected/desktop-S11-drawing.png",
+      "sha256": "1950FBB3BB2CC9EAA072BF35022611648C08233063005A5264B1D6B57BB2EBD9",
+      "bytes": 200600
+    },
+    {
+      "path": "verification/connected/desktop-S11.png",
+      "sha256": "90D24025E95F191B14658CC7688581C891C0B8BF329B65767484BDB050A97A3E",
+      "bytes": 437819
+    },
+    {
+      "path": "verification/connected/desktop-S12.png",
+      "sha256": "253BC7D4372AD836933B23E040579778B5A136DEC08D9A5C62E99ADDE51DE05C",
+      "bytes": 484678
+    },
+    {
+      "path": "verification/connected/desktop-S13-drawing.png",
+      "sha256": "C534E619B19D9CECB99374249C2FC1A0FC9BB85F2E9F25D51CE9EDE677DB14ED",
+      "bytes": 202025
+    },
+    {
+      "path": "verification/connected/desktop-S13.png",
+      "sha256": "348ADCDD49D7AF2C9B69B27A1C85D824D3F00AF7E06A982A7BE5221848DF9772",
+      "bytes": 450568
+    },
+    {
+      "path": "verification/connected/desktop-S19-drawing.png",
+      "sha256": "A2C603C1D869E19B539B3FD44C46576FA7ABF3597364E0B8EAF6A89CA1EF0048",
+      "bytes": 77040
+    },
+    {
+      "path": "verification/connected/desktop-S19.png",
+      "sha256": "BA7CF0E8E780D46375149965631747D180C4EF86983F5AD0FE4DF015147BC194",
+      "bytes": 280366
+    },
+    {
+      "path": "verification/connected/desktop-S20-drawing.png",
+      "sha256": "0C324A1A79BDF24059C50008D04C2C03C25D72353ADDF68010665FDFF8CD1BE0",
+      "bytes": 139517
+    },
+    {
+      "path": "verification/connected/desktop-S20.png",
+      "sha256": "4572EFB7EB6DCA8B9E5D2274A090AD5CE1B1A5171C37399B75D9DBD41603FD6C",
+      "bytes": 370554
+    },
+    {
+      "path": "verification/connected/full.diff",
+      "sha256": "ED2F87A8EE7E8C88AB4681542008F6E95514EA35DD97A7EEDF32B61DFA9DF4FC",
+      "bytes": 140325
+    },
+    {
+      "path": "verification/connected/independent-check.py",
+      "sha256": "D0D51EAF6F25A8246FF080994552F6ECD4F36F8F83C6E5C966592BF9E2A04C94",
+      "bytes": 18172
+    },
+    {
+      "path": "verification/connected/independent-results.json",
+      "sha256": "E364BA2CB3D2EA5AE1C0BE49B568E741505EC7E7F5DB07F365EE5DDA826EA325",
+      "bytes": 60854
+    },
+    {
+      "path": "verification/connected/integrity.json",
+      "sha256": "34AFDC3EFD5AAA1E032A2FEFA2DDEDCB96DEE541D918A5849F992C6C2CB481F0",
+      "bytes": 2538
+    },
+    {
+      "path": "verification/connected/mobile-S11-drawing.png",
+      "sha256": "0F41035EE00866B1D95D2C7630533D614699504629DD81E8A03EABF1EB64A693",
+      "bytes": 118874
+    },
+    {
+      "path": "verification/connected/mobile-S11.png",
+      "sha256": "C1A61C0AC54F78AC371ADA03358567CF88CFB02617E20F54E9547E5BDC948877",
+      "bytes": 326436
+    },
+    {
+      "path": "verification/connected/mobile-S12.png",
+      "sha256": "2F9F2A26DD6A696CDDDB7B834B43D6F3461AF9DA5569D4559B106C23E35902E6",
+      "bytes": 351853
+    },
+    {
+      "path": "verification/connected/mobile-S13-drawing.png",
+      "sha256": "45E40DB2A3915A6B0BBC88FAE5BA18A5C5943AF1E7E2998DFD66AA0263EDA39D",
+      "bytes": 116504
+    },
+    {
+      "path": "verification/connected/mobile-S13.png",
+      "sha256": "C237928C0A777F83FA59B4A9AB5AAAD0C41130C630890FA71E77152079664776",
+      "bytes": 327726
+    },
+    {
+      "path": "verification/connected/mobile-S19-drawing.png",
+      "sha256": "434253CE99FEE8FD5ED82ADB77170C1B80D5AF8E38D5A427291BD46CC92C3462",
+      "bytes": 52623
+    },
+    {
+      "path": "verification/connected/mobile-S19.png",
+      "sha256": "E59FA1532C567A0397BEAA678F6CFF104EA5EFD49D1537A49B9801BCE402F11C",
+      "bytes": 232492
+    },
+    {
+      "path": "verification/connected/mobile-S20-drawing.png",
+      "sha256": "882187F14D8150879D65717C33318AAB32BF1D976EF6FB59A67F1AE9FD48298F",
+      "bytes": 87349
+    },
+    {
+      "path": "verification/connected/mobile-S20.png",
+      "sha256": "84A407FDB98606B34E58B2DE08950F7A113DDCC7482597F50AC97C829C5630BE",
+      "bytes": 290210
+    },
+    {
+      "path": "verification/connected/reference-ledger.csv",
+      "sha256": "B59E78A6D8A07D941D0820FCA763A6ED000963A4C8ACD891CAD99C956A5BBB5D",
+      "bytes": 590
+    },
+    {
+      "path": "verification/connected/snapshots.json",
+      "sha256": "A4215E793C04338A427A12767DE47C3563245B1F7117247D7EBB10F106BC899C",
+      "bytes": 2931037
+    },
+    {
+      "path": "verification/connected/tests.txt",
+      "sha256": "1C7355CAE1F348C5F40682AA7589AD214C56ECD5D800832774EA2BA09CE57B40",
+      "bytes": 33575
+    },
+    {
+      "path": "verification/connected/verification.md",
+      "sha256": "7E33A0CC3F8A4EBB7CF68FD0C8B6A55999717414FC3C898B64541F593D3E9E27",
+      "bytes": 10179
+    }
+  ],
+  "deleted": [],
+  "excludedSelf": "verification/connected/file-changes.json",
+  "patchScope": "All changed/new source, tests, independent check scripts and canonical context; generated evidence separately enumerated here."
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1280" height="70" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<line x1="0" y1="70" x2="1280" y2="70" stroke="#D6E0E6" stroke-width="1.5"/>
+<rect x="28" y="21" width="32" height="32" rx="9" fill="#205A7D" stroke="none" stroke-width="1"/>
+<text x="44" y="43" fill="#FFFFFF" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">K</text>
+<text x="77" y="43" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="start">Кровельный инженер</text>
+<text x="1130" y="42" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start">ДЕМО / TEST_ONLY</text>
+<rect x="22" y="102" width="243" height="646" rx="15" fill="#FFFFFF" stroke="#D6E0E6" stroke-width="1"/>
+<text x="44" y="138" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start">ЭТАПЫ РАСЧЁТА</text>
+<text x="51" y="172" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">1. Тип крыши</text>
+<text x="51" y="232" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">2. Обмеры</text>
+<rect x="36" y="268" width="213" height="42" rx="9" fill="#E6F1F7" stroke="none" stroke-width="1"/>
+<text x="51" y="292" fill="#205A7D" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start">3. Профиль</text>
+<text x="51" y="352" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">4. Раскладка</text>
+<text x="51" y="412" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">5. Печать</text>
+<line x1="37" y1="492" x2="248" y2="492" stroke="#D6E0E6" stroke-width="1.5"/>
+<text x="46" y="528" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">Статус проекта:</text>
+<rect x="46" y="543" width="180" height="30" rx="15" fill="#FFF5E9" stroke="none" stroke-width="1"/><text x="136" y="563" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">НЕ ДЛЯ ЗАКАЗА</text>
+<text x="306" y="126" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="27" font-weight="bold" text-anchor="start">Выбор профиля и подтверждение правил</text>
+<text x="306" y="155" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start">Не смешивать опубликованную карточку и применимые заводские ограничения</text>
+<rect x="306" y="193" width="899" height="466" rx="14" fill="#FFFFFF" stroke="#D6E0E6" stroke-width="1"/>
+<text x="332" y="232" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="start">«Металл Профиль» · МП-20×1100-R</text>
+<rect x="988" y="208" width="180" height="30" rx="15" fill="#FFF5E9" stroke="none" stroke-width="1"/><text x="1078" y="228" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">НЕ ПОДТВЕРЖДЁН</text>
+<text x="333" y="265" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start">Полная ширина</text>
+<text x="655" y="265" fill="#205A7D" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start">1150 мм</text>
+<text x="1023" y="265" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle">Карточка семейства</text>
+<line x1="330" y1="283" x2="1180" y2="283" stroke="#D6E0E6" stroke-width="1.5"/>
+<text x="333" y="324" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start">Рабочая ширина</text>
+<text x="655" y="324" fill="#205A7D" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start">1100 мм</text>
+<text x="1023" y="324" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle">Карточка семейства</text>
+<line x1="330" y1="342" x2="1180" y2="342" stroke="#D6E0E6" stroke-width="1.5"/>
+<text x="333" y="383" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start">Капиллярная канавка</text>
+<text x="655" y="383" fill="#205A7D" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start">Есть у исполнения R</text>
+<text x="1023" y="383" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle">Общая публикация</text>
+<line x1="330" y1="401" x2="1180" y2="401" stroke="#D6E0E6" stroke-width="1.5"/>
+<text x="333" y="442" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start">Точный SKU / линия</text>
+<text x="655" y="442" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start">НЕИЗВЕСТНО</text>
+<text x="1023" y="442" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle">БЛОКЕР</text>
+<line x1="330" y1="460" x2="1180" y2="460" stroke="#D6E0E6" stroke-width="1.5"/>
+<text x="333" y="501" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start">Заводские длины</text>
+<text x="655" y="501" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start">НЕИЗВЕСТНО</text>
+<text x="1023" y="501" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle">БЛОКЕР</text>
+<line x1="330" y1="519" x2="1180" y2="519" stroke="#D6E0E6" stroke-width="1.5"/>
+<text x="333" y="560" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start">Крайние замки / end-lap</text>
+<text x="655" y="560" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start">НЕИЗВЕСТНО</text>
+<text x="1023" y="560" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle">БЛОКЕР</text>
+<line x1="330" y1="578" x2="1180" y2="578" stroke="#D6E0E6" stroke-width="1.5"/>
+<rect x="330" y="675" width="852" height="55" rx="9" fill="#FFF2E5" stroke="none" stroke-width="1"/>
+<text x="345" y="697" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start">Раскладка для реального заказа заблокирована:</text>
+<text x="345" y="717" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Нет версии точных правил SKU, монтажа и подтверждённой сетки заказных длин.</text>
+<text x="306" y="770" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">UI-референс (предложение), не скриншот работающей программы. Все числа TEST_ONLY.</text>
+</svg>

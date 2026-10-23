@@ -1,0 +1,264 @@
+{
+  "git": "NO_GIT",
+  "node": "v24.21.0",
+  "protectedCount": 30,
+  "protectedUnchanged": true,
+  "existingSourceChanges": [
+    "prototype/physical-sheet-sim.html",
+    "prototype/serve-preview.mjs",
+    "PROJECT_CONTEXT.md"
+  ],
+  "newSourceFiles": [
+    "prototype/cover-layout.mjs",
+    "prototype/cover-layout.test.mjs",
+    "prototype/cover-print.mjs",
+    "prototype/cover-ui.mjs",
+    "prototype/required-cover.mjs",
+    "prototype/required-cover.test.mjs"
+  ],
+  "diffSha256": "b6f9476295f0abc0e74c9b6e9a2a3ce4b51cb73f947d78c46feb794491642c34",
+  "files": [
+    {
+      "path": "poc/gable-preview.mjs",
+      "before": "4e1aebe7b44bdd4c306eec65a41c3a70f90631aff4fee3fb1cf03853f0cea4cd",
+      "after": "4e1aebe7b44bdd4c306eec65a41c3a70f90631aff4fee3fb1cf03853f0cea4cd",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "poc/gable-preview.test.mjs",
+      "before": "628ad737d22fd36455a02fb66056dabc5ababffbedc52f0dd12823f161f3a909",
+      "after": "628ad737d22fd36455a02fb66056dabc5ababffbedc52f0dd12823f161f3a909",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "poc/geometry.mjs",
+      "before": "2a1fcce0e7a5b7c7f30f112055febff454db31adf993f0df7ca087f696dcee22",
+      "after": "2a1fcce0e7a5b7c7f30f112055febff454db31adf993f0df7ca087f696dcee22",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "poc/geometry.test.mjs",
+      "before": "4211d25e20efdd1c4e4341f3e261dd93e3b254758459d9e2d2a0ebcc590ac201",
+      "after": "4211d25e20efdd1c4e4341f3e261dd93e3b254758459d9e2d2a0ebcc590ac201",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "poc/multi-slope-preview.mjs",
+      "before": "0809b59299ad474fcc3162e841caeac9e39c77338b5bd0ba2f4e5b60cb8d4826",
+      "after": "0809b59299ad474fcc3162e841caeac9e39c77338b5bd0ba2f4e5b60cb8d4826",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "poc/multi-slope-preview.test.mjs",
+      "before": "f293711017efc10a5cf10a3e408f0bdf6ab53689ffb88da991a6ddfa9e50e438",
+      "after": "f293711017efc10a5cf10a3e408f0bdf6ab53689ffb88da991a6ddfa9e50e438",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "poc/physical-sheet-sim.mjs",
+      "before": "02f43947ae1f25beffa92276c9c676b6569f192f41f2281250b33238089bf482",
+      "after": "02f43947ae1f25beffa92276c9c676b6569f192f41f2281250b33238089bf482",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "poc/physical-sheet-sim.test.mjs",
+      "before": "526152c774e70f664b4cffb367bcac01d7a306f9cd8f53e0089e9273218725a6",
+      "after": "526152c774e70f664b4cffb367bcac01d7a306f9cd8f53e0089e9273218725a6",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "poc/physical-sheet-validator.mjs",
+      "before": "4b0bd427690d3f5e49769535b9372be68d96f976e556e7211b986d8f9929aad6",
+      "after": "4b0bd427690d3f5e49769535b9372be68d96f976e556e7211b986d8f9929aad6",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "poc/README.md",
+      "before": "0417eeddd58ffdd52221133f44bdaa0c353a6d14b8794a58533d8a49be73e8ba",
+      "after": "0417eeddd58ffdd52221133f44bdaa0c353a6d14b8794a58533d8a49be73e8ba",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/connected-roof-draft.mjs",
+      "before": "65f58e824bdcf32200a55a0f2658eca960825eb95f51be34038a04982799c91c",
+      "after": "65f58e824bdcf32200a55a0f2658eca960825eb95f51be34038a04982799c91c",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/connected-roof-draft.test.mjs",
+      "before": "8d9f1e86d3f6edb937751bf7593ab25c1993f7d7324827b556ef267fd5663ac8",
+      "after": "8d9f1e86d3f6edb937751bf7593ab25c1993f7d7324827b556ef267fd5663ac8",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/gable-preview.html",
+      "before": "74304f651bd8a38d624f022509e02995a7f834599a0f5a8ef429978c7705b5a3",
+      "after": "74304f651bd8a38d624f022509e02995a7f834599a0f5a8ef429978c7705b5a3",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/metal-tile-draft.mjs",
+      "before": "eb0623dc8ef35115cf39e90a780159e9068aac00c1b9f661130121c69c2b5e87",
+      "after": "eb0623dc8ef35115cf39e90a780159e9068aac00c1b9f661130121c69c2b5e87",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/metal-tile-draft.test.mjs",
+      "before": "101e4ccdf6e85cf0d4033fa22dbc1e4df050fa14d2b2f020cc8f331640f07028",
+      "after": "101e4ccdf6e85cf0d4033fa22dbc1e4df050fa14d2b2f020cc8f331640f07028",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/metal-tile-rules.mjs",
+      "before": "bbced17b6f283e341772d3e55234e6d1cdc1920ce94ef1991dc74f88fdab532f",
+      "after": "bbced17b6f283e341772d3e55234e6d1cdc1920ce94ef1991dc74f88fdab532f",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/metal-tile-rules.test.mjs",
+      "before": "20087885e22bf6c04deb62e946a825ec690ecbe30c4ec78aceed814e43ea17ea",
+      "after": "20087885e22bf6c04deb62e946a825ec690ecbe30c4ec78aceed814e43ea17ea",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/metal-tile-ui.mjs",
+      "before": "17b659bdaf0f1828bcc999271b6e16357186ead268bca1ff03272afb13accc39",
+      "after": "17b659bdaf0f1828bcc999271b6e16357186ead268bca1ff03272afb13accc39",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/multi-slope-preview.html",
+      "before": "3271baf3299a7339ea530df3c0d68e6b5b16ea56f2f2e1cad4597117724b7f28",
+      "after": "3271baf3299a7339ea530df3c0d68e6b5b16ea56f2f2e1cad4597117724b7f28",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/physical-sheet-adapter.mjs",
+      "before": "e3398be0a3abf341976bcba61698f0cd37c5d9a013ef03988fe9f0a457dcca10",
+      "after": "e3398be0a3abf341976bcba61698f0cd37c5d9a013ef03988fe9f0a457dcca10",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/physical-sheet-adapter.test.mjs",
+      "before": "a3fbebbd7ce561a1b1f79f982615fc8a8f9f21fc70993b625531ffb929ebfb3a",
+      "after": "a3fbebbd7ce561a1b1f79f982615fc8a8f9f21fc70993b625531ffb929ebfb3a",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/physical-sheet-sim.html",
+      "before": "d14cac61821d0f41f8a0a01c9a634e92e1d2aad3b093fb0cbe1bbe2622b733cf",
+      "after": "89700162dcc7920f0ec5e975d860b76e6334decd25022a4bda7cd442e0653380",
+      "unchanged": false,
+      "changeAllowed": true
+    },
+    {
+      "path": "prototype/rectangular-draft.mjs",
+      "before": "0475599a2c2d8bfe327c6df6f7f1214b6a3ac864fef7ef9e688a8fdcf56b1026",
+      "after": "0475599a2c2d8bfe327c6df6f7f1214b6a3ac864fef7ef9e688a8fdcf56b1026",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/rectangular-draft.test.mjs",
+      "before": "9b2bda24bdec39de04e2a05b7db5609a9e5e62de636781b7e7aee160d77e7436",
+      "after": "9b2bda24bdec39de04e2a05b7db5609a9e5e62de636781b7e7aee160d77e7436",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/roof-workspace.html",
+      "before": "f30043cdbf47c2bd5cf4b90f4e634b0162f1abef84ce8399e4c55da0b8b1e94c",
+      "after": "f30043cdbf47c2bd5cf4b90f4e634b0162f1abef84ce8399e4c55da0b8b1e94c",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/serve-preview.mjs",
+      "before": "d6569cba05aea35029034cdab485faf1662c4d9b05ef50938fc5abadf7daeaa9",
+      "after": "3982656a925329c5407a7b516098d39fff252931824eb5964699bde8db17a021",
+      "unchanged": false,
+      "changeAllowed": true
+    },
+    {
+      "path": "prototype/trapezoid-draft.mjs",
+      "before": "95529340ecf31054d765471b03d17c3b0d3dd640f6dd3f42f864a5682c4c6661",
+      "after": "95529340ecf31054d765471b03d17c3b0d3dd640f6dd3f42f864a5682c4c6661",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "prototype/trapezoid-draft.test.mjs",
+      "before": "ac893a30ebd3a9e18e03c14f788d8fde31ff8a44fb8d2a2c54a851f8d1a92989",
+      "after": "ac893a30ebd3a9e18e03c14f788d8fde31ff8a44fb8d2a2c54a851f8d1a92989",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "FACTORY_RULE_EVIDENCE.json",
+      "before": "fc48945841649c7c57f9a4043a428d1652d8546072fad0260f70148c6166510f",
+      "after": "fc48945841649c7c57f9a4043a428d1652d8546072fad0260f70148c6166510f",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "MANIFEST_SHA256.json",
+      "before": "8d648a385ea162277c858130326c5ebdd86bad5582ecd14a73f55f618ceb57ca",
+      "after": "8d648a385ea162277c858130326c5ebdd86bad5582ecd14a73f55f618ceb57ca",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "ROOF_GEOMETRY_ORACLES.json",
+      "before": "b6c82c574749b62a5b4ac2aaf48c779d58c6bee4e97a03f445dce16ddacd0115",
+      "after": "b6c82c574749b62a5b4ac2aaf48c779d58c6bee4e97a03f445dce16ddacd0115",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "ROOF_TEST_CONTRACT.json",
+      "before": "381711ede851a8f223c41f2729e1b25fede1129ca9e452b1fc16727b8bbb7419",
+      "after": "381711ede851a8f223c41f2729e1b25fede1129ca9e452b1fc16727b8bbb7419",
+      "unchanged": true,
+      "changeAllowed": false
+    },
+    {
+      "path": "PROJECT_CONTEXT.md",
+      "before": "0dacf8b970cbd529efd18e459e4b52bc918252e100d3f02a3a43382dc1948fe2",
+      "after": "3be2190a156b020f9509449e09c99926decd633acebf466a298453a8202d17d1",
+      "unchanged": false,
+      "changeAllowed": true
+    }
+  ],
+  "sourceLineEndings": {
+    "PROJECT_CONTEXT.md": "CRLF",
+    "prototype/physical-sheet-sim.html": "CRLF",
+    "prototype/serve-preview.mjs": "CRLF",
+    "prototype/cover-layout.mjs": "LF",
+    "prototype/cover-layout.test.mjs": "CRLF",
+    "prototype/cover-print.mjs": "LF",
+    "prototype/cover-ui.mjs": "LF",
+    "prototype/required-cover.mjs": "LF",
+    "prototype/required-cover.test.mjs": "LF"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "requests": [
+    {
+      "url": "http://127.0.0.1:65096/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65096/prototype/physical-sheet-adapter.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65096/prototype/trapezoid-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65096/poc/physical-sheet-sim.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65096/poc/physical-sheet-validator.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65096/prototype/rectangular-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65096/poc/geometry.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65096/poc/multi-slope-preview.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:65096/poc/gable-preview.mjs",
+      "method": "GET"
+    }
+  ],
+  "external": [],
+  "errors": []
+}

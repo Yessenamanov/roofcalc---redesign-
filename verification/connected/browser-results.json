@@ -1,0 +1,210 @@
+{
+  "browser": "155.0.8059.85",
+  "cases": [
+    {
+      "device": "desktop",
+      "template": "S19",
+      "passed": true,
+      "sheets": 22,
+      "areaM2": 129.97142273814362,
+      "editedDimensionsChecked": true,
+      "linkedIdsAndSelectionChecked": true
+    },
+    {
+      "device": "desktop",
+      "template": "S20",
+      "passed": true,
+      "sheets": 30,
+      "areaM2": 121.97056274847715,
+      "editedDimensionsChecked": true,
+      "linkedIdsAndSelectionChecked": true
+    },
+    {
+      "device": "desktop",
+      "template": "S11",
+      "passed": true,
+      "sheets": 38,
+      "areaM2": 123.94112549695429,
+      "editedDimensionsChecked": true,
+      "linkedIdsAndSelectionChecked": true
+    },
+    {
+      "device": "desktop",
+      "template": "S12",
+      "passed": true,
+      "sheets": 38,
+      "areaM2": 124.38042382772618,
+      "editedDimensionsChecked": true,
+      "linkedIdsAndSelectionChecked": true
+    },
+    {
+      "device": "desktop",
+      "template": "S13",
+      "passed": true,
+      "sheets": 38,
+      "areaM2": 113.66563145999497,
+      "editedDimensionsChecked": true,
+      "linkedIdsAndSelectionChecked": true
+    },
+    {
+      "device": "desktop",
+      "negativeStaleMaxProfileOfflineAndLegacy": true,
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "template": "S19",
+      "passed": true,
+      "sheets": 22,
+      "areaM2": 129.97142273814362,
+      "editedDimensionsChecked": true,
+      "linkedIdsAndSelectionChecked": true
+    },
+    {
+      "device": "mobile",
+      "template": "S20",
+      "passed": true,
+      "sheets": 30,
+      "areaM2": 121.97056274847715,
+      "editedDimensionsChecked": true,
+      "linkedIdsAndSelectionChecked": true
+    },
+    {
+      "device": "mobile",
+      "template": "S11",
+      "passed": true,
+      "sheets": 38,
+      "areaM2": 123.94112549695429,
+      "editedDimensionsChecked": true,
+      "linkedIdsAndSelectionChecked": true
+    },
+    {
+      "device": "mobile",
+      "template": "S12",
+      "passed": true,
+      "sheets": 38,
+      "areaM2": 124.38042382772618,
+      "editedDimensionsChecked": true,
+      "linkedIdsAndSelectionChecked": true
+    },
+    {
+      "device": "mobile",
+      "template": "S13",
+      "passed": true,
+      "sheets": 38,
+      "areaM2": 113.66563145999497,
+      "editedDimensionsChecked": true,
+      "linkedIdsAndSelectionChecked": true
+    },
+    {
+      "device": "mobile",
+      "negativeStaleMaxProfileOfflineAndLegacy": true,
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "device": "desktop",
+      "url": "http://127.0.0.1:63570/",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "url": "http://127.0.0.1:63570/prototype/physical-sheet-adapter.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "url": "http://127.0.0.1:63570/prototype/trapezoid-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "url": "http://127.0.0.1:63570/prototype/connected-roof-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "url": "http://127.0.0.1:63570/poc/geometry.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "url": "http://127.0.0.1:63570/poc/physical-sheet-validator.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "url": "http://127.0.0.1:63570/poc/physical-sheet-sim.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "url": "http://127.0.0.1:63570/prototype/rectangular-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "url": "http://127.0.0.1:63570/poc/multi-slope-preview.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "url": "http://127.0.0.1:63570/poc/gable-preview.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "url": "http://127.0.0.1:63570/",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "url": "http://127.0.0.1:63570/prototype/physical-sheet-adapter.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "url": "http://127.0.0.1:63570/prototype/trapezoid-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "url": "http://127.0.0.1:63570/prototype/connected-roof-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "url": "http://127.0.0.1:63570/poc/physical-sheet-sim.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "url": "http://127.0.0.1:63570/poc/physical-sheet-validator.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "url": "http://127.0.0.1:63570/prototype/rectangular-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "url": "http://127.0.0.1:63570/poc/geometry.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "url": "http://127.0.0.1:63570/poc/multi-slope-preview.mjs",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "url": "http://127.0.0.1:63570/poc/gable-preview.mjs",
+      "method": "GET"
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "allPassed": true
+}

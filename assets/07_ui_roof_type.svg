@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1280" height="70" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<line x1="0" y1="70" x2="1280" y2="70" stroke="#D6E0E6" stroke-width="1.5"/>
+<rect x="28" y="21" width="32" height="32" rx="9" fill="#205A7D" stroke="none" stroke-width="1"/>
+<text x="44" y="43" fill="#FFFFFF" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">K</text>
+<text x="77" y="43" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="start">Кровельный инженер</text>
+<text x="1130" y="42" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start">ДЕМО / TEST_ONLY</text>
+<rect x="22" y="102" width="243" height="646" rx="15" fill="#FFFFFF" stroke="#D6E0E6" stroke-width="1"/>
+<text x="44" y="138" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start">ЭТАПЫ РАСЧЁТА</text>
+<rect x="36" y="148" width="213" height="42" rx="9" fill="#E6F1F7" stroke="none" stroke-width="1"/>
+<text x="51" y="172" fill="#205A7D" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start">1. Тип крыши</text>
+<text x="51" y="232" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">2. Обмеры</text>
+<text x="51" y="292" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">3. Профиль</text>
+<text x="51" y="352" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">4. Раскладка</text>
+<text x="51" y="412" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">5. Печать</text>
+<line x1="37" y1="492" x2="248" y2="492" stroke="#D6E0E6" stroke-width="1.5"/>
+<text x="46" y="528" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">Статус проекта:</text>
+<rect x="46" y="543" width="180" height="30" rx="15" fill="#FFF5E9" stroke="none" stroke-width="1"/><text x="136" y="563" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">НЕ ДЛЯ ЗАКАЗА</text>
+<text x="306" y="126" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="27" font-weight="bold" text-anchor="start">Выберите конфигурацию крыши</text>
+<text x="306" y="155" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start">Выбор топологии не заменяет проверку реальных обмеров</text>
+<rect x="306" y="195" width="438" height="214" rx="14" fill="#FFFFFF" stroke="#D6E0E6" stroke-width="1"/>
+<text x="326" y="224" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start">Двускатная</text>
+<text x="326" y="249" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Две связанные плоскости</text>
+<rect x="382" y="277" width="286" height="102" rx="1" fill="#ECF3F8" stroke="none" stroke-width="1"/>
+<line x1="382" y1="328" x2="668" y2="328" stroke="#205A7D" stroke-width="3"/>
+<rect x="768" y="195" width="438" height="214" rx="14" fill="#FFFFFF" stroke="#D6E0E6" stroke-width="1"/>
+<text x="788" y="224" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start">Трёхскатная</text>
+<text x="788" y="249" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Два ската и торцевая грань</text>
+<polygon points="844,277 1088,277 1033,328 844,328" fill="#D7E7F2" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="844,328 1033,328 1088,379 844,379" fill="#B7D2E5" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1033,328 1088,277 1088,379" fill="#EEF4F8" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<rect x="306" y="432" width="438" height="214" rx="14" fill="#FFFFFF" stroke="#205A7D" stroke-width="2"/>
+<text x="326" y="461" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start">Четырёхскатная — вальма</text>
+<text x="326" y="486" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Две трапеции и два треугольника</text>
+<polygon points="382,514 668,514 622,565 427,565" fill="#E6F1F8" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="382,616 668,616 622,565 427,565" fill="#AFCFDF" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="382,514 427,565 382,616" fill="#D2E5F0" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="668,514 622,565 668,616" fill="#9CBDD1" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<rect x="768" y="432" width="438" height="214" rx="14" fill="#FFFFFF" stroke="#D6E0E6" stroke-width="1"/>
+<text x="788" y="461" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start">Четырёхскатная — шатёр</text>
+<text x="788" y="486" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Четыре треугольника</text>
+<polygon points="844,514 1130,514 987,565" fill="#E8F2F7" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1130,514 1130,616 987,565" fill="#AFCFDF" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1130,616 844,616 987,565" fill="#D7E7F2" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="844,616 844,514 987,565" fill="#BBD4E4" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<rect x="984" y="692" width="205" height="48" rx="9" fill="#205A7D" stroke="none" stroke-width="1"/>
+<text x="1086" y="722" fill="#FFFFFF" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Продолжить</text>
+<text x="306" y="770" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">UI-референс (предложение), не скриншот работающей программы. Все числа TEST_ONLY.</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650">
+<rect x="0" y="0" width="1000" height="650" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="40" y="62" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="start">Треугольный скат: одинаковая площадь ≠ одинаковая раскладка</text>
+<text x="40" y="94" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start">Учебный пример по рукописной схеме: основание 11 300 мм, высота 6 850 мм; положение вершины UNKNOWN</text>
+<polygon points="80,470 420,470 180,175" fill="#D9EAF5" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<line x1="180" y1="175" x2="180" y2="470" stroke="#D6782D" stroke-width="2"/>
+<text x="250" y="510" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">11 300 мм (основание)</text>
+<text x="193" y="314" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">6 850 мм</text>
+<text x="250" y="551" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Вершина слева</text>
+<polygon points="530,470 870,470 805,175" fill="#D9EAF5" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<line x1="805" y1="175" x2="805" y2="470" stroke="#D6782D" stroke-width="2"/>
+<text x="700" y="510" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">11 300 мм (основание)</text>
+<text x="818" y="314" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">6 850 мм</text>
+<text x="700" y="551" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Вершина справа</text>
+<text x="40" y="598" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start">Оба эскиза имеют площадь 38,7025 м² только при истинной перпендикулярной высоте.</text>
+<text x="40" y="623" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">Это не обмер и не заказный расчёт. Для раскроя необходима ориентированная позиция вершины.</text>
+</svg>

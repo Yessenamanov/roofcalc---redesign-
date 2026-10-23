@@ -1,0 +1,193 @@
+{
+  "cases": [
+    {
+      "device": "desktop",
+      "template": "S19",
+      "passed": true,
+      "sheets": 22,
+      "editedHeight": true
+    },
+    {
+      "device": "desktop",
+      "template": "S20",
+      "passed": true,
+      "sheets": 30,
+      "editedHeight": true
+    },
+    {
+      "device": "desktop",
+      "template": "S11",
+      "passed": true,
+      "sheets": 38,
+      "editedHeight": true
+    },
+    {
+      "device": "desktop",
+      "template": "S12",
+      "passed": true,
+      "sheets": 38,
+      "editedHeight": true
+    },
+    {
+      "device": "desktop",
+      "template": "S13",
+      "passed": true,
+      "sheets": 38,
+      "editedHeight": true
+    },
+    {
+      "device": "desktop",
+      "staleMaterialIsolationIntervalsMaxPhaseOfflineRTL": true,
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "template": "S19",
+      "passed": true,
+      "sheets": 22,
+      "editedHeight": true
+    },
+    {
+      "device": "mobile",
+      "template": "S20",
+      "passed": true,
+      "sheets": 30,
+      "editedHeight": true
+    },
+    {
+      "device": "mobile",
+      "template": "S11",
+      "passed": true,
+      "sheets": 38,
+      "editedHeight": true
+    },
+    {
+      "device": "mobile",
+      "template": "S12",
+      "passed": true,
+      "sheets": 38,
+      "editedHeight": true
+    },
+    {
+      "device": "mobile",
+      "template": "S13",
+      "passed": true,
+      "sheets": 38,
+      "editedHeight": true
+    },
+    {
+      "device": "mobile",
+      "staleMaterialIsolationIntervalsMaxPhaseOfflineRTL": true,
+      "passed": true
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:51351/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/physical-sheet-adapter.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/trapezoid-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/connected-roof-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/metal-tile-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/metal-tile-rules.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/metal-tile-ui.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/poc/geometry.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/poc/physical-sheet-validator.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/poc/physical-sheet-sim.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/rectangular-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/poc/multi-slope-preview.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/poc/gable-preview.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/physical-sheet-adapter.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/trapezoid-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/connected-roof-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/metal-tile-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/metal-tile-rules.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/metal-tile-ui.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/poc/physical-sheet-sim.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/poc/physical-sheet-validator.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/prototype/rectangular-draft.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/poc/geometry.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/poc/multi-slope-preview.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:51351/poc/gable-preview.mjs",
+      "method": "GET"
+    }
+  ],
+  "browser": "155.0.8059.85"
+}

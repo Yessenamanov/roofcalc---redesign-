@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1280" height="70" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<line x1="0" y1="70" x2="1280" y2="70" stroke="#D6E0E6" stroke-width="1.5"/>
+<rect x="28" y="21" width="32" height="32" rx="9" fill="#205A7D" stroke="none" stroke-width="1"/>
+<text x="44" y="43" fill="#FFFFFF" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">K</text>
+<text x="77" y="43" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="start">Кровельный инженер</text>
+<text x="1130" y="42" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start">ДЕМО / TEST_ONLY</text>
+<rect x="22" y="102" width="243" height="646" rx="15" fill="#FFFFFF" stroke="#D6E0E6" stroke-width="1"/>
+<text x="44" y="138" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start">ЭТАПЫ РАСЧЁТА</text>
+<text x="51" y="172" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">1. Тип крыши</text>
+<rect x="36" y="208" width="213" height="42" rx="9" fill="#E6F1F7" stroke="none" stroke-width="1"/>
+<text x="51" y="232" fill="#205A7D" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start">2. Обмеры</text>
+<text x="51" y="292" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">3. Профиль</text>
+<text x="51" y="352" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">4. Раскладка</text>
+<text x="51" y="412" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start">5. Печать</text>
+<line x1="37" y1="492" x2="248" y2="492" stroke="#D6E0E6" stroke-width="1.5"/>
+<text x="46" y="528" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">Статус проекта:</text>
+<rect x="46" y="543" width="180" height="30" rx="15" fill="#FFF5E9" stroke="none" stroke-width="1"/><text x="136" y="563" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">НЕ ДЛЯ ЗАКАЗА</text>
+<text x="306" y="126" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="27" font-weight="bold" text-anchor="start">Замеры четырёхскатной крыши</text>
+<text x="306" y="155" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start">Измеряем карнизы, конёк, высоты и независимые контрольные рёбра</text>
+<rect x="306" y="193" width="579" height="507" rx="14" fill="#FFFFFF" stroke="#D6E0E6" stroke-width="1"/>
+<text x="330" y="226" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start">Схема обмеров — учебный пример S11</text>
+<polygon points="367,322 813,322 700,427 476,427" fill="#DBEAF5" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="367,566 813,566 700,427 476,427" fill="#B8D1E1" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="367,322 476,427 367,566" fill="#C5DCEB" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="813,322 700,427 813,566" fill="#A0C3D9" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<line x1="367" y1="583" x2="813" y2="583" stroke="#205A7D" stroke-width="1.5"/>
+<text x="590" y="607" fill="#205A7D" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">L = 12 000 мм (карниз)</text>
+<text x="340" y="444" fill="#205A7D" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start">W</text>
+<text x="589" y="416" fill="#17344C" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Конёк</text>
+<text x="457" y="292" fill="#205A7D" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start">a</text>
+<text x="725" y="292" fill="#205A7D" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start">c</text>
+<text x="590" y="648" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle">Все рёбра связаны общими 3D-вершинами</text>
+<rect x="906" y="193" width="339" height="507" rx="14" fill="#FFFFFF" stroke="#D6E0E6" stroke-width="1"/>
+<text x="928" y="226" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start">Исходные величины</text>
+<text x="928" y="258" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Длина L</text>
+<rect x="928" y="267" width="280" height="36" rx="6" fill="#F6F9FB" stroke="#D6E0E6" stroke-width="1"/>
+<text x="940" y="290" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start">12 000 мм</text>
+<text x="928" y="323" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Ширина W</text>
+<rect x="928" y="332" width="280" height="36" rx="6" fill="#F6F9FB" stroke="#D6E0E6" stroke-width="1"/>
+<text x="940" y="355" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start">8 000 мм</text>
+<text x="928" y="388" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Отступ a</text>
+<rect x="928" y="397" width="280" height="36" rx="6" fill="#F6F9FB" stroke="#D6E0E6" stroke-width="1"/>
+<text x="940" y="420" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start">3 000 мм</text>
+<text x="928" y="453" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Отступ c</text>
+<rect x="928" y="462" width="280" height="36" rx="6" fill="#F6F9FB" stroke="#D6E0E6" stroke-width="1"/>
+<text x="940" y="485" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start">3 000 мм</text>
+<text x="928" y="518" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Смещение b</text>
+<rect x="928" y="527" width="280" height="36" rx="6" fill="#F6F9FB" stroke="#D6E0E6" stroke-width="1"/>
+<text x="940" y="550" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start">4 000 мм</text>
+<text x="928" y="583" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Высота h</text>
+<rect x="928" y="592" width="280" height="36" rx="6" fill="#F6F9FB" stroke="#D6E0E6" stroke-width="1"/>
+<text x="940" y="615" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start">3 000 мм</text>
+<rect x="320" y="713" width="180" height="30" rx="15" fill="#FFF5E9" stroke="none" stroke-width="1"/><text x="410" y="733" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">TEST_ONLY</text>
+<text x="523" y="733" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">Требуются проверяемые источники измерений и погрешности</text>
+<text x="306" y="770" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">UI-референс (предложение), не скриншот работающей программы. Все числа TEST_ONLY.</text>
+</svg>

@@ -1,0 +1,303 @@
+{
+  "schema_version": "design-test-fixtures-1",
+  "purpose": "S07–S10, S14–S18, M01–M05: synthetic executable contract examples; NOT manufacturer data or app test pass",
+  "statuses": [
+    "DRAFT",
+    "INVALID",
+    "UNVERIFIED_PROFILE",
+    "VERIFIED_LAYOUT"
+  ],
+  "diagnostics_are_proposed": true,
+  "cases": [
+    {
+      "id": "S07",
+      "rule": "allowed_order_lengths",
+      "input": {
+        "allowed_lengths_mm": [
+          720,
+          790
+        ],
+        "ordered_length_mm": 750,
+        "rules_origin": "TEST_ONLY"
+      },
+      "expected": {
+        "candidate_status": "INVALID",
+        "diagnostic": "LENGTH_NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "S08",
+      "rule": "shared_edge_consistency",
+      "input": {
+        "edge_a_mm": 16000,
+        "edge_b_mm": 15980,
+        "uncertainty_mm": 0
+      },
+      "expected": {
+        "candidate_status": "INVALID",
+        "diagnostic": "SHARED_EDGE_CONFLICT"
+      }
+    },
+    {
+      "id": "S09",
+      "rule": "composition_requires_rules",
+      "input": {
+        "physical_lengths_mm": [
+          3000,
+          2600
+        ],
+        "end_lap_mm": null,
+        "joint_support": null,
+        "phase_compatibility": null
+      },
+      "expected": {
+        "candidate_status": "UNVERIFIED_PROFILE",
+        "diagnostic": "END_LAP_RULE_UNKNOWN"
+      }
+    },
+    {
+      "id": "S10",
+      "rule": "print_result_snapshot",
+      "input": {
+        "calculation_input_hash": "roof-A|sku-1|rules-v1",
+        "selected_input_hash": "roof-A|sku-2|rules-v1",
+        "historical_print_explicit": false
+      },
+      "expected": {
+        "export_gate": "BLOCKED",
+        "diagnostic": "STALE_RESULT_SNAPSHOT"
+      }
+    },
+    {
+      "id": "S14",
+      "rule": "hip_ridge_coordinates_required",
+      "input": {
+        "eave_L_mm": 12000,
+        "eave_W_mm": 8000,
+        "ridge_height_mm": 3000,
+        "ridge_start": null,
+        "ridge_end": null
+      },
+      "expected": {
+        "candidate_status": "DRAFT",
+        "diagnostic": "RIDGE_POSITION_UNKNOWN"
+      }
+    },
+    {
+      "id": "S15",
+      "rule": "shared_vertex_z",
+      "input": {
+        "shared_vertex_observations_z_mm": [
+          3000,
+          3050
+        ],
+        "uncertainty_mm": 0
+      },
+      "expected": {
+        "candidate_status": "INVALID",
+        "diagnostic": "VERTEX_Z_CONFLICT"
+      }
+    },
+    {
+      "id": "S16",
+      "rule": "face_coplanarity",
+      "input": {
+        "vertices_mm": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            12000,
+            0,
+            0
+          ],
+          [
+            9000,
+            4000,
+            3000
+          ],
+          [
+            3000,
+            4000,
+            3050
+          ]
+        ],
+        "uncertainty_mm": 0
+      },
+      "expected": {
+        "candidate_status": "INVALID",
+        "diagnostic": "NON_COPLANAR_FACE"
+      }
+    },
+    {
+      "id": "S17A",
+      "rule": "full_strip_coverage",
+      "input": {
+        "triangle_uv_mm": [
+          [
+            0,
+            0
+          ],
+          [
+            6000,
+            0
+          ],
+          [
+            2000,
+            4000
+          ]
+        ],
+        "strip_u_interval_mm": [
+          0,
+          1100
+        ],
+        "sheet_max_v_mm": 1100
+      },
+      "expected": {
+        "candidate_status": "INVALID",
+        "diagnostic": "UNCOVERED_ROOF_REGION",
+        "uncovered_area_m2": 0.3025
+      }
+    },
+    {
+      "id": "S17B",
+      "rule": "diagonal_cut_permission",
+      "input": {
+        "geometry_fully_covered": true,
+        "diagonal_cut_rule": null
+      },
+      "expected": {
+        "candidate_status": "UNVERIFIED_PROFILE",
+        "diagnostic": "CUT_PERMISSION_UNKNOWN"
+      }
+    },
+    {
+      "id": "S18A",
+      "rule": "supported_face_shape",
+      "input": {
+        "face_uv_mm": [
+          [
+            0,
+            0
+          ],
+          [
+            6000,
+            0
+          ],
+          [
+            6000,
+            4000
+          ],
+          [
+            3000,
+            2500
+          ],
+          [
+            0,
+            4000
+          ]
+        ],
+        "shape_known": true
+      },
+      "expected": {
+        "candidate_status": "INVALID",
+        "diagnostic": "UNSUPPORTED_PENTAGON_FACE"
+      }
+    },
+    {
+      "id": "S18B",
+      "rule": "supported_face_shape",
+      "input": {
+        "face_uv_mm": null,
+        "shape_known": false
+      },
+      "expected": {
+        "candidate_status": "DRAFT",
+        "diagnostic": "ROOF_CONTOUR_UNKNOWN"
+      }
+    },
+    {
+      "id": "M01",
+      "rule": "measurement_intervals_and_lateral_orientation",
+      "input": {
+        "lower_width_mm": 6000,
+        "lower_uncertainty_mm": 5,
+        "upper_width_mm": 6004,
+        "upper_uncertainty_mm": 5,
+        "lateral_boundary_control": false
+      },
+      "expected": {
+        "candidate_status": "DRAFT",
+        "diagnostic": "GEOMETRY_NOT_UNIQUE",
+        "compatible_width_intersection_mm": [
+          5999,
+          6005
+        ]
+      }
+    },
+    {
+      "id": "M02",
+      "rule": "rectangle_or_trapezoid",
+      "input": {
+        "lower_width_mm": 6000,
+        "upper_width_mm": 6040,
+        "height_mm": 4000,
+        "x_offset_mm": 100,
+        "known_parallel_bases": true,
+        "exact_measurements": true,
+        "explicit_shape_change_confirmed": false
+      },
+      "expected": {
+        "candidate_status": "INVALID",
+        "diagnostic": "DECLARED_RECTANGLE_REFUTED",
+        "alternate_shape": "TRAPEZOID_AVAILABLE_AFTER_CONFIRMATION"
+      }
+    },
+    {
+      "id": "M03",
+      "rule": "existing_roof_with_old_plan",
+      "input": {
+        "roof_is_existing": true,
+        "only_old_documented_plan": true,
+        "current_site_measurement": false
+      },
+      "expected": {
+        "candidate_status": "DRAFT",
+        "diagnostic": "EXISTING_ROOF_NOT_REMEASURED"
+      }
+    },
+    {
+      "id": "M04",
+      "rule": "joint_geometry_profile_interaction",
+      "input": {
+        "triangle_tested_separately": true,
+        "end_lap_tested_separately": true,
+        "diagonal_end_lap_joint_tested": false
+      },
+      "expected": {
+        "candidate_status": "UNVERIFIED_PROFILE",
+        "diagnostic": "VALIDATED_SCOPE_GAP"
+      }
+    },
+    {
+      "id": "M05",
+      "rule": "triangle_vertex_not_located",
+      "input": {
+        "base_mm": 11300,
+        "altitude_mm": 6850,
+        "altitude_measurement_frame": "UNKNOWN",
+        "apex_u_mm": null,
+        "apex_side_orientation": "UNKNOWN",
+        "evidence_origin": "USER_HANDWRITTEN_NOTE"
+      },
+      "expected": {
+        "candidate_status": "DRAFT",
+        "diagnostic": "TRIANGLE_APEX_OR_MEASUREMENT_FRAME_UNKNOWN",
+        "conditional_area_m2": 38.7025,
+        "order_export_gate": "BLOCKED"
+      }
+    }
+  ]
+}

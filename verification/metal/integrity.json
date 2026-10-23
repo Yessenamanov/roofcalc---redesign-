@@ -1,0 +1,25 @@
+{
+  "git": "NO_GIT",
+  "baselineFiles": 64,
+  "changedExisting": [
+    "prototype/physical-sheet-sim.html",
+    "prototype/serve-preview.mjs"
+  ],
+  "newSources": [
+    "prototype/metal-tile-rules.mjs",
+    "prototype/metal-tile-rules.test.mjs",
+    "prototype/metal-tile-draft.mjs",
+    "prototype/metal-tile-draft.test.mjs",
+    "prototype/metal-tile-ui.mjs"
+  ],
+  "newVerificationScripts": [
+    "verification/metal/capture-snapshots.mjs",
+    "verification/metal/independent-check.py",
+    "verification/metal/browser-check.mjs"
+  ],
+  "protectedFilesUnchanged": 62,
+  "protectedMismatches": [],
+  "contextUnchanged": true,
+  "originalJsonUnchanged": true,
+  "fullDiffSHA256": "790fad97fb05f840b8a970454665084bfd88d01da4bed42ba2d8e9e1ff1a36aa"
+}

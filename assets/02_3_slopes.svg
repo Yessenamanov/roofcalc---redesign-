@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="Трёхскатная крыша">
+<style>.main{fill:#f8fafc}.slopeA{fill:#cbddeb}.slopeB{fill:#a9c5df}.slopeC{fill:#d7e5ee}.slopeD{fill:#93b4cf}.outline{fill:none;stroke:#20354d;stroke-width:3;stroke-linejoin:round}.inner{fill:none;stroke:#294761;stroke-width:3;stroke-dasharray:0}.dim{fill:#334155;font:22px Arial,sans-serif}.tit{fill:#0f172a;font:700 30px Arial,sans-serif}.sub{fill:#64748b;font:18px Arial,sans-serif}.tag{fill:#20354d;font:700 20px Arial,sans-serif}.note{fill:#93420d;font:18px Arial,sans-serif}.dot{fill:#f59e0b;stroke:#fff;stroke-width:2}</style>
+<rect width="960" height="600" fill="#ffffff"/>
+<text x="50" y="62" class="tit">Трёхскатная крыша</text>
+<text x="50" y="95" class="sub">Две трапеции и торцевой треугольник; левый торец — фронтон</text>
+<polygon points="160,165 800,165 670,325 160,325" class="slopeA"/>
+<polygon points="160,325 670,325 800,485 160,485" class="slopeB"/>
+<polygon points="800,165 800,485 670,325" class="slopeC"/>
+<line x1="160" y1="325" x2="670" y2="325" class="inner"/>
+<line x1="800" y1="165" x2="670" y2="325" class="inner"/>
+<line x1="670" y1="325" x2="800" y2="485" class="inner"/>
+<polygon points="160,165 800,165 800,485 160,485" class="outline"/>
+<text x="440" y="245" class="tag" text-anchor="middle">Трапеция A</text>
+<text x="440" y="415" class="tag" text-anchor="middle">Трапеция B</text>
+<text x="745" y="320" class="tag" text-anchor="middle">Треугольник</text>
+<text x="410" y="316" class="sub" text-anchor="middle">Конёк</text>
+<text x="50" y="560" class="note">Схема концептуальная · не обмер и не разрешение на заказ</text>
+</svg>

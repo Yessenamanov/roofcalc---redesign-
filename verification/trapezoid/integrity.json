@@ -1,0 +1,30 @@
+{
+  "baselineFileCount": 81,
+  "changedExisting": [
+    "PROJECT_CONTEXT.md",
+    "prototype/physical-sheet-sim.html",
+    "prototype/serve-preview.mjs"
+  ],
+  "missing": [],
+  "protectedFiles": {
+    "ROOF_GEOMETRY_ORACLES.json": "b6c82c574749b62a5b4ac2aaf48c779d58c6bee4e97a03f445dce16ddacd0115",
+    "ROOF_TEST_CONTRACT.json": "381711ede851a8f223c41f2729e1b25fede1129ca9e452b1fc16727b8bbb7419",
+    "poc/gable-preview.mjs": "4e1aebe7b44bdd4c306eec65a41c3a70f90631aff4fee3fb1cf03853f0cea4cd",
+    "poc/gable-preview.test.mjs": "628ad737d22fd36455a02fb66056dabc5ababffbedc52f0dd12823f161f3a909",
+    "poc/geometry.mjs": "2a1fcce0e7a5b7c7f30f112055febff454db31adf993f0df7ca087f696dcee22",
+    "poc/geometry.test.mjs": "4211d25e20efdd1c4e4341f3e261dd93e3b254758459d9e2d2a0ebcc590ac201",
+    "poc/multi-slope-preview.mjs": "0809b59299ad474fcc3162e841caeac9e39c77338b5bd0ba2f4e5b60cb8d4826",
+    "poc/multi-slope-preview.test.mjs": "f293711017efc10a5cf10a3e408f0bdf6ab53689ffb88da991a6ddfa9e50e438",
+    "poc/physical-sheet-sim.mjs": "02f43947ae1f25beffa92276c9c676b6569f192f41f2281250b33238089bf482",
+    "poc/physical-sheet-sim.test.mjs": "526152c774e70f664b4cffb367bcac01d7a306f9cd8f53e0089e9273218725a6",
+    "poc/physical-sheet-validator.mjs": "4b0bd427690d3f5e49769535b9372be68d96f976e556e7211b986d8f9929aad6",
+    "poc/README.md": "0417eeddd58ffdd52221133f44bdaa0c353a6d14b8794a58533d8a49be73e8ba",
+    "prototype/physical-sheet-adapter.mjs": "e3398be0a3abf341976bcba61698f0cd37c5d9a013ef03988fe9f0a457dcca10",
+    "prototype/physical-sheet-adapter.test.mjs": "a3fbebbd7ce561a1b1f79f982615fc8a8f9f21fc70993b625531ffb929ebfb3a",
+    "prototype/rectangular-draft.mjs": "0475599a2c2d8bfe327c6df6f7f1214b6a3ac864fef7ef9e688a8fdcf56b1026",
+    "prototype/rectangular-draft.test.mjs": "f58472f9e1756042904af906dd2db918803657d1feb74587ddc2c3593050c110"
+  },
+  "protectedUnchanged": true,
+  "baselineManifest": "C:\\Users\\ASUS\\.codex\\visualizations\\2026\\10\\23\\01a16832-1437-73f2-ba13-8b62faa21892\\trapezoid\\baseline-sha256.json",
+  "diffSha256": "2496d0000dd2f9055173e323b57f85a3cb4878ffeff0242f744f9bb75cf6cbfc"
+}

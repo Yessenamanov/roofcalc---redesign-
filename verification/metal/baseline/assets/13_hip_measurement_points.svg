@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650">
+<rect x="0" y="0" width="1000" height="650" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="40" y="60" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="start">Вальмовая крыша: точки обмера и общие 3D-рёбра</text>
+<text x="40" y="88" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start">Учебная конфигурация S11; координаты и размеры синтетические</text>
+<polygon points="180,170 830,170 675,335 335,335" fill="#E5F0F8" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="180,490 830,490 675,335 335,335" fill="#B4D3E6" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="180,170 335,335 180,490" fill="#CEE2EF" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="830,170 675,335 830,490" fill="#9CBFD3" stroke="#17344C" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="180" cy="170" r="6" fill="#AC5C17"/>
+<text x="189" y="158" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start">E0</text>
+<circle cx="830" cy="170" r="6" fill="#AC5C17"/>
+<text x="821" y="158" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start">E1</text>
+<circle cx="830" cy="490" r="6" fill="#AC5C17"/>
+<text x="821" y="478" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start">E2</text>
+<circle cx="180" cy="490" r="6" fill="#AC5C17"/>
+<text x="189" y="478" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start">E3</text>
+<circle cx="335" cy="335" r="6" fill="#AC5C17"/>
+<text x="344" y="323" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start">R0</text>
+<circle cx="675" cy="335" r="6" fill="#AC5C17"/>
+<text x="666" y="323" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start">R1</text>
+<line x1="180" y1="513" x2="830" y2="513" stroke="#205A7D" stroke-width="2"/>
+<text x="500" y="538" fill="#205A7D" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">L — карниз, 12 000 мм</text>
+<text x="90" y="332" fill="#205A7D" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start">W = 8 000 мм</text>
+<text x="492" y="326" fill="#1D2A3C" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Конёк</text>
+<text x="500" y="585" fill="#637486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle">Независимый контроль: диагонали / истинные вальмовые рёбра / отметки высот.</text>
+<text x="500" y="610" fill="#AC5C17" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle">Отдельно: свесы и монтажные узлы конкретного профиля. Не принимать UNKNOWN за 0.</text>
+</svg>

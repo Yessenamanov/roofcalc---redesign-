@@ -1,0 +1,986 @@
+--- a/prototype/physical-sheet-sim.html
++++ b/prototype/physical-sheet-sim.html
+@@ -1,14 +1,16 @@
+ <!doctype html>
+-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" href="data:,"><title>Предварительный калькулятор профлиста</title>
++<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" href="data:,"><title>Предварительный калькулятор кровли</title>
+ <style>
+ :root{--ink:#223548;--muted:#536779;--blue:#205a7d;--line:#ccd9e2;--paper:#fff;--ground:#f3f6f8;--amber:#784316;--error:#9f2828;--lap:#316878;--cut:#b64032}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--ground);font:15px/1.5 "Segoe UI",Arial,sans-serif}::selection{background:#c6dfe9;color:#17394e}button,input,select{font:inherit;font-size:16px}button,select,input{min-height:48px;border:1px solid #9db3c2;border-radius:6px;background:white;color:var(--ink);padding:9px 11px;width:100%}button{cursor:pointer;color:var(--blue);font-weight:650}button:hover{background:#e5f0f6}.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:#174561}a{color:var(--blue);text-underline-offset:4px}:focus-visible{outline:3px solid #237ea7;outline-offset:3px}header{padding:22px 30px;background:white;border-bottom:1px solid var(--line)}header>div,.banner>div{max-width:1500px;margin:auto}h1{font-size:27px;line-height:1.2;letter-spacing:-.025em;margin:7px 0 10px}h2{font-size:20px;line-height:1.3;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}p{margin:0 0 12px;max-width:75ch}.banner{position:sticky;top:0;z-index:5;background:#fff1df;color:var(--amber);border-bottom:1px solid #dcc6aa;padding:13px 30px;font-size:14px;font-weight:700}.page{max-width:1560px;margin:auto;padding:24px 30px 48px}.workspace{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}.panel{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0}.results{display:grid;gap:20px;min-width:0}.field{margin-bottom:15px}label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}.hint{font-size:14px;color:var(--muted)}.secondary{margin-top:10px}.state{font-weight:700;color:var(--amber);overflow-wrap:anywhere}.invalid{color:var(--error)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 0;font-variant-numeric:tabular-nums}.metrics>div{border-top:1px solid var(--line);padding-top:9px}.metrics dt{font-size:14px;color:var(--muted)}.metrics dd{font-size:21px;font-weight:650;margin:2px 0 0}.legend{display:flex;flex-wrap:wrap;gap:10px 20px;margin:12px 0;font-size:14px}.legend span{display:flex;align-items:center;gap:7px}.swatch{width:18px;height:12px;display:inline-block;border:1px solid #5a829a;background:#d8e7ef}.swatch.lap{background:var(--lap)}.swatch.removed{background:#f3c4bb;border-color:var(--cut)}.cut-key{width:20px;border-top:2px dashed var(--cut)}.drawing{overflow:auto;scrollbar-color:#789aac #edf3f6}.drawing svg{display:block;width:100%;min-width:440px;height:auto;max-height:480px;font-family:"Segoe UI",Arial,sans-serif}.sheet .metal{fill:#d8e7ef;stroke:#7c9daf;stroke-width:1;vector-effect:non-scaling-stroke}.sheet:nth-of-type(even) .metal{fill:#e7eff4}.sheet:hover .metal{fill:#bad4e2}.sheet[aria-pressed=true] .metal{fill:#9bc4d9;stroke:#153c53;stroke-width:3}.sheet:focus-visible{outline:none}.sheet:focus-visible .metal{stroke:#153c53;stroke-width:3}.sheet text{fill:#183e55;text-anchor:middle;pointer-events:none}.sheet .number{font-weight:750;font-size:210px}.sheet .length{font-size:182px}.roof-plan{display:block;width:100%;max-width:460px;margin:12px 0 22px}.test-options{margin:12px 0}.test-options select{font-size:14px}.test-options summary{font-size:14px}button:disabled{opacity:.6;cursor:wait}.fixed{border-top:1px solid var(--line);padding-top:12px}.jump{display:inline-block;min-height:44px;padding:10px 0}.overlap{fill:var(--lap);fill-opacity:.8;pointer-events:none}.removed{fill:#f3c4bb;stroke:var(--cut);stroke-width:.7;vector-effect:non-scaling-stroke;pointer-events:none}.cutline{stroke:var(--cut);stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke;pointer-events:none}.coverline{fill:none;stroke:#173c51;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}.direction{stroke:#205a7d;stroke-width:2;vector-effect:non-scaling-stroke}.face{padding-top:15px;border-top:1px solid var(--line);margin-top:15px}.tablewrap{overflow:auto;max-height:490px;scrollbar-color:#789aac #edf3f6}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{position:sticky;top:0;background:#eef4f7;font-weight:650}td button{min-width:90px;padding:6px 10px}tr[aria-selected=true]{background:#d8e9f2}details{margin-top:16px}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}code{font-size:14px;overflow-wrap:anywhere}.diagnostics{margin:8px 0 0;padding-left:20px}.diagnostics li{margin:5px 0;font-size:14px}.proof{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:14px}.rules{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2fr);gap:8px 14px;font-size:14px}.rules dt{color:var(--muted)}.rules dd{margin:0;overflow-wrap:anywhere}.empty{padding:20px 0;color:var(--muted)}.selection{padding:10px 0;font-size:14px;min-height:42px;font-weight:600}.sub{margin-top:14px}input[aria-invalid=true]{border-color:var(--error)}
+ .blank-outline{fill:none;stroke:#536779;stroke-width:1;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}[hidden]{display:none!important}.group{overflow-wrap:anywhere}.controls>div,.controls>details{min-width:0}input[readonly]{background:#eef4f7;color:#536779}#draft-summary{margin:12px 0}#length-groups{margin-bottom:18px}@media(max-width:900px){.workspace{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.controls h2,.controls .action,.controls>p{grid-column:1/-1}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){header{padding:20px 16px}.banner{padding:10px 16px;font-size:14px}.page{padding:16px 12px 32px}.panel{padding:18px}.controls{display:block}h1{font-size:24px}.metrics dd{font-size:20px}.rules{grid-template-columns:1fr}.rules dd{margin-bottom:8px}.legend{gap:8px 14px}}@media print{body:before{content:"DRAFT / НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА.";display:block;font-size:24px}.controls{display:none}.banner{position:static}}
+ .connected-plan{max-width:760px;margin:12px 0}.connected-plan svg{display:block;width:100%;height:auto;max-height:460px}.plan-face{fill:#e7eff4;stroke:#537b95;stroke-width:1.5;cursor:pointer;vector-effect:non-scaling-stroke}.plan-face:hover,.plan-face[aria-pressed=true]{fill:#9bc4d9}.plan-face:focus-visible{outline:none;stroke:#153c53;stroke-width:3}.plan-label{fill:#183e55;font-size:15px;font-weight:700;pointer-events:none}.plan-vertex{fill:#223548;font-size:12px;pointer-events:none}.plan-edge{stroke:#173c51;stroke-width:2;pointer-events:none}.edge-list{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0;font-size:14px}.face[aria-current=true]{outline:2px solid #205a7d;outline-offset:8px}.face-title{width:auto;text-align:left;min-height:44px;padding:6px 9px}.face-dimensions{margin:7px 0 14px}.face-current td{background:#f0f6f9}tr[aria-selected=true] td{background:#d8e9f2}#connected-fields{min-width:0}#connected-help{margin-bottom:18px}@media(max-width:900px){#connected-fields{grid-column:1/-1}#connected-params{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}@media(max-width:520px){#connected-params{display:block}.edge-list{display:block}.edge-list span{display:block;margin-bottom:5px}}
++textarea{font:inherit;width:100%;max-width:100%;padding:10px;border:1px solid #9db3c2;border-radius:6px;color:var(--ink);resize:vertical}.module-line{stroke:#75418a;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;pointer-events:none}#metal-fields{min-width:0;grid-column:1/-1}.sheet-rule-failed{color:var(--error)}
+ </style></head><body>
+ <header><div><h1>Калькулятор кровли</h1><p class="hint">Связная крыша из 2–4 скатов: общая геометрия, заготовки с подрезками и единая предварительная ведомость. Все вычисления на этом компьютере.</p></div></header>
+ <div class="banner"><div>DRAFT / НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА · локальный предварительный расчёт</div></div>
+ <main class="page"><div class="workspace"><section class="panel controls" aria-label="Параметры исследования">
+ <h2>Размеры и профиль</h2>
++<div class="field"><label for="material">Материал</label><select id="material"><option value="PROFILED_SHEET">Профлист</option><option value="METAL_TILE">Металлочерепица · синтетический профиль</option></select></div>
+ <div class="field"><label for="shape">Форма кровли</label><select id="shape"><option value="CONNECTED">Связная крыша · 2–4 ската</option><option value="RECTANGLE">Два прямоугольных ската · по обмеру</option><option value="TRAPEZOID">Трапеция · один скат</option></select></div>
+ <div id="connected-fields">
+ <div class="field"><label for="family">Тип связной крыши</label><select id="family"></select></div>
+@@ -46,13 +48,16 @@
+ <div class="field"><label for="fault">Изменить кандидата</label><select id="fault"><option value="NONE">Без нарушения</option><option value="MISSING">Удалить 6-ю заготовку (если есть)</option><option value="SHIFT">Сдвинуть F1-01 на 1 мм</option><option value="LOCK">Перевернуть сопрягаемую кромку</option><option value="CUT">Срезать обязательный левый край</option></select></div></details>
+ <noscript><p>Для расчёта включите JavaScript. Без него результатов нет.</p></noscript>
+ </section><div class="results"><section class="panel" aria-labelledby="result-title"><h2 id="result-title">Результат · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА</h2><p class="state" id="status" role="status" aria-live="polite">DRAFT · результат ещё не рассчитан</p><p id="explanation" class="hint">Генератор предложит физические заготовки. Валидатор отдельно проверит их габариты, резы, кромки и покрытие.</p><div id="proof" class="proof"></div><dl id="metrics" class="metrics"></dl><ul id="diagnostics" class="diagnostics"></ul><details><summary>Профиль и доказательность</summary><div id="profile"></div></details></section>
+-<section class="panel" aria-labelledby="drawing-title"><h2 id="drawing-title">Схема листов · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА</h2><p class="hint" id="drawing-help">Развёртки F1/F2 с общей длиной конька. Длина листа направлена от карниза к коньку. Контур покрытия учитывает выпуск и отступ; это не план крыши. Масштаб по осям одинаковый внутри каждого ската.</p><div class="legend"><span><i class="swatch"></i>Сохранённый металл</span><span><i class="swatch lap"></i>Боковое перекрытие</span><span><i class="swatch removed"></i>Удалённый металл</span><span><i class="cut-key"></i>Линия реза</span></div><p class="hint">На узком экране схему можно прокрутить по горизонтали. Выберите лист на схеме или в ведомости.</p><div id="drawing"><p class="empty">После проверки здесь появятся прямоугольники физических заготовок.</p></div><div id="selection" class="selection" aria-live="polite"></div></section>
++<section class="panel" aria-labelledby="drawing-title"><h2 id="drawing-title">Схема листов · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА</h2><p class="hint" id="drawing-help">Развёртки F1/F2 с общей длиной конька. Длина листа направлена от карниза к коньку. Контур покрытия учитывает выпуск и отступ; это не план крыши. Масштаб по осям одинаковый внутри каждого ската.</p><div class="legend"><span><i class="swatch"></i>Сохранённый металл</span><span><i class="swatch lap"></i>Боковое перекрытие</span><span><i class="swatch removed"></i>Удалённый металл</span><span><i class="cut-key"></i>Линия реза</span><span id="module-legend" hidden>Фиолетовый пунктир: линии модуля на заготовке</span></div><p class="hint">На узком экране схему можно прокрутить по горизонтали. Выберите лист на схеме или в ведомости.</p><div id="drawing"><p class="empty">После проверки здесь появятся прямоугольники физических заготовок.</p></div><div id="selection" class="selection" aria-live="polite"></div></section>
+ <section class="panel"><h2>Ведомость · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА</h2><p class="hint" id="schedule-note">Длины условны. Это не заводская спецификация и не подтверждение SKU.</p><div id="draft-summary"></div><div id="length-groups"></div><div class="tablewrap"><table><thead><tr><th scope="col">Лист</th><th scope="col">Скат / позиция</th><th scope="col">Начало u / v, мм</th><th scope="col">Ширина, мм</th><th scope="col">Длина листа, мм</th><th scope="col">Резы</th></tr></thead><tbody id="schedule"></tbody></table></div><p class="hint sub">Повторное использование обрезков выключено. END-стыки и составные ряды не разрешены. Экспорт заказа отсутствует.</p><details><summary>Граница доказательства и числовой домен</summary><p class="hint">Связная крыша: поддержаны S19, S20, S11/S12, S13; план и высота задаются целыми 1–100 000 мм. Для симметричных семейств есть условия чётности и расположения конька; неподдержанные сочетания отклоняются с причиной. Также сохранены отдельные режимы двух прямоугольников по обмеру и одной трапеции. Для трапеции размеры целые 1–1 000 000 мм, смещение от 0; для прямоугольников размеры 0,001–1 000 000 мм, до 6 знаков после запятой. Геометрия кромок, несущая способность и заводская допустимость не аттестованы. Регрессия S19 POC06 отдельно использует неизменённую тестовую модель.</p><p class="hint">Брутто = требуемое покрытие + боковые нахлёсты + геометрическая подрезка + лишний материал длины. Для связных скатов и трапеции подрезка включает диагональные края, покрытие совпадает с заданным контуром. Верхняя полоса от min/шага считается на полной ширине, геометрический обрезок только ниже неё: двойного счёта нет. Числа округлены только для отображения.</p></details></section>
+ </div></div></main>
+ <script type="module">
+ import {createPhysicalSession,PhysicalInputError,createDraftSession,draftDefaults,DraftInputError} from '/prototype/physical-sheet-adapter.mjs';
+ import {createTrapezoidSession,trapezoidDefaults,TrapezoidInputError} from '/prototype/trapezoid-draft.mjs';
+ import {createConnectedSession,connectedTemplates,connectedDefaults,ConnectedInputError} from '/prototype/connected-roof-draft.mjs';
++import {calculateMetalTileDraft} from '/prototype/metal-tile-draft.mjs';
++import {MetalProfileInputError} from '/prototype/metal-tile-rules.mjs';
++import {mountMetalControls} from '/prototype/metal-tile-ui.mjs';
+ const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';let snapshot=null;const session=createPhysicalSession(),draftSession=createDraftSession(),trapezoidSession=createTrapezoidSession(),connectedSession=createConnectedSession();
+ const format=(n,d=3)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(n);
+ const number=q=>Number(q.a)+Number(q.b)*Math.sqrt(34);
+@@ -62,7 +67,7 @@
+   if(snapshot.kind==='CONNECTED_ROOF_DRAFT')selectFace(row.faceId,scroll);
+   $('drawing').querySelectorAll('[data-sheet-id]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.sheetId===id)));
+   $('schedule').querySelectorAll('tr').forEach(n=>n.setAttribute('aria-selected',String(n.dataset.sheetId===id)));
+-  $('selection').textContent=id+' · '+format(row.lengthMm,6)+' мм · монтажная позиция '+row.sequence+' · '+(row.cuts.map(c=>cutText(c)).join(', ')||'без резов');
++  $('selection').textContent=id+' · '+format(row.lengthMm,6)+' мм · позиция '+(row.installationSequence??row.sequence)+' · '+(row.cuts.map(c=>cutText(c)).join(', ')||'без резов');
+ }
+ function selectFace(faceId,scroll=true){if(!snapshot||snapshot.kind!=='CONNECTED_ROOF_DRAFT')return;
+   $('drawing').querySelectorAll('[data-plan-face]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.planFace===faceId)));
+@@ -72,7 +77,7 @@
+   const face=snapshot.faces.find(f=>f.faceId===faceId);$('selection').textContent=faceId+' · '+face.count+' листов · площадь '+format((face.metrics.coverAreaMm2??face.metrics.roofAreaMm2)/1e6,6)+' м²';
+   if(scroll){$('drawing').querySelectorAll('[data-sheet-id]').forEach(n=>n.setAttribute('aria-pressed','false'));$('schedule').querySelectorAll('tr').forEach(n=>n.setAttribute('aria-selected','false'));document.getElementById('unwrap-'+faceId)?.scrollIntoView({block:'start',behavior:'auto'});}
+ }
+-const cutText=c=>c.edge==='DIAGONAL'?'диагональный ('+format(c.x1,6)+', '+format(c.y1,6)+') → ('+format(c.x2,6)+', '+format(c.y2,6)+') мм':c.edge==='RIGHT'?'правый':'верхний';
++const cutText=c=>c.edge==='DIAGONAL'?'диагональный ('+format(c.x1,6)+', '+format(c.y1,6)+') → ('+format(c.x2,6)+', '+format(c.y2,6)+') мм':c.edge==='RIGHT'?'правый':c.edge==='LEFT'?'левый':'верхний';
+ function controls(){return {widthMm:$('width').value,profile:$('mode').value,rule:$('rule').value,fault:$('fault').value};}
+ const fields={widthMm:'width',slope1Mm:'slope1',slope2Mm:'slope2',grossWidthMm:'gross-width',workingWidthMm:'working-width',eaveMm:'eave',ridgeMm:'ridge',minMm:'min-length',maxMm:'max-length',stepMm:'step-length'};
+ const trapezoidFields={bottomMm:'trap-bottom',topMm:'trap-top',heightMm:'trap-height',offsetMm:'trap-offset',grossWidthMm:'gross-width',workingWidthMm:'working-width',minMm:'min-length',maxMm:'max-length',stepMm:'step-length'};
+@@ -86,13 +91,14 @@
+   $('connected-help').textContent='Размеры в плане и высота: целые 1–100 000 мм. Истинные длины скатов вычисляются по геометрии.'+constraint+' Покрытие по контуру, без добавок.';
+ }
+ setupConnectedParams();
++const metalUI=mountMetalControls(invalidate);
+ function connectedControls(){const t=connectedTemplates.find(t=>t.id===$('family').value);return {template:t.id,params:Object.fromEntries(Object.keys(t.defaults).map(key=>[key,$('connected-'+key).value])),...Object.fromEntries(['grossWidthMm','workingWidthMm','minMm','maxMm','stepMm'].map(key=>[key,$(fields[key]).value])),profile:$('mode').value};}
+ const trap=()=>practical()&&$('shape').value==='TRAPEZOID';
+ function trapezoidControls(){return {...Object.fromEntries(Object.entries(trapezoidFields).map(([key,id])=>[key,$(id).value])),profile:$('mode').value};}
+ const practical=()=>['CUSTOM','MP20'].includes($('mode').value);
+ function draftControls(){return {...Object.fromEntries(Object.entries(fields).map(([key,id])=>[key,$(id).value])),profile:$('mode').value};}
+-function syncMode(){const active=practical();$('draft-fields').hidden=!active;$('connected-fields').hidden=!connected();$('trapezoid-fields').hidden=!trap();$('rectangle-surface').hidden=trap()||connected();$('rectangle-boundaries').hidden=trap()||connected();$('width').closest('.field').hidden=trap()||connected();$('drawing-help').textContent=connected()?'План показывает одну связную крышу. Выберите скат на плане, чтобы перейти к его развёртке. Общие вершины и рёбра имеют единые идентификаторы. Длины скатов рассчитаны по поверхности.':trap()?'Один скат по заданному контуру. Пунктирная рамка показывает прямоугольную заготовку, красные линии показывают геометрические резы. Их монтажная допустимость не подтверждена.':'Развёртки F1/F2 по поверхности. Контур учитывает явно заданные выпуск и отступ. Это не план крыши.';$('legacy-note').hidden=active;document.querySelector('.test-options').hidden=active;for(const id of ['gross-width','working-width'])$(id).readOnly=$('mode').value==='MP20';}
+-function invalidate(){session.update(controls());draftSession.update(draftControls());trapezoidSession.update(trapezoidControls());connectedSession.update(connectedControls());snapshot=null;window.physicalSnapshot=null;$('drawing').replaceChildren(node('p','Изменились условия. Повторите проверку.','empty'));$('schedule').replaceChildren();$('metrics').replaceChildren();$('draft-summary').replaceChildren();$('length-groups').replaceChildren();document.querySelectorAll('input').forEach(n=>n.removeAttribute('aria-invalid'));$('diagnostics').replaceChildren();$('proof').replaceChildren();$('profile').replaceChildren();$('selection').textContent='';$('schedule-note').textContent='Результата нет. Проверьте изменённые условия.';$('width').removeAttribute('aria-invalid');$('status').textContent='DRAFT · снимок устарел · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА';$('status').className='state';$('explanation').textContent='Старая схема, числа и ведомость недействительны.';}
++function syncMode(){const active=practical();metalUI.sync();$('shape').disabled=metalUI.active;$('mode').closest('.field').hidden=metalUI.active;for(const id of ['gross-width','working-width'])$(id).closest('.field').hidden=metalUI.active;$('min-length').closest('details').hidden=metalUI.active;$('reset').hidden=metalUI.active;$('module-legend').hidden=!metalUI.active;$('draft-fields').hidden=!active;$('connected-fields').hidden=!connected();$('trapezoid-fields').hidden=!trap();$('rectangle-surface').hidden=trap()||connected();$('rectangle-boundaries').hidden=trap()||connected();$('width').closest('.field').hidden=trap()||connected();$('drawing-help').textContent=connected()?'План показывает одну связную крышу. Выберите скат на плане, чтобы перейти к его развёртке. Общие вершины и рёбра имеют единые идентификаторы. Длины скатов рассчитаны по поверхности.':trap()?'Один скат по заданному контуру. Пунктирная рамка показывает прямоугольную заготовку, красные линии показывают геометрические резы. Их монтажная допустимость не подтверждена.':'Развёртки F1/F2 по поверхности. Контур учитывает явно заданные выпуск и отступ. Это не план крыши.';$('legacy-note').hidden=active;document.querySelector('.test-options').hidden=active;for(const id of ['gross-width','working-width'])$(id).readOnly=$('mode').value==='MP20';}
++function invalidate(){session.update(controls());draftSession.update(draftControls());trapezoidSession.update(trapezoidControls());connectedSession.update(connectedControls());snapshot=null;window.physicalSnapshot=null;$('drawing').replaceChildren(node('p','Изменились условия. Повторите проверку.','empty'));$('schedule').replaceChildren();$('metrics').replaceChildren();$('draft-summary').replaceChildren();$('length-groups').replaceChildren();document.querySelectorAll('input,select,textarea').forEach(n=>n.removeAttribute('aria-invalid'));$('diagnostics').replaceChildren();$('proof').replaceChildren();$('profile').replaceChildren();$('selection').textContent='';$('schedule-note').textContent='Результата нет. Проверьте изменённые условия.';$('width').removeAttribute('aria-invalid');$('status').textContent='DRAFT · снимок устарел · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА';$('status').className='state';$('explanation').textContent='Старая схема, числа и ведомость недействительны.';}
+ function draw(r){$('drawing').replaceChildren();
+   if(r.kind==='CONNECTED_ROOF_DRAFT')drawConnectedPlan(r);
+   else if(!['RECTANGULAR_DRAFT','TRAPEZOID_DRAFT'].includes(r.kind)){const plan=svg('svg',{viewBox:'0 0 360 210',class:'roof-plan',role:'img','aria-label':'Связность двух скатов: общий конёк R0–R1. План без масштаба.'});
+@@ -114,14 +120,15 @@
+   const pp=(points,cls)=>svg('polygon',{points:points.map(([x,y])=>x+','+(h-y)).join(' '),class:cls});
+   const rr=(box,cls)=>svg('rect',{x:box.x,y:h-box.y-box.height,width:box.width,height:box.height,class:cls});
+   for(const sheet of face.sheets){const g=svg('g',{'data-sheet-id':sheet.id,role:'button',tabindex:0,'aria-pressed':false,'aria-label':sheet.id+', длина '+sheet.lengthMm+' мм',class:'sheet'});
+-    g.append(svg('title',{},sheet.id+' · '+sheet.lengthMm+' мм · позиция '+sheet.sequence));if(sheet.keptPolygon){const blank=rr(sheet.blank,'blank-outline');g.append(blank,pp(sheet.keptPolygon,'metal'));}else g.append(rr(sheet.kept,'metal'));
++    g.append(svg('title',{},sheet.id+' · '+sheet.lengthMm+' мм · позиция '+(sheet.installationSequence??sheet.sequence)));if(sheet.keptPolygon){const blank=rr(sheet.blank,'blank-outline');g.append(blank,pp(sheet.keptPolygon,'metal'));}else g.append(rr(sheet.kept,'metal'));
+     if(sheet.keptPolygon){sheet.overlapPolygons.forEach(p=>g.append(pp(p,'overlap')));sheet.removedPolygons.forEach(p=>g.append(pp(p,'removed')));}else{sheet.overlaps.forEach(b=>g.append(rr(b,'overlap')));sheet.removed.forEach(b=>g.append(rr(b,'removed')));}
++    for(const y of sheet.moduleLinesMm??[])g.append(svg('line',{x1:sheet.blank.x,x2:sheet.blank.x+sheet.blank.width,y1:h-y,y2:h-y,class:'module-line','data-module-y':y}));
+     sheet.cuts.forEach(c=>g.append(svg('line',{x1:c.x1,x2:c.x2,y1:h-c.y1,y2:h-c.y2,class:'cutline'})));
+     const mid=sheet.label?.x??sheet.kept.x+sheet.kept.width/2,ly=sheet.label?h-sheet.label.y:h*.47;
+     g.append(svg('text',{x:mid,y:ly,class:'number'},sheet.id));g.append(svg('text',{x:mid,y:ly+310,class:'length'},(Number.isInteger(sheet.lengthMm)?'':'≈ ')+format(sheet.lengthMm,0)+' мм'));
+     g.addEventListener('click',()=>select(sheet.id));g.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(sheet.id);}});root.append(g);
+   }
+-  root.append(face.coverPolygon?pp(face.coverPolygon,'coverline'):rr(face.cover,'coverline'));root.append(svg('line',{x1:50,x2:Math.max(60,face.cover.width-200),y1:h+350,y2:h+350,class:'direction','marker-end':'url(#arrow-'+face.faceId+')'}));root.append(svg('text',{x:50,y:h+650,'font-size':190,fill:'#205a7d'},(r.kind==='RECTANGULAR_DRAFT'?'Низ покрытия':'Карниз')+' · слева направо · '+format(face.cover.width,6)+' мм'));
++  root.append(face.coverPolygon?pp(face.coverPolygon,'coverline'):rr(face.cover,'coverline'));root.append(svg('line',{x1:50,x2:Math.max(60,face.cover.width-200),y1:h+350,y2:h+350,class:'direction','marker-end':'url(#arrow-'+face.faceId+')'}));root.append(svg('text',{x:50,y:h+650,'font-size':190,fill:'#205a7d'},(r.kind==='RECTANGULAR_DRAFT'?'Низ покрытия':'Карниз')+(r.material==='METAL_TILE'?' · полосы от левой базы':' · слева направо')+' · '+format(face.cover.width,6)+' мм'));
+   wrap.append(root);section.append(wrap);$('drawing').append(section);
+ }}
+ function drawConnectedPlan(r){
+@@ -156,23 +163,25 @@
+   $('explanation').textContent=r.source+' '+r.lengthRules+' Обмер и монтаж не проверены.';
+   $('proof').replaceChildren(node('span','Геометрическое покрытие рассчитано'),node('span','Заказный экспорт запрещён'));
+   const m=r.metrics;
+-  for(const [title,value,unit]of [['Цельные листы',m.blankCount,'шт.'],['Погонный метраж',m.runningLengthMm/1000,'м'],['Площадь скатов',m.roofAreaMm2/1e6,'м²'],['Требуемое покрытие',m.coverAreaMm2/1e6,'м²'],['Номинальное брутто',m.grossAreaMm2/1e6,'м²'],['Боковые нахлёсты',m.lapAreaMm2/1e6,'м²'],[hasContour?'Подрезка контура, включая диагонали':'Боковая обрезка',(hasContour?m.geometricCutAreaMm2:m.sideCutAreaMm2)/1e6,'м²'],['Лишнее от min / шага',m.roundingAreaMm2/1e6,'м²']]){const d=node('div');d.append(node('dt',title),node('dd',format(value,6)+' '+unit));$('metrics').append(d);}
+-  $('diagnostics').replaceChildren(...r.diagnostics.map(d=>node('li',d.message)));
+-  if(r.diagnostics.length)$('diagnostics').append(node('li','Ведомость ниже показывает математическую потребность. Не выбирайте лист длиннее явно заданного max. Составные ряды не поддержаны.'));
++  for(const [title,value,unit]of [['Цельные листы',m.blankCount,'шт.'],['Погонный метраж',m.runningLengthMm/1000,'м'],['Площадь скатов',m.roofAreaMm2/1e6,'м²'],['Требуемое покрытие',m.coverAreaMm2/1e6,'м²'],['Номинальное брутто',m.grossAreaMm2/1e6,'м²'],['Боковые нахлёсты',m.lapAreaMm2/1e6,'м²'],[hasContour?'Подрезка контура, включая диагонали':'Боковая обрезка',(hasContour?m.geometricCutAreaMm2:m.sideCutAreaMm2)/1e6,'м²'],[r.material==='METAL_TILE'?'Добавка от правил длины':'Лишнее от min / шага',m.roundingAreaMm2/1e6,'м²']]){const d=node('div');d.append(node('dt',title),node('dd',format(value,6)+' '+unit));$('metrics').append(d);}
++  $('diagnostics').replaceChildren(...r.diagnostics.map(d=>node('li',d.code+': '+d.message)));
++  if(r.factoryStatus==='EXPLICIT_LENGTH_RULES_FAILED')$('diagnostics').append(node('li','Ведомость ниже показывает математическую потребность. Листы с отказом не удовлетворяют явным правилам и не являются допустимыми заказными длинами. Составные ряды не поддержаны.'));
+   $('profile').replaceChildren(node('p',r.source,'hint'),node('p',hasContour?'Прямоугольные заготовки идут слева направо с шагом рабочей ширины. Длина по максимуму ВСЕЙ физической полосы, контур содержит геометрические резы. Покрытие по контуру без добавок. Повторное применение обрезков выключено. Монтаж и допустимость резов не подтверждены.':'Первый лист покрывает полную ширину, следующие идут на рабочую ширину слева направо. Последний подрезается справа. Это геометрическое допущение, право на рез/кромки не подтверждено.','hint'),node('p',r.lengthRules,'hint'));
+   const summary=$('draft-summary');if(isConnected){for(const f of r.faces){const rows=r.schedule.filter(row=>row.faceId===f.faceId),lengths=rows.map(row=>row.lengthMm);summary.append(node('p',f.faceId+': '+f.count+' шт. · длины '+format(Math.min(...lengths),6)+'–'+format(Math.max(...lengths),6)+' мм · площадь '+format((f.metrics.coverAreaMm2??f.metrics.roofAreaMm2)/1e6,6)+' м²'+(rows.some(row=>row.exceedsMax)?' · ПРЕВЫШЕН MAX':''),'hint'));}}else if(isTrap)summary.append(node('p','F1: '+r.schedule.length+' листов. Длины ниже вычислены для каждой полосы; геометрическое покрытие и баланс проверены.','hint'));else for(const f of r.faces)summary.append(node('p',f.faceId+': '+f.count+' шт. · минимум '+format(f.requiredLengthMm,6)+' мм · '+(r.schedule[0].conditionalLength?'условно выбрано ':'без заводской сетки ')+format(f.lengthMm,6)+' мм'+(f.exceedsMax?' · ПРЕВЫШЕН MAX':''),'hint'));
+   $('length-groups').append(node('h3','Группы одинаковых длин'));
+-  for(const g of r.groups)$('length-groups').append(node('p',format(g.lengthMm,6)+' мм × '+g.count+' шт. · '+g.ids.join(', '),'hint group'));
+-  draw(r);$('schedule').replaceChildren();for(const row of r.schedule){const tr=node('tr');tr.dataset.sheetId=row.id;tr.dataset.faceId=row.faceId;tr.setAttribute('aria-selected','false');const td=node('td'),b=node('button',row.id);b.addEventListener('click',()=>select(row.id,true));td.append(b);tr.append(td,node('td',row.faceId+' / '+row.sequence),node('td',format(row.origin.u,6)+' / 0'),node('td',format(row.widthMm,6)),node('td',format(row.lengthMm,6)+(row.exceedsMax?' > MAX':'')),node('td',row.cuts.map(c=>cutText(c)).join(', ')||'без резов'));$('schedule').append(tr);}
++  for(const g of r.groups)$('length-groups').append(node('p',format(g.lengthMm,6)+(g.lengthRulesPassed===false?' мм · ОТКАЗ':' мм')+' × '+g.count+' шт. · '+g.ids.join(', '),'hint group'));
++  draw(r);$('schedule').replaceChildren();for(const row of r.schedule){const tr=node('tr');tr.dataset.sheetId=row.id;tr.dataset.faceId=row.faceId;tr.setAttribute('aria-selected','false');const td=node('td'),b=node('button',row.id);b.addEventListener('click',()=>select(row.id,true));td.append(b);tr.append(td,node('td',row.faceId+' / '+(row.installationSequence??row.sequence)),node('td',format(row.origin.u,6)+' / 0'),node('td',format(row.widthMm,6)),node('td',format(row.lengthMm,6)+(row.lengthRulesPassed===false?' · ОТКАЗ':row.exceedsMax?' > MAX':'')),node('td',row.cuts.map(c=>cutText(c)).join(', ')||'без резов'));$('schedule').append(tr);}
+   $('schedule-note').textContent='Каждый лист в SVG и ведомости взят из одного снимка. Длины без сетки означают математический минимум, с min/шагом: условный выбор. Номинальное брутто не равно оплачиваемой площади.';
+ }
+ function calculate(){invalidate();$('calculate').disabled=true;try{
+-  if(connected())renderDraft(connectedSession.calculate());else if(trap())renderDraft(trapezoidSession.calculate());else if(practical())renderDraft(draftSession.calculate());else render(session.calculate());
++  if(metalUI.active){const profile=metalUI.read(),roof={...connectedControls(),profile:'CUSTOM',grossWidthMm:profile.grossWidthMm,workingWidthMm:profile.workingWidthMm,minMm:'',maxMm:'',stepMm:''};renderDraft(calculateMetalTileDraft({roof,profile}));}
++  else if(connected())renderDraft(connectedSession.calculate());else if(trap())renderDraft(trapezoidSession.calculate());else if(practical())renderDraft(draftSession.calculate());else render(session.calculate());
+ }catch(error){
+-  invalidate();$('status').textContent=(error instanceof TrapezoidInputError||error instanceof ConnectedInputError?error.status:'INVALID')+' · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА';$('status').className='state invalid';
+-  $('explanation').textContent=(error instanceof PhysicalInputError||error instanceof DraftInputError||error instanceof TrapezoidInputError||error instanceof ConnectedInputError)?error.message:'Расчёт не завершён. '+String(error?.message??error)+'. Верните начальный черновик и повторите проверку.';
++  invalidate();$('status').textContent=(error instanceof TrapezoidInputError||error instanceof ConnectedInputError||error instanceof MetalProfileInputError?error.status:'INVALID')+' · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА';$('status').className='state invalid';
++  $('explanation').textContent=(error instanceof PhysicalInputError||error instanceof DraftInputError||error instanceof TrapezoidInputError||error instanceof ConnectedInputError||error instanceof MetalProfileInputError)?error.message:'Расчёт не завершён. '+String(error?.message??error)+'. Верните начальный черновик и повторите проверку.';
+   if(error instanceof PhysicalInputError)$('width').setAttribute('aria-invalid','true');if(error instanceof DraftInputError&&fields[error.field])$(fields[error.field]).setAttribute('aria-invalid','true');
+   if(error instanceof TrapezoidInputError&&trapezoidFields[error.field])$(trapezoidFields[error.field]).setAttribute('aria-invalid','true');
++  if(error instanceof MetalProfileInputError)($('metal-'+error.field)??$('metal-forbidden'))?.setAttribute('aria-invalid','true');
+   if(error instanceof ConnectedInputError){const key=error.field?.replace(/^params\./,''),input=$('connected-'+key)??$(fields[error.field]);input?.setAttribute('aria-invalid','true');}
+ }finally{$('calculate').disabled=false;}}
+ for(const id of new Set(['shape','mode','rule','fault',...Object.values(fields),...Object.values(trapezoidFields)]))for(const event of ['input','change'])$(id).addEventListener(event,invalidate);
+@@ -182,6 +191,12 @@
+ $('calculate').addEventListener('click',calculate);
+ for(const id of new Set([...Object.values(fields),...Object.values(trapezoidFields)]))$(id).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();calculate();}});
+ $('reset').addEventListener('click',()=>{$('shape').value='RECTANGLE';$('mode').value='TEST';$('width').value='12000';$('rule').value='BASE';$('fault').value='NONE';syncMode();calculate();});
+-$('draft-reset').addEventListener('click',()=>{if(connected()){$('family').value=connectedDefaults.template;setupConnectedParams();for(const [key,value]of Object.entries(connectedDefaults.params))$('connected-'+key).value=value;for(const key of ['grossWidthMm','workingWidthMm','minMm','maxMm','stepMm'])$(fields[key]).value=connectedDefaults[key];}else for(const [key,id]of Object.entries(trap()?trapezoidFields:fields))$(id).value=(trap()?trapezoidDefaults:draftDefaults)[key];$('mode').value='CUSTOM';syncMode();calculate();});
++$('draft-reset').addEventListener('click',()=>{if(metalUI.active){metalUI.reset();$('family').value=connectedDefaults.template;setupConnectedParams();syncMode();calculate();return;}if(connected()){$('family').value=connectedDefaults.template;setupConnectedParams();for(const [key,value]of Object.entries(connectedDefaults.params))$('connected-'+key).value=value;for(const key of ['grossWidthMm','workingWidthMm','minMm','maxMm','stepMm'])$(fields[key]).value=connectedDefaults[key];}else for(const [key,id]of Object.entries(trap()?trapezoidFields:fields))$(id).value=(trap()?trapezoidDefaults:draftDefaults)[key];$('mode').value='CUSTOM';syncMode();calculate();});
++let savedSheetState=null;
++$('material').addEventListener('change',()=>{
++  if(metalUI.active){savedSheetState={shape:$('shape').value,mode:$('mode').value};$('shape').value='CONNECTED';$('mode').value='CUSTOM';}
++  else if(savedSheetState){$('shape').value=savedSheetState.shape;$('mode').value=savedSheetState.mode;}
++  syncMode();invalidate();
++});
+ syncMode();calculate();
+ </script></body></html>
+--- a/prototype/serve-preview.mjs
++++ b/prototype/serve-preview.mjs
+@@ -13,6 +13,9 @@
+   ['/prototype/physical-sheet-sim.html',[new URL('./physical-sheet-sim.html',import.meta.url),'text/html; charset=utf-8']],
+   ['/prototype/physical-sheet-adapter.mjs',[new URL('./physical-sheet-adapter.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/prototype/trapezoid-draft.mjs',[new URL('./trapezoid-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
++  ['/prototype/metal-tile-draft.mjs',[new URL('./metal-tile-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
++  ['/prototype/metal-tile-rules.mjs',[new URL('./metal-tile-rules.mjs',import.meta.url),'text/javascript; charset=utf-8']],
++  ['/prototype/metal-tile-ui.mjs',[new URL('./metal-tile-ui.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/prototype/connected-roof-draft.mjs',[new URL('./connected-roof-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/prototype/rectangular-draft.mjs',[new URL('./rectangular-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/poc/physical-sheet-sim.mjs',[new URL('../poc/physical-sheet-sim.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+--- /dev/null
++++ b/prototype/metal-tile-rules.mjs
+@@ -0,0 +1,156 @@
++// Explicit SYNTHETIC metal-tile rules. No manufacturer, order or installation
++// approval is inferred from a module pitch, a successful length search or YES.
++import {isPhysicalDTO, freezeSnapshot} from '../poc/physical-sheet-validator.mjs';
++
++export const metalProfileDefaults=freezeSnapshot({grossWidthMm:'1150',workingWidthMm:'1100',
++  modulePitchMm:'350',modulePhaseMm:'50',minMm:'',maxMm:'',orderLengthStepMm:'',orderLengthOriginMm:'',
++  lowerEndPhaseMm:'',upperEndPhaseMm:'',allowLowerTrim:'UNKNOWN',allowUpperTrim:'UNKNOWN',
++  installationDirection:'UNKNOWN',forbiddenIntervals:[]});
++export class MetalProfileInputError extends Error {
++  constructor(message,field,status='INVALID'){super(message);this.name='MetalProfileInputError';this.field=field;this.status=status;}
++}
++const fail=(message,field,status)=>{throw new MetalProfileInputError(message,field,status);};
++const keys=(v,ks)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Reflect.ownKeys(v).every(k=>typeof k==='string')&&Reflect.ownKeys(v).sort().join()===ks.slice().sort().join();
++const numericFields=['grossWidthMm','workingWidthMm','modulePitchMm','modulePhaseMm','minMm','maxMm',
++  'orderLengthStepMm','orderLengthOriginMm','lowerEndPhaseMm','upperEndPhaseMm'];
++const zeroFields=['modulePhaseMm','orderLengthOriginMm','lowerEndPhaseMm','upperEndPhaseMm'];
++const intervalKeys=['fromMm','toMm','includeFrom','includeTo'];
++function integer(s,key,optional=false,zero=false){
++  if(optional&&s==='')return null;
++  if(typeof s!=='string'||!/^\d{1,6}$/.test(s.trim())||Number(s)<(zero?0:1)||Number(s)>100000)
++    fail(key+': нужны целые миллиметры от '+(zero?'0':'1')+' до 100 000.',key);
++  return Number(s);
++}
++export function normalizeMetalProfile(raw){
++  if(!isPhysicalDTO(raw)||!keys(raw,Object.keys(metalProfileDefaults)))fail('Нужен полный JSON-профиль металлочерепицы без неизвестных полей.');
++  const out={};for(const k of numericFields)out[k]=integer(raw[k],k,!['grossWidthMm','workingWidthMm'].includes(k),zeroFields.includes(k));
++  for(const k of ['allowLowerTrim','allowUpperTrim']){
++    if(!['UNKNOWN','YES','NO'].includes(raw[k]))fail(k+': выберите UNKNOWN, YES или NO.',k);out[k]=raw[k];
++  }
++  if(!['UNKNOWN','LEFT_TO_RIGHT','RIGHT_TO_LEFT'].includes(raw.installationDirection))fail('Неизвестное направление монтажа.','installationDirection');
++  out.installationDirection=raw.installationDirection;
++  if(out.workingWidthMm>out.grossWidthMm)fail('Рабочая ширина больше полной.','workingWidthMm');
++  if(out.minMm!==null&&out.maxMm!==null&&out.minMm>out.maxMm)fail('Минимальная длина больше максимальной.','minMm');
++  for(const k of ['modulePhaseMm','lowerEndPhaseMm','upperEndPhaseMm'])
++    if(out.modulePitchMm!==null&&out[k]!==null&&out[k]>=out.modulePitchMm)fail(k+': фаза должна быть меньше шага модуля.',k);
++  if(!Array.isArray(raw.forbiddenIntervals)||raw.forbiddenIntervals.length>128)fail('Нужно не более 128 запрещённых интервалов.','forbiddenIntervals');
++  out.forbiddenIntervals=raw.forbiddenIntervals.map((v,i)=>{
++    const field='forbiddenIntervals.'+i;
++    if(!keys(v,intervalKeys)||typeof v.includeFrom!=='boolean'||typeof v.includeTo!=='boolean')fail('Интервал требует две границы и явные boolean включённости.',field);
++    const fromMm=integer(v.fromMm,field+'.fromMm',false,true),toMm=integer(v.toMm,field+'.toMm',false,true);
++    if(fromMm>toMm||fromMm===toMm&&!(v.includeFrom&&v.includeTo))fail('Интервал должен быть непустым, границы по возрастанию.',field);
++    return {fromMm,toMm,includeFrom:v.includeFrom,includeTo:v.includeTo};
++  });
++  return freezeSnapshot(out);
++}
++// The public normalized DTO survives JSON round-trip, but is revalidated before
++// computation; accepting an arbitrary object must not bypass raw validation.
++function checkedProfile(v){
++  if(!isPhysicalDTO(v)||!keys(v,Object.keys(metalProfileDefaults)))fail('Повреждён нормализованный профиль.');
++  const raw={...v};for(const k of numericFields){
++    if(v[k]!==null&&(!Number.isSafeInteger(v[k])||v[k]<0||v[k]>100000))fail('Повреждён числовой параметр.',k);
++    raw[k]=v[k]===null?'':String(v[k]);
++  }
++  if(!Array.isArray(v.forbiddenIntervals))fail('Повреждены запрещённые интервалы.','forbiddenIntervals');
++  raw.forbiddenIntervals=v.forbiddenIntervals.map((x,i)=>{
++    if(!keys(x,intervalKeys)||!Number.isSafeInteger(x.fromMm)||!Number.isSafeInteger(x.toMm))fail('Повреждён запрещённый интервал.','forbiddenIntervals.'+i);
++    return {...x,fromMm:String(x.fromMm),toMm:String(x.toMm)};
++  });
++  return normalizeMetalProfile(raw);
++}
++const mod=(a,m)=>((a%m)+m)%m;
++function parseSquare(v){
++  if(!isPhysicalDTO(v)||!keys(v,['n','d'])||typeof v.n!=='string'||typeof v.d!=='string'||
++    !/^\d{1,160}$/.test(v.n)||!/^\d{1,160}$/.test(v.d)||BigInt(v.n)<=0n||BigInt(v.d)<=0n)
++    fail('Нужен положительный точный квадрат геометрической длины.','requiredLengthSquaredMm2');
++  const n=BigInt(v.n),d=BigInt(v.d),number=Number(n)/Number(d);
++  if(!Number.isFinite(number)||number>1e12)fail('Длина вне численного домена DRAFT.','requiredLengthSquaredMm2','UNSUPPORTED');
++  return {n,d,number};
++}
++const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a;};
++function inverse(a,m){let [r,s,t,u]=[a,m,1n,0n];while(s){const q=r/s;[r,s,t,u]=[s,r-q*s,u,t-q*u];}return mod(t,m);}
++// Combine the independent order lattice and a preserved upper-end phase.
++function combine(a,b){
++  if(!a)return b;if(!b)return a;
++  const g=gcd(a.step,b.step),diff=b.origin-a.origin;if(diff%g)return null;
++  const m=b.step/g,k=m===1n?0n:mod(diff/g*inverse(a.step/g,m),m),step=a.step*m;
++  return {origin:mod(a.origin+a.step*k,step),step};
++}
++function unionIntervals(intervals){
++  const sorted=intervals.map(x=>({...x})).sort((a,b)=>a.fromMm-b.fromMm||Number(b.includeFrom)-Number(a.includeFrom));
++  const out=[];for(const x of sorted){const last=out.at(-1);
++    if(!last||x.fromMm>last.toMm||x.fromMm===last.toMm&&!last.includeTo&&!x.includeFrom){out.push(x);continue;}
++    if(x.toMm>last.toMm){last.toMm=x.toMm;last.includeTo=x.includeTo;}
++    else if(x.toMm===last.toMm)last.includeTo=last.includeTo||x.includeTo;
++  }return out;
++}
++
++/** End phases are coordinates modulo pitch of an UNCUT end: (edgeY-phase)%P.
++ * Eave edgeY=0 for every blank; upper edgeY=length. Explicit YES permits that
++ * end to be cut at a different phase. NO/UNKNOWN never invent that permission.
++ * A datum defines the full positive lattice origin+k*step, k in Z.
++ */
++export function chooseMetalLength(requiredLengthSquared,normalized){
++  const p=checkedProfile(normalized),sq=parseSquare(requiredLengthSquared),required=Math.sqrt(sq.number),warnings=[];
++  const result=(lengthMm,rulesPassed,reason,conditionalLength=false)=>freezeSnapshot({lengthMm,requiredLengthMm:required,rulesPassed,
++    conditionalLength,reason,code:rulesPassed?'EXPLICIT_RULES_SATISFIED':'EXPLICIT_LENGTH_RULES_FAILED',
++    profileStatus:'UNVERIFIED_PROFILE',phaseAnchor:'EAVE',warnings});
++  const failed=reason=>result(required,false,reason);
++  warnings.push('Синтетический профиль: производственная допустимость и монтаж не подтверждены.');
++  if(p.installationDirection==='UNKNOWN')warnings.push('Направление монтажа неизвестно.');
++  for(const end of ['Lower','Upper']){
++    if(p['allow'+end+'Trim']==='UNKNOWN')warnings.push((end==='Lower'?'Нижняя':'Верхняя')+' подрезка не подтверждена.');
++    if(p[end.toLowerCase()+'EndPhaseMm']===null)warnings.push((end==='Lower'?'Нижнее':'Верхнее')+' заводское окончание неизвестно.');
++  }
++  const hasPhase=p.modulePitchMm!==null&&p.modulePhaseMm!==null;
++  if(!hasPhase)warnings.push('Положение модульных линий неизвестно: нужны шаг и фаза.');
++  for(const end of ['lower','upper'])if(p[end+'EndPhaseMm']!==null&&p['allow'+(end==='lower'?'Lower':'Upper')+'Trim']!=='YES'&&!hasPhase)
++    return failed('Явное '+(end==='lower'?'нижнее':'верхнее')+' окончание нельзя проверить без шага и фазы модуля.');
++  if(p.lowerEndPhaseMm!==null&&hasPhase&&mod(-p.modulePhaseMm,p.modulePitchMm)!==p.lowerEndPhaseMm){
++    if(p.allowLowerTrim!=='YES')return failed('Нижнее окончание несовместимо с фазой у карниза; разрешение нижней подрезки не задано.');
++    warnings.push('Нижнее окончание отличается от нетронутого: явно разрешена нижняя подрезка.');
++  }
++  let lattice=null;
++  if(p.orderLengthStepMm!==null&&p.orderLengthOriginMm!==null)
++    lattice={origin:BigInt(p.orderLengthOriginMm%p.orderLengthStepMm),step:BigInt(p.orderLengthStepMm)};
++  else warnings.push(p.orderLengthStepMm!==null?'Начало сетки неизвестно: шаг сетки не применён.':'Сетка заказных длин неизвестна: длина остаётся условной геометрической.');
++  const upper=p.upperEndPhaseMm!==null&&p.allowUpperTrim!=='YES'?{origin:BigInt((p.modulePhaseMm+p.upperEndPhaseMm)%p.modulePitchMm),step:BigInt(p.modulePitchMm)}:null;
++  if(lattice&&upper){const joined=combine(lattice,upper);if(!joined)return failed('Сетка заказных длин несовместима с фазой верхнего окончания.');lattice=joined;}
++  else if(upper)lattice=upper;
++  if(p.upperEndPhaseMm!==null&&p.allowUpperTrim==='YES')warnings.push('Верхняя подрезка явно разрешена: фаза нетронутого верхнего конца не ограничивает длину.');
++  const intervals=unionIntervals(p.forbiddenIntervals);
++  // Compare an exact integer candidate, or the exact radical, to integer bounds.
++  let candidate=p.minMm!==null&&BigInt(p.minMm)**2n*sq.d>=sq.n?BigInt(p.minMm):null;
++  const compare=b=>candidate===null?(sq.n-BigInt(b)**2n*sq.d):candidate-BigInt(b);
++  const overMax=()=>p.maxMm!==null&&compare(p.maxMm)>0n;
++  if(overMax())return failed('Геометрическая потребность или явный минимум превышает max.');
++  if(lattice){
++    const enough=k=>{const x=lattice.origin+k*lattice.step;return x>0n&&x*x*sq.d>=sq.n&&(p.minMm===null||x>=BigInt(p.minMm));};
++    let lo=0n,hi=1n;while(!enough(hi))hi*=2n;
++    while(lo<hi){const mid=(lo+hi)/2n;if(enough(mid))hi=mid;else lo=mid+1n;}candidate=lattice.origin+lo*lattice.step;
++  }
++  for(const x of intervals){
++    const lo=compare(x.fromMm),hi=compare(x.toMm),inside=(lo>0n||lo===0n&&x.includeFrom)&&(hi<0n||hi===0n&&x.includeTo);
++    if(!inside)continue;
++    if(lattice){
++      const bound=BigInt(x.toMm),delta=bound-lattice.origin;
++      let k=delta<0n?0n:delta/lattice.step;
++      if(lattice.origin+k*lattice.step<bound||x.includeTo&&lattice.origin+k*lattice.step===bound)k++;
++      candidate=lattice.origin+k*lattice.step;
++    }else if(!x.includeTo)candidate=BigInt(x.toMm);
++    else return failed(p.maxMm!==null&&x.toMm>=p.maxMm?'Нет допустимой длины до max: запрещённый интервал включает границу.':'В непрерывной модели после включённой запрещённой границы нет наименьшей допустимой длины. Задайте явную сетку.');
++  }
++  if(overMax())return failed('После применения сетки/интервалов нет допустимой длины до max.');
++  const length=candidate===null?required:Number(candidate);
++  if(!Number.isSafeInteger(length)&&candidate!==null)return failed('Допустимая длина вне безопасного численного домена.');
++  return result(length,true,candidate===null?'Геометрический минимум; неизвестные заводские правила не применены.':'Минимальная длина, удовлетворяющая только явно заданным ограничениям.',candidate!==null);
++}
++
++export function moduleLines(lengthMm,normalized){
++  const p=checkedProfile(normalized);
++  if(typeof lengthMm!=='number'||!Number.isFinite(lengthMm)||lengthMm<=0||lengthMm>1e6)fail('Недопустимая длина для модульных линий.','lengthMm');
++  if(p.modulePitchMm===null||p.modulePhaseMm===null)return [];
++  const count=lengthMm<p.modulePhaseMm?0:Math.floor((lengthMm-p.modulePhaseMm)/p.modulePitchMm)+1;
++  if(count>2048)fail('Больше 2048 модульных линий на лист: увеличьте шаг модуля.','modulePitchMm','UNSUPPORTED');
++  return Array.from({length:count},(_,i)=>p.modulePhaseMm+i*p.modulePitchMm);
++}
+--- /dev/null
++++ b/prototype/metal-tile-rules.test.mjs
+@@ -0,0 +1,134 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {metalProfileDefaults as defaults,normalizeMetalProfile as normalize,chooseMetalLength as choose,moduleLines,MetalProfileInputError} from './metal-tile-rules.mjs';
++const profile=(patch={})=>normalize({...structuredClone(defaults),...patch});
++const square=n=>({n:String(BigInt(n)*BigInt(n)),d:'1'});
++const at=(n,patch={})=>choose(square(n),profile(patch));
++const forbidden=(from=720,to=800,includeFrom=true,includeTo=true)=>({fromMm:String(from),toMm:String(to),includeFrom,includeTo});
++
++test('synthetic defaults remain unknown and geometric, never an order or installation PASS',()=>{
++  const p=profile(),r=choose(square(740),p);
++  assert.equal(r.lengthMm,740);assert.equal(r.conditionalLength,false);assert.equal(r.rulesPassed,true);
++  assert.equal(r.profileStatus,'UNVERIFIED_PROFILE');assert.equal(r.phaseAnchor,'EAVE');
++  assert.equal(p.orderLengthStepMm,null);assert.equal(p.lowerEndPhaseMm,null);assert.equal(p.allowUpperTrim,'UNKNOWN');
++  assert.ok(Object.isFrozen(defaults.forbiddenIntervals));assert.ok(Object.isFrozen(r.warnings));
++  assert.deepEqual(moduleLines(740,p),[50,400]);
++  assert.deepEqual(moduleLines(1100,p),[50,400,750,1100]);
++  assert.deepEqual(moduleLines(740,p),moduleLines(740,p));
++});
++
++test('350-mm module does not become a length lattice; explicit 10-mm lattice skips [720,800]',()=>{
++  const rules={orderLengthStepMm:'10',orderLengthOriginMm:'0',forbiddenIntervals:[forbidden()]};
++  for(const [required,expected]of [[710,710],[720,810],[740,810],[800,810],[810,810]]){
++    const r=at(required,rules);assert.equal(r.rulesPassed,true);assert.equal(r.lengthMm,expected);
++  }
++  assert.equal(at(741,{orderLengthStepMm:'10',orderLengthOriginMm:'0'}).lengthMm,750);
++  assert.equal(at(741,{modulePitchMm:'350',modulePhaseMm:'50'}).lengthMm,741);
++});
++
++test('origin is an independent lattice datum including negative k, with no default origin',()=>{
++  assert.equal(at(740,{orderLengthStepMm:'10',orderLengthOriginMm:'7'}).lengthMm,747);
++  assert.equal(at(35,{orderLengthStepMm:'10',orderLengthOriginMm:'100'}).lengthMm,40);
++  const unknown=at(741,{orderLengthStepMm:'10'});assert.equal(unknown.lengthMm,741);
++  assert.equal(unknown.conditionalLength,false);assert.ok(unknown.warnings.some(s=>s.includes('Начало сетки неизвестно')));
++});
++
++test('exact squared comparisons survive a radical rounded down to an integer by Number',()=>{
++  const p=profile({orderLengthStepMm:'10',orderLengthOriginMm:'0'});
++  const justAbove={n:'547600000000000000000000000000000001',d:'1000000000000000000000000000000'};
++  assert.equal(Math.sqrt(Number(justAbove.n)/Number(justAbove.d)),740);
++  assert.equal(choose(justAbove,p).lengthMm,750);
++  assert.equal(choose({n:'547599999999999999999999999999999999',d:justAbove.d},p).lengthMm,740);
++  const denied=choose(justAbove,profile({maxMm:'740'}));assert.equal(denied.rulesPassed,false);
++});
++
++test('all interval boundaries are exact; open upper boundary admits its endpoint',()=>{
++  for(const includeFrom of [false,true])for(const includeTo of [false,true]){
++    const rules={forbiddenIntervals:[forbidden(720,800,includeFrom,includeTo)]};
++    assert.equal(at(720,rules).rulesPassed,!includeFrom||!includeTo);
++    assert.equal(at(800,rules).rulesPassed,!includeTo);
++    if(!includeTo)assert.equal(at(740,rules).lengthMm,800);
++    const grid={...rules,orderLengthStepMm:'10',orderLengthOriginMm:'0'};
++    assert.equal(at(720,grid).lengthMm,includeFrom?(includeTo?810:800):720);
++    assert.equal(at(800,grid).lengthMm,includeTo?810:800);
++  }
++  const r=at(740,{forbiddenIntervals:[forbidden()]});assert.equal(r.rulesPassed,false);
++  assert.equal(r.code,'EXPLICIT_LENGTH_RULES_FAILED');assert.equal(r.lengthMm,740);
++  assert.match(r.reason,/нет наименьшей/);
++});
++
++test('overlapping intervals form a union; holes consisting of one allowed endpoint remain available',()=>{
++  assert.equal(at(740,{forbiddenIntervals:[forbidden(),forbidden(790,900,true,false)]}).lengthMm,900);
++  assert.equal(at(740,{forbiddenIntervals:[forbidden(720,800,true,false),forbidden(800,900,false,true)]}).lengthMm,800);
++  assert.equal(at(740,{orderLengthStepMm:'10',orderLengthOriginMm:'0',forbiddenIntervals:[forbidden(800,850),forbidden()]}).lengthMm,860);
++  assert.equal(at(800,{forbiddenIntervals:[forbidden(800,800)]}).rulesPassed,false);
++});
++
++test('min, max and no available length preserve geometric diagnostic on failure',()=>{
++  assert.equal(at(740,{minMm:'755',orderLengthStepMm:'10',orderLengthOriginMm:'7'}).lengthMm,757);
++  const denied=at(740,{maxMm:'800',orderLengthStepMm:'10',orderLengthOriginMm:'0',forbiddenIntervals:[forbidden()]});
++  assert.equal(denied.rulesPassed,false);assert.equal(denied.lengthMm,740);assert.match(denied.reason,/до max/);
++  assert.equal(at(810,{maxMm:'800'}).rulesPassed,false);
++  assert.equal(at(740,{minMm:'800',maxMm:'800'}).lengthMm,800);
++});
++
++test('explicit uncut lower and upper phases use the same eave anchor',()=>{
++  const ends={modulePitchMm:'350',modulePhaseMm:'50',lowerEndPhaseMm:'300',upperEndPhaseMm:'0',allowLowerTrim:'NO',allowUpperTrim:'NO'};
++  assert.equal(at(740,ends).lengthMm,750);
++  assert.equal(at(750,ends).lengthMm,750);
++  assert.equal(at(751,ends).lengthMm,1100);
++  assert.equal(at(740,{...ends,lowerEndPhaseMm:'0'}).rulesPassed,false);
++  assert.equal(at(740,{...ends,lowerEndPhaseMm:'0',allowLowerTrim:'YES'}).rulesPassed,true);
++  assert.equal(at(740,{...ends,lowerEndPhaseMm:'0',allowLowerTrim:'UNKNOWN'}).rulesPassed,false);
++  assert.equal(at(741,{...ends,allowUpperTrim:'YES'}).lengthMm,741);
++  assert.equal(at(740,{...ends,modulePhaseMm:''}).rulesPassed,false);
++  assert.equal(at(740,{...ends,modulePitchMm:''}).rulesPassed,false);
++});
++
++test('independent module end and order length congruences combine or fail explicitly',()=>{
++  const base={upperEndPhaseMm:'0',allowUpperTrim:'NO',orderLengthStepMm:'10',orderLengthOriginMm:'0'};
++  assert.equal(at(740,base).lengthMm,750);
++  assert.equal(at(740,{...base,orderLengthOriginMm:'5'}).rulesPassed,false);
++  assert.equal(at(740,{...base,maxMm:'749'}).rulesPassed,false);
++  assert.equal(at(740,{...base,modulePitchMm:'7',modulePhaseMm:'3',upperEndPhaseMm:'1',orderLengthStepMm:'6',orderLengthOriginMm:'2'}).lengthMm,746);
++});
++
++test('independent bounded enumeration matches minimal explicit lattice/end/interval lengths',()=>{
++  for(let seed=0;seed<180;seed++){
++    const pitch=3+seed%13,phase=seed%pitch,upper=(seed*3)%pitch,step=2+seed%11,origin=(seed*7)%30,required=15+seed%150;
++    const intervals=[forbidden(25+seed%35,65+seed%35,seed%2===0,seed%3===0),forbidden(110,130)];
++    const patch={modulePitchMm:String(pitch),modulePhaseMm:String(phase),upperEndPhaseMm:String(upper),allowUpperTrim:'NO',
++      orderLengthStepMm:String(step),orderLengthOriginMm:String(origin),maxMm:'400',forbiddenIntervals:intervals};
++    let expected=null;for(let x=required;x<=400;x++){
++      if((x-origin)%step!==0||((x-phase)%pitch+pitch)%pitch!==upper)continue;
++      if(intervals.some(i=>(x>+i.fromMm||x===+i.fromMm&&i.includeFrom)&&(x<+i.toMm||x===+i.toMm&&i.includeTo)))continue;
++      expected=x;break;
++    }
++    const r=at(required,patch);assert.equal(r.rulesPassed,expected!==null,'seed '+seed);
++    if(expected!==null)assert.equal(r.lengthMm,expected,'seed '+seed);
++  }
++});
++
++test('unknown phase is not fabricated and module rendering rejects excessive resources',()=>{
++  assert.deepEqual(moduleLines(900,profile({modulePhaseMm:''})),[]);
++  assert.deepEqual(moduleLines(900,profile({modulePitchMm:''})),[]);
++  assert.deepEqual(moduleLines(49,profile()),[]);
++  assert.throws(()=>moduleLines(3000,profile({modulePitchMm:'1',modulePhaseMm:'0'})),e=>e.status==='UNSUPPORTED');
++  assert.throws(()=>moduleLines(Infinity,profile()),MetalProfileInputError);
++});
++
++test('strict DTO validation rejects typo fields, coercions, sparse arrays, accessors and invalid bounds',()=>{
++  const invalid=[{foo:'1'},{grossWidthMm:1150},{workingWidthMm:'1151'},{minMm:'900',maxMm:'800'},{modulePhaseMm:'350'},
++    {modulePitchMm:'0'},{modulePhaseMm:'-1'},{grossWidthMm:'100001'},{allowUpperTrim:true},{installationDirection:'RIGHT'},
++    {forbiddenIntervals:[{...forbidden(),includeFrom:'false'}]},{forbiddenIntervals:[forbidden(800,720)]},
++    {forbiddenIntervals:[forbidden(800,800,false,false)]},{forbiddenIntervals:new Array(1)}];
++  for(const p of invalid)assert.throws(()=>profile(p),MetalProfileInputError);
++  let reads=0;const accessor={...defaults};Object.defineProperty(accessor,'minMm',{enumerable:true,get(){reads++;return '';}});
++  assert.throws(()=>normalize(accessor),MetalProfileInputError);assert.equal(reads,0);
++  const hidden={...defaults};Object.defineProperty(hidden,'unverifiedOrderPermission',{value:true});
++  assert.throws(()=>normalize(hidden),MetalProfileInputError);
++  assert.throws(()=>choose({n:'1',d:'0'},profile()),MetalProfileInputError);
++  assert.throws(()=>choose({n:1,d:'1'},profile()),MetalProfileInputError);
++  assert.throws(()=>choose(square(740),{...profile(),orderLengthStepMm:'10'}),MetalProfileInputError);
++  assert.deepEqual(choose(square(740),JSON.parse(JSON.stringify(profile()))),at(740));
++});
+--- /dev/null
++++ b/prototype/metal-tile-draft.mjs
+@@ -0,0 +1,74 @@
++// Material rules extend the accepted connected geometry without changing it.
++import {calculateConnectedRoofDraft, ConnectedInputError} from './connected-roof-draft.mjs';
++import {isPhysicalDTO, freezeSnapshot} from '../poc/physical-sheet-validator.mjs';
++import {normalizeMetalProfile, chooseMetalLength, moduleLines, MetalProfileInputError} from './metal-tile-rules.mjs';
++
++export function calculateMetalTileDraft(raw){
++  if(!isPhysicalDTO(raw)||!raw||Object.keys(raw).sort().join()!=='profile,roof')
++    throw new ConnectedInputError('Нужны только roof и profile: полный ввод связной крыши и металлочерепицы.');
++  const profile=normalizeMetalProfile(raw.profile);
++  // Caller cannot smuggle the old profiled-sheet length rules into this material.
++  if(raw.roof?.profile!=='CUSTOM'||['minMm','maxMm','stepMm'].some(k=>raw.roof?.[k]!==''))
++    throw new ConnectedInputError('Правила профлиста не применяются к металлочерепице. Задайте их в параметрах материала.','profile');
++  if(raw.roof.grossWidthMm!==raw.profile.grossWidthMm||raw.roof.workingWidthMm!==raw.profile.workingWidthMm)
++    throw new ConnectedInputError('Ширины крыши и выбранного профиля должны совпадать.','profile');
++  const result=structuredClone(calculateConnectedRoofDraft(raw.roof));
++  result.material='METAL_TILE';result.metalInput=structuredClone(raw);result.materialProfile=profile;
++  result.diagnostics=[{code:'UNVERIFIED_PROFILE',message:'Синтетическая модель металлочерепицы. Завод, монтажные кромки, положение ступеньки и допустимость геометрических резов реального SKU не подтверждены.'}];
++  result.schedule=[];result.groups=[];const warnings=new Set();let lineCount=0;
++  for(const drawing of result.drawings){
++    const B=drawing.cover.width;
++    for(const sheet of drawing.sheets){
++      const choice=chooseMetalLength(sheet.requiredLengthSquaredMm2,profile);
++      for(const warning of choice.warnings)warnings.add(warning);
++      let passed=choice.rulesPassed,reason=choice.reason;
++      const length=choice.lengthMm,required=sheet.requiredLengthMm;
++      const geometricRemoved=sheet.removedPolygons.slice(); // Base has no length rules.
++      const cuts=sheet.cuts.slice();
++      // Added stock above the geometric minimum always requires an upper cut.
++      if(length>required){
++        geometricRemoved.push([[sheet.blank.x,required],[sheet.blank.x+sheet.widthMm,required],[sheet.blank.x+sheet.widthMm,length],[sheet.blank.x,length]]);
++        for(let i=0;i<sheet.keptPolygon.length;i++){
++          const a=sheet.keptPolygon[i],b=sheet.keptPolygon[(i+1)%sheet.keptPolygon.length];
++          if(a[1]===required&&b[1]===required&&a[0]!==b[0]&&!cuts.some(c=>c.edge==='TOP'&&c.y1===required&&c.y2===required))
++            cuts.push({edge:'TOP',x1:a[0],y1:a[1],x2:b[0],y2:b[1]});
++        }
++      }
++      const upperCut=cuts.some(c=>c.edge==='TOP'||c.edge==='DIAGONAL');
++      if(upperCut&&profile.allowUpperTrim==='NO'){
++        passed=false;reason='Для покрытия нужен верхний или диагональный рез, но верхняя подрезка явно запрещена.';
++      }
++      if(!passed)result.diagnostics.push({code:'EXPLICIT_LENGTH_RULES_FAILED',sheetId:sheet.id,faceId:sheet.faceId,message:sheet.id+': '+reason});
++      const lines=moduleLines(length,profile);lineCount+=lines.length;
++      if(lineCount>20000)throw new MetalProfileInputError('Больше 20 000 модульных линий на крыше: увеличьте шаг модуля или рабочую ширину.','modulePitchMm','UNSUPPORTED');
++      Object.assign(sheet,{lengthMm:length,conditionalLength:choice.conditionalLength,lengthRulesPassed:passed,lengthReason:reason,
++        exceedsMax:profile.maxMm!==null&&length>profile.maxMm,cuts,blank:{...sheet.blank,height:length},removedPolygons:geometricRemoved,
++        roundingAreaMm2:sheet.widthMm*Math.max(0,length-required),moduleLinesMm:lines,phaseAnchor:'EAVE'});
++      sheet.installationSequence=profile.installationDirection==='RIGHT_TO_LEFT'?drawing.sheets.length-sheet.sequence+1:sheet.sequence;
++      const {blank,keptPolygon,overlapPolygons,removedPolygons,label,...row}=sheet;
++      result.schedule.push(row);
++    }
++    drawing.installationDirection=profile.installationDirection;
++    const face=result.faces.find(f=>f.faceId===drawing.faceId),m=face.metrics;
++    m.runningLengthMm=drawing.sheets.reduce((s,x)=>s+x.lengthMm,0);
++    m.grossAreaMm2=m.runningLengthMm*profile.grossWidthMm;
++    m.roundingAreaMm2=drawing.sheets.reduce((s,x)=>s+x.roundingAreaMm2,0);
++    m.removedAreaMm2=m.geometricCutAreaMm2+m.roundingAreaMm2;
++    face.lengthMm=Math.max(...drawing.sheets.map(s=>s.lengthMm));face.exceedsMax=drawing.sheets.some(s=>s.exceedsMax);
++  }
++  result.schedule.sort((a,b)=>a.faceId.localeCompare(b.faceId)||a.installationSequence-b.installationSequence);
++  for(const key of Object.keys(result.metrics))result.metrics[key]=result.faces.reduce((s,f)=>s+f.metrics[key],0);
++  for(const row of result.schedule){
++    const square=row.requiredLengthSquaredMm2;
++    const key=(row.conditionalLength?'MM:'+row.lengthMm:'SQ:'+square.n+'/'+square.d)+(row.lengthRulesPassed?':CONDITIONAL':':FAILED');
++    let g=result.groups.find(g=>g.key===key);if(!g){g={key,lengthMm:row.lengthMm,count:0,ids:[],lengthRulesPassed:row.lengthRulesPassed};result.groups.push(g);}g.count++;g.ids.push(row.id);
++  }
++  for(const message of warnings)result.diagnostics.push({code:'UNVERIFIED_PROFILE',message});
++  result.factoryStatus=result.schedule.some(s=>!s.lengthRulesPassed)?'EXPLICIT_LENGTH_RULES_FAILED':'UNVERIFIED_PROFILE';
++  result.source='Металлочерепица: явно синтетический параметризованный профиль, пользовательские значения. Общая фаза от карниза y=0. Геометрические полосы от левой базы. Направление задаёт только порядок монтажа, не перенос сетки к другой кромке; реальная сторона нахлёста не подтверждена.';
++  result.lengthRules='Минимальная длина по ВСЕЙ физической полосе; применяются только заданные min/max, сетка с явным origin, интервалы и правила торцов. Модуль и сетка заказных длин независимы. Длины условны, заводской допуск не подтверждён.';
++  result.validation.numericAreaErrorBoundMm2=512*Number.EPSILON*Math.max(1,result.metrics.grossAreaMm2,result.metrics.roofAreaMm2)*result.schedule.length;
++  if(Math.abs(result.metrics.grossAreaMm2-result.metrics.coverAreaMm2-result.metrics.lapAreaMm2-result.metrics.geometricCutAreaMm2-result.metrics.roundingAreaMm2)>result.validation.numericAreaErrorBoundMm2)
++    throw Error('Metal material balance outside arithmetic bound');
++  return freezeSnapshot(result);
++}
+--- /dev/null
++++ b/prototype/metal-tile-draft.test.mjs
+@@ -0,0 +1,124 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {calculateMetalTileDraft as calculate} from './metal-tile-draft.mjs';
++import {metalProfileDefaults} from './metal-tile-rules.mjs';
++import {calculateConnectedRoofDraft,connectedDefaults,connectedTemplates} from './connected-roof-draft.mjs';
++
++const fixtures=JSON.parse(readFileSync(new URL('../ROOF_GEOMETRY_ORACLES.json',import.meta.url))).positives;
++const input=(id='S19',params={},profile={})=>{
++  const p={...structuredClone(metalProfileDefaults),...profile};
++  return {roof:{...structuredClone(connectedDefaults),template:id,
++    params:Object.fromEntries(Object.entries({...connectedTemplates.find(x=>x.id===id).defaults,...params}).map(([k,v])=>[k,String(v)])),
++    grossWidthMm:p.grossWidthMm,workingWidthMm:p.workingWidthMm},profile:p};
++};
++const small=(run=700,rise=240,profile={})=>input('S19',{L:2400,W:run*2,r:run,h:rise},profile);
++const grid={orderLengthStepMm:'10',orderLengthOriginMm:'0'};
++const forbidden={...grid,forbiddenIntervals:[{fromMm:'720',toMm:'800',includeFrom:true,includeTo:true}]};
++const near=(a,b)=>assert.ok(Math.abs(a-b)<=Math.max(1e-5,Math.abs(b)*2e-13),`${a} != ${b}`);
++
++function balance(r){
++  assert.equal(r.kind,'CONNECTED_ROOF_DRAFT');assert.equal(r.material,'METAL_TILE');assert.equal(r.status,'DRAFT');
++  assert.equal(r.orderExportAllowed,false);assert.equal(r.offcutReuseAllowed,false);assert.equal(r.compoundRowsAllowed,false);
++  let count=0;for(const drawing of r.drawings)for(const sheet of drawing.sheets){
++    const row=r.schedule.find(x=>x.id===sheet.id);assert.ok(row);count++;
++    for(const field of ['lengthMm','requiredLengthMm','cut_contour','cuts','moduleLinesMm','lengthRulesPassed'])assert.deepEqual(row[field],sheet[field]);
++    assert.equal(sheet.blank.height,sheet.lengthMm);assert.equal(sheet.blank.width,sheet.widthMm);
++    assert.ok(sheet.lengthMm>=sheet.requiredLengthMm);
++    near(sheet.widthMm*sheet.lengthMm,sheet.retainedAreaMm2+sheet.cutAreaMm2+sheet.roundingAreaMm2);
++    near(sheet.roundingAreaMm2,sheet.widthMm*(sheet.lengthMm-sheet.requiredLengthMm));
++    if(r.materialProfile.modulePitchMm!==null&&r.materialProfile.modulePhaseMm!==null)
++      for(const y of sheet.moduleLinesMm){assert.ok(y>=0&&y<=sheet.lengthMm);assert.equal((y-r.materialProfile.modulePhaseMm)%r.materialProfile.modulePitchMm,0);}
++    else assert.deepEqual(sheet.moduleLinesMm,[]);
++  }
++  assert.equal(count,r.schedule.length);assert.equal(new Set(r.schedule.map(x=>x.id)).size,count);
++  near(r.metrics.grossAreaMm2,r.metrics.roofAreaMm2+r.metrics.lapAreaMm2+r.metrics.geometricCutAreaMm2+r.metrics.roundingAreaMm2);
++  assert.deepEqual(r.groups.flatMap(x=>x.ids).sort(),r.schedule.map(x=>x.id).sort());
++}
++
++for(const t of connectedTemplates)test(t.id+': source geometry retained, real blanks, phases, diagonal cuts and one schedule',()=>{
++  const raw=input(t.id),before=structuredClone(raw),r=calculate(raw),source=fixtures.find(x=>x.id===t.id),base=calculateConnectedRoofDraft(raw.roof);
++  assert.deepEqual(r.geometryInput.model,{vertices:source.vertices,faces:source.faces});
++  assert.deepEqual(r.geometryInput,base.geometryInput);near(r.metrics.roofAreaMm2/1e6,source.expected.areaM2);
++  assert.deepEqual(r.schedule.map(x=>x.requiredLengthSquaredMm2),base.schedule.map(x=>x.requiredLengthSquaredMm2));
++  assert.deepEqual(r.schedule.map(x=>x.lengthMm),base.schedule.map(x=>x.lengthMm));
++  if(t.id!=='S19')assert.ok(r.schedule.some(x=>x.cuts.some(c=>c.edge==='DIAGONAL')));
++  assert.equal(r.factoryStatus,'UNVERIFIED_PROFILE');assert.ok(Object.isFrozen(r.drawings[0].sheets[0].moduleLinesMm));
++  assert.deepEqual(raw,before);balance(r);
++});
++
++test('all five roofs recalculate edited dimensions and independent stock lattice',()=>{
++  for(const t of connectedTemplates){
++    const original=calculate(input(t.id)),r=calculate(input(t.id,{L:14000,W:10000,h:3500},{orderLengthStepMm:'10',orderLengthOriginMm:'3'}));
++    assert.notDeepEqual(r.geometryInput,original.geometryInput);assert.notDeepEqual(r.metrics,original.metrics);
++    for(const row of r.schedule)assert.equal((row.lengthMm-3)%10,0);
++    balance(r);
++  }
++});
++
++test('720/740/800/810 boundaries select810, pitch350 is independent from order step10',()=>{
++  for(const [span,rise,required] of [[576,432,720],[700,240,740],[640,480,800],[648,486,810]]){
++    const r=calculate(small(span,rise,forbidden));for(const row of r.schedule){
++      assert.equal(row.requiredLengthMm,required);assert.equal(row.lengthMm,810);assert.equal(row.lengthRulesPassed,true);
++      assert.deepEqual(row.moduleLinesMm,[50,400,750]);
++    }balance(r);
++  }
++  const independent=calculate(small(700,240,grid));assert.ok(independent.schedule.every(x=>x.lengthMm===740&&x.lengthRulesPassed));
++  const origin=calculate(small(700,240,{orderLengthStepMm:'10',orderLengthOriginMm:'3'}));assert.ok(origin.schedule.every(x=>x.lengthMm===743));
++});
++
++test('explicit preserved end phase changes lengths; incompatibility/max preserve diagnosed geometric draft',()=>{
++  const aligned=calculate(small(700,240,{...grid,upperEndPhaseMm:'0'}));
++  assert.ok(aligned.schedule.every(x=>x.lengthMm===750&&x.lengthRulesPassed));balance(aligned);
++  for(const patch of [{...grid,orderLengthOriginMm:'3',upperEndPhaseMm:'0'},
++    {lowerEndPhaseMm:'0',allowLowerTrim:'NO'},{...forbidden,maxMm:'800'}]){
++    const r=calculate(small(700,240,patch));assert.equal(r.factoryStatus,'EXPLICIT_LENGTH_RULES_FAILED');
++    assert.ok(r.schedule.every(x=>!x.lengthRulesPassed&&x.lengthMm===740));
++    assert.equal(r.diagnostics.filter(x=>x.code==='EXPLICIT_LENGTH_RULES_FAILED').length,r.schedule.length);balance(r);
++  }
++  const trim=calculate(small(700,240,{...grid,upperEndPhaseMm:'0',allowUpperTrim:'YES'}));
++  assert.ok(trim.schedule.every(x=>x.lengthMm===740&&x.lengthRulesPassed));
++});
++
++test('unknown constraints remain unknown; missing origin never silently means zero',()=>{
++  const r=calculate(small(700,240,{orderLengthStepMm:'13'}));
++  assert.equal(r.materialProfile.orderLengthOriginMm,null);assert.ok(r.schedule.every(x=>x.lengthMm===740));
++  assert.equal(r.factoryStatus,'UNVERIFIED_PROFILE');
++  const unphased=calculate(small(700,240,{modulePhaseMm:''}));assert.ok(unphased.schedule.every(x=>x.moduleLinesMm.length===0));
++  assert.equal(unphased.materialProfile.modulePhaseMm,null);balance(unphased);
++});
++
++test('explicit prohibition of upper trimming rejects geometric diagonal cuts',()=>{
++  const r=calculate(input('S12',{}, {allowUpperTrim:'NO'}));
++  assert.equal(r.factoryStatus,'EXPLICIT_LENGTH_RULES_FAILED');
++  assert.ok(r.schedule.filter(x=>x.cuts.some(c=>c.edge==='DIAGONAL')).every(x=>!x.lengthRulesPassed));balance(r);
++});
++
++test('installation direction changes sequence only under explicit fixed left-datum model',()=>{
++  const left=calculate(input('S12',{}, {installationDirection:'LEFT_TO_RIGHT'}));
++  const right=calculate(input('S12',{}, {installationDirection:'RIGHT_TO_LEFT'}));
++  for(const drawing of right.drawings){
++    const counterpart=left.drawings.find(x=>x.faceId===drawing.faceId);
++    assert.deepEqual(drawing.coverPolygon,counterpart.coverPolygon);
++    for(const sheet of drawing.sheets){
++      const first=counterpart.sheets.find(x=>x.id===sheet.id);
++      assert.deepEqual(sheet.blank,first.blank);assert.deepEqual(sheet.cut_contour,first.cut_contour);
++      assert.equal(sheet.installationSequence,drawing.sheets.length+1-first.sequence);
++    }
++    const rows=right.schedule.filter(x=>x.faceId===drawing.faceId);assert.deepEqual(rows.map(x=>x.installationSequence),rows.map((_,i)=>i+1));
++  }balance(right);
++});
++
++test('DTO rejects extra authority, old-material rules, mismatched widths, accessors and invalid geometry',()=>{
++  const raw=input();
++  for(const bad of [null,{},[],{...raw,orderExportAllowed:true},{...raw,profile:{...raw.profile,manufacturer:'APPROVED'}},
++    {...raw,roof:{...raw.roof,stepMm:'10'}},{...raw,roof:{...raw.roof,maxMm:'10000'}},
++    {...raw,roof:{...raw.roof,grossWidthMm:'1200'}},input('S19',{h:0})])assert.throws(()=>calculate(bad));
++  let accessed=false;const getter=input();Object.defineProperty(getter.profile,'modulePitchMm',{get(){accessed=true;return '350';},enumerable:true});
++  assert.throws(()=>calculate(getter));assert.equal(accessed,false);
++});
++
++test('global module-line budget rejects a dense whole-roof rendering before building an excessive SVG',()=>{
++  const raw=input('S19',{}, {grossWidthMm:'30',workingWidthMm:'30',modulePitchMm:'3',modulePhaseMm:'0'});
++  assert.throws(()=>calculate(raw),error=>error.status==='UNSUPPORTED'&&error.field==='modulePitchMm'&&error.message.includes('20 000'));
++});
+--- /dev/null
++++ b/prototype/metal-tile-ui.mjs
+@@ -0,0 +1,30 @@
++import {metalProfileDefaults,MetalProfileInputError} from './metal-tile-rules.mjs';
++// Material-specific form only. Existing SVG/table renderer remains the owner.
++export function mountMetalControls(invalidate){
++  const $=id=>document.getElementById(id),root=document.createElement('div');root.id='metal-fields';root.hidden=true;
++  const note=document.createElement('p');note.className='hint';note.textContent='Синтетический профиль, не марка производителя. Все значения можно изменить. Пустое поле означает неизвестное условие; шаг модуля не задаёт сетку длин.';root.append(note);
++  const make=(key,label,options,parent=root)=>{const box=document.createElement('div');box.className='field';const l=document.createElement('label');l.htmlFor='metal-'+key;l.textContent=label;
++    const input=document.createElement(options?'select':'input');input.id=l.htmlFor;
++    if(options)for(const [value,text]of options){const o=document.createElement('option');o.value=value;o.textContent=text;input.append(o);}
++    else{input.type='text';input.inputMode='numeric';}
++    input.value=metalProfileDefaults[key];box.append(l,input);parent.append(box);for(const event of ['input','change'])input.addEventListener(event,invalidate);return input;};
++  for(const [key,label]of [['grossWidthMm','Полная ширина, мм'],['workingWidthMm','Рабочая ширина, мм'],['modulePitchMm','Шаг продольного модуля, мм · неизвестно = пусто'],['modulePhaseMm','Модульная линия от карниза, мм · неизвестно = пусто']])make(key,label);
++  const help=document.createElement('p');help.className='hint';help.textContent='Ориентир y=0: нижний край листа на карнизе. Линии: фаза + k × шаг модуля. Общая фаза для всей крыши сохраняется при пересчёте.';root.append(help);
++  make('installationDirection','Порядок монтажа',[['UNKNOWN','Неизвестен'],['LEFT_TO_RIGHT','Слева направо'],['RIGHT_TO_LEFT','Справа налево']]);
++  const direction=document.createElement('p');direction.className='hint';direction.textContent='Полосы считаются от левой базы. Направление меняет порядок монтажа, но не переносит сетку к другой кромке и не подтверждает сторону нахлёста.';root.append(direction);
++  const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Длины и запрещённые интервалы';details.append(summary);root.append(details);
++  for(const [key,label]of [['minMm','Минимальная длина, мм'],['maxMm','Максимальная длина, мм'],['orderLengthStepMm','Шаг сетки заказных длин, мм'],['orderLengthOriginMm','Начало сетки (origin), мм']])make(key,label,null,details);
++  const info=document.createElement('p');info.className='hint';info.textContent='Сетка: origin + k × шаг. Начало 0 тоже вводится явно. Модуль 350 мм и сетка 10 мм независимы; они не запрещают рез между ступеньками.';details.append(info);
++  const l=document.createElement('label');l.htmlFor='metal-forbidden';l.textContent='Запрещённые интервалы, по одному в строке';const intervals=document.createElement('textarea');intervals.id=l.htmlFor;intervals.rows=3;intervals.placeholder='[720,800]';intervals.setAttribute('aria-describedby','metal-interval-help');details.append(l,intervals);
++  const hint=document.createElement('p');hint.id='metal-interval-help';hint.className='hint';hint.textContent='[720,800] включает обе границы; (720,800) исключает обе; [720,800) и (720,800] смешанные. Целые мм, до 128 интервалов.';details.append(hint);for(const e of ['input','change'])intervals.addEventListener(e,invalidate);
++  const ends=document.createElement('details'),es=document.createElement('summary');es.textContent='Явные правила торцов и подрезок';ends.append(es);root.append(ends);
++  const endHelp=document.createElement('p');endHelp.className='hint';endHelp.textContent='Условная модель: координата торца = (y − фаза) mod шаг модуля. Низ при y=0, верх при y=длина. Заданное правило торца обязательно, пока подрезка явно не разрешена. «Неизвестно» не даёт разрешения. Положение реальной ступеньки этим не подтверждается.';ends.append(endHelp);
++  make('lowerEndPhaseMm','Модульная координата нижнего торца, мм',null,ends);make('upperEndPhaseMm','Модульная координата верхнего торца, мм',null,ends);
++  for(const [key,label]of [['allowLowerTrim','Подрезка нижнего торца'],['allowUpperTrim','Верхняя подрезка, включая диагонали']])make(key,label,[['UNKNOWN','Неизвестно'],['YES','Явно разрешена в модели'],['NO','Явно запрещена в модели']],ends);
++  $('connected-fields').after(root);
++  return {get active(){return $('material').value==='METAL_TILE';},sync(){root.hidden=!this.active;},reset(){for(const [key,value]of Object.entries(metalProfileDefaults))if(key!=='forbiddenIntervals')$('metal-'+key).value=value;intervals.value='';},read(){
++    const raw=Object.fromEntries(Object.keys(metalProfileDefaults).filter(k=>k!=='forbiddenIntervals').map(k=>[k,$('metal-'+k).value]));
++    const rows=intervals.value.trim()?intervals.value.trim().split(/\r?\n/):[];
++    raw.forbiddenIntervals=rows.map(line=>{const m=line.trim().match(/^([[(])\s*(\d{1,6})\s*,\s*(\d{1,6})\s*([\])])$/);if(!m)throw new MetalProfileInputError('Интервал: используйте [720,800], (720,800), [720,800) или (720,800].','forbiddenIntervals');return {fromMm:m[2],toMm:m[3],includeFrom:m[1]==='[',includeTo:m[4]===']'};});return raw;
++  }};
++}
+--- /dev/null
++++ b/verification/metal/capture-snapshots.mjs
+@@ -0,0 +1,36 @@
++// Capture only; all expected geometry/lengths are calculated independently in Python.
++import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
++import {calculateMetalTileDraft as calculate} from '../../prototype/metal-tile-draft.mjs';
++import {connectedDefaults,connectedTemplates} from '../../prototype/connected-roof-draft.mjs';
++import {metalProfileDefaults} from '../../prototype/metal-tile-rules.mjs';
++const fixtures=JSON.parse(readFileSync(new URL('../../ROOF_GEOMETRY_ORACLES.json',import.meta.url))).positives;
++const result={};
++const profile=patch=>({...structuredClone(metalProfileDefaults),...patch});
++const run=(roof,patch={})=>calculate({roof,profile:profile(patch)});
++for(const t of connectedTemplates){
++  const v=fixtures.find(x=>x.id===t.id).vertices;
++  const params={L:v.E1[0],W:v.E2[1],h:(v.R0??v.A)[2]};
++  for(const key of Object.keys(t.defaults)){
++    if(key==='r')params.r=v.R0[1];if(key==='a')params.a=v.R0[0];if(key==='c')params.c=v.E1[0]-v.R1[0];
++  }
++  const roof={...connectedDefaults,template:t.id,params:Object.fromEntries(Object.entries(params).map(([k,v])=>[k,String(v)]))};
++  result[t.id]=run(roof);
++  result[t.id+'_EDITED']=run({...roof,params:{...roof.params,L:'14000',W:'10000',h:'3500'}},
++    {minMm:'501',orderLengthStepMm:'10',orderLengthOriginMm:'3'});
++  result[t.id+'_RTL']=run(roof,{installationDirection:'RIGHT_TO_LEFT',orderLengthStepMm:'10',orderLengthOriginMm:'0'});
++}
++const small=(run,rise)=>({...result.S19.input,params:{L:'2400',W:String(2*run),r:String(run),h:String(rise)}});
++const forbidden={orderLengthStepMm:'10',orderLengthOriginMm:'0',forbiddenIntervals:[{fromMm:'720',toMm:'800',includeFrom:true,includeTo:true}]};
++for(const [name,span,rise] of [['720',576,432],['740',700,240],['800',640,480],['810',648,486]])
++  result['LENGTH_'+name]=run(small(span,rise),forbidden);
++result.GRID_ORIGIN=run(small(700,240),{orderLengthStepMm:'10',orderLengthOriginMm:'3'});
++result.PHASE_ALIGNED=run(small(700,240),{orderLengthStepMm:'10',orderLengthOriginMm:'0',upperEndPhaseMm:'0'});
++result.PHASE_INCOMPATIBLE=run(small(700,240),{orderLengthStepMm:'10',orderLengthOriginMm:'3',upperEndPhaseMm:'0'});
++result.LOWER_INCOMPATIBLE=run(small(700,240),{lowerEndPhaseMm:'0',allowLowerTrim:'NO'});
++result.MAX_FAILED=run(small(700,240),{...forbidden,maxMm:'800'});
++result.GRID_UNKNOWN_ORIGIN=run(small(700,240),{orderLengthStepMm:'10'});
++result.MODULE_UNKNOWN_PHASE=run(small(700,240),{modulePhaseMm:''});
++result.TRIM_WAIVES_UPPER=run(small(700,240),{orderLengthStepMm:'10',orderLengthOriginMm:'0',upperEndPhaseMm:'0',allowUpperTrim:'YES'});
++const dir=new URL('./',import.meta.url);mkdirSync(dir,{recursive:true});
++writeFileSync(new URL('snapshots.json',dir),JSON.stringify(result,null,2)+'\n');
++console.log(`Captured ${Object.keys(result).length} metal DRAFT snapshots; five source JSON records preserved.`);
+--- /dev/null
++++ b/verification/metal/independent-check.py
+@@ -0,0 +1,202 @@
++"""Independent metal oracle. Standard library, no production code imported.
++
++Uses the prior independent Python geometry oracle's exact Fraction sections and
++integer topology checks. Metal lengths are found by exhaustive integer search,
++not by the production lattice/CRT algorithm. Continuous lengths remain radicals.
++The numerical budget applies only to serialized JS floats, never survey limits.
++"""
++from collections import defaultdict
++from decimal import Decimal as D, localcontext
++from fractions import Fraction as F
++from pathlib import Path
++from math import isqrt, lcm
++import importlib.util
++import json
++import sys
++
++sys.dont_write_bytecode = True
++
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parent.parent
++spec = importlib.util.spec_from_file_location("independent_geometry", HERE.parent/"connected"/"independent-check.py")
++geo = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(geo)
++
++
++def ceil_root(square):
++    n = isqrt(square.numerator//square.denominator)
++    return n if n*n*square.denominator == square.numerator else n+1
++
++
++def forbidden(value, intervals):
++    return any((value > x["fromMm"] or value == x["fromMm"] and x["includeFrom"])
++               and (value < x["toMm"] or value == x["toMm"] and x["includeTo"])
++               for x in intervals)
++
++
++def length_reference(square, p):
++    """Return smallest explicit length and feasibility, without JS helpers."""
++    required = geo.dec(square).sqrt()
++    pitch, phase = p["modulePitchMm"], p["modulePhaseMm"]
++    known_phase = pitch is not None and phase is not None
++    for end in ("lower", "upper"):
++        if p[end+"EndPhaseMm"] is not None and p["allow"+end.title()+"Trim"] != "YES" and not known_phase:
++            return required, False
++    lower = p["lowerEndPhaseMm"]
++    if lower is not None and p["allowLowerTrim"] != "YES" and (-phase) % pitch != lower:
++        return required, False
++    upper = p["upperEndPhaseMm"] if p["allowUpperTrim"] != "YES" else None
++    step, origin = p["orderLengthStepMm"], p["orderLengthOriginMm"]
++    grid = step is not None and origin is not None
++    minimum, maximum = p["minMm"] or 0, p["maxMm"]
++    if grid or upper is not None:
++        first = max(ceil_root(square), minimum, 1)
++        period = lcm(step if grid else 1, pitch if upper is not None else 1)
++        last = maximum if maximum is not None else max(first, max((x["toMm"] for x in p["forbiddenIntervals"]), default=0))+period
++        for value in range(first, last+1):
++            if grid and (value-origin) % step:
++                continue
++            if upper is not None and (value-phase) % pitch != upper:
++                continue
++            if not forbidden(value, p["forbiddenIntervals"]):
++                return D(value), True
++        return required, False
++    value = max(required, D(minimum))
++    # In a continuous model an excluded lower neighbourhood whose upper edge is
++    # included has an infimum, but no smallest feasible length. Do not invent 1mm.
++    while forbidden(value, p["forbiddenIntervals"]):
++        containing = [x for x in p["forbiddenIntervals"] if forbidden(value, [x])]
++        edge = max(x["toMm"] for x in containing)
++        if any(x["toMm"] == edge and x["includeTo"] for x in containing):
++            return required, False
++        value = D(edge)
++    return (required, False) if maximum is not None and value > maximum else (value, True)
++
++
++def check(key, snap, fixtures):
++    assert snap["kind"] == "CONNECTED_ROOF_DRAFT" and snap["material"] == "METAL_TILE"
++    assert snap["status"] == "DRAFT" and snap["orderExportAllowed"] is False
++    assert snap["offcutReuseAllowed"] is False and snap["compoundRowsAllowed"] is False
++    model, p = snap["geometryInput"]["model"], snap["materialProfile"]
++    original = fixtures.get(key)
++    if original:
++        assert model == {k: original[k] for k in ("vertices", "faces")}, "Changed source fixture"
++    areas, plan, incidence = geo.check_topology(model, original)
++    G, W = F(p["grossWidthMm"]), F(p["workingWidthMm"])
++    assert 0 < W <= G
++    totals, expected_rows, faces, failures = defaultdict(D), {}, [], 0
++    for fi, ids in enumerate(model["faces"]):
++        fid = f"F{fi+1}"
++        drawing = next(x for x in snap["drawings"] if x["faceId"] == fid)
++        face = next(x for x in snap["faces"] if x["faceId"] == fid)
++        poly, factor, span = geo.chart(model, ids, snap["geometryInput"]["eaves"][fi])
++        scale = geo.dec(factor).sqrt()
++        count = 1 if span <= G else 1+geo.ceil_fraction((span-G)/W)
++        assert len(drawing["sheets"]) == count
++        assert len(poly) == len(drawing["coverPolygon"])
++        for point, actual in zip(poly, drawing["coverPolygon"]):
++            geo.near(actual[0], point[0], "Cover u")
++            geo.near(actual[1], geo.dec(point[1])*scale, "Cover v")
++        local, covered_right, lengths = defaultdict(D), F(0), []
++        for j, sheet in enumerate(drawing["sheets"]):
++            sid = sheet["id"]
++            assert sid not in expected_rows
++            left, right = j*W, j*W+G
++            maximum = geo.maximum_w(poly, left, right)
++            square = maximum*maximum*factor
++            required = geo.dec(square).sqrt()
++            length, feasible = length_reference(square, p)
++            assert geo.rational(sheet["requiredLengthSquaredMm2"]) == square
++            geo.near(sheet["requiredLengthMm"], required, sid+" full-strip maximum", "0.0000001")
++            geo.near(sheet["lengthMm"], length, sid+" independent length search", "0.0000001")
++            for name, value in (("x", left), ("y", 0), ("width", G), ("height", length)):
++                geo.near(sheet["blank"][name], value, sid+" blank "+name)
++            geo.near(sheet["origin"]["u"], left, sid+" origin")
++            assert sheet["sequence"] == j+1 and sheet["origin"]["v"] == 0
++            retained = geo.dec(geo.section_integral(poly, left, right))*scale
++            lap = geo.dec(geo.section_integral(poly, left, min(right, covered_right)))*scale
++            covered_right = min(span, max(covered_right, right))
++            cut = geo.dec(G)*required-retained
++            rounding = geo.dec(G)*(length-required)
++            for name, value in (("retainedAreaMm2", retained), ("lapAreaMm2", lap), ("cutAreaMm2", cut), ("roundingAreaMm2", rounding)):
++                geo.near(sheet[name], value, sid+" "+name)
++            geo.near(geo.polygon_numeric_area(sheet["keptPolygon"]), retained, sid+" retained contour")
++            assert sheet["keptPolygon"] == sheet["cut_contour"]
++            geo.near(sum((geo.polygon_numeric_area(x) for x in sheet["removedPolygons"]), D(0)), cut+rounding, sid+" removed polygons")
++            geo.near(sum((geo.polygon_numeric_area(x) for x in sheet["overlapPolygons"]), D(0)), lap, sid+" overlap polygons")
++            for u, v in sheet["keptPolygon"]:
++                u, v = geo.dec(u), geo.dec(v)
++                assert geo.dec(left)-D("1e-7") <= u <= geo.dec(right)+D("1e-7")
++                assert -D("1e-7") <= v <= length+D("1e-7")
++                w = v/scale
++                for a, b in zip(poly, poly[1:]+poly[:1]):
++                    cross = geo.dec(b[0]-a[0])*(w-geo.dec(a[1]))-geo.dec(b[1]-a[1])*(u-geo.dec(a[0]))
++                    assert cross >= -D("0.01"), "Contour outside roof"
++            phase, pitch = p["modulePhaseMm"], p["modulePitchMm"]
++            lines = [] if phase is None or pitch is None else list(range(phase, int(length)+1, pitch))
++            assert sheet["moduleLinesMm"] == lines and sheet["phaseAnchor"] == "EAVE"
++            # Explicit prohibition of geometric upper/diagonal trimming is a
++            # separate failure from the lattice length-selection result.
++            if p["allowUpperTrim"] == "NO" and any(c["edge"] in ("TOP", "DIAGONAL") for c in sheet["cuts"]):
++                feasible = False
++            assert sheet["lengthRulesPassed"] is feasible, sid+" feasibility"
++            failures += not feasible
++            expected_rows[sid] = sheet
++            lengths.append(str(length))
++            for name, value in dict(blankCount=1,runningLengthMm=length,grossAreaMm2=geo.dec(G)*length,
++                                    retainedAreaMm2=retained,lapAreaMm2=lap,geometricCutAreaMm2=cut,
++                                    roundingAreaMm2=rounding,removedAreaMm2=cut+rounding).items():
++                local[name] += value
++        assert covered_right == span, "Uncovered edge"
++        cover = geo.dec(geo.area2(poly)/2)*scale
++        geo.near(cover, areas[fi], "3D area independent of chart")
++        local["roofAreaMm2"] = local["coverAreaMm2"] = cover
++        geo.near(local["retainedAreaMm2"], cover+local["lapAreaMm2"], "No holes / no unaccounted double count")
++        geo.near(local["grossAreaMm2"], cover+local["lapAreaMm2"]+local["removedAreaMm2"], "Full material balance")
++        for name, value in local.items():
++            geo.near(face["metrics"][name], value, fid+" "+name)
++            totals[name] += value
++        faces.append(dict(faceId=fid, count=count, lengthsMm=lengths))
++    assert len(snap["schedule"]) == len(expected_rows)
++    assert len({x["id"] for x in snap["schedule"]}) == len(expected_rows)
++    for row in snap["schedule"]:
++        sheet = expected_rows[row["id"]]
++        for field in ("faceId", "sequence", "origin", "widthMm", "requiredLengthMm", "lengthMm", "requiredLengthSquaredMm2", "cut_contour", "retainedAreaMm2", "lapAreaMm2", "cuts", "moduleLinesMm", "lengthRulesPassed"):
++            assert row[field] == sheet[field], "Schedule/SVG data divergence: "+field
++        expected_sequence = len(next(d["sheets"] for d in snap["drawings"] if d["faceId"] == row["faceId"]))+1-row["sequence"] if p["installationDirection"] == "RIGHT_TO_LEFT" else row["sequence"]
++        assert row["installationSequence"] == expected_sequence
++    grouped = []
++    for group in snap["groups"]:
++        assert group["count"] == len(group["ids"]) > 0
++        for sid in group["ids"]:
++            assert expected_rows[sid]["lengthMm"] == group["lengthMm"]
++            grouped.append(sid)
++    assert len(grouped) == len(expected_rows) and set(grouped) == set(expected_rows)
++    for name, value in totals.items():
++        geo.near(snap["metrics"][name], value, key+" total "+name)
++    assert snap["factoryStatus"] == ("EXPLICIT_LENGTH_RULES_FAILED" if failures else "UNVERIFIED_PROFILE")
++    if key.startswith("LENGTH_"):
++        assert all(x["lengthMm"] == 810 for x in snap["schedule"])
++    return dict(id=key, passed=True, originalFixtureMatched=bool(original), independentGeometry=True,
++                noHolesOrUnaccountedOverlap=True, materialBalance=True, exhaustiveLengthSearch=True,
++                phaseAndEndConstraints=True, failedSheets=failures, areaM2=str(sum(areas)/1000000), faces=faces)
++
++
++def main():
++    path = Path(sys.argv[1]) if len(sys.argv)>1 else HERE/"snapshots.json"
++    snapshots = json.loads(path.read_text(encoding="utf-8-sig"))
++    fixtures = {x["id"]:x for x in json.loads((ROOT/"ROOF_GEOMETRY_ORACLES.json").read_text(encoding="utf-8-sig"))["positives"] if x["id"] in geo.ORIGINAL_IDS}
++    assert set(geo.ORIGINAL_IDS) <= set(snapshots)
++    with localcontext() as ctx:
++        ctx.prec = 60
++        cases = [check(key, snap, fixtures) for key, snap in snapshots.items()]
++    report = dict(allPassed=True,snapshotCount=len(cases),method="Independent Python integer topology, exact Fraction chart/integrals/full-strip maxima, Decimal 60-digit balance; exhaustive integer length scan and explicit modular phase checks. No production module imported.",
++                  numericalComparisonBudget=dict(absoluteMm2="0.00001",relative="0.0000000000002",scope="JS float serialization only"),cases=cases)
++    (HERE/"independent-results.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
++    for case in cases:
++        print(f"PASS {case['id']}: {case['areaM2']} m2; geometry, lengths, phase, balance; {case['failedSheets']} correctly diagnosed sheets")
++    print(f"Independent metal oracle: {len(cases)} PASS")
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ b/verification/metal/browser-check.mjs
+@@ -0,0 +1,55 @@
++import assert from 'node:assert/strict';
++import {createRequire} from 'node:module';
++import {writeFileSync} from 'node:fs';
++import {fileURLToPath} from 'node:url';
++import {createPreviewServer} from '../../prototype/serve-preview.mjs';
++const {chromium}=createRequire(import.meta.url)(process.env.GABLE_PLAYWRIGHT_MODULE);
++const output=fileURLToPath(new URL('./',import.meta.url)),server=createPreviewServer();
++await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
++const origin='http://127.0.0.1:'+server.address().port,report={cases:[],external:[],errors:[],requests:[]};let browser;
++try{
++ browser=await chromium.launch({headless:true,executablePath:process.env.GABLE_BROWSER_EXE});report.browser=browser.version();
++ for(const [device,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]]){
++  const context=await browser.newContext({viewport,isMobile:device==='mobile',hasTouch:device==='mobile'}),page=await context.newPage();
++  page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
++  await context.route('**/*',route=>{const r=route.request();report.requests.push({url:r.url(),method:r.method()});if(new URL(r.url()).origin!==origin){report.external.push(r.url());return route.abort();}return route.continue();});
++  const stale=async()=>{assert.equal(await page.evaluate(()=>window.physicalSnapshot),null);assert.equal(await page.locator('#schedule tr,#drawing svg,#metrics dd,#length-groups p').count(),0);};
++  const compare=async(id)=>{const r=await page.evaluate(()=>window.physicalSnapshot);assert.equal(r.material,'METAL_TILE');assert.equal(r.input.template,id);assert.equal(r.orderExportAllowed,false);
++   const ids=r.schedule.map(s=>s.id);assert.deepEqual(await page.locator('#schedule tr').evaluateAll(ns=>ns.map(n=>n.dataset.sheetId)),ids);
++   assert.deepEqual((await page.locator('svg [data-sheet-id]').evaluateAll(ns=>ns.map(n=>n.dataset.sheetId))).sort(),ids.slice().sort());
++   assert.equal(await page.locator('.module-line').count(),r.schedule.reduce((s,row)=>s+row.moduleLinesMm.length,0));
++   assert.equal(await page.locator('.cutline').count(),r.schedule.reduce((s,row)=>s+row.cuts.length,0));
++   const lines=await page.locator('.module-line').evaluateAll(ns=>ns.map(n=>Number(n.dataset.moduleY)));assert.ok(lines.every(y=>(y-r.materialProfile.modulePhaseMm)%r.materialProfile.modulePitchMm===0));
++   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
++   assert.equal(await page.locator('.drawing svg').evaluateAll(ns=>ns.every(svg=>{const v=svg.viewBox.baseVal;return [...svg.querySelectorAll('.metal,.removed,.blank-outline,.module-line')].every(n=>{const b=n.getBBox();return b.x>=v.x-.001&&b.y>=v.y-.001&&b.x+b.width<=v.x+v.width+.001&&b.y+b.height<=v.y+v.height+.001;});})),true);
++   return r;};
++  await page.goto(origin);await page.waitForFunction(()=>window.physicalSnapshot);assert.equal(await page.evaluate(()=>window.physicalSnapshot.material),undefined);
++  await page.locator('#gross-width').fill('1250');await page.locator('#draft-fields details summary').click();await page.locator('#min-length').fill('1234');await page.locator('#material').selectOption('METAL_TILE');await stale();
++  assert.equal(await page.locator('#metal-grossWidthMm').inputValue(),'1150');assert.equal(await page.locator('#metal-minMm').inputValue(),'');
++  for(const id of ['S19','S20','S11','S12','S13']){
++   await page.locator('#family').selectOption(id);await stale();await page.locator('#calculate').click();const r=await compare(id);
++   const sheet=r.schedule.at(-1).id;await page.locator('svg [data-sheet-id="'+sheet+'"]').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#schedule tr[data-sheet-id="'+sheet+'"]').getAttribute('aria-selected'),'true');
++   await page.evaluate(()=>{scrollTo(0,0);document.querySelectorAll('.drawing,.tablewrap').forEach(n=>{n.scrollLeft=0;n.scrollTop=0;});});
++   await page.screenshot({path:output+device+'-'+id+'.png',fullPage:true});await page.locator('#drawing').screenshot({path:output+device+'-'+id+'-drawing.png',style:'.banner{visibility:hidden}'});
++   await page.locator('#connected-h').fill('3200');await stale();await page.locator('#calculate').click();const edit=await compare(id);assert.notEqual(edit.metrics.roofAreaMm2,r.metrics.roofAreaMm2);assert.equal(edit.materialProfile.modulePhaseMm,50);
++   report.cases.push({device,template:id,passed:true,sheets:r.schedule.length,editedHeight:true});
++  }
++  await page.locator('#metal-installationDirection').selectOption('RIGHT_TO_LEFT');await stale();await page.locator('#calculate').click();const rtl=await compare('S13');assert.equal(rtl.schedule[0].installationSequence,1);assert.ok(rtl.schedule[0].sequence>1);
++  await page.locator('#draft-reset').click();await page.locator('#connected-L').fill('1200');await page.locator('#connected-W').fill('800');await page.locator('#connected-r').fill('400');await page.locator('#connected-h').fill('600');
++  await page.locator('#metal-fields details').first().locator('summary').click();
++  await page.locator('#metal-orderLengthStepMm').fill('10');await page.locator('#metal-orderLengthOriginMm').fill('0');await page.locator('#metal-forbidden').fill('[720,800]');await page.locator('#calculate').click();const blocked=await compare('S19');assert.ok(blocked.schedule.every(s=>s.lengthMm===810));
++  await page.locator('#metal-maxMm').fill('800');await page.locator('#calculate').click();assert.equal((await compare('S19')).factoryStatus,'EXPLICIT_LENGTH_RULES_FAILED');assert.match(await page.locator('#diagnostics').textContent(),/max/);await page.screenshot({path:output+device+'-length-failure.png',fullPage:true});
++  await page.locator('#metal-maxMm').fill('');await page.locator('#metal-forbidden').fill('bad');await page.locator('#calculate').click();await stale();assert.match(await page.locator('#explanation').textContent(),/Интервал/);
++  await page.locator('#draft-reset').click();await page.locator('#metal-modulePhaseMm').fill('75');await page.locator('#calculate').click();assert.equal((await compare('S19')).schedule[0].moduleLinesMm[0],75);
++  await context.setOffline(true);await page.locator('#connected-h').fill('3001');await page.locator('#calculate').click();await compare('S19');await context.setOffline(false);
++  await page.locator('#metal-fields details').nth(1).locator('summary').click();await page.locator('#metal-lowerEndPhaseMm').fill('0');await page.locator('#metal-allowLowerTrim').selectOption('NO');await page.locator('#calculate').click();assert.equal((await compare('S19')).factoryStatus,'EXPLICIT_LENGTH_RULES_FAILED');
++  await page.locator('#metal-lowerEndPhaseMm').fill('');await page.locator('#metal-upperEndPhaseMm').fill('0');await page.locator('#metal-orderLengthStepMm').fill('10');await page.locator('#metal-orderLengthOriginMm').fill('3');await page.locator('#calculate').click();assert.equal((await compare('S19')).factoryStatus,'EXPLICIT_LENGTH_RULES_FAILED');
++  await page.locator('#metal-upperEndPhaseMm').fill('');await page.locator('#metal-orderLengthOriginMm').fill('');await page.locator('#calculate').click();await compare('S19');assert.match(await page.locator('#diagnostics').textContent(),/Начало сетки неизвестно/);
++  await page.locator('#material').selectOption('PROFILED_SHEET');await stale();assert.equal(await page.locator('#gross-width').inputValue(),'1250');assert.equal(await page.locator('#min-length').inputValue(),'1234');await page.locator('#calculate').click();assert.equal(await page.evaluate(()=>window.physicalSnapshot.material),undefined);
++  await page.locator('#material').selectOption('METAL_TILE');assert.equal(await page.locator('#metal-modulePhaseMm').inputValue(),'75');await page.locator('#calculate').click();await compare('S19');
++  await page.locator('#metal-modulePitchMm').fill('');await page.locator('#metal-modulePhaseMm').fill('');await page.locator('#calculate').click();assert.equal((await compare('S19')).schedule[0].moduleLinesMm.length,0);
++  assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);assert.equal((await context.cookies()).length,0);
++  report.cases.push({device,staleMaterialIsolationIntervalsMaxPhaseOfflineRTL:true,passed:true});await context.close();
++ }
++ assert.deepEqual(report.external,[]);assert.deepEqual(report.errors,[]);console.log(JSON.stringify({cases:report.cases.length,external:report.external.length,errors:report.errors.length}));
++}finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));writeFileSync(output+'browser-results.json',JSON.stringify(report,null,2));}

@@ -1,0 +1,134 @@
+[
+  {
+    "path": "poc\\gable-preview.mjs",
+    "sha256": "4e1aebe7b44bdd4c306eec65a41c3a70f90631aff4fee3fb1cf03853f0cea4cd"
+  },
+  {
+    "path": "poc\\gable-preview.test.mjs",
+    "sha256": "628ad737d22fd36455a02fb66056dabc5ababffbedc52f0dd12823f161f3a909"
+  },
+  {
+    "path": "poc\\geometry.mjs",
+    "sha256": "2a1fcce0e7a5b7c7f30f112055febff454db31adf993f0df7ca087f696dcee22"
+  },
+  {
+    "path": "poc\\geometry.test.mjs",
+    "sha256": "4211d25e20efdd1c4e4341f3e261dd93e3b254758459d9e2d2a0ebcc590ac201"
+  },
+  {
+    "path": "poc\\multi-slope-preview.mjs",
+    "sha256": "0809b59299ad474fcc3162e841caeac9e39c77338b5bd0ba2f4e5b60cb8d4826"
+  },
+  {
+    "path": "poc\\multi-slope-preview.test.mjs",
+    "sha256": "f293711017efc10a5cf10a3e408f0bdf6ab53689ffb88da991a6ddfa9e50e438"
+  },
+  {
+    "path": "poc\\physical-sheet-sim.mjs",
+    "sha256": "02f43947ae1f25beffa92276c9c676b6569f192f41f2281250b33238089bf482"
+  },
+  {
+    "path": "poc\\physical-sheet-sim.test.mjs",
+    "sha256": "526152c774e70f664b4cffb367bcac01d7a306f9cd8f53e0089e9273218725a6"
+  },
+  {
+    "path": "poc\\physical-sheet-validator.mjs",
+    "sha256": "4b0bd427690d3f5e49769535b9372be68d96f976e556e7211b986d8f9929aad6"
+  },
+  {
+    "path": "poc\\README.md",
+    "sha256": "0417eeddd58ffdd52221133f44bdaa0c353a6d14b8794a58533d8a49be73e8ba"
+  },
+  {
+    "path": "prototype\\connected-roof-draft.mjs",
+    "sha256": "65f58e824bdcf32200a55a0f2658eca960825eb95f51be34038a04982799c91c"
+  },
+  {
+    "path": "prototype\\connected-roof-draft.test.mjs",
+    "sha256": "8d9f1e86d3f6edb937751bf7593ab25c1993f7d7324827b556ef267fd5663ac8"
+  },
+  {
+    "path": "prototype\\gable-preview.html",
+    "sha256": "74304f651bd8a38d624f022509e02995a7f834599a0f5a8ef429978c7705b5a3"
+  },
+  {
+    "path": "prototype\\metal-tile-draft.mjs",
+    "sha256": "eb0623dc8ef35115cf39e90a780159e9068aac00c1b9f661130121c69c2b5e87"
+  },
+  {
+    "path": "prototype\\metal-tile-draft.test.mjs",
+    "sha256": "101e4ccdf6e85cf0d4033fa22dbc1e4df050fa14d2b2f020cc8f331640f07028"
+  },
+  {
+    "path": "prototype\\metal-tile-rules.mjs",
+    "sha256": "bbced17b6f283e341772d3e55234e6d1cdc1920ce94ef1991dc74f88fdab532f"
+  },
+  {
+    "path": "prototype\\metal-tile-rules.test.mjs",
+    "sha256": "20087885e22bf6c04deb62e946a825ec690ecbe30c4ec78aceed814e43ea17ea"
+  },
+  {
+    "path": "prototype\\metal-tile-ui.mjs",
+    "sha256": "17b659bdaf0f1828bcc999271b6e16357186ead268bca1ff03272afb13accc39"
+  },
+  {
+    "path": "prototype\\multi-slope-preview.html",
+    "sha256": "3271baf3299a7339ea530df3c0d68e6b5b16ea56f2f2e1cad4597117724b7f28"
+  },
+  {
+    "path": "prototype\\physical-sheet-adapter.mjs",
+    "sha256": "e3398be0a3abf341976bcba61698f0cd37c5d9a013ef03988fe9f0a457dcca10"
+  },
+  {
+    "path": "prototype\\physical-sheet-adapter.test.mjs",
+    "sha256": "a3fbebbd7ce561a1b1f79f982615fc8a8f9f21fc70993b625531ffb929ebfb3a"
+  },
+  {
+    "path": "prototype\\physical-sheet-sim.html",
+    "sha256": "d14cac61821d0f41f8a0a01c9a634e92e1d2aad3b093fb0cbe1bbe2622b733cf"
+  },
+  {
+    "path": "prototype\\rectangular-draft.mjs",
+    "sha256": "0475599a2c2d8bfe327c6df6f7f1214b6a3ac864fef7ef9e688a8fdcf56b1026"
+  },
+  {
+    "path": "prototype\\rectangular-draft.test.mjs",
+    "sha256": "9b2bda24bdec39de04e2a05b7db5609a9e5e62de636781b7e7aee160d77e7436"
+  },
+  {
+    "path": "prototype\\roof-workspace.html",
+    "sha256": "f30043cdbf47c2bd5cf4b90f4e634b0162f1abef84ce8399e4c55da0b8b1e94c"
+  },
+  {
+    "path": "prototype\\serve-preview.mjs",
+    "sha256": "d6569cba05aea35029034cdab485faf1662c4d9b05ef50938fc5abadf7daeaa9"
+  },
+  {
+    "path": "prototype\\trapezoid-draft.mjs",
+    "sha256": "95529340ecf31054d765471b03d17c3b0d3dd640f6dd3f42f864a5682c4c6661"
+  },
+  {
+    "path": "prototype\\trapezoid-draft.test.mjs",
+    "sha256": "ac893a30ebd3a9e18e03c14f788d8fde31ff8a44fb8d2a2c54a851f8d1a92989"
+  },
+  {
+    "path": "FACTORY_RULE_EVIDENCE.json",
+    "sha256": "fc48945841649c7c57f9a4043a428d1652d8546072fad0260f70148c6166510f"
+  },
+  {
+    "path": "MANIFEST_SHA256.json",
+    "sha256": "8d648a385ea162277c858130326c5ebdd86bad5582ecd14a73f55f618ceb57ca"
+  },
+  {
+    "path": "ROOF_GEOMETRY_ORACLES.json",
+    "sha256": "b6c82c574749b62a5b4ac2aaf48c779d58c6bee4e97a03f445dce16ddacd0115"
+  },
+  {
+    "path": "ROOF_TEST_CONTRACT.json",
+    "sha256": "381711ede851a8f223c41f2729e1b25fede1129ca9e452b1fc16727b8bbb7419"
+  },
+  {
+    "path": "PROJECT_CONTEXT.md",
+    "sha256": "0dacf8b970cbd529efd18e459e4b52bc918252e100d3f02a3a43382dc1948fe2"
+  }
+]

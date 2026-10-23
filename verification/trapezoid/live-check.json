@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:4186/",
+  "kind": "TRAPEZOID_DRAFT",
+  "metrics": {
+    "blankCount": 6,
+    "runningLengthMm": 22000,
+    "roofAreaMm2": 21000000,
+    "coverAreaMm2": 21000000,
+    "grossAreaMm2": 25300000,
+    "retainedAreaMm2": 21895000,
+    "lapAreaMm2": 895000,
+    "geometricCutAreaMm2": 3405000,
+    "roundingAreaMm2": 0,
+    "removedAreaMm2": 3405000
+  },
+  "ids": [
+    "F1-01",
+    "F1-02",
+    "F1-03",
+    "F1-04",
+    "F1-05",
+    "F1-06"
+  ],
+  "orderExportAllowed": false,
+  "requests": [
+    "http://127.0.0.1:4186/",
+    "http://127.0.0.1:4186/prototype/physical-sheet-adapter.mjs",
+    "http://127.0.0.1:4186/prototype/trapezoid-draft.mjs",
+    "http://127.0.0.1:4186/poc/physical-sheet-sim.mjs",
+    "http://127.0.0.1:4186/poc/physical-sheet-validator.mjs",
+    "http://127.0.0.1:4186/prototype/rectangular-draft.mjs",
+    "http://127.0.0.1:4186/poc/geometry.mjs",
+    "http://127.0.0.1:4186/poc/multi-slope-preview.mjs",
+    "http://127.0.0.1:4186/poc/gable-preview.mjs"
+  ],
+  "external": [],
+  "errors": []
+}

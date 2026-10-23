@@ -1,0 +1,10 @@
+✔ browser: editable lengths/widths, real profile, SVG, stale/missing/max, responsive offline (6100.1647ms)
+✔ browser: trapezoid edits, same SVG/table IDs, diagonal cuts, stale/unsupported/max, desktop/mobile offline (6488.2396ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6596.4866
