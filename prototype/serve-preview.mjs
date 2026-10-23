@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 
 // Fixed allowlist: this server cannot expose project documents or arbitrary paths.
 const files=new Map([
-  ...['required-cover.mjs','cover-layout.mjs','cover-ui.mjs','cover-print.mjs'].map(name=>['/prototype/'+name,[new URL('./'+name,import.meta.url),'text/javascript; charset=utf-8']]),
+  ...['required-cover.mjs','cover-layout.mjs','cover-ui.mjs','cover-print.mjs','workspace-ui.mjs'].map(name=>['/prototype/'+name,[new URL('./'+name,import.meta.url),'text/javascript; charset=utf-8']]),
   ['/',[new URL('./physical-sheet-sim.html',import.meta.url),'text/html; charset=utf-8']],
   ['/prototype/gable-preview.html',[new URL('./gable-preview.html',import.meta.url),'text/html; charset=utf-8']],
   ['/poc/gable-preview.mjs',[new URL('../poc/gable-preview.mjs',import.meta.url),'text/javascript; charset=utf-8']],

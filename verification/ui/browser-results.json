@@ -1,0 +1,159 @@
+{
+  "cases": [
+    {
+      "device": "desktop",
+      "family": "S19",
+      "sheets": 55,
+      "joints": 33
+    },
+    {
+      "device": "desktop",
+      "family": "S20",
+      "sheets": 53,
+      "joints": 23
+    },
+    {
+      "device": "desktop",
+      "family": "S11",
+      "sheets": 62,
+      "joints": 24
+    },
+    {
+      "device": "desktop",
+      "family": "S12",
+      "sheets": 61,
+      "joints": 23
+    },
+    {
+      "device": "desktop",
+      "family": "S13",
+      "sheets": 64,
+      "joints": 24
+    },
+    {
+      "device": "desktop",
+      "negativeInputsAndRules": true,
+      "legacy": true,
+      "offline": true,
+      "keyboard": true,
+      "touch": false
+    },
+    {
+      "device": "mobile",
+      "family": "S19",
+      "sheets": 55,
+      "joints": 33
+    },
+    {
+      "device": "mobile",
+      "family": "S20",
+      "sheets": 53,
+      "joints": 23
+    },
+    {
+      "device": "mobile",
+      "family": "S11",
+      "sheets": 62,
+      "joints": 24
+    },
+    {
+      "device": "mobile",
+      "family": "S12",
+      "sheets": 61,
+      "joints": 23
+    },
+    {
+      "device": "mobile",
+      "family": "S13",
+      "sheets": 64,
+      "joints": 24
+    },
+    {
+      "device": "mobile",
+      "negativeInputsAndRules": true,
+      "legacy": true,
+      "offline": true,
+      "keyboard": true,
+      "touch": true
+    },
+    {
+      "device": "narrow",
+      "family": "S19",
+      "sheets": 55,
+      "joints": 33
+    },
+    {
+      "device": "narrow",
+      "family": "S20",
+      "sheets": 53,
+      "joints": 23
+    },
+    {
+      "device": "narrow",
+      "family": "S11",
+      "sheets": 62,
+      "joints": 24
+    },
+    {
+      "device": "narrow",
+      "family": "S12",
+      "sheets": 61,
+      "joints": 23
+    },
+    {
+      "device": "narrow",
+      "family": "S13",
+      "sheets": 64,
+      "joints": 24
+    },
+    {
+      "device": "narrow",
+      "negativeInputsAndRules": true,
+      "legacy": true,
+      "offline": true,
+      "keyboard": true,
+      "touch": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": [
+    "desktop-S19-overview.png",
+    "desktop-S19-layout.png",
+    "desktop-S20-overview.png",
+    "desktop-S20-layout.png",
+    "desktop-roof-input.png",
+    "desktop-material-input.png",
+    "desktop-S11-overview.png",
+    "desktop-S11-layout.png",
+    "desktop-S11-schedule.png",
+    "desktop-S12-overview.png",
+    "desktop-S12-layout.png",
+    "desktop-S13-overview.png",
+    "desktop-S13-layout.png",
+    "mobile-S19-overview.png",
+    "mobile-S19-layout.png",
+    "mobile-S20-overview.png",
+    "mobile-S20-layout.png",
+    "mobile-roof-input.png",
+    "mobile-material-input.png",
+    "mobile-S11-overview.png",
+    "mobile-S11-layout.png",
+    "mobile-S11-schedule.png",
+    "mobile-S12-overview.png",
+    "mobile-S12-layout.png",
+    "mobile-S13-overview.png",
+    "mobile-S13-layout.png",
+    "narrow-roof-input.png",
+    "narrow-material-input.png",
+    "narrow-S11-schedule.png",
+    "narrow-layout.png",
+    "narrow-schedule.png"
+  ],
+  "browser": "155.0.8059.85",
+  "print": {
+    "sheets": 62,
+    "joints": 24,
+    "sections": 21
+  }
+}

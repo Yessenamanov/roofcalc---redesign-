@@ -1,0 +1,310 @@
+[
+  {
+    "path": ".gitattributes",
+    "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "61376801a6d46ddf5f5dbaa8c6ae3ff4ec4f7fc20fd172ca62dadaa3ff30fa47"
+  },
+  {
+    "path": "ARCHITECTURE_MEASUREMENTS_REVIEW.md",
+    "sha256": "790283d6c4f6ff844f594108f0175fffe7e0c10d853d39a69cd95ea36a57191f"
+  },
+  {
+    "path": "BAZIS_ПРОФЛИСТ_МЕТАЛЛОЧЕРЕПИЦА_ПОЛНЫЙ_СПРАВОЧНИК.md",
+    "sha256": "19c94d97b75d6d1f2f128c3ea712d10d1441648955a28b19fcd52df0919dc084"
+  },
+  {
+    "path": "CODEX_POC_03_GO.md",
+    "sha256": "93e8530b41fada4f2b269ec648f5feafca967b314f1f278a50de2762c7ea27fc"
+  },
+  {
+    "path": "CODEX_TASKS_GATED.md",
+    "sha256": "b9c4c946f19230ad4a276ceca60b7b7df051c84d69d7d9af62aee87999b06ede"
+  },
+  {
+    "path": "DESIGN_EXECUTION_PACKAGE.md",
+    "sha256": "10ff7234bfc117bdc84beea21e44115367e3e29051fd8f55e7b0d17a95a67fb5"
+  },
+  {
+    "path": "FACTORY_RULE_EVIDENCE.json",
+    "sha256": "fc48945841649c7c57f9a4043a428d1652d8546072fad0260f70148c6166510f"
+  },
+  {
+    "path": "MANIFEST_SHA256.json",
+    "sha256": "8d648a385ea162277c858130326c5ebdd86bad5582ecd14a73f55f618ceb57ca"
+  },
+  {
+    "path": "PROJECT_CONTEXT.md",
+    "sha256": "dd788aebbae79a784609e779d4a0d1b9440ee77c57b16e521f71ea2c6b4c4bf7"
+  },
+  {
+    "path": "README.md",
+    "sha256": "4926dcf9b14e7ff334c0fbbe1476aab031cc12bdced4465e0d1a8d4922c6c461"
+  },
+  {
+    "path": "REFERENCE_CHECK_OUTPUT.txt",
+    "sha256": "3b3c85c98f7bc9c2e3c3dafccdf0849cf940f7ee4d538bcb618a21a691f355f3"
+  },
+  {
+    "path": "ROOF_GEOMETRY_ORACLES.json",
+    "sha256": "b6c82c574749b62a5b4ac2aaf48c779d58c6bee4e97a03f445dce16ddacd0115"
+  },
+  {
+    "path": "ROOF_REFERENCE_CHECK.py",
+    "sha256": "c32fa40ba07928cce61b223552e6c8fc05c9d18598c68c65af535e4763c945fc"
+  },
+  {
+    "path": "ROOF_TEST_CONTRACT.json",
+    "sha256": "381711ede851a8f223c41f2729e1b25fede1129ca9e452b1fc16727b8bbb7419"
+  },
+  {
+    "path": "assets/01_gable_2_slopes.png",
+    "sha256": "86dd70773e438e6562da735d7945609d78cf44cbeb2c9ba3c1ffa5a76361d4a5"
+  },
+  {
+    "path": "assets/01_gable_2_slopes.svg",
+    "sha256": "7972fb667e15fdbd81ca83eac361b18e6465e4f723ff3ab9d0a3216e37802b71"
+  },
+  {
+    "path": "assets/02_3_slopes.png",
+    "sha256": "422a067cf8c8e05c5d8e642e05d25c4c700ea8cb85757dfdd98adf87a2ac3260"
+  },
+  {
+    "path": "assets/02_3_slopes.svg",
+    "sha256": "9d2735cf44e6693142cc1a92d7df3806f1dba22927f61d4d8f446d59edb5c9b4"
+  },
+  {
+    "path": "assets/03_hip_4_slopes.png",
+    "sha256": "b8a191aa269b5f330685b678428e415b696d0df32d1d4338b5072767d44a4b2f"
+  },
+  {
+    "path": "assets/03_hip_4_slopes.svg",
+    "sha256": "ea8d5010c7be5063b45d28b184204051941529e38f032774523ffd9d17c55082"
+  },
+  {
+    "path": "assets/04_tent_4_slopes.png",
+    "sha256": "32befc87b38243b2ac9661866f93969f27a8dc3ab6f3363240d8cb5b6dae4e53"
+  },
+  {
+    "path": "assets/04_tent_4_slopes.svg",
+    "sha256": "632c7de520385109e822cfc499fac6b1649b144099b8651eb79929d50be0bda1"
+  },
+  {
+    "path": "assets/05_true_slope_vs_projection.png",
+    "sha256": "013e18c1cf2ad0c6d6ea0d8f157acbc5cd7816fc1af4b732b6bd8b5a281594c5"
+  },
+  {
+    "path": "assets/05_true_slope_vs_projection.svg",
+    "sha256": "31f4c61cd29f2bb67a1eb0bd523ff12ffae600e373eee09c136af46bf424dac3"
+  },
+  {
+    "path": "assets/06_blank_strip_cut.png",
+    "sha256": "e12c92178ab481c434eacc7c434ea70af2cbc9518e464767c046931a8af02ca2"
+  },
+  {
+    "path": "assets/06_blank_strip_cut.svg",
+    "sha256": "d5a911e2a2c4b4ba807f83a28cceff2e340b0e7d6df00374e9cd7a31cde1fc61"
+  },
+  {
+    "path": "assets/07_ui_roof_type.png",
+    "sha256": "aa988b18695369052068cb8a189da459810a3c2a7543fceb97a284afc6141fe6"
+  },
+  {
+    "path": "assets/07_ui_roof_type.svg",
+    "sha256": "c77b157754e3f8709fb31cc719cdd866ca43432877b9a9321af824f0f1b60e90"
+  },
+  {
+    "path": "assets/08_ui_measurements.png",
+    "sha256": "8818c28fcbc14d9db8abc1e2fff3a3f39c91a9b67b770aa4f7afa99929ea0e2a"
+  },
+  {
+    "path": "assets/08_ui_measurements.svg",
+    "sha256": "c5254130a4a2d036b542d4e2b2919f687c9320df8af6a49e1cba11b4ddc069b6"
+  },
+  {
+    "path": "assets/09_ui_profile_evidence.png",
+    "sha256": "de052548d4b4d12360a96ab5677d39b886a1a0d4c202bfe272c48cdf934d8b7d"
+  },
+  {
+    "path": "assets/09_ui_profile_evidence.svg",
+    "sha256": "ed20658690fe8bdc4d1b8919f5cd314b1f552748c7c6b3718df31a8337c2b9cd"
+  },
+  {
+    "path": "assets/10_ui_layout_blocked.png",
+    "sha256": "f55d103bf81b40900685c5a508efc6e86de87e04ceb852c1fd776e98f3efd2e6"
+  },
+  {
+    "path": "assets/10_ui_layout_blocked.svg",
+    "sha256": "763569eba21fbed9307fca35def70363831bb827741f9645df3ec68e2890f084"
+  },
+  {
+    "path": "assets/11_ui_print_spec.png",
+    "sha256": "b7cf86f1b9ae91a8f35ac0b8c84a082eca6c5e74e4feaed0888db9f1d09c7b72"
+  },
+  {
+    "path": "assets/11_ui_print_spec.svg",
+    "sha256": "a6ab6618d4be7074353720edc38474eaafd03a3e7d8e3c78a9e402f68643f31d"
+  },
+  {
+    "path": "assets/12_triangle_vertex_offset.png",
+    "sha256": "490ea26502309ca72648d367c03366622ac6da3c2e6bf3784ca8e58acf9839d4"
+  },
+  {
+    "path": "assets/12_triangle_vertex_offset.svg",
+    "sha256": "405a7697a148f142bd71f2faea34064480ef64ae7a451842c6743ff7835938b6"
+  },
+  {
+    "path": "assets/13_hip_measurement_points.png",
+    "sha256": "31cc82f62f34e727960ebd8c371df2bb064f72e15cf30db4f3c0f9edfa8d1788"
+  },
+  {
+    "path": "assets/13_hip_measurement_points.svg",
+    "sha256": "821f3ca33de8aff214f1eb8ebe61ef30993ad186bf262fe4d38b897e8c116387"
+  },
+  {
+    "path": "assets/contact_sheet.png",
+    "sha256": "6594888f9f1192245e40b8f6e420356d5209df8c62cd7aeecb64fc331a113b0a"
+  },
+  {
+    "path": "assets/ui_contact_sheet.png",
+    "sha256": "1b82f4c9cbb97f34b6f6bbdbe945b47e56fc8971fc6352577715188f8e84fc4e"
+  },
+  {
+    "path": "poc/README.md",
+    "sha256": "0417eeddd58ffdd52221133f44bdaa0c353a6d14b8794a58533d8a49be73e8ba"
+  },
+  {
+    "path": "poc/gable-preview.mjs",
+    "sha256": "4e1aebe7b44bdd4c306eec65a41c3a70f90631aff4fee3fb1cf03853f0cea4cd"
+  },
+  {
+    "path": "poc/gable-preview.test.mjs",
+    "sha256": "628ad737d22fd36455a02fb66056dabc5ababffbedc52f0dd12823f161f3a909"
+  },
+  {
+    "path": "poc/geometry.mjs",
+    "sha256": "2a1fcce0e7a5b7c7f30f112055febff454db31adf993f0df7ca087f696dcee22"
+  },
+  {
+    "path": "poc/geometry.test.mjs",
+    "sha256": "4211d25e20efdd1c4e4341f3e261dd93e3b254758459d9e2d2a0ebcc590ac201"
+  },
+  {
+    "path": "poc/multi-slope-preview.mjs",
+    "sha256": "0809b59299ad474fcc3162e841caeac9e39c77338b5bd0ba2f4e5b60cb8d4826"
+  },
+  {
+    "path": "poc/multi-slope-preview.test.mjs",
+    "sha256": "f293711017efc10a5cf10a3e408f0bdf6ab53689ffb88da991a6ddfa9e50e438"
+  },
+  {
+    "path": "poc/physical-sheet-sim.mjs",
+    "sha256": "02f43947ae1f25beffa92276c9c676b6569f192f41f2281250b33238089bf482"
+  },
+  {
+    "path": "poc/physical-sheet-sim.test.mjs",
+    "sha256": "526152c774e70f664b4cffb367bcac01d7a306f9cd8f53e0089e9273218725a6"
+  },
+  {
+    "path": "poc/physical-sheet-validator.mjs",
+    "sha256": "4b0bd427690d3f5e49769535b9372be68d96f976e556e7211b986d8f9929aad6"
+  },
+  {
+    "path": "prototype/connected-roof-draft.mjs",
+    "sha256": "65f58e824bdcf32200a55a0f2658eca960825eb95f51be34038a04982799c91c"
+  },
+  {
+    "path": "prototype/connected-roof-draft.test.mjs",
+    "sha256": "8d9f1e86d3f6edb937751bf7593ab25c1993f7d7324827b556ef267fd5663ac8"
+  },
+  {
+    "path": "prototype/cover-layout.mjs",
+    "sha256": "50385f234a3a4a2d8150c99a9171da19e86c00abc2f6fbae6fe908bfe3bc602b"
+  },
+  {
+    "path": "prototype/cover-layout.test.mjs",
+    "sha256": "a3c439ca0025d8d6d7d87949685fec68f2e8f424479512a3c34156749fc79b14"
+  },
+  {
+    "path": "prototype/cover-print.mjs",
+    "sha256": "e5fa9fdae9e41da3774da6b9c1ae9c681ce8d2c824dc92378231f3e924d7b029"
+  },
+  {
+    "path": "prototype/cover-ui.mjs",
+    "sha256": "853009e6b1cfd956b6f9574653588c8ba13f3777b9ee29ed5ab3f71ff497c52b"
+  },
+  {
+    "path": "prototype/gable-preview.html",
+    "sha256": "74304f651bd8a38d624f022509e02995a7f834599a0f5a8ef429978c7705b5a3"
+  },
+  {
+    "path": "prototype/metal-tile-draft.mjs",
+    "sha256": "eb0623dc8ef35115cf39e90a780159e9068aac00c1b9f661130121c69c2b5e87"
+  },
+  {
+    "path": "prototype/metal-tile-draft.test.mjs",
+    "sha256": "101e4ccdf6e85cf0d4033fa22dbc1e4df050fa14d2b2f020cc8f331640f07028"
+  },
+  {
+    "path": "prototype/metal-tile-rules.mjs",
+    "sha256": "bbced17b6f283e341772d3e55234e6d1cdc1920ce94ef1991dc74f88fdab532f"
+  },
+  {
+    "path": "prototype/metal-tile-rules.test.mjs",
+    "sha256": "20087885e22bf6c04deb62e946a825ec690ecbe30c4ec78aceed814e43ea17ea"
+  },
+  {
+    "path": "prototype/metal-tile-ui.mjs",
+    "sha256": "17b659bdaf0f1828bcc999271b6e16357186ead268bca1ff03272afb13accc39"
+  },
+  {
+    "path": "prototype/multi-slope-preview.html",
+    "sha256": "3271baf3299a7339ea530df3c0d68e6b5b16ea56f2f2e1cad4597117724b7f28"
+  },
+  {
+    "path": "prototype/physical-sheet-adapter.mjs",
+    "sha256": "e3398be0a3abf341976bcba61698f0cd37c5d9a013ef03988fe9f0a457dcca10"
+  },
+  {
+    "path": "prototype/physical-sheet-adapter.test.mjs",
+    "sha256": "a3fbebbd7ce561a1b1f79f982615fc8a8f9f21fc70993b625531ffb929ebfb3a"
+  },
+  {
+    "path": "prototype/physical-sheet-sim.html",
+    "sha256": "89700162dcc7920f0ec5e975d860b76e6334decd25022a4bda7cd442e0653380"
+  },
+  {
+    "path": "prototype/rectangular-draft.mjs",
+    "sha256": "0475599a2c2d8bfe327c6df6f7f1214b6a3ac864fef7ef9e688a8fdcf56b1026"
+  },
+  {
+    "path": "prototype/rectangular-draft.test.mjs",
+    "sha256": "9b2bda24bdec39de04e2a05b7db5609a9e5e62de636781b7e7aee160d77e7436"
+  },
+  {
+    "path": "prototype/required-cover.mjs",
+    "sha256": "1228fb19b904d0051d9b410ebc81295996b60594c701ebfdc330e37f28c47ae4"
+  },
+  {
+    "path": "prototype/required-cover.test.mjs",
+    "sha256": "c965f9f046827092c92f0cb388abca904a5a44580e50c6637fb2ec1482ab0c94"
+  },
+  {
+    "path": "prototype/roof-workspace.html",
+    "sha256": "f30043cdbf47c2bd5cf4b90f4e634b0162f1abef84ce8399e4c55da0b8b1e94c"
+  },
+  {
+    "path": "prototype/serve-preview.mjs",
+    "sha256": "3982656a925329c5407a7b516098d39fff252931824eb5964699bde8db17a021"
+  },
+  {
+    "path": "prototype/trapezoid-draft.mjs",
+    "sha256": "95529340ecf31054d765471b03d17c3b0d3dd640f6dd3f42f864a5682c4c6661"
+  },
+  {
+    "path": "prototype/trapezoid-draft.test.mjs",
+    "sha256": "ac893a30ebd3a9e18e03c14f788d8fde31ff8a44fb8d2a2c54a851f8d1a92989"
+  }
+]

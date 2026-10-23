@@ -1,0 +1,499 @@
+{
+  "branch": "main",
+  "baselineHEAD": "c1b855a10eaa16dae925665a992a77cff08b23ee",
+  "ownedChanges": [
+    "PROJECT_CONTEXT.md",
+    "prototype/physical-sheet-sim.html",
+    "prototype/cover-print.mjs",
+    "prototype/serve-preview.mjs",
+    "prototype/workspace-ui.mjs"
+  ],
+  "protectedCount": 35,
+  "protectedUnchanged": true,
+  "goldenJsonCount": 44,
+  "goldenJsonUnchanged": true,
+  "protected": [
+    {
+      "path": "FACTORY_RULE_EVIDENCE.json",
+      "before": "fc48945841649c7c57f9a4043a428d1652d8546072fad0260f70148c6166510f",
+      "after": "fc48945841649c7c57f9a4043a428d1652d8546072fad0260f70148c6166510f",
+      "unchanged": true
+    },
+    {
+      "path": "MANIFEST_SHA256.json",
+      "before": "8d648a385ea162277c858130326c5ebdd86bad5582ecd14a73f55f618ceb57ca",
+      "after": "8d648a385ea162277c858130326c5ebdd86bad5582ecd14a73f55f618ceb57ca",
+      "unchanged": true
+    },
+    {
+      "path": "ROOF_GEOMETRY_ORACLES.json",
+      "before": "b6c82c574749b62a5b4ac2aaf48c779d58c6bee4e97a03f445dce16ddacd0115",
+      "after": "b6c82c574749b62a5b4ac2aaf48c779d58c6bee4e97a03f445dce16ddacd0115",
+      "unchanged": true
+    },
+    {
+      "path": "ROOF_TEST_CONTRACT.json",
+      "before": "381711ede851a8f223c41f2729e1b25fede1129ca9e452b1fc16727b8bbb7419",
+      "after": "381711ede851a8f223c41f2729e1b25fede1129ca9e452b1fc16727b8bbb7419",
+      "unchanged": true
+    },
+    {
+      "path": "poc/README.md",
+      "before": "0417eeddd58ffdd52221133f44bdaa0c353a6d14b8794a58533d8a49be73e8ba",
+      "after": "0417eeddd58ffdd52221133f44bdaa0c353a6d14b8794a58533d8a49be73e8ba",
+      "unchanged": true
+    },
+    {
+      "path": "poc/gable-preview.mjs",
+      "before": "4e1aebe7b44bdd4c306eec65a41c3a70f90631aff4fee3fb1cf03853f0cea4cd",
+      "after": "4e1aebe7b44bdd4c306eec65a41c3a70f90631aff4fee3fb1cf03853f0cea4cd",
+      "unchanged": true
+    },
+    {
+      "path": "poc/gable-preview.test.mjs",
+      "before": "628ad737d22fd36455a02fb66056dabc5ababffbedc52f0dd12823f161f3a909",
+      "after": "628ad737d22fd36455a02fb66056dabc5ababffbedc52f0dd12823f161f3a909",
+      "unchanged": true
+    },
+    {
+      "path": "poc/geometry.mjs",
+      "before": "2a1fcce0e7a5b7c7f30f112055febff454db31adf993f0df7ca087f696dcee22",
+      "after": "2a1fcce0e7a5b7c7f30f112055febff454db31adf993f0df7ca087f696dcee22",
+      "unchanged": true
+    },
+    {
+      "path": "poc/geometry.test.mjs",
+      "before": "4211d25e20efdd1c4e4341f3e261dd93e3b254758459d9e2d2a0ebcc590ac201",
+      "after": "4211d25e20efdd1c4e4341f3e261dd93e3b254758459d9e2d2a0ebcc590ac201",
+      "unchanged": true
+    },
+    {
+      "path": "poc/multi-slope-preview.mjs",
+      "before": "0809b59299ad474fcc3162e841caeac9e39c77338b5bd0ba2f4e5b60cb8d4826",
+      "after": "0809b59299ad474fcc3162e841caeac9e39c77338b5bd0ba2f4e5b60cb8d4826",
+      "unchanged": true
+    },
+    {
+      "path": "poc/multi-slope-preview.test.mjs",
+      "before": "f293711017efc10a5cf10a3e408f0bdf6ab53689ffb88da991a6ddfa9e50e438",
+      "after": "f293711017efc10a5cf10a3e408f0bdf6ab53689ffb88da991a6ddfa9e50e438",
+      "unchanged": true
+    },
+    {
+      "path": "poc/physical-sheet-sim.mjs",
+      "before": "02f43947ae1f25beffa92276c9c676b6569f192f41f2281250b33238089bf482",
+      "after": "02f43947ae1f25beffa92276c9c676b6569f192f41f2281250b33238089bf482",
+      "unchanged": true
+    },
+    {
+      "path": "poc/physical-sheet-sim.test.mjs",
+      "before": "526152c774e70f664b4cffb367bcac01d7a306f9cd8f53e0089e9273218725a6",
+      "after": "526152c774e70f664b4cffb367bcac01d7a306f9cd8f53e0089e9273218725a6",
+      "unchanged": true
+    },
+    {
+      "path": "poc/physical-sheet-validator.mjs",
+      "before": "4b0bd427690d3f5e49769535b9372be68d96f976e556e7211b986d8f9929aad6",
+      "after": "4b0bd427690d3f5e49769535b9372be68d96f976e556e7211b986d8f9929aad6",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/connected-roof-draft.mjs",
+      "before": "65f58e824bdcf32200a55a0f2658eca960825eb95f51be34038a04982799c91c",
+      "after": "65f58e824bdcf32200a55a0f2658eca960825eb95f51be34038a04982799c91c",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/connected-roof-draft.test.mjs",
+      "before": "8d9f1e86d3f6edb937751bf7593ab25c1993f7d7324827b556ef267fd5663ac8",
+      "after": "8d9f1e86d3f6edb937751bf7593ab25c1993f7d7324827b556ef267fd5663ac8",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/cover-layout.mjs",
+      "before": "50385f234a3a4a2d8150c99a9171da19e86c00abc2f6fbae6fe908bfe3bc602b",
+      "after": "50385f234a3a4a2d8150c99a9171da19e86c00abc2f6fbae6fe908bfe3bc602b",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/cover-layout.test.mjs",
+      "before": "a3c439ca0025d8d6d7d87949685fec68f2e8f424479512a3c34156749fc79b14",
+      "after": "a3c439ca0025d8d6d7d87949685fec68f2e8f424479512a3c34156749fc79b14",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/cover-ui.mjs",
+      "before": "853009e6b1cfd956b6f9574653588c8ba13f3777b9ee29ed5ab3f71ff497c52b",
+      "after": "853009e6b1cfd956b6f9574653588c8ba13f3777b9ee29ed5ab3f71ff497c52b",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/gable-preview.html",
+      "before": "74304f651bd8a38d624f022509e02995a7f834599a0f5a8ef429978c7705b5a3",
+      "after": "74304f651bd8a38d624f022509e02995a7f834599a0f5a8ef429978c7705b5a3",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/metal-tile-draft.mjs",
+      "before": "eb0623dc8ef35115cf39e90a780159e9068aac00c1b9f661130121c69c2b5e87",
+      "after": "eb0623dc8ef35115cf39e90a780159e9068aac00c1b9f661130121c69c2b5e87",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/metal-tile-draft.test.mjs",
+      "before": "101e4ccdf6e85cf0d4033fa22dbc1e4df050fa14d2b2f020cc8f331640f07028",
+      "after": "101e4ccdf6e85cf0d4033fa22dbc1e4df050fa14d2b2f020cc8f331640f07028",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/metal-tile-rules.mjs",
+      "before": "bbced17b6f283e341772d3e55234e6d1cdc1920ce94ef1991dc74f88fdab532f",
+      "after": "bbced17b6f283e341772d3e55234e6d1cdc1920ce94ef1991dc74f88fdab532f",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/metal-tile-rules.test.mjs",
+      "before": "20087885e22bf6c04deb62e946a825ec690ecbe30c4ec78aceed814e43ea17ea",
+      "after": "20087885e22bf6c04deb62e946a825ec690ecbe30c4ec78aceed814e43ea17ea",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/metal-tile-ui.mjs",
+      "before": "17b659bdaf0f1828bcc999271b6e16357186ead268bca1ff03272afb13accc39",
+      "after": "17b659bdaf0f1828bcc999271b6e16357186ead268bca1ff03272afb13accc39",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/multi-slope-preview.html",
+      "before": "3271baf3299a7339ea530df3c0d68e6b5b16ea56f2f2e1cad4597117724b7f28",
+      "after": "3271baf3299a7339ea530df3c0d68e6b5b16ea56f2f2e1cad4597117724b7f28",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/physical-sheet-adapter.mjs",
+      "before": "e3398be0a3abf341976bcba61698f0cd37c5d9a013ef03988fe9f0a457dcca10",
+      "after": "e3398be0a3abf341976bcba61698f0cd37c5d9a013ef03988fe9f0a457dcca10",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/physical-sheet-adapter.test.mjs",
+      "before": "a3fbebbd7ce561a1b1f79f982615fc8a8f9f21fc70993b625531ffb929ebfb3a",
+      "after": "a3fbebbd7ce561a1b1f79f982615fc8a8f9f21fc70993b625531ffb929ebfb3a",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/rectangular-draft.mjs",
+      "before": "0475599a2c2d8bfe327c6df6f7f1214b6a3ac864fef7ef9e688a8fdcf56b1026",
+      "after": "0475599a2c2d8bfe327c6df6f7f1214b6a3ac864fef7ef9e688a8fdcf56b1026",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/rectangular-draft.test.mjs",
+      "before": "9b2bda24bdec39de04e2a05b7db5609a9e5e62de636781b7e7aee160d77e7436",
+      "after": "9b2bda24bdec39de04e2a05b7db5609a9e5e62de636781b7e7aee160d77e7436",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/required-cover.mjs",
+      "before": "1228fb19b904d0051d9b410ebc81295996b60594c701ebfdc330e37f28c47ae4",
+      "after": "1228fb19b904d0051d9b410ebc81295996b60594c701ebfdc330e37f28c47ae4",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/required-cover.test.mjs",
+      "before": "c965f9f046827092c92f0cb388abca904a5a44580e50c6637fb2ec1482ab0c94",
+      "after": "c965f9f046827092c92f0cb388abca904a5a44580e50c6637fb2ec1482ab0c94",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/roof-workspace.html",
+      "before": "f30043cdbf47c2bd5cf4b90f4e634b0162f1abef84ce8399e4c55da0b8b1e94c",
+      "after": "f30043cdbf47c2bd5cf4b90f4e634b0162f1abef84ce8399e4c55da0b8b1e94c",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/trapezoid-draft.mjs",
+      "before": "95529340ecf31054d765471b03d17c3b0d3dd640f6dd3f42f864a5682c4c6661",
+      "after": "95529340ecf31054d765471b03d17c3b0d3dd640f6dd3f42f864a5682c4c6661",
+      "unchanged": true
+    },
+    {
+      "path": "prototype/trapezoid-draft.test.mjs",
+      "before": "ac893a30ebd3a9e18e03c14f788d8fde31ff8a44fb8d2a2c54a851f8d1a92989",
+      "after": "ac893a30ebd3a9e18e03c14f788d8fde31ff8a44fb8d2a2c54a851f8d1a92989",
+      "unchanged": true
+    }
+  ],
+  "jsonFixtures": [
+    {
+      "path": "verification/connected/baseline-sha256.json",
+      "before": "3ab8885bbe400c89ff1a8d87ea396012473f6d4cbde1f982b3e382c6ea4917a0",
+      "after": "3ab8885bbe400c89ff1a8d87ea396012473f6d4cbde1f982b3e382c6ea4917a0",
+      "unchanged": true
+    },
+    {
+      "path": "verification/connected/browser-results.json",
+      "before": "bf41c67c803bda0ceca3ecb555f7ab621958bef7cc792c84c6e66288c2d10750",
+      "after": "bf41c67c803bda0ceca3ecb555f7ab621958bef7cc792c84c6e66288c2d10750",
+      "unchanged": true
+    },
+    {
+      "path": "verification/connected/file-changes.json",
+      "before": "6602f9dc79ba85add0ddee764652e1d13e18865af5440dda48d4bfa5a26deb5b",
+      "after": "6602f9dc79ba85add0ddee764652e1d13e18865af5440dda48d4bfa5a26deb5b",
+      "unchanged": true
+    },
+    {
+      "path": "verification/connected/independent-results.json",
+      "before": "e364ba2cb3d2ea5ae1c0be49b568e741505ec7e7f5db07f365ee5dda826ea325",
+      "after": "e364ba2cb3d2ea5ae1c0be49b568e741505ec7e7f5db07f365ee5dda826ea325",
+      "unchanged": true
+    },
+    {
+      "path": "verification/connected/integrity.json",
+      "before": "34afdc3efd5aaa1e032a2fefa2ddedcb96dee541d918a5849f992c6c2cb481f0",
+      "after": "34afdc3efd5aaa1e032a2fefa2ddedcb96dee541d918a5849f992c6c2cb481f0",
+      "unchanged": true
+    },
+    {
+      "path": "verification/connected/snapshots.json",
+      "before": "a4215e793c04338a427a12767de47c3563245b1f7117247d7ebb10f106bc899c",
+      "after": "a4215e793c04338a427a12767de47c3563245b1f7117247d7ebb10f106bc899c",
+      "unchanged": true
+    },
+    {
+      "path": "verification/cover/artifact-sha256.json",
+      "before": "943f6cef8650135e24d01c78f22a7a548eb0404d3e871363b7d046b34af46e2e",
+      "after": "943f6cef8650135e24d01c78f22a7a548eb0404d3e871363b7d046b34af46e2e",
+      "unchanged": true
+    },
+    {
+      "path": "verification/cover/baseline-sha256.json",
+      "before": "ab538e3219633ba945b2bd61d67da9cd4d9b0f85c799fdffe9a6b6db443cf459",
+      "after": "ab538e3219633ba945b2bd61d67da9cd4d9b0f85c799fdffe9a6b6db443cf459",
+      "unchanged": true
+    },
+    {
+      "path": "verification/cover/browser-results.json",
+      "before": "a7662f9776aa459856ea3c39d5cd4e67762054542148d08a858bf4d8d831d10e",
+      "after": "a7662f9776aa459856ea3c39d5cd4e67762054542148d08a858bf4d8d831d10e",
+      "unchanged": true
+    },
+    {
+      "path": "verification/cover/independent-results.json",
+      "before": "732a6523e3770a855cb6ac87097dfb61b86e8a022639a397df389117d4ac91d3",
+      "after": "732a6523e3770a855cb6ac87097dfb61b86e8a022639a397df389117d4ac91d3",
+      "unchanged": true
+    },
+    {
+      "path": "verification/cover/integrity.json",
+      "before": "758ab92d6cfb55e1792f8840a808537ec3b05e8757f69efe10de8a72719e2e6d",
+      "after": "758ab92d6cfb55e1792f8840a808537ec3b05e8757f69efe10de8a72719e2e6d",
+      "unchanged": true
+    },
+    {
+      "path": "verification/cover/print-results.json",
+      "before": "fde204ba08aaee709ef191cf18e4a8be3c63e530e1cbd941c595407389ff1154",
+      "after": "fde204ba08aaee709ef191cf18e4a8be3c63e530e1cbd941c595407389ff1154",
+      "unchanged": true
+    },
+    {
+      "path": "verification/cover/snapshots.json",
+      "before": "f453be4bca8725fbe59104194b9f6b410f4a203c669beb5d1de675ef555f3ac4",
+      "after": "f453be4bca8725fbe59104194b9f6b410f4a203c669beb5d1de675ef555f3ac4",
+      "unchanged": true
+    },
+    {
+      "path": "verification/cover/source-sha256.json",
+      "before": "2740e5305ef215b89dbf7b697816d5d560ea3bbf0c10db877a392adcb8f2c993",
+      "after": "2740e5305ef215b89dbf7b697816d5d560ea3bbf0c10db877a392adcb8f2c993",
+      "unchanged": true
+    },
+    {
+      "path": "verification/metal/artifact-sha256.json",
+      "before": "39147e836b484d65990524e2e7f8df9ad31ea93ba471edc56db040ea0bc0fc95",
+      "after": "39147e836b484d65990524e2e7f8df9ad31ea93ba471edc56db040ea0bc0fc95",
+      "unchanged": true
+    },
+    {
+      "path": "verification/metal/baseline-sha256.json",
+      "before": "8e908283b3defb2616ca1e55f8ef2cb17b9920ddc8e6eeac53c830d9f9fcff90",
+      "after": "8e908283b3defb2616ca1e55f8ef2cb17b9920ddc8e6eeac53c830d9f9fcff90",
+      "unchanged": true
+    },
+    {
+      "path": "verification/metal/baseline/FACTORY_RULE_EVIDENCE.json",
+      "before": "fc48945841649c7c57f9a4043a428d1652d8546072fad0260f70148c6166510f",
+      "after": "fc48945841649c7c57f9a4043a428d1652d8546072fad0260f70148c6166510f",
+      "unchanged": true
+    },
+    {
+      "path": "verification/metal/baseline/MANIFEST_SHA256.json",
+      "before": "8d648a385ea162277c858130326c5ebdd86bad5582ecd14a73f55f618ceb57ca",
+      "after": "8d648a385ea162277c858130326c5ebdd86bad5582ecd14a73f55f618ceb57ca",
+      "unchanged": true
+    },
+    {
+      "path": "verification/metal/baseline/ROOF_GEOMETRY_ORACLES.json",
+      "before": "b6c82c574749b62a5b4ac2aaf48c779d58c6bee4e97a03f445dce16ddacd0115",
+      "after": "b6c82c574749b62a5b4ac2aaf48c779d58c6bee4e97a03f445dce16ddacd0115",
+      "unchanged": true
+    },
+    {
+      "path": "verification/metal/baseline/ROOF_TEST_CONTRACT.json",
+      "before": "381711ede851a8f223c41f2729e1b25fede1129ca9e452b1fc16727b8bbb7419",
+      "after": "381711ede851a8f223c41f2729e1b25fede1129ca9e452b1fc16727b8bbb7419",
+      "unchanged": true
+    },
+    {
+      "path": "verification/metal/browser-results.json",
+      "before": "ef75b314ccaee8333202daf0774508f42490b2c0f6b59a9a34aefcaa16e428cf",
+      "after": "ef75b314ccaee8333202daf0774508f42490b2c0f6b59a9a34aefcaa16e428cf",
+      "unchanged": true
+    },
+    {
+      "path": "verification/metal/impeccable-detect.json",
+      "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "unchanged": true
+    },
+    {
+      "path": "verification/metal/independent-results.json",
+      "before": "a50627e3f9c8fe4e240a92cd29a7a02275282a6bafd276a69d431acda095d7b1",
+      "after": "a50627e3f9c8fe4e240a92cd29a7a02275282a6bafd276a69d431acda095d7b1",
+      "unchanged": true
+    },
+    {
+      "path": "verification/metal/integrity.json",
+      "before": "fd496267e90d11783f6272b8074bb499052ad4099ba4fd2b4a92e1910f94284d",
+      "after": "fd496267e90d11783f6272b8074bb499052ad4099ba4fd2b4a92e1910f94284d",
+      "unchanged": true
+    },
+    {
+      "path": "verification/metal/snapshots.json",
+      "before": "96910bb13f944de78b3c6bf8b1b062b87be8591853dbfa0297c80baf44cbd349",
+      "after": "96910bb13f944de78b3c6bf8b1b062b87be8591853dbfa0297c80baf44cbd349",
+      "unchanged": true
+    },
+    {
+      "path": "verification/metal/source-sha256.json",
+      "before": "28d21d38bb2862a594e289ba69144942f79a0c810532816ffecd6965c52dfdce",
+      "after": "28d21d38bb2862a594e289ba69144942f79a0c810532816ffecd6965c52dfdce",
+      "unchanged": true
+    },
+    {
+      "path": "verification/practical/desktop-draft-network.json",
+      "before": "be9507f78a40be2ba85e95e842f085f3bbd0c9f69808c3cc8c694a2f6b7fbf98",
+      "after": "be9507f78a40be2ba85e95e842f085f3bbd0c9f69808c3cc8c694a2f6b7fbf98",
+      "unchanged": true
+    },
+    {
+      "path": "verification/practical/desktop-network.json",
+      "before": "daac9e8f7df972d11a2b0d09e886c34c4b376b047dd6db0b0f47611945f91b90",
+      "after": "daac9e8f7df972d11a2b0d09e886c34c4b376b047dd6db0b0f47611945f91b90",
+      "unchanged": true
+    },
+    {
+      "path": "verification/practical/independent-decimal.json",
+      "before": "d5ae017ba9e45fe036157437c38b0cdaa44b929b688bcf6beff3af0097ebfd70",
+      "after": "d5ae017ba9e45fe036157437c38b0cdaa44b929b688bcf6beff3af0097ebfd70",
+      "unchanged": true
+    },
+    {
+      "path": "verification/practical/integrity.json",
+      "before": "fc0008346e0d51b8712b66b05b4486c9ecbe566bb7e2d9fdc5d76982747b5df7",
+      "after": "fc0008346e0d51b8712b66b05b4486c9ecbe566bb7e2d9fdc5d76982747b5df7",
+      "unchanged": true
+    },
+    {
+      "path": "verification/practical/mobile-draft-network.json",
+      "before": "be9507f78a40be2ba85e95e842f085f3bbd0c9f69808c3cc8c694a2f6b7fbf98",
+      "after": "be9507f78a40be2ba85e95e842f085f3bbd0c9f69808c3cc8c694a2f6b7fbf98",
+      "unchanged": true
+    },
+    {
+      "path": "verification/practical/mobile-network.json",
+      "before": "daac9e8f7df972d11a2b0d09e886c34c4b376b047dd6db0b0f47611945f91b90",
+      "after": "daac9e8f7df972d11a2b0d09e886c34c4b376b047dd6db0b0f47611945f91b90",
+      "unchanged": true
+    },
+    {
+      "path": "verification/trapezoid/baseline-sha256.json",
+      "before": "766552a4ba6e6026ee709d2168d08b0b055a24324be07a369b9300d7c49f61c6",
+      "after": "766552a4ba6e6026ee709d2168d08b0b055a24324be07a369b9300d7c49f61c6",
+      "unchanged": true
+    },
+    {
+      "path": "verification/trapezoid/desktop-network.json",
+      "before": "a00e5d8b19612c39a99da40c59800e71af00d8a4409425b5ef5917efca0588e6",
+      "after": "a00e5d8b19612c39a99da40c59800e71af00d8a4409425b5ef5917efca0588e6",
+      "unchanged": true
+    },
+    {
+      "path": "verification/trapezoid/file-changes.json",
+      "before": "a765e589b1368d7423d53570c85c659725e251266b3771194163b960007e1a97",
+      "after": "a765e589b1368d7423d53570c85c659725e251266b3771194163b960007e1a97",
+      "unchanged": true
+    },
+    {
+      "path": "verification/trapezoid/independent-fraction.json",
+      "before": "0c15cf2b4a4f048592c0f60dbba2ba283ae712dffac9161c940991e9ee5e837c",
+      "after": "0c15cf2b4a4f048592c0f60dbba2ba283ae712dffac9161c940991e9ee5e837c",
+      "unchanged": true
+    },
+    {
+      "path": "verification/trapezoid/integrity.json",
+      "before": "03f00b9e39f496da9b0111c2c11aef4ae2bafe56944a04cd86667f04ed53bf1b",
+      "after": "03f00b9e39f496da9b0111c2c11aef4ae2bafe56944a04cd86667f04ed53bf1b",
+      "unchanged": true
+    },
+    {
+      "path": "verification/trapezoid/live-check.json",
+      "before": "e3e9d662d1900850c09c41533e8c071cec17809d375648dcbe1342c016cc594a",
+      "after": "e3e9d662d1900850c09c41533e8c071cec17809d375648dcbe1342c016cc594a",
+      "unchanged": true
+    },
+    {
+      "path": "verification/trapezoid/mobile-network.json",
+      "before": "a00e5d8b19612c39a99da40c59800e71af00d8a4409425b5ef5917efca0588e6",
+      "after": "a00e5d8b19612c39a99da40c59800e71af00d8a4409425b5ef5917efca0588e6",
+      "unchanged": true
+    },
+    {
+      "path": "verification/trapezoid/oracle-snapshot.json",
+      "before": "39a4f30c0b41804d68e9c619d4e29590abc465f101f1ff1d98250bb0b00952c2",
+      "after": "39a4f30c0b41804d68e9c619d4e29590abc465f101f1ff1d98250bb0b00952c2",
+      "unchanged": true
+    },
+    {
+      "path": "verification/trapezoid/regression/desktop-draft-network.json",
+      "before": "6be7fe4300a4c025d9addc7efb6b8faaccdc875e1f96db9408c0365911d45e59",
+      "after": "6be7fe4300a4c025d9addc7efb6b8faaccdc875e1f96db9408c0365911d45e59",
+      "unchanged": true
+    },
+    {
+      "path": "verification/trapezoid/regression/desktop-network.json",
+      "before": "925fc8bae50e321f942157531adb311215fe429c1d72d159053cc5305f3facfe",
+      "after": "925fc8bae50e321f942157531adb311215fe429c1d72d159053cc5305f3facfe",
+      "unchanged": true
+    },
+    {
+      "path": "verification/trapezoid/regression/mobile-draft-network.json",
+      "before": "ec26b9b30284b10e7da0f6ff300d9fd0b18ca07b812cd03df43068da3fc8e699",
+      "after": "ec26b9b30284b10e7da0f6ff300d9fd0b18ca07b812cd03df43068da3fc8e699",
+      "unchanged": true
+    },
+    {
+      "path": "verification/trapezoid/regression/mobile-network.json",
+      "before": "925fc8bae50e321f942157531adb311215fe429c1d72d159053cc5305f3facfe",
+      "after": "925fc8bae50e321f942157531adb311215fe429c1d72d159053cc5305f3facfe",
+      "unchanged": true
+    }
+  ],
+  "snapshotS11Before": "550d850014039cd0b6603aab69fed7ef40a6a33db92d0a054bc2fb87c88a6ae6",
+  "snapshotS11After": "550d850014039cd0b6603aab69fed7ef40a6a33db92d0a054bc2fb87c88a6ae6",
+  "diffSha256": "cc57655e4d7b2971e75bbe903674800c63463dac0468cf00f21d4dfea63ee93c",
+  "committed": false,
+  "pushed": false,
+  "deployed": false
+}

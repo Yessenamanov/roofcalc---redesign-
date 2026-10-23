@@ -1,0 +1,70 @@
+{
+  "beforePages": 29,
+  "afterPages": 14,
+  "sheetIds": 62,
+  "allSheetIdsFound": true,
+  "jointIds": 24,
+  "allJointIdsFound": true,
+  "warningPages": 14,
+  "textWithinPageMargins": true,
+  "tableFontPt": 9,
+  "pages": [
+    {
+      "page": 1,
+      "textChars": 1890
+    },
+    {
+      "page": 2,
+      "textChars": 1227
+    },
+    {
+      "page": 3,
+      "textChars": 585
+    },
+    {
+      "page": 4,
+      "textChars": 953
+    },
+    {
+      "page": 5,
+      "textChars": 799
+    },
+    {
+      "page": 6,
+      "textChars": 953
+    },
+    {
+      "page": 7,
+      "textChars": 799
+    },
+    {
+      "page": 8,
+      "textChars": 2131
+    },
+    {
+      "page": 9,
+      "textChars": 2264
+    },
+    {
+      "page": 10,
+      "textChars": 2599
+    },
+    {
+      "page": 11,
+      "textChars": 2335
+    },
+    {
+      "page": 12,
+      "textChars": 1314
+    },
+    {
+      "page": 13,
+      "textChars": 1514
+    },
+    {
+      "page": 14,
+      "textChars": 1438
+    }
+  ],
+  "visualReview": "All 14 rendered pages inspected; no overlapping warning, cut tables or missing drawings."
+}

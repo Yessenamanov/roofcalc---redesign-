@@ -1,0 +1,12 @@
+ D ARCHITECTURE_MEASUREMENTS_REVIEW.md
+ D CODEX_POC_03_GO.md
+ D CODEX_TASKS_GATED.md
+ D DESIGN_EXECUTION_PACKAGE.md
+ M PROJECT_CONTEXT.md
+ M README.md
+ M prototype/cover-print.mjs
+ M prototype/physical-sheet-sim.html
+ M prototype/serve-preview.mjs
+ D verification/cover.rar
+?? prototype/workspace-ui.mjs
+?? verification/ui/

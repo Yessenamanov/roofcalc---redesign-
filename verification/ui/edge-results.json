@@ -1,0 +1,32 @@
+[
+  {
+    "width": 1440,
+    "legacyFilter": true,
+    "legacyRefusal": true,
+    "lengthFailureVisible": true,
+    "printFromAllViews": true,
+    "invalidErrorVisible": true,
+    "keyboard": true,
+    "reducedMotion": true
+  },
+  {
+    "width": 390,
+    "legacyFilter": true,
+    "legacyRefusal": true,
+    "lengthFailureVisible": true,
+    "printFromAllViews": true,
+    "invalidErrorVisible": true,
+    "keyboard": true,
+    "reducedMotion": true
+  },
+  {
+    "width": 320,
+    "legacyFilter": true,
+    "legacyRefusal": true,
+    "lengthFailureVisible": true,
+    "printFromAllViews": true,
+    "invalidErrorVisible": true,
+    "keyboard": true,
+    "reducedMotion": true
+  }
+]

@@ -9,41 +9,52 @@ function styles(){
   if(document.getElementById('cover-print-style'))return;
   const style=n('style');style.id='cover-print-style';style.textContent=`
   #${ROOT_ID}{display:none}.print-action{margin-top:10px}button.print-action:disabled{cursor:not-allowed}
-  @page{size:A4 landscape;margin:12mm}
+  @page{size:A4 landscape;margin:17mm 12mm 13mm;
+    @top-left{content:"ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ · НЕ ПРОВЕРЕНО ДЛЯ ЗАКАЗА";font:700 8.5pt "Segoe UI",Arial,sans-serif;color:#66370d;vertical-align:middle}
+    @bottom-right{content:counter(page) " / " counter(pages);font:8pt "Segoe UI",Arial,sans-serif;color:#526473}
+  }
   @media print{
     html,body{background:white!important;color:#172a38!important;margin:0!important;padding:0!important}
     body:before{display:none!important}body> :not(#${ROOT_ID}){display:none!important}
-    #${ROOT_ID}{display:block!important;width:273mm;font:9pt/1.35 "Segoe UI",Arial,sans-serif;color:#172a38}
+    #${ROOT_ID}{display:block!important;width:273mm;font:9pt/1.3 "Segoe UI",Arial,sans-serif;color:#172a38;print-color-adjust:exact;-webkit-print-color-adjust:exact}
     #${ROOT_ID} *{box-sizing:border-box;overflow:visible!important;max-height:none!important;scrollbar-width:none}
-    #${ROOT_ID} .print-page{width:273mm;break-after:page;page-break-after:always;padding:0;min-width:0}
-    #${ROOT_ID} .print-page:last-child{break-after:auto;page-break-after:auto}
-    #${ROOT_ID} .print-warning{display:block;font-weight:800;font-size:11pt;border-bottom:1pt solid #784316;color:#66370d;padding:0 0 2mm;margin:0 0 3mm}
-    #${ROOT_ID} .print-page-head{display:flex;justify-content:space-between;gap:5mm;margin-bottom:3mm;font-weight:700}
-    #${ROOT_ID} h1{font-size:16pt;margin:0 0 4mm}#${ROOT_ID} h2{font-size:12pt;margin:0 0 3mm}#${ROOT_ID} h3{font-size:10pt;margin:0 0 2mm}
-    #${ROOT_ID} p{max-width:none;margin:0 0 2mm}#${ROOT_ID} table{width:100%;border-collapse:collapse;font-size:8pt;table-layout:fixed}
-    #${ROOT_ID} th,#${ROOT_ID} td{position:static;white-space:normal;overflow-wrap:anywhere;padding:1.1mm 2mm;border:0;border-bottom:.25mm solid #c7d3db;text-align:left;vertical-align:top}
-    #${ROOT_ID} th{background:#edf3f6}#${ROOT_ID} tr{break-inside:avoid;page-break-inside:avoid}
-    #${ROOT_ID} .print-schedule th:first-child{width:12%}#${ROOT_ID} .print-schedule th:last-child{width:34%}
-    #${ROOT_ID} .print-drawing{height:132mm;display:flex;flex-direction:column}
-    #${ROOT_ID} .print-drawing>.face{border:0;padding:0;margin:0;outline:none}
-    #${ROOT_ID} .print-drawing h3{margin:0 0 1mm}#${ROOT_ID} .print-drawing .drawing{width:100%;height:116mm;min-width:0}
-    #${ROOT_ID} .print-drawing svg{display:block;width:100%;height:116mm;max-width:100%;min-width:0;object-fit:contain}
+    #${ROOT_ID} .print-page{display:block;width:273mm;break-inside:auto;padding:0;margin:0 0 4mm;min-width:0}
+    #${ROOT_ID} .print-warning{display:block;font-weight:800;font-size:10pt;border-bottom:1pt solid #784316;color:#66370d;padding:0 0 2mm;margin:0 0 3mm}
+    #${ROOT_ID} .print-running-warning{display:none}
+    #${ROOT_ID} .print-page-head{font-size:11pt;margin:4mm 0 2mm;font-weight:700;break-after:avoid;page-break-after:avoid}
+    #${ROOT_ID} h1{font-size:16pt;margin:0 0 3mm}#${ROOT_ID} h2{font-size:11pt;margin:4mm 0 2mm}#${ROOT_ID} h3{font-size:10pt;margin:0 0 2mm}
+    #${ROOT_ID} h1,#${ROOT_ID} h2,#${ROOT_ID} h3{break-after:avoid;page-break-after:avoid}
+    #${ROOT_ID} p{max-width:none;margin:0 0 2mm;orphans:2;widows:2}#${ROOT_ID} table{width:100%;border-collapse:collapse;font-size:9pt;line-height:1.25;table-layout:fixed;break-inside:auto}
+    #${ROOT_ID} thead{display:table-header-group}#${ROOT_ID} tbody{break-inside:auto}
+    #${ROOT_ID} th,#${ROOT_ID} td{position:static;white-space:normal;overflow-wrap:anywhere;padding:.9mm 1.5mm;border:0;border-bottom:.2mm solid #c7d3db;text-align:left;vertical-align:top;font-size:9pt;font-weight:400}
+    #${ROOT_ID} th{background:#edf3f6;font-weight:700}#${ROOT_ID} tr{break-inside:avoid;page-break-inside:avoid}
+    #${ROOT_ID} .print-schedule th:nth-child(1){width:19%}#${ROOT_ID} .print-schedule th:nth-child(2){width:14%}#${ROOT_ID} .print-schedule th:nth-child(3){width:9%}#${ROOT_ID} .print-schedule th:nth-child(4){width:13%}#${ROOT_ID} .print-schedule th:nth-child(5){width:45%}
+    #${ROOT_ID} .print-pairs th:nth-child(odd){width:34%}#${ROOT_ID} .print-pairs th:nth-child(even){width:16%}
+    #${ROOT_ID} .print-groups th:first-child{width:17%}#${ROOT_ID} .print-groups th:nth-child(2){width:12%}#${ROOT_ID} .print-groups th:last-child{width:71%}
+    #${ROOT_ID} .print-joints th:nth-child(1){width:17%}#${ROOT_ID} .print-joints th:nth-child(2){width:21%}#${ROOT_ID} .print-joints th:nth-child(3){width:17%}#${ROOT_ID} .print-joints th:nth-child(4){width:11%}#${ROOT_ID} .print-joints th:nth-child(5){width:34%}
+    #${ROOT_ID} .print-drawing-page{break-before:page;page-break-before:always;break-after:page;page-break-after:always;break-inside:avoid;margin:0}
+    #${ROOT_ID} .print-drawing{display:block}
+    #${ROOT_ID} .print-drawing>.face{display:block!important;border:0;padding:0;margin:0;outline:none}
+    #${ROOT_ID} .print-drawing h3{margin:0 0 1mm}#${ROOT_ID} .print-drawing .drawing{width:100%;height:126mm;min-width:0}
+    #${ROOT_ID} .print-drawing svg{display:block;width:100%;height:126mm;max-width:100%;min-width:0!important;object-fit:contain}
     #${ROOT_ID} .print-drawing .connected-plan{max-width:none;margin:0}
-    #${ROOT_ID} .print-drawing .connected-plan svg{height:116mm}
-    #${ROOT_ID} .print-drawing .face-dimensions{font-size:8pt;margin:0 0 1mm}
+    #${ROOT_ID} .print-drawing .connected-plan svg{height:126mm}
+    #${ROOT_ID} .print-drawing .face-dimensions{font-size:8.5pt;margin:0 0 1mm}
     #${ROOT_ID} .print-drawing .connected-plan .edge-list{display:none}
     #${ROOT_ID} .print-drawing button{border:0;padding:0;min-height:0;min-width:0;background:none;color:#172a38;font-weight:700;text-align:left;opacity:1}
     #${ROOT_ID} .print-drawing [aria-current=true]{outline:none}
     #${ROOT_ID} .print-drawing .sheet[aria-pressed=true] .metal{fill:#d8e7ef;stroke:#7c9daf;stroke-width:1}
-    #${ROOT_ID} .print-caption{font-size:8pt;margin-top:2mm}#${ROOT_ID} .print-foot{font-size:8pt;color:#3c5261;margin-top:3mm}
-    #${ROOT_ID} .print-note{font-weight:600}#${ROOT_ID} .print-sheet-list{font-size:8pt;overflow-wrap:anywhere}
+    #${ROOT_ID} .print-caption{font-size:8.5pt;margin-top:2mm}#${ROOT_ID} .print-foot{font-size:8.5pt;color:#3c5261;margin-top:3mm}
+    #${ROOT_ID} .print-legend{font-size:8.5pt;margin:2mm 0}
+    #${ROOT_ID} .print-note{font-weight:600}#${ROOT_ID} .print-sheet-list{font-size:9pt;overflow-wrap:anywhere}
     #${ROOT_ID} .print-page p,#${ROOT_ID} .print-page table{font-variant-numeric:tabular-nums}
   }`;
   document.head.append(style);
 }
-function printable(snapshot){return !!snapshot&&Object.isFrozen(snapshot)&&Array.isArray(snapshot.schedule)&&snapshot.schedule.length>0&&(snapshot.validation?.coverageProven===true||snapshot.geometryStatus==='RECTANGULAR_COVERAGE_CHECKED')&&snapshot.status!=='INVALID'&&snapshot.factoryStatus!=='EXPLICIT_LENGTH_RULES_FAILED';}
+function printable(snapshot){return !!snapshot&&Object.isFrozen(snapshot)&&Array.isArray(snapshot.schedule)&&snapshot.schedule.length>0&&(snapshot.validation?.coverageProven===true||snapshot.geometryStatus==='RECTANGULAR_COVERAGE_CHECKED')&&snapshot.status!=='INVALID'&&snapshot.factoryStatus!=='EXPLICIT_LENGTH_RULES_FAILED'&&(!snapshot.simulationStatus||snapshot.simulationStatus==='SIMULATED_CANDIDATE_VALID');}
 function table(headers,rows,cls){const t=n('table',undefined,cls),head=n('thead'),hr=n('tr'),body=n('tbody');for(const h of headers){const cell=n('th',h);cell.scope='col';hr.append(cell);}head.append(hr);for(const row of rows){const tr=n('tr');for(const v of row)tr.append(n('td',String(v??'Неизвестно')));body.append(tr);}t.append(head,body);return t;}
 function chunks(rows,size){const out=[];for(let i=0;i<rows.length;i+=size)out.push(rows.slice(i,i+size));return out;}
+function pairs(rows){return chunks(rows,2).map(part=>[...part[0],...(part[1]??['',''])]);}
 const valuesRu={UNKNOWN:'Неизвестно',ALIGNED_MODULE_STARTS:'Начала частей на общей сетке модуля',EQUAL:'Равные части',LOW_FIRST:'Сначала нижняя часть',HIGH_FIRST:'Сначала верхняя часть',WHOLE:'Цельный лист',AUTO:'Цельные и составные ряды',CUSTOM:'Пользовательские размеры',PROFILED_SHEET:'Профнастил',METAL_TILE:'Металлочерепица',YES:'Явно разрешено в модели',NO:'Явно запрещено в модели',LEFT_TO_RIGHT:'Слева направо',RIGHT_TO_LEFT:'Справа налево',DRAFT:'Предварительный расчёт',UNVERIFIED_PROFILE:'Заводской профиль не подтверждён'};
 const labelsRu={roof:'Крыша',params:'Размеры',L:'Длина в плане L',W:'Ширина в плане W',h:'Высота над карнизами h',r:'Положение конька по ширине r',a:'Отступ начала конька a',c:'Отступ конца конька c',template:'Тип крыши',material:'Материал',metalProfile:'Синтетические правила металлочерепицы',profile:'Профиль',grossWidthMm:'Полная ширина листа',workingWidthMm:'Рабочая ширина листа',minMm:'Минимальная длина листа',maxMm:'Максимальная длина листа',stepMm:'Шаг сетки заказных длин',eaveMm:'Выпуск карниза по поверхности',ridgeMm:'Отступ от настоящего конька',boundary:'Контур покрытия',faces:'Скаты',rows:'Состав ряда',mode:'Режим рядов',endLapMm:'Торцевой нахлёст',maxParts:'Максимум частей в ряду',metalJoint:'Синтетическое правило стыка',modulePitchMm:'Шаг модуля',modulePhaseMm:'Фаза модуля от карниза',installationDirection:'Направление монтажа',orderLengthStepMm:'Шаг сетки заказных длин',orderLengthOriginMm:'Начало сетки заказных длин',forbiddenIntervals:'Запрещённые интервалы длины',fromMm:'Нижняя граница',toMm:'Верхняя граница',includeFrom:'Нижняя граница включена',includeTo:'Верхняя граница включена',lowerEndPhaseMm:'Модульная координата нижнего торца',upperEndPhaseMm:'Модульная координата верхнего торца',allowLowerTrim:'Подрезка нижнего торца',allowUpperTrim:'Подрезка верхнего торца',slope1Mm:'Длина ската F1 по поверхности',slope2Mm:'Длина ската F2 по поверхности',widthMm:'Ширина',bottomMm:'Нижнее основание',topMm:'Верхнее основание',heightMm:'Высота трапеции',offsetMm:'Смещение верхнего основания',model:'Обмеренная геометрия',vertices:'Координаты вершин',eaves:'Карнизные рёбра',boundaries:'Условия границ',coverAssumption:'Основание контура покрытия'};
 function textValue(v){if(v===null||v===undefined||v==='')return 'Неизвестно';if(typeof v==='boolean')return v?'Да':'Нет';if(typeof v==='object')return JSON.stringify(v);return valuesRu[v]??String(v);}
@@ -59,7 +70,7 @@ function cleanClone(source,index){
   const clone=source.cloneNode(true),ids=new Map();
   for(const el of [clone,...clone.querySelectorAll('*')]){
     if(el.id){const id='print-'+index+'-'+el.id;ids.set(el.id,id);el.id=id;}
-    el.removeAttribute('tabindex');for(const a of ['role','aria-pressed','aria-current','aria-selected'])el.removeAttribute(a);
+    el.removeAttribute('tabindex');el.removeAttribute('hidden');for(const a of ['role','aria-pressed','aria-current','aria-selected'])el.removeAttribute(a);
     if(el.tagName==='BUTTON')el.disabled=true;
   }
   for(const el of [clone,...clone.querySelectorAll('*')])for(const attr of Array.from(el.attributes??[])){
@@ -75,9 +86,11 @@ export function renderPrint(snapshot,drawingDOM=document.getElementById('drawing
   styles();document.getElementById(ROOT_ID)?.remove();
   const root=n('main');root.id=ROOT_ID;root.setAttribute('aria-label','Предварительный расчёт для печати');document.body.append(root);
   if(!printable(snapshot)){root.append(n('p',WARNING,'print-warning'),n('p','Актуального расчёта нет. Вернитесь к форме и выполните расчёт.'));return root;}
-  const pages=[];
-  function page(title){const p=n('section',undefined,'print-page');p.append(n('p',WARNING,'print-warning'));const head=n('div',undefined,'print-page-head');head.append(n('span',title),n('span','','print-page-number'));p.append(head);pages.push(p);root.append(p);return p;}
-  function pagedTable(title,headers,rows,size=12,cls){for(const [i,part]of chunks(rows,size).entries()){const p=page(title+(i?' · продолжение':''));p.append(table(headers,part,cls));}}
+  // Let the browser fill physical pages. A fixed row count wasted most of the
+  // previous 29-page document and could not account for wrapped cut coordinates.
+  root.append(n('p',WARNING,'print-warning print-running-warning'));
+  function page(title){const p=n('section',undefined,'print-page');p.append(n('h2',title,'print-page-head'));root.append(p);return p;}
+  function flowTable(title,headers,rows,cls){if(!rows.length)return;const p=page(title);p.append(table(headers,rows,cls));return p;}
   const intro=page('Параметры и границы расчёта');intro.append(n('h1','Предварительный расчёт кровли'));
   intro.append(n('p','Статус: '+textValue(snapshot.status)+' · '+textValue(snapshot.factoryStatus??snapshot.simulationStatus??'DRAFT'),'print-note'));
   const template=snapshot.calculationInput?.roof.template??snapshot.input?.template,definition=connectedTemplates.find(t=>t.id===template);
@@ -88,37 +101,37 @@ export function renderPrint(snapshot,drawingDOM=document.getElementById('drawing
   intro.append(n('p','Заказный экспорт запрещён. Повторное использование обрезков выключено. Геометрия стыка не подтверждает монтаж, заводской замок, опоры или несущую способность.'));
   if(snapshot.optimization)intro.append(n('p',snapshot.optimization.claim+' Проверено кандидатов: '+snapshot.optimization.checkedCandidates+'; предел: '+snapshot.optimization.candidateLimit+'.','print-note'));
   const m=snapshot.metrics??snapshot.validation?.metrics;
-  if(m){const metrics=[['Листов, шт.','blankCount',1],['Погонный метраж, м','runningLengthMm',1000],['Исходные скаты, м²','roofAreaMm2',1e6],['Требуемое покрытие, м²','coverAreaMm2',1e6],['Номинальное брутто, м²','grossAreaMm2',1e6],['Сохранённый металл, м²','retainedAreaMm2',1e6],['Боковые нахлёсты, м²','sideLapAreaMm2',1e6],['Торцевые нахлёсты, м²','endLapAreaMm2',1e6],['Все нахлёсты, м²','lapAreaMm2',1e6],['Геометрическая подрезка, м²','geometricCutAreaMm2',1e6],['Добавка от правил длины, м²','roundingAreaMm2',1e6],['Удалённый металл, м²','removedAreaMm2',1e6]].filter(([,k])=>m[k]!==undefined).map(([title,key,div])=>[title,fmt(numeric(m[key])/div,6)]);intro.append(table(['Показатель','Значение'],metrics));}
+  if(m){const metrics=[['Листов, шт.','blankCount',1],['Погонный метраж, м','runningLengthMm',1000],['Исходные скаты, м²','roofAreaMm2',1e6],['Требуемое покрытие, м²','coverAreaMm2',1e6],['Номинальное брутто, м²','grossAreaMm2',1e6],['Сохранённый металл, м²','retainedAreaMm2',1e6],['Боковые нахлёсты, м²','sideLapAreaMm2',1e6],['Торцевые нахлёсты, м²','endLapAreaMm2',1e6],['Все нахлёсты, м²','lapAreaMm2',1e6],['Геометрическая подрезка, м²','geometricCutAreaMm2',1e6],['Добавка от правил длины, м²','roundingAreaMm2',1e6],['Удалённый металл, м²','removedAreaMm2',1e6]].filter(([,k])=>m[k]!==undefined).map(([title,key,div])=>[title,fmt(numeric(m[key])/div,6)]);intro.append(table(['Показатель','Значение','Показатель','Значение'],pairs(metrics),'print-pairs'));}
   const raw=snapshot.calculationInput??snapshot.input;
-  pagedTable('Все исходные параметры · мм, если не указано иное',['Параметр','Введённое значение'],flatten(raw));
+  flowTable('Все исходные параметры · мм, если не указано иное',['Параметр','Введённое значение','Параметр','Введённое значение'],pairs(flatten(raw)),'print-pairs');
   const validation=snapshot.validation;
   const checks=validation?[['Покрытие скатов',validation.coverageProven?'Проверено в геометрической модели':'Не подтверждено'],['Баланс материала',validation.materialBalanceProven?'Проверен в геометрической модели':'Отдельный признак проверки отсутствует'],['Связность общей геометрии',validation.sharedTopologyProven?'Проверена в геометрической модели':'Отдельный признак проверки отсутствует'],...(validation.numericAreaErrorBoundMm2!==undefined?[['Вычислительная граница ошибки площади',fmt(validation.numericAreaErrorBoundMm2,12)+' мм². Это оценка арифметики, а не погрешность обмера.']]:[])]:[['Геометрическая проверка','Покрытие прямоугольных скатов и баланс материала проверены при расчёте.']];
   const warnings=[...(snapshot.diagnostics??validation?.diagnostics??[]).map(d=>[d.code??'Примечание',d.message??'Проверяемое условие нарушено.']),...checks,['Сохранение источника','Результат и все страницы получены из одного неизменяемого снимка. Вводы пользователя не подтверждают каталог, SKU, обмер или монтаж.']];
   if(snapshot.materialProfile)warnings.push(['Профиль','Синтетические пользовательские условия. Производитель и SKU не подтверждены.']);
-  pagedTable('Проверка, предупреждения и происхождение',['Основание','Содержание'],warnings,10);
-  const drawings=Array.from(drawingDOM?.children??[]).filter(el=>el.querySelector('svg'));
-  drawings.forEach((source,i)=>{const p=page(source.dataset.faceId?'Развёртка ската '+source.dataset.faceId:'Общий план крыши');const holder=n('div',undefined,'print-drawing');holder.append(cleanClone(source,i));p.append(holder,n('p','Размеры в миллиметрах. Рамка заготовки, покрытие, нахлёсты, резы и идентификаторы соответствуют ведомости. Масштаб страницы подбирается по скату.','print-caption'));});
-  for(const face of snapshot.faces??[]){const id=face.faceId??face.id,rows=snapshot.schedule.filter(row=>row.faceId===id);pagedTable('Ведомость ската '+id+' · '+rows.length+' листов',['Лист / ряд / часть','u / v, мм','Ширина, мм','Длина, мм','Резы'],rows.map(row=>[row.id+' / '+(row.rowId??row.sequence??'')+' / '+(row.part??1)+' из '+(row.parts??1),fmt(row.origin?.u??0)+' / '+fmt(row.origin?.v??0),fmt(row.widthMm),fmt(row.lengthMm,6)+(row.lengthRulesPassed===false?' · ОТКАЗ':''),cutsText(row.cuts)]),12,'print-schedule');}
-  if(!(snapshot.faces?.length))pagedTable('Полная ведомость листов',['Лист / скат','u / v, мм','Ширина, мм','Длина, мм','Резы'],snapshot.schedule.map(row=>[row.id+' / '+row.faceId,fmt(row.origin?.u??0)+' / '+fmt(row.origin?.v??0),fmt(row.widthMm),fmt(row.lengthMm,6),cutsText(row.cuts)]),12,'print-schedule');
-  for(const face of snapshot.faces??[]){const rows=(snapshot.joints??[]).filter(j=>j.faceId===face.faceId);if(rows.length)pagedTable('Торцевые стыки · скат '+face.faceId,['Стык / ряд','Нижний → верхний лист','Начало / конец, мм','Нахлёст, мм','Контур стыка u / v, мм'],rows.map(j=>[j.id+' / '+j.rowId,j.lowerSheetId+' → '+j.upperSheetId,fmt(j.startMm)+' / '+fmt(j.endMm),fmt(j.endLapMm),j.polygon.map(pt=>pt.map(v=>fmt(v)).join(' / ')).join('; ')]),12);}
+  flowTable('Проверка, предупреждения и происхождение',['Основание','Содержание'],warnings);
+  const drawings=Array.from(drawingDOM?.children??[]).filter(el=>el.matches('svg')||el.querySelector('svg'));
+  drawings.forEach((source,i)=>{const p=page(source.dataset.faceId?'Развёртка ската '+source.dataset.faceId:'Общий план крыши');p.classList.add('print-drawing-page');const holder=n('div',undefined,'print-drawing');holder.append(cleanClone(source,i));p.append(holder,n('p','Сохранённый металл: голубая заливка · нахлёсты: более тёмная заливка · удаляемый металл: светлая красная заливка · резы: красные линии · торцевые стыки: фиолетовый пунктир.','print-legend'),n('p','Размеры в миллиметрах. Рамка заготовки, покрытие, нахлёсты, резы и идентификаторы соответствуют ведомости. Масштаб страницы подбирается по скату.','print-caption'));});
+  for(const face of snapshot.faces??[]){const id=face.faceId??face.id,rows=snapshot.schedule.filter(row=>row.faceId===id);flowTable('Ведомость ската '+id+' · '+rows.length+' листов',['Лист / ряд / часть','u / v, мм','Ширина, мм','Длина, мм','Резы'],rows.map(row=>[row.id+' / '+(row.rowId??row.sequence??'')+' / '+(row.part??1)+' из '+(row.parts??1),fmt(row.origin?.u??0)+' / '+fmt(row.origin?.v??0),fmt(row.widthMm),fmt(row.lengthMm,6)+(row.lengthRulesPassed===false?' · ОТКАЗ':''),cutsText(row.cuts)]),'print-schedule');}
+  if(!(snapshot.faces?.length))flowTable('Полная ведомость листов',['Лист / скат','u / v, мм','Ширина, мм','Длина, мм','Резы'],snapshot.schedule.map(row=>[row.id+' / '+row.faceId,fmt(row.origin?.u??0)+' / '+fmt(row.origin?.v??0),fmt(row.widthMm),fmt(row.lengthMm,6),cutsText(row.cuts)]),'print-schedule');
+  for(const face of snapshot.faces??[]){const id=face.faceId??face.id,rows=(snapshot.joints??[]).filter(j=>j.faceId===id);if(rows.length)flowTable('Торцевые стыки · скат '+id,['Стык / ряд','Нижний → верхний лист','Начало / конец, мм','Нахлёст, мм','Контур стыка u / v, мм'],rows.map(j=>[j.id+' / '+j.rowId,j.lowerSheetId+' → '+j.upperSheetId,fmt(j.startMm)+' / '+fmt(j.endMm),fmt(j.endLapMm),j.polygon.map(pt=>pt.map(v=>fmt(v)).join(' / ')).join('; ')]),'print-joints');}
   const groups=snapshot.groups??[];
   // Split unusually large groups so no ID is clipped or omitted.
   const groupRows=groups.flatMap(g=>chunks(g.ids??[],12).map((ids,i)=>[fmt(g.lengthMm,6),i?'Продолжение':g.count,ids.join(', ')]));
-  if(groupRows.length)pagedTable('Группы одинаковых длин',['Длина, мм','Всего листов','Идентификаторы'],groupRows,8);
-  if(snapshot.faces?.some(f=>f.metrics))pagedTable('Баланс по скатам · м²',['Скат','Покрытие','Брутто','Боковой / торцевой нахлёст','Подрезка / добавка длины'],snapshot.faces.filter(f=>f.metrics).map(f=>{const m=f.metrics;return [f.faceId,fmt(m.coverAreaMm2/1e6,6),fmt(m.grossAreaMm2/1e6,6),fmt((m.sideLapAreaMm2??m.lapAreaMm2)/1e6,6)+' / '+fmt((m.endLapAreaMm2??0)/1e6,6),fmt((m.geometricCutAreaMm2??m.sideCutAreaMm2??0)/1e6,6)+' / '+fmt(m.roundingAreaMm2/1e6,6)];}));
+  if(groupRows.length)flowTable('Группы одинаковых длин',['Длина, мм','Всего листов','Идентификаторы'],groupRows,'print-groups');
+  if(snapshot.faces?.some(f=>f.metrics))flowTable('Баланс по скатам · м²',['Скат','Покрытие','Брутто','Боковой / торцевой нахлёст','Подрезка / добавка длины'],snapshot.faces.filter(f=>f.metrics).map(f=>{const m=f.metrics;return [f.faceId,fmt(m.coverAreaMm2/1e6,6),fmt(m.grossAreaMm2/1e6,6),fmt((m.sideLapAreaMm2??m.lapAreaMm2)/1e6,6)+' / '+fmt((m.endLapAreaMm2??0)/1e6,6),fmt((m.geometricCutAreaMm2??m.sideCutAreaMm2??0)/1e6,6)+' / '+fmt(m.roundingAreaMm2/1e6,6)];}));
   const opt=snapshot.optimization;
   if(opt?.rows?.length){
     const rejected=new Map();
     const summaries=opt.rows.map(row=>{const chosen=row.candidates.find(c=>c.accepted&&c.parts===row.selected?.parts&&c.policy===row.selected?.policy);for(const c of row.candidates)if(!c.accepted)rejected.set(c.reason,(rejected.get(c.reason)??0)+1);return [row.rowId,chosen?chosen.parts+' / '+textValue(chosen.policy):'Нет принятого',chosen?fmt(chosen.grossAreaMm2/1e6,6):'',chosen?(chosen.lengthsMm??[]).map(v=>fmt(v,6)).join('; '):'',row.candidates.filter(c=>c.accepted).length+' / '+row.candidates.length];});
-    pagedTable('Лучшие среди проверенных кандидатов · глобальный оптимум не доказан',['Ряд','Части / схема','Брутто, м²','Длины, мм','Принято / проверено'],summaries);
-    if(rejected.size)pagedTable('Причины отклонения кандидатов · сводка',['Причина','Число отклонённых'],[...rejected].map(([reason,count])=>[explainCandidateFailure(reason),count]));
+    flowTable('Лучшие среди проверенных кандидатов · глобальный оптимум не доказан',['Ряд','Части / схема','Брутто, м²','Длины, мм','Принято / проверено'],summaries);
+    if(rejected.size)flowTable('Причины отклонения кандидатов · сводка',['Причина','Число отклонённых'],[...rejected].map(([reason,count])=>[explainCandidateFailure(reason),count]));
     const example=opt.rows.find(row=>row.selected?.parts>1)??opt.rows[0],selected=example.selected;
     const accepted=example.candidates.filter(c=>c.accepted).sort((a,b)=>a.grossAreaMm2-b.grossAreaMm2||a.parts-b.parts||a.policy.localeCompare(b.policy));
     const chosen=accepted.find(c=>c.parts===selected?.parts&&c.policy===selected?.policy),alternatives=accepted.filter(c=>c!==chosen).slice(0,3),p=page('Пример сравнения · '+example.rowId);
     p.append(n('p',opt.claim),n('p','Показан выбранный кандидат и до трёх допустимых альтернатив одного ряда. Полный проверенный набор доступен в экранном расчёте.'));
     p.append(table(['Кандидат','Части / схема','Брутто, м²','Длины, мм'],[...(chosen?[chosen]:[]),...alternatives].map(c=>[c===chosen?'Выбран':'Альтернатива',c.parts+' / '+textValue(c.policy),fmt(c.grossAreaMm2/1e6,6),(c.lengthsMm??[]).map(v=>fmt(v,6)).join('; ')])));
   }
-  pages.forEach((p,i)=>{p.querySelector('.print-page-number').textContent=(i+1)+' / '+pages.length;p.append(n('p','Предварительный документ. Для заказа требуется проверка профиля, доступных длин, обмера и монтажа.','print-foot'));});
+  root.append(n('p','Предварительный документ. Для заказа требуется проверка профиля, доступных длин, обмера и монтажа.','print-foot'));
   return root;
 }
 
