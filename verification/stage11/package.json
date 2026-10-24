@@ -1,0 +1,15 @@
+{
+  "archive": "roofcalc-static-420900614b36a64a83494ecc.zip",
+  "version": "420900614b36a64a83494ecc",
+  "files": 28,
+  "size": 148314,
+  "sha256": "6319ad97f7e6a34da2663f80cd507dff97b7b9daddfa01cd3826f64a05431de1",
+  "allZipBytesAndPrecacheVerified": true,
+  "runtimeDeltaFromAcceptedStage10": [
+    "poc/multi-slope-preview.mjs",
+    "prototype/connected-roof-draft.mjs",
+    "prototype/cover-ui.mjs",
+    "index.html",
+    "sw.js"
+  ]
+}

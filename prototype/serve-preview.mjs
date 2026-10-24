@@ -2,9 +2,12 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import {runtimeFiles} from '../scripts/prepare-static.mjs';
 
 // Fixed allowlist: this server cannot expose project documents or arbitrary paths.
 const files=new Map([
+  ...['project-data','project-store','project-form','project-library'].map(name=>['/prototype/'+name+'.mjs',[new URL('./'+name+'.mjs',import.meta.url),'text/javascript; charset=utf-8']]),
+  ['/prototype/roofing-language.mjs',[new URL('./roofing-language.mjs',import.meta.url),'text/javascript; charset=utf-8']],
   ...['required-cover.mjs','cover-layout.mjs','cover-ui.mjs','cover-print.mjs','workspace-ui.mjs'].map(name=>['/prototype/'+name,[new URL('./'+name,import.meta.url),'text/javascript; charset=utf-8']]),
   ['/',[new URL('./physical-sheet-sim.html',import.meta.url),'text/html; charset=utf-8']],
   ['/prototype/gable-preview.html',[new URL('./gable-preview.html',import.meta.url),'text/html; charset=utf-8']],
@@ -23,15 +26,24 @@ const files=new Map([
   ['/poc/physical-sheet-validator.mjs',[new URL('../poc/physical-sheet-validator.mjs',import.meta.url),'text/javascript; charset=utf-8']],
   ['/poc/geometry.mjs',[new URL('../poc/geometry.mjs',import.meta.url),'text/javascript; charset=utf-8']]
 ]);
+// The preview stays available at /. The prepared portable PWA is isolated at /app/.
+const staticTypes=path=>path.endsWith('.html')?'text/html; charset=utf-8':path.endsWith('.webmanifest')?'application/manifest+json':path.endsWith('.png')?'image/png':'text/javascript; charset=utf-8';
+for(const path of [...runtimeFiles,'index.html','sw.js','manifest.webmanifest','icons/roof-192.png','icons/roof-512.png']) {
+  files.set('/app/'+path,[new URL('../dist/'+path,import.meta.url),staticTypes(path)]);
+}
+files.set('/app/',files.get('/app/index.html'));
 export function createPreviewServer() {
   const server=createServer(async(req,res)=>{
     res.setHeader('Cache-Control','no-store');
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('Referrer-Policy','no-referrer');
-    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'");
+    res.setHeader('Content-Security-Policy',req.url.startsWith('/app/')
+      ? "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+      : "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'");
     const port=server.address()?.port;
     if(![`127.0.0.1:${port}`,`localhost:${port}`].includes(req.headers.host)) {res.writeHead(403);res.end('Local host only');return;}
     if(!['GET','HEAD'].includes(req.method)) {res.writeHead(405,{Allow:'GET, HEAD'});res.end('Read only');return;}
+    if(req.url==='/app') {res.writeHead(308,{Location:'/app/'});res.end();return;}
     const entry=files.get(req.url);
     if(!entry) {res.writeHead(404);res.end('Not found');return;}
     try {

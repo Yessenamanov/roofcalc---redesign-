@@ -1,4 +1,4 @@
-// POC05 only: exact integer XY charts and rational clipping. No physical sheet
+// POC05 only: exact half-millimetre XY charts and rational clipping. No physical sheet
 // authority. analyzeRoof remains the sole roof topology / true-area authority.
 import {analyzeRoof,analyzeFace} from './geometry.mjs';
 import {VIRTUAL_PROFILE} from './gable-preview.mjs';
@@ -7,9 +7,10 @@ const freeze=x=>{if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Obj
 const rec=x=>x!==null&&typeof x==='object'&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
 const dense=(x,max)=>Array.isArray(x)&&x.length<=max&&Object.keys(x).length===x.length&&Array.from({length:x.length},(_,i)=>Object.hasOwn(x,i)).every(Boolean);
 const safe=Number.isSafeInteger;
+const halfSafe=n=>safe(n)||typeof n==='number'&&safe(n*2);
 const gcd=(a,b)=>{a=a<0n?-a:a;while(b){[a,b]=[b,a%b];}return a;};
 function q(n,d=1n){if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
-const Q=n=>q(BigInt(n)),add=(a,b)=>q(a.n*b.d+b.n*a.d,a.d*b.d),neg=a=>q(-a.n,a.d),sub=(a,b)=>add(a,neg(b));
+const Q=n=>typeof n==='number'&&!safe(n)?q(BigInt(n*2),2n):q(BigInt(n)),add=(a,b)=>q(a.n*b.d+b.n*a.d,a.d*b.d),neg=a=>q(-a.n,a.d),sub=(a,b)=>add(a,neg(b));
 const mul=(a,b)=>q(a.n*b.n,a.d*b.d),div=(a,b)=>q(a.n*b.d,a.d*b.n);
 const cmp=(a,b)=>{const v=a.n*b.d-b.n*a.d;return v<0n?-1:v>0n?1:0;};
 const abs=a=>a.n<0n?neg(a):a,number=a=>Number(a.n)/Number(a.d),dto=a=>({n:String(a.n),d:String(a.d)});
@@ -53,8 +54,8 @@ const physicalDiagnostics=[
 const failureMessages={
   INVALID_TEMPLATE:'Шаблон не распознан.',
   INVALID_TEMPLATE_DIMENSION:'Каждый размер должен быть положительным безопасным целым числом в мм.',
-  TEMPLATE_CONSTRAINT:'Размеры нарушают ограничения выбранного шаблона. Проверьте положение конька, отступы и чётность размеров.',
-  CHART_NOT_PROVEN:'Локальный базис не доказан: нужны целые координаты и горизонтальный осевой карниз. Раскладка не построена.',
+  TEMPLATE_CONSTRAINT:'Размеры нарушают ограничения выбранного шаблона. Проверьте положение конька и отступы.',
+  CHART_NOT_PROVEN:'Локальный базис не доказан: нужны координаты на сетке 0,5 мм и горизонтальный осевой карниз с целыми координатами. Раскладка не построена.',
   STRIP_RESOURCE_LIMIT:'Превышен вычислительный бюджет: допускается до 128 виртуальных полос на скат.',
   EAVE_NOT_EXTERNAL:'Вместо внешнего карниза указано внутреннее ребро.',
   EAVE_VERTEX_NOT_IN_FACE:'Вершины карниза должны принадлежать одному скату и быть различными.',
@@ -77,7 +78,7 @@ export function templateInput(id,params){
   const d={...def.defaults,...params};
   if(Object.keys(d).some(k=>!Object.hasOwn(def.defaults,k))||Object.values(d).some(v=>!safe(v)||v<=0))return {templateError:'INVALID_TEMPLATE_DIMENSION'};
   const {L,W,h}=d,r=d.r??W/2,a=id==='S19'||id==='S20'?0:d.a,c=id==='S19'?0:id==='S11'?a:d.c;
-  if((id==='S11'||id==='S13')&&W%2||id==='S13'&&L%2||r<=0||r>=W||id!=='S13'&&(a+c>=L))return {templateError:'TEMPLATE_CONSTRAINT'};
+  if(r<=0||r>=W||id!=='S13'&&(a+c>=L))return {templateError:'TEMPLATE_CONSTRAINT'};
   const vertices={E0:[0,0,0],E1:[L,0,0],E2:[L,W,0],E3:[0,W,0]};
   const base=[['E0','E1','R1','R0'],['E1','E2','R1'],['E2','E3','R0','R1'],['E3','E0','R0']];
   let faces,eaves;
@@ -155,7 +156,7 @@ export function calculateMultiSlopePreview(raw){
     if(raw.model===undefined||raw.eaves===undefined)return fail('MISSING_MODEL_OR_EAVES','DRAFT');
     if(!rec(raw.model)||!rec(raw.model.vertices)||Object.keys(raw.model.vertices).length>16||!dense(raw.model.faces,4)||!dense(raw.eaves,4))return fail('INVALID_MODEL');
     if(Object.keys(raw.model).some(k=>!['vertices','faces','declaredShapes','metadata'].includes(k)))return fail('UNKNOWN_MODEL_FIELD');
-    if(!Object.values(raw.model.vertices).every(p=>dense(p,3)&&p.length===3&&p.every(safe)))return fail('CHART_NOT_PROVEN','DRAFT');
+    if(!Object.values(raw.model.vertices).every(p=>dense(p,3)&&p.length===3&&p.every(halfSafe)))return fail('CHART_NOT_PROVEN','DRAFT');
     model=JSON.parse(JSON.stringify(raw.model));eaves=JSON.parse(JSON.stringify(raw.eaves));
     geometry=analyzeRoof(model,{evidence:{classification:'TEST_ONLY_EXACT'}});
   }
@@ -169,26 +170,27 @@ export function calculateMultiSlopePreview(raw){
     if(aid===bid||!ids.includes(aid)||!ids.includes(bid))return fail('EAVE_VERTEX_NOT_IN_FACE');
     const edge=incidence.get(edgeKey(aid,bid));
     if(!edge)return fail('EAVE_EDGE_NOT_FOUND');if(edge.length!==1)return fail('EAVE_NOT_EXTERNAL');
-    const a=model.vertices[aid].map(BigInt),b=model.vertices[bid].map(BigInt),dx=b[0]-a[0],dy=b[1]-a[1];
-    if(a[2]!==b[2]||(dx===0n)===(dy===0n))return fail('CHART_NOT_PROVEN','DRAFT','eaves['+fi+']');
-    const axis=dx!==0n?0:1,other=1-axis,dir=b[axis]>a[axis]?1n:-1n,width=(b[axis]-a[axis])*dir;
-    const nonEave=ids.map(id=>model.vertices[id].map(BigInt)).filter(p=>p[other]!==a[other]);
+    if(![...model.vertices[aid],...model.vertices[bid]].every(safe))return fail('CHART_NOT_PROVEN','DRAFT','eaves['+fi+']');
+    const a=model.vertices[aid].map(Q),b=model.vertices[bid].map(Q),dx=sub(b[0],a[0]),dy=sub(b[1],a[1]);
+    if(cmp(a[2],b[2])!==0||(dx.n===0n)===(dy.n===0n))return fail('CHART_NOT_PROVEN','DRAFT','eaves['+fi+']');
+    const axis=dx.n!==0n?0:1,other=1-axis,dir=cmp(b[axis],a[axis])>0?1n:-1n,width=mul(sub(b[axis],a[axis]),Q(dir));
+    const nonEave=ids.map(id=>model.vertices[id].map(Q)).filter(p=>cmp(p[other],a[other])!==0);
     if(!nonEave.length)return fail('CHART_NOT_PROVEN','DRAFT');
-    const inward=nonEave[0][other]>a[other]?1n:-1n;
-    if(nonEave.some(p=>(p[other]-a[other])*inward<=0n))return fail('EAVE_INTERIOR_SIDE_CONFLICT');
-    const poly=ids.map(id=>{const p=model.vertices[id].map(BigInt);return {u:Q((p[axis]-a[axis])*dir),w:Q((p[other]-a[other])*inward)};});
-    const sample=nonEave[0],run=(sample[other]-a[other])*inward,rise=sample[2]-a[2],factor=q(run*run+rise*rise,run*run);
+    const inward=cmp(nonEave[0][other],a[other])>0?1n:-1n;
+    if(nonEave.some(p=>cmp(mul(sub(p[other],a[other]),Q(inward)),Q(0))<=0))return fail('EAVE_INTERIOR_SIDE_CONFLICT');
+    const poly=ids.map(id=>{const p=model.vertices[id].map(Q);return {u:mul(sub(p[axis],a[axis]),Q(dir)),w:mul(sub(p[other],a[other]),Q(inward))};});
+    const sample=nonEave[0],run=mul(sub(sample[other],a[other]),Q(inward)),rise=sub(sample[2],a[2]),runSquared=mul(run,run),factor=div(add(runSquared,mul(rise,rise)),runSquared);
     const min=poly.reduce((v,p)=>cmp(p.u,v)<0?p.u:v,poly[0].u),max=poly.reduce((v,p)=>cmp(p.u,v)>0?p.u:v,poly[0].u);
     const span=sub(max,min),count=(span.n+1100n*span.d-1n)/(1100n*span.d);
     if(count>128n||count<=0n||[min,max].some(v=>v.n>BigInt(Number.MAX_SAFE_INTEGER)||v.n< -BigInt(Number.MAX_SAFE_INTEGER)))return fail('STRIP_RESOURCE_LIMIT');
     const faceId='F'+(fi+1),strips=[];
-    const toXY=p=>{const xy=[0,0];xy[axis]=number(add(Q(a[axis]),mul(Q(dir),p.u)));xy[other]=number(add(Q(a[other]),mul(Q(inward),p.w)));return xy;};
+    const toXY=p=>{const xy=[0,0];xy[axis]=number(add(a[axis],mul(Q(dir),p.u)));xy[other]=number(add(a[other],mul(Q(inward),p.w)));return xy;};
     for(let j=0;j<Number(count);j++){
       const lo=add(min,Q(j*1100)),end=add(lo,Q(1100)),hi=cmp(end,max)>0?max:end;
       const clipped=clip(clip(poly,lo,true),hi,false),ar=area(clipped);if(ar.n===0n)continue;
       const maxW=clipped.reduce((v,p)=>cmp(p.w,v)>0?p.w:v,Q(0)),sq=mul(mul(maxW,maxW),factor),rounded=ceilingLength(sq);
       if(!safe(rounded)||!Number.isFinite(number(sq)))return fail('NUMERIC_RANGE');
-      const anchored=cmp(lo,Q(0))>=0&&cmp(hi,Q(width))<=0;
+      const anchored=cmp(lo,Q(0))>=0&&cmp(hi,width)<=0;
       const polygonXY=clipped.map(toXY),id=faceId+'-S'+(j+1);
       strips.push({id,faceId,number:j+1,uMm:[number(lo),number(hi)],coverageWidthMm:number(sub(hi,lo)),polygonUw:clipped.map(pointDto),polygonXY,
         labelXY:[polygonXY.reduce((s,p)=>s+p[0],0)/polygonXY.length,polygonXY.reduce((s,p)=>s+p[1],0)/polygonXY.length],

@@ -13,7 +13,9 @@ const fail=(message,field,status)=>{throw new ConnectedInputError(message,field,
 const keys=(v,expected)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join()===expected.slice().sort().join();
 const gcd=(a,b)=>{a=a<0n?-a:a;while(b)[a,b]=[b,a%b];return a;};
 function q(n,d=1n){if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
-const Q=n=>q(BigInt(n)),add=(a,b)=>q(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>q(a.n*b.d-b.n*a.d,a.d*b.d),
+// Number dimensions reaching this boundary are validated integer/half mm.
+const halfSafe=n=>Number.isSafeInteger(n)||Number.isSafeInteger(n*2);
+const Q=n=>typeof n==='number'&&!Number.isSafeInteger(n)?q(BigInt(n*2),2n):q(BigInt(n)),add=(a,b)=>q(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>q(a.n*b.d-b.n*a.d,a.d*b.d),
   mul=(a,b)=>q(a.n*b.n,a.d*b.d),div=(a,b)=>q(a.n*b.d,a.d*b.n),cmp=(a,b)=>a.n*b.d-b.n*a.d,
   num=a=>Number(a.n)/Number(a.d),dto=a=>({n:String(a.n),d:String(a.d)}),parse=a=>q(BigInt(a.n),BigInt(a.d));
 function area(p){let sum=Q(0);for(let i=0;i<p.length;i++){const b=p[(i+1)%p.length];sum=add(sum,sub(mul(p[i][0],b[1]),mul(b[0],p[i][1])));}return q(sum.n<0n?-sum.n:sum.n,sum.d*2n);}
@@ -37,7 +39,7 @@ function normalize(raw){
   if(values.minMm!==null&&values.maxMm!==null&&values.minMm>values.maxMm)fail('Минимальная длина больше максимальной.','minMm');
   if(raw.profile==='MP20'&&(values.grossWidthMm!==1150||values.workingWidthMm!==1100))fail('Номинальные ширины МП-20-R: 1150 / 1100 мм.','profile');
   const geometryInput=templateInput(raw.template,params);
-  if(geometryInput.templateError)fail('UNSUPPORTED: конёк должен находиться внутри плана, его отступы в сумме меньше длины. Для симметричного шаблона нужны чётные размеры плана.','params','UNSUPPORTED');
+  if(geometryInput.templateError)fail('UNSUPPORTED: конёк должен находиться внутри плана, его отступы в сумме меньше длины.','params','UNSUPPORTED');
   return {...values,params,geometryInput};
 }
 // Exact squared comparisons choose the smallest k*step >= true required length.
@@ -67,12 +69,12 @@ export function calculateConnectedRoofDraft(raw){
     const X=num(upper[0][0]),T=num(upper.at(-1)[0])-X;
     // Templates have a level external eave and one level contained top/apex.
     // Fail closed if a future POC template changes that narrower contract.
-    if(!Number.isSafeInteger(B)||!Number.isSafeInteger(H)||!Number.isSafeInteger(X)||!Number.isSafeInteger(T)||X<0||X+T>B||
+    if(!Number.isSafeInteger(B)||!halfSafe(H)||!halfSafe(X)||!halfSafe(T)||X<0||X+T>B||
        polygon.some(p=>p[1].n!==0n&&cmp(p[1],Q(H))!==0n)||polygon.filter(p=>p[1].n===0n).length!==2)
       fail('UNSUPPORTED: нужен горизонтальный карниз и одно верхнее основание либо вершина внутри его ширины.','params','UNSUPPORTED');
     const count=B<=G?1:1+Math.ceil((B-G)/W);
     if(count>512)fail(chart.id+': больше 512 листов. Увеличьте рабочую ширину.','workingWidthMm','UNSUPPORTED');
-    const height=x=>x<0||x>B?Q(0):x<X?div(Q(H*x),Q(X)):x>X+T?div(Q(H*(B-x)),Q(B-X-T)):Q(H);
+    const height=x=>x<0||x>B?Q(0):x<X?div(mul(Q(H),Q(x)),Q(X)):x>X+T?div(mul(Q(H),Q(B-x)),Q(B-X-T)):Q(H);
     // At a vertical end, add its drop to zero before extending beyond the roof.
     const chain=(a,b)=>[...new Set([a,...[X,X+T,B].filter(x=>x>a&&x<b),b])]
       .flatMap(x=>x===B&&b>B?[[Q(x),height(x)],[Q(x),Q(0)]]:[[Q(x),height(x)]]);

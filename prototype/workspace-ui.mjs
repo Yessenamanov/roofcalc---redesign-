@@ -1,8 +1,12 @@
 // Presentation and navigation only. The calculation snapshot stays the sole result.
-export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace}={}){
+import {roofingText} from './roofing-language.mjs';
+export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,coverUI}={}){
   const $=id=>document.getElementById(id),make=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
   const controls=document.querySelector('.controls'),results=document.querySelector('.results');
   const inputError=make('p',undefined,'input-error invalid');inputError.id='input-error';inputError.hidden=true;inputError.tabIndex=-1;inputError.setAttribute('role','alert');controls.prepend(inputError);
+  const recovery=make('div');recovery.id='cover-recovery';recovery.hidden=true;
+  for(const [id,label,action]of [['cover-show-settings','Показать настройки свесов',()=>coverUI.showSettings()],['cover-reconcile','Согласовать свесы',()=>coverUI.reconcile()]]){const button=make('button',label);button.id=id;button.type='button';button.addEventListener('click',()=>{setStage('material',true);action();});recovery.append(button);}
+  inputError.after(recovery);
   let stage='roof',view='overview',faceId=null;
   const labels={S19:'Двухскатная',S20:'Трёхскатная',S11:'Вальмовая · симметричная',S12:'Вальмовая · разные уклоны',S13:'Шатровая'};
   for(const option of $('family').options)option.textContent=labels[option.value]??option.textContent;
@@ -85,15 +89,17 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace}={}
     $('status').textContent=rulesFailed?'Ограничения длины нарушены · печать закрыта':failed?'Расчёт не выполнен':rejected?'Раскладка не получена':s?'Расчёт выполнен'+(s.faces?.length?' · '+s.faces.length+' ската':'')+(s.joints?.length?' · '+s.joints.length+' стыка':''):'Параметры изменены · нужен расчёт';
     if(rulesFailed){$('explanation').textContent='Есть листы, которые не соответствуют заданным ограничениям длины. Проверьте параметры материала. Ведомость показывает только математическую потребность.';document.querySelector('.limitations').open=true;}
     inputError.hidden=!failed&&!rejected&&!rulesFailed;inputError.textContent=inputError.hidden?'':$('explanation').textContent;
+    recovery.hidden=!failed||$('status').dataset.diagnostic!=='INCOMPATIBLE_HIP_EAVES';
     // Codes remain in the snapshot and source details, while the main list reads naturally.
     for(const li of $('diagnostics').children){if(!li.dataset.presented){li.textContent=li.textContent.replace(/^[A-Z][A-Z_0-9]+:\s*/, '');li.dataset.presented='true';}}
     $('warning-count').textContent=$('diagnostics').children.length?'Ограничения расчёта · '+$('diagnostics').children.length:'Ограничения и условия';
-    $('machine-status').textContent=s?[s.status,s.factoryStatus??s.simulationStatus].filter(Boolean).join(' / '):'Нет актуального снимка';
+    $('machine-status').dataset.diagnostic=s?[s.status,s.factoryStatus??s.simulationStatus].filter(Boolean).join(' / '):'';
+    $('machine-status').textContent=s?roofingText(s.factoryStatus??s.simulationStatus??s.status):'Нет актуального расчёта';
     drawingHelp();
     updateDrawing();applyFilter();inputSketch();
   }
   function drawingHelp(){
-    $('drawing-help').textContent=view==='overview'?($('shape').value==='CONNECTED'?'План сверху. Выберите скат, чтобы открыть его раскладку. Размеры и высота заданы в миллиметрах.':'Развёртки по поверхности. Размеры в миллиметрах. Выберите лист, чтобы увидеть его длину и резы.'):'Листы направлены от карниза вверх. Выберите лист, чтобы увидеть его длину и резы. Широкую схему можно прокрутить или увеличить.';
+    $('drawing-help').textContent=view==='overview'?($('shape').value==='CONNECTED'?'План сверху. Выберите скат, чтобы открыть его раскладку. Размеры и высота заданы в миллиметрах.':'Развёртки по поверхности. Размеры в миллиметрах. Выберите лист, чтобы увидеть его длину и подрезки.'):'Листы направлены от карниза вверх. Координаты листа и реза: сначала вдоль карниза от левого начала, затем вверх по поверхности от линии обмеренного карниза. Широкую схему можно прокрутить или увеличить.';
   }
   function chooseFace(id){
     faceId=id;setView('layout');selectFace?.(id,false);

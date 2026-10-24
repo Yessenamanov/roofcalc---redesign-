@@ -88,7 +88,7 @@ test('max and impossible grids diagnose exact failing leaves; MP20 gains no auth
 test('degenerate geometry, uncontained ridge, strict DTO/constraints fail closed before arithmetic',()=>{
   for(const raw of [null,[],{},false,{...input(),params:[]},{...input(),params:{L:'12000'}},
     {...input(),params:{...input().params,foo:'1'}},{...input(),geometryInput:{}},
-    input('S19',{h:0}),input('S19',{r:9000}),input('S11',{a:6000}),input('S13',{W:8001}),
+    input('S19',{h:0}),input('S19',{r:9000}),input('S11',{a:6000}),input('S13',{W:8000.5}),
     input('S19',{}, {grossWidthMm:'100',workingWidthMm:'101'}),input('S19',{}, {minMm:'100',maxMm:'99'}),
     input('S19',{}, {profile:'TEST'}),input('S19',{}, {profile:'MP20',grossWidthMm:'1200'}),
     input('S19',{}, {maxMm:NaN}),input('S19',{}, {stepMm:'0'}),input('S19',{}, {minMm:false}),input('S19',{}, {workingWidthMm:'Infinity'}),

@@ -1,0 +1,473 @@
+{
+  "protected": [
+    {
+      "path": "PROJECT_CONTEXT.md",
+      "before": "2f1ad91d97700db474d3aa5bc9bfe6bf76cd4150384a77ad1dd73bbb0e3a1a8b",
+      "after": "53de289815df1dccaceb05569d2323a80861e8fc97bfb2a4540812c08c38efa1",
+      "unchanged": false,
+      "authorized": true
+    },
+    {
+      "path": "poc/physical-sheet-validator.mjs",
+      "before": "4b0bd427690d3f5e49769535b9372be68d96f976e556e7211b986d8f9929aad6",
+      "after": "4b0bd427690d3f5e49769535b9372be68d96f976e556e7211b986d8f9929aad6",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "poc/physical-sheet-sim.test.mjs",
+      "before": "526152c774e70f664b4cffb367bcac01d7a306f9cd8f53e0089e9273218725a6",
+      "after": "526152c774e70f664b4cffb367bcac01d7a306f9cd8f53e0089e9273218725a6",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "poc/physical-sheet-sim.mjs",
+      "before": "02f43947ae1f25beffa92276c9c676b6569f192f41f2281250b33238089bf482",
+      "after": "02f43947ae1f25beffa92276c9c676b6569f192f41f2281250b33238089bf482",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "poc/multi-slope-preview.test.mjs",
+      "before": "f293711017efc10a5cf10a3e408f0bdf6ab53689ffb88da991a6ddfa9e50e438",
+      "after": "f293711017efc10a5cf10a3e408f0bdf6ab53689ffb88da991a6ddfa9e50e438",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "poc/multi-slope-preview.mjs",
+      "before": "0809b59299ad474fcc3162e841caeac9e39c77338b5bd0ba2f4e5b60cb8d4826",
+      "after": "c88efc79b75a947388ff1cebc98be3f4598a4a877be8309b5ab922b77acb9640",
+      "unchanged": false,
+      "authorized": true
+    },
+    {
+      "path": "poc/geometry.test.mjs",
+      "before": "4211d25e20efdd1c4e4341f3e261dd93e3b254758459d9e2d2a0ebcc590ac201",
+      "after": "4211d25e20efdd1c4e4341f3e261dd93e3b254758459d9e2d2a0ebcc590ac201",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "poc/geometry.mjs",
+      "before": "2a1fcce0e7a5b7c7f30f112055febff454db31adf993f0df7ca087f696dcee22",
+      "after": "2a1fcce0e7a5b7c7f30f112055febff454db31adf993f0df7ca087f696dcee22",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "poc/gable-preview.test.mjs",
+      "before": "628ad737d22fd36455a02fb66056dabc5ababffbedc52f0dd12823f161f3a909",
+      "after": "628ad737d22fd36455a02fb66056dabc5ababffbedc52f0dd12823f161f3a909",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "poc/gable-preview.mjs",
+      "before": "4e1aebe7b44bdd4c306eec65a41c3a70f90631aff4fee3fb1cf03853f0cea4cd",
+      "after": "4e1aebe7b44bdd4c306eec65a41c3a70f90631aff4fee3fb1cf03853f0cea4cd",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/workspace-ui.mjs",
+      "before": "7cf0d5c1e24fd5a066b0e68d4d172496321c7d3fca3ae57bd50b3c43ff478af7",
+      "after": "7cf0d5c1e24fd5a066b0e68d4d172496321c7d3fca3ae57bd50b3c43ff478af7",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/trapezoid-draft.test.mjs",
+      "before": "ac893a30ebd3a9e18e03c14f788d8fde31ff8a44fb8d2a2c54a851f8d1a92989",
+      "after": "ac893a30ebd3a9e18e03c14f788d8fde31ff8a44fb8d2a2c54a851f8d1a92989",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/trapezoid-draft.mjs",
+      "before": "95529340ecf31054d765471b03d17c3b0d3dd640f6dd3f42f864a5682c4c6661",
+      "after": "95529340ecf31054d765471b03d17c3b0d3dd640f6dd3f42f864a5682c4c6661",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/serve-preview.mjs",
+      "before": "73d5204b42bfcf5fa2513b2864028e7e28f052e1cef5a9809387b816ae063881",
+      "after": "73d5204b42bfcf5fa2513b2864028e7e28f052e1cef5a9809387b816ae063881",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/roofing-language.test.mjs",
+      "before": "408c9076bf0bfd315724f7986fba2988aaaa28fe9ccde9d57df57e8c2a702e06",
+      "after": "408c9076bf0bfd315724f7986fba2988aaaa28fe9ccde9d57df57e8c2a702e06",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/roofing-language.mjs",
+      "before": "71b3c9e745393c0ad37681739494f1d8a4dd363a025ccdc44c2a744d41d5d483",
+      "after": "71b3c9e745393c0ad37681739494f1d8a4dd363a025ccdc44c2a744d41d5d483",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/roof-workspace.html",
+      "before": "f30043cdbf47c2bd5cf4b90f4e634b0162f1abef84ce8399e4c55da0b8b1e94c",
+      "after": "f30043cdbf47c2bd5cf4b90f4e634b0162f1abef84ce8399e4c55da0b8b1e94c",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/required-cover.test.mjs",
+      "before": "c965f9f046827092c92f0cb388abca904a5a44580e50c6637fb2ec1482ab0c94",
+      "after": "c965f9f046827092c92f0cb388abca904a5a44580e50c6637fb2ec1482ab0c94",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/required-cover.mjs",
+      "before": "1228fb19b904d0051d9b410ebc81295996b60594c701ebfdc330e37f28c47ae4",
+      "after": "1228fb19b904d0051d9b410ebc81295996b60594c701ebfdc330e37f28c47ae4",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/rectangular-draft.test.mjs",
+      "before": "9b2bda24bdec39de04e2a05b7db5609a9e5e62de636781b7e7aee160d77e7436",
+      "after": "9b2bda24bdec39de04e2a05b7db5609a9e5e62de636781b7e7aee160d77e7436",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/rectangular-draft.mjs",
+      "before": "0475599a2c2d8bfe327c6df6f7f1214b6a3ac864fef7ef9e688a8fdcf56b1026",
+      "after": "0475599a2c2d8bfe327c6df6f7f1214b6a3ac864fef7ef9e688a8fdcf56b1026",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/project-store.test.mjs",
+      "before": "e0a4849bc9258801b64abb3dc3a039cc81a7832e094250253f120ce890fd7bfe",
+      "after": "e0a4849bc9258801b64abb3dc3a039cc81a7832e094250253f120ce890fd7bfe",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/project-store.mjs",
+      "before": "b6b515e2afcf9435cf51e0260a3e186f5f874fdcef18f0720d12631d70d9470a",
+      "after": "b6b515e2afcf9435cf51e0260a3e186f5f874fdcef18f0720d12631d70d9470a",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/project-library.mjs",
+      "before": "ec5e767a29d05b8f8ed4b6508b9a7c38932938cdc403fece6f147415783b571a",
+      "after": "ec5e767a29d05b8f8ed4b6508b9a7c38932938cdc403fece6f147415783b571a",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/project-form.mjs",
+      "before": "3af81dad6b60d43502eb1cb96a598bb9d5a32b00a053bae7040072a0d93aac9b",
+      "after": "3af81dad6b60d43502eb1cb96a598bb9d5a32b00a053bae7040072a0d93aac9b",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/project-data.test.mjs",
+      "before": "633729bf9dc2c2d96a9d84e9da9b2c85a7a74b3dfdf91d92f04ce076d96eca7f",
+      "after": "633729bf9dc2c2d96a9d84e9da9b2c85a7a74b3dfdf91d92f04ce076d96eca7f",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/project-data.mjs",
+      "before": "f85f9a2481cb8e44d24923c22947863afed2cd56d18e16f121948a987d7ac1f8",
+      "after": "f85f9a2481cb8e44d24923c22947863afed2cd56d18e16f121948a987d7ac1f8",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/physical-sheet-sim.html",
+      "before": "73cd5ccc8e2df78db56d28259334579642466a637f926a2ca6ec50a61b390f9a",
+      "after": "73cd5ccc8e2df78db56d28259334579642466a637f926a2ca6ec50a61b390f9a",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/physical-sheet-adapter.test.mjs",
+      "before": "a3fbebbd7ce561a1b1f79f982615fc8a8f9f21fc70993b625531ffb929ebfb3a",
+      "after": "a3fbebbd7ce561a1b1f79f982615fc8a8f9f21fc70993b625531ffb929ebfb3a",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/physical-sheet-adapter.mjs",
+      "before": "e3398be0a3abf341976bcba61698f0cd37c5d9a013ef03988fe9f0a457dcca10",
+      "after": "e3398be0a3abf341976bcba61698f0cd37c5d9a013ef03988fe9f0a457dcca10",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/multi-slope-preview.html",
+      "before": "3271baf3299a7339ea530df3c0d68e6b5b16ea56f2f2e1cad4597117724b7f28",
+      "after": "3271baf3299a7339ea530df3c0d68e6b5b16ea56f2f2e1cad4597117724b7f28",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/metal-tile-ui.mjs",
+      "before": "326c8c5c130bab8889c0f71ca5199c4bde42bccf34e44dc622371ebef9e8a284",
+      "after": "326c8c5c130bab8889c0f71ca5199c4bde42bccf34e44dc622371ebef9e8a284",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/metal-tile-rules.test.mjs",
+      "before": "20087885e22bf6c04deb62e946a825ec690ecbe30c4ec78aceed814e43ea17ea",
+      "after": "20087885e22bf6c04deb62e946a825ec690ecbe30c4ec78aceed814e43ea17ea",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/metal-tile-rules.mjs",
+      "before": "bbced17b6f283e341772d3e55234e6d1cdc1920ce94ef1991dc74f88fdab532f",
+      "after": "bbced17b6f283e341772d3e55234e6d1cdc1920ce94ef1991dc74f88fdab532f",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/metal-tile-draft.test.mjs",
+      "before": "101e4ccdf6e85cf0d4033fa22dbc1e4df050fa14d2b2f020cc8f331640f07028",
+      "after": "101e4ccdf6e85cf0d4033fa22dbc1e4df050fa14d2b2f020cc8f331640f07028",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/metal-tile-draft.mjs",
+      "before": "eb0623dc8ef35115cf39e90a780159e9068aac00c1b9f661130121c69c2b5e87",
+      "after": "eb0623dc8ef35115cf39e90a780159e9068aac00c1b9f661130121c69c2b5e87",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/gable-preview.html",
+      "before": "74304f651bd8a38d624f022509e02995a7f834599a0f5a8ef429978c7705b5a3",
+      "after": "74304f651bd8a38d624f022509e02995a7f834599a0f5a8ef429978c7705b5a3",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/cover-ui.mjs",
+      "before": "47c57b9a558fee88491d7f5a153b5705cbd82417891ff4e1f870124a8c7e23a0",
+      "after": "33663c9f6a0290245f324ab34e0087cfdd1c85ac4614b70eba416d705c4f6a6d",
+      "unchanged": false,
+      "authorized": true
+    },
+    {
+      "path": "prototype/cover-print.mjs",
+      "before": "0f4afe61b4404ef9b9ca1d71bc31167940908a3e1b40d1ca17505bb2c8e198e2",
+      "after": "0f4afe61b4404ef9b9ca1d71bc31167940908a3e1b40d1ca17505bb2c8e198e2",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/cover-layout.test.mjs",
+      "before": "a3c439ca0025d8d6d7d87949685fec68f2e8f424479512a3c34156749fc79b14",
+      "after": "a3c439ca0025d8d6d7d87949685fec68f2e8f424479512a3c34156749fc79b14",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/cover-layout.mjs",
+      "before": "50385f234a3a4a2d8150c99a9171da19e86c00abc2f6fbae6fe908bfe3bc602b",
+      "after": "50385f234a3a4a2d8150c99a9171da19e86c00abc2f6fbae6fe908bfe3bc602b",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "prototype/connected-roof-draft.test.mjs",
+      "before": "8d9f1e86d3f6edb937751bf7593ab25c1993f7d7324827b556ef267fd5663ac8",
+      "after": "9e0928721787102a7857144dfe5ad047421dde1aec792c75a0660b766155027e",
+      "unchanged": false,
+      "authorized": true
+    },
+    {
+      "path": "prototype/connected-roof-draft.mjs",
+      "before": "65f58e824bdcf32200a55a0f2658eca960825eb95f51be34038a04982799c91c",
+      "after": "06c21e75799e937cb66adb56f2778c1db0c60aa18d8f2ad8f7758745c3cbef15",
+      "unchanged": false,
+      "authorized": true
+    },
+    {
+      "path": "scripts/prepare-static.mjs",
+      "before": "570183c3301b2a968236ac16020b5a7ca497b99ff62289f05c34b9973b70580a",
+      "after": "570183c3301b2a968236ac16020b5a7ca497b99ff62289f05c34b9973b70580a",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "scripts/check-windows-install.mjs",
+      "before": "e22ab470f111851bc9fcb2ad63df87e965742de160f7b2a15ea6f7dae1eeca47",
+      "after": "e22ab470f111851bc9fcb2ad63df87e965742de160f7b2a15ea6f7dae1eeca47",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "scripts/check-pwa-browser.mjs",
+      "before": "d3c2bd1f945f78f92a73bb6a2e7d1c6e69439752360ea7d06a1a31021bcfb65e",
+      "after": "d3c2bd1f945f78f92a73bb6a2e7d1c6e69439752360ea7d06a1a31021bcfb65e",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "scripts/check-projects-cold.mjs",
+      "before": "1e2be1b1af2df482dac854093c2124814b54d7aed47f41403239ed19f297e744",
+      "after": "1e2be1b1af2df482dac854093c2124814b54d7aed47f41403239ed19f297e744",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "scripts/check-projects-browser.mjs",
+      "before": "b45e6c4c5328ccc990603b66e55cf25fced560c8ada7a8f37229d24ccc9588df",
+      "after": "b45e6c4c5328ccc990603b66e55cf25fced560c8ada7a8f37229d24ccc9588df",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "scripts/check-odd-millimeters.mjs",
+      "before": "277b25ea91446219dd82d1f9ab808c86caba0f84d4bc3cc71d2914ac6615d803",
+      "after": "6eb2e6541192a80524535b6af3f08acf35f4d88ab6e8bfa9710874795a66b9c6",
+      "unchanged": false,
+      "authorized": true
+    },
+    {
+      "path": "scripts/check-language-browser.mjs",
+      "before": "bb4ed6e12fd2fdc023681ab8d7745e8bd6a55bbcf83d4d59e09577069dd8b82f",
+      "after": "bb4ed6e12fd2fdc023681ab8d7745e8bd6a55bbcf83d4d59e09577069dd8b82f",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "scripts/check-installer-sweep.mjs",
+      "before": "8c292c1ee84458de2ecdd6eb1989808a979280befa3fa19ee2f0fde75015432c",
+      "after": "8c292c1ee84458de2ecdd6eb1989808a979280befa3fa19ee2f0fde75015432c",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "scripts/check-installer-browser.mjs",
+      "before": "d5330d7f905bcc0c4d3dfebd8e991f967820cf3c3af4eece6ee9542ed7ff2c66",
+      "after": "d5330d7f905bcc0c4d3dfebd8e991f967820cf3c3af4eece6ee9542ed7ff2c66",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "scripts/check-calculation-regression.mjs",
+      "before": "4176df8ea1699ead26d7271f59763df5c7e034eb7c93c7525f497fef246e9e5c",
+      "after": "83f3d6e4086629e189d119b9be634affa2477caab36a8b02165e8f60d49dfb2b",
+      "unchanged": false,
+      "authorized": true
+    },
+    {
+      "path": "delivery/service-worker.test.mjs",
+      "before": "21879a7fa43328963909b8428df1bbf6ed48f188fb4af63e2147a4f43246b619",
+      "after": "21879a7fa43328963909b8428df1bbf6ed48f188fb4af63e2147a4f43246b619",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "delivery/service-worker.js",
+      "before": "7be6c82693f68d6b8cd5773a416db131cd575a915e58a7d4ef470058bc7c1457",
+      "after": "7be6c82693f68d6b8cd5773a416db131cd575a915e58a7d4ef470058bc7c1457",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "delivery/pwa-client.mjs",
+      "before": "cbd68d99e33c7793036213da4b1b736bd5bc920fd10e7052f8c5dd8c7d0394f1",
+      "after": "cbd68d99e33c7793036213da4b1b736bd5bc920fd10e7052f8c5dd8c7d0394f1",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "verification/cover/snapshots.json",
+      "before": "f453be4bca8725fbe59104194b9f6b410f4a203c669beb5d1de675ef555f3ac4",
+      "after": "f453be4bca8725fbe59104194b9f6b410f4a203c669beb5d1de675ef555f3ac4",
+      "unchanged": true,
+      "authorized": false
+    },
+    {
+      "path": "verification/metal/snapshots.json",
+      "before": "96910bb13f944de78b3c6bf8b1b062b87be8591853dbfa0297c80baf44cbd349",
+      "after": "96910bb13f944de78b3c6bf8b1b062b87be8591853dbfa0297c80baf44cbd349",
+      "unchanged": true,
+      "authorized": false
+    }
+  ],
+  "syntaxChecked": [
+    "poc\\gable-preview.mjs",
+    "poc\\gable-preview.test.mjs",
+    "poc\\geometry.mjs",
+    "poc\\geometry.test.mjs",
+    "poc\\multi-slope-preview.mjs",
+    "poc\\multi-slope-preview.test.mjs",
+    "poc\\physical-sheet-sim.mjs",
+    "poc\\physical-sheet-sim.test.mjs",
+    "poc\\physical-sheet-validator.mjs",
+    "prototype\\connected-roof-draft.mjs",
+    "prototype\\connected-roof-draft.test.mjs",
+    "prototype\\cover-layout.mjs",
+    "prototype\\cover-layout.test.mjs",
+    "prototype\\cover-print.mjs",
+    "prototype\\cover-ui.mjs",
+    "prototype\\metal-tile-draft.mjs",
+    "prototype\\metal-tile-draft.test.mjs",
+    "prototype\\metal-tile-rules.mjs",
+    "prototype\\metal-tile-rules.test.mjs",
+    "prototype\\metal-tile-ui.mjs",
+    "prototype\\odd-millimeters.test.mjs",
+    "prototype\\physical-sheet-adapter.mjs",
+    "prototype\\physical-sheet-adapter.test.mjs",
+    "prototype\\project-data.mjs",
+    "prototype\\project-data.test.mjs",
+    "prototype\\project-form.mjs",
+    "prototype\\project-library.mjs",
+    "prototype\\project-store.mjs",
+    "prototype\\project-store.test.mjs",
+    "prototype\\rectangular-draft.mjs",
+    "prototype\\rectangular-draft.test.mjs",
+    "prototype\\required-cover.mjs",
+    "prototype\\required-cover.test.mjs",
+    "prototype\\roofing-language.mjs",
+    "prototype\\roofing-language.test.mjs",
+    "prototype\\serve-preview.mjs",
+    "prototype\\trapezoid-draft.mjs",
+    "prototype\\trapezoid-draft.test.mjs",
+    "prototype\\workspace-ui.mjs",
+    "scripts\\check-calculation-regression.mjs",
+    "scripts\\check-installer-browser.mjs",
+    "scripts\\check-installer-sweep.mjs",
+    "scripts\\check-language-browser.mjs",
+    "scripts\\check-odd-millimeters.mjs",
+    "scripts\\check-projects-browser.mjs",
+    "scripts\\check-projects-cold.mjs",
+    "scripts\\check-pwa-browser.mjs",
+    "scripts\\check-stage11-browser.mjs",
+    "scripts\\check-stage11-cold.mjs",
+    "scripts\\check-stage11-numbers.mjs",
+    "scripts\\check-windows-install.mjs",
+    "scripts\\prepare-static.mjs",
+    "delivery\\pwa-client.mjs",
+    "delivery\\service-worker.js",
+    "delivery\\service-worker.test.mjs"
+  ],
+  "inlineModuleSyntax": true,
+  "buildIdentityRecomputed": true,
+  "sourceDeltaFiles": 13,
+  "diffSha256": "74e1c754afb096dd9620209a8123e674104f60fce0cc89d380e5b9441b9458e4",
+  "gitHead": "9b8381e17a1a514ed9d3533c1397622269a0c242",
+  "schemaAndStoreUnchanged": true
+}

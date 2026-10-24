@@ -1,0 +1,67 @@
+[
+  {
+    "path": "PROJECT_CONTEXT.md",
+    "before": "2f1ad91d97700db474d3aa5bc9bfe6bf76cd4150384a77ad1dd73bbb0e3a1a8b",
+    "after": "53de289815df1dccaceb05569d2323a80861e8fc97bfb2a4540812c08c38efa1"
+  },
+  {
+    "path": "poc/multi-slope-preview.mjs",
+    "before": "0809b59299ad474fcc3162e841caeac9e39c77338b5bd0ba2f4e5b60cb8d4826",
+    "after": "c88efc79b75a947388ff1cebc98be3f4598a4a877be8309b5ab922b77acb9640"
+  },
+  {
+    "path": "prototype/cover-ui.mjs",
+    "before": "47c57b9a558fee88491d7f5a153b5705cbd82417891ff4e1f870124a8c7e23a0",
+    "after": "33663c9f6a0290245f324ab34e0087cfdd1c85ac4614b70eba416d705c4f6a6d"
+  },
+  {
+    "path": "prototype/connected-roof-draft.test.mjs",
+    "before": "8d9f1e86d3f6edb937751bf7593ab25c1993f7d7324827b556ef267fd5663ac8",
+    "after": "9e0928721787102a7857144dfe5ad047421dde1aec792c75a0660b766155027e"
+  },
+  {
+    "path": "prototype/connected-roof-draft.mjs",
+    "before": "65f58e824bdcf32200a55a0f2658eca960825eb95f51be34038a04982799c91c",
+    "after": "06c21e75799e937cb66adb56f2778c1db0c60aa18d8f2ad8f7758745c3cbef15"
+  },
+  {
+    "path": "scripts/check-odd-millimeters.mjs",
+    "before": "277b25ea91446219dd82d1f9ab808c86caba0f84d4bc3cc71d2914ac6615d803",
+    "after": "6eb2e6541192a80524535b6af3f08acf35f4d88ab6e8bfa9710874795a66b9c6"
+  },
+  {
+    "path": "scripts/check-calculation-regression.mjs",
+    "before": "4176df8ea1699ead26d7271f59763df5c7e034eb7c93c7525f497fef246e9e5c",
+    "after": "83f3d6e4086629e189d119b9be634affa2477caab36a8b02165e8f60d49dfb2b"
+  },
+  {
+    "path": "prototype/odd-millimeters.test.mjs",
+    "before": null,
+    "after": "cb52f23fcc0133b0e22bf227a06256f2224cc3b4380d5f2c27031b20f87b12a2"
+  },
+  {
+    "path": "scripts/check-stage11-numbers.mjs",
+    "before": null,
+    "after": "a56227e915e113b21cc393273a959c2eb59fdf7165183ed934e945270718be2e"
+  },
+  {
+    "path": "scripts/check-stage11-oracle.py",
+    "before": null,
+    "after": "486778fcb5bc296ec890ed0a67906d49aa9e91cc68430225a1d469157e773486"
+  },
+  {
+    "path": "scripts/check-stage11-browser.mjs",
+    "before": null,
+    "after": "b228e325fb10376df230cf5f662fd6917656c249317fae4657c8a4880e541e88"
+  },
+  {
+    "path": "scripts/check-stage11-cold.mjs",
+    "before": null,
+    "after": "4815ed8ea6afd6eb949ccb12f51d1015cdb1eb93fda72a445786ce02e5eff7c3"
+  },
+  {
+    "path": "scripts/check-stage11-integrity.py",
+    "before": null,
+    "after": "917d29530ff8a99f5e85dac000f718454a5fa7de8d6de372690cd6df1dc69d48"
+  }
+]
