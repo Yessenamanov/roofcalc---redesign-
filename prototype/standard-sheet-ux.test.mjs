@@ -1,13 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {stockLengthMessage,stockSnapshotLengthFailure,stockEdgeWarnings} from './standard-sheet-ui.mjs';
+import {stockLengthMessage,stockSnapshotLengthFailure,stockEdgeWarnings,sheetNoun} from './standard-sheet-ui.mjs';
 import {calculateRectangularDraft,draftDefaults} from './rectangular-draft.mjs';
 import {calculateCoverLayout} from './cover-layout.mjs';
 import {connectedDefaults} from './connected-roof-draft.mjs';
 import {boundaryFromEave} from './required-cover.mjs';
 import {calculateSurveyDraft,emptySurvey,confirmSurveyTrim} from './survey-draft.mjs';
 import {withStandardSheets} from './standard-sheet-draft.mjs';
+
+test('sheet count copy agrees in purchase, face and print labels, including teen exceptions',()=>{
+ for(const [count,noun,source]of [[1,'лист','исходный лист'],[2,'листа','исходных листа'],[4,'листа','исходных листа'],[11,'листов','исходных листов'],[22,'листа','исходных листа'],[0,'листов','исходных листов'],[12,'листов','исходных листов'],[14,'листов','исходных листов'],[21,'лист','исходный лист'],[101,'лист','исходный лист'],[111,'листов','исходных листов'],[112,'листов','исходных листов']]){
+  assert.equal(sheetNoun(count),noun,String(count));assert.equal(sheetNoun(count,true),source,String(count));
+ }
+ assert.notEqual(sheetNoun(11),'лист');assert.notEqual(sheetNoun(22),'листов');assert.notEqual(sheetNoun(4,true),'исходных листов');
+});
 test('S19 full stock snapshot remains byte-equivalent to accepted Stage15',async()=>{
  const old=JSON.parse(await readFile(new URL('../verification/stage15/s19-grid10-expected.json',import.meta.url),'utf8')).snapshot;
  const s=withStandardSheets(calculateCoverLayout(old.calculationInput));

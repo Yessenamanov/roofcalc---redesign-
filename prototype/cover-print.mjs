@@ -1,7 +1,7 @@
 import {connectedTemplates} from './connected-roof-draft.mjs';
 import {explainCandidateFailure} from './cover-layout.mjs';
 import {PRELIMINARY_WARNING,roofingText,diagnosticText,fieldNames,faceLabel} from './roofing-language.mjs';
-import {renderStandardPrint} from './standard-sheet-ui.mjs';
+import {renderStandardPrint,sheetNoun} from './standard-sheet-ui.mjs';
 const WARNING=PRELIMINARY_WARNING;
 const ROOT_ID='cover-print-root';
 const fmt=(v,d=3)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(numeric(v));
@@ -49,6 +49,10 @@ function styles(){
     #${ROOT_ID} .print-caption{font-size:8.5pt;margin-top:2mm}#${ROOT_ID} .print-foot{font-size:8.5pt;color:#3c5261;margin-top:3mm}
     #${ROOT_ID} .print-legend{font-size:8.5pt;margin:2mm 0}
     #${ROOT_ID} .print-note{font-weight:600}#${ROOT_ID} .print-sheet-list{font-size:9pt;overflow-wrap:anywhere}
+    #${ROOT_ID} .print-purchase{break-after:page;margin:0}
+    #${ROOT_ID} .print-purchase-total{font-size:24pt;font-weight:700;margin:6mm 0 4mm}
+    #${ROOT_ID} .print-purchase-totals{font-size:13pt;font-weight:600;margin:5mm 0}
+    #${ROOT_ID} .print-purchase th,#${ROOT_ID} .print-purchase td{font-size:11pt;padding:2mm}
     #${ROOT_ID} .print-page p,#${ROOT_ID} .print-page table{font-variant-numeric:tabular-nums}
   }`;
   document.head.append(style);
@@ -84,6 +88,43 @@ function cleanClone(source,index){
   return clone;
 }
 
+// Printed text has a page-unit floor; the original SVG geometry and viewport stay intact.
+// Labels that cannot fit move to a keyed table rather than covering a narrow sheet.
+function printLabels(clone,snapshot){
+  const moved=new Set(),notes=[],canvas=document.createElement('canvas'),context=canvas.getContext('2d');
+  const overlaps=(a,b)=>a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height;
+  for(const drawing of clone.querySelectorAll('svg')){
+    const box=drawing.viewBox.baseVal,width=273*96/25.4,height=126*96/25.4,scale=Math.min(width/box.width,height/box.height),floor=11.4/scale,labels=[];
+    const frame={x:box.x-(width/scale-box.width)/2,y:box.y-(height/scale-box.height)/2,width:width/scale,height:height/scale};
+    for(const text of drawing.querySelectorAll('text')){
+      const style=getComputedStyle(text),size=Math.max(parseFloat(style.fontSize),floor);
+      text.style.setProperty('font-size',size+'px','important');
+      context.font=style.fontWeight+' '+size+'px '+style.fontFamily;
+      const metrics=context.measureText(text.textContent),anchor=text.getAttribute('text-anchor')||style.textAnchor,x=Number(text.getAttribute('x')||0),y=Number(text.getAttribute('y')||0);
+      const bounds={x:x-(anchor==='middle'?metrics.width/2:anchor==='end'?metrics.width:0),y:y-metrics.actualBoundingBoxAscent,width:metrics.width,height:metrics.actualBoundingBoxAscent+metrics.actualBoundingBoxDescent};
+      const sheet=text.closest('[data-sheet-id]'),record={text,bounds,sheetId:sheet?.dataset.sheetId};labels.push(record);
+      if(bounds.x<frame.x||bounds.x+bounds.width>frame.x+frame.width||bounds.y<frame.y||bounds.y+bounds.height>frame.y+frame.height){
+        if(record.sheetId)moved.add(record.sheetId);else{notes.push(text.textContent);text.remove();}
+      }
+      if(!sheet)continue;
+      const metal=sheet.querySelector('.metal');let limits=null;
+      if(metal?.tagName==='rect')limits={x:Number(metal.getAttribute('x')),y:Number(metal.getAttribute('y')),width:Number(metal.getAttribute('width')),height:Number(metal.getAttribute('height'))};
+      if(metal?.tagName==='polygon'){
+        const points=[...metal.points],xs=[...new Set(points.map(p=>p.x))],ys=[...new Set(points.map(p=>p.y))];
+        if(points.length===4&&xs.length===2&&ys.length===2)limits={x:Math.min(...xs),y:Math.min(...ys),width:Math.abs(xs[1]-xs[0]),height:Math.abs(ys[1]-ys[0])};
+      }
+      const inset=floor*.15;
+      if(!limits||bounds.x<limits.x+inset||bounds.x+bounds.width>limits.x+limits.width-inset||bounds.y<limits.y+inset||bounds.y+bounds.height>limits.y+limits.height-inset)moved.add(record.sheetId);
+    }
+    for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){
+      const a=labels[i],b=labels[j];if(!a.text.isConnected||!b.text.isConnected||!overlaps(a.bounds,b.bounds))continue;
+      if(a.sheetId)moved.add(a.sheetId);if(b.sheetId)moved.add(b.sheetId);
+    }
+    for(const label of labels)if(moved.has(label.sheetId))label.text.remove();
+  }
+  return {rows:snapshot.schedule.filter(r=>moved.has(r.id)).map(r=>[r.id,fmt(r.origin?.u??0,6)+' / '+fmt(r.origin?.v??0,6),fmt(r.widthMm,6),fmt(r.lengthMm,6)]),notes};
+}
+
 // There is no second calculation or mutable print model. All text and tables
 // come from this frozen snapshot; drawings are clones of its rendered SVG.
 export function renderPrint(snapshot,drawingDOM=document.getElementById('drawing')){
@@ -96,6 +137,13 @@ export function renderPrint(snapshot,drawingDOM=document.getElementById('drawing
   root.append(n('p',WARNING,'print-warning print-running-warning'));
   function page(title){const p=n('section',undefined,'print-page');p.append(n('h2',title,'print-page-head'));root.append(p);return p;}
   function flowTable(title,headers,rows,cls){if(!rows.length)return;const p=page(title);p.append(table(headers,rows,cls));return p;}
+  const purchase=page('Предварительная закупочная ведомость');purchase.classList.add('print-purchase');
+  purchase.append(n('p',WARNING,'print-warning'),n('p',snapshot.schedule.length+' '+sheetNoun(snapshot.schedule.length)+' под размер','print-purchase-total'));
+  const purchaseGroups=new Map();for(const r of snapshot.schedule){const key=JSON.stringify([r.faceId,r.lengthMm]);if(!purchaseGroups.has(key))purchaseGroups.set(key,{faceId:r.faceId,lengthMm:r.lengthMm,count:0});purchaseGroups.get(key).count++;}
+  purchase.append(table(['Скат','Количество','Длина заготовки, мм'],[...purchaseGroups.values()].map(g=>[faceLabel(g.faceId),g.count+' шт.',fmt(g.lengthMm,6)])));
+  const purchaseMetrics=snapshot.metrics??snapshot.validation?.metrics;
+  if(purchaseMetrics)purchase.append(n('p',fmt(numeric(purchaseMetrics.runningLengthMm)/1000,6)+' пог. м закупки · '+fmt(numeric(purchaseMetrics.grossAreaMm2)/1e6,6)+' м² брутто','print-purchase-totals'));
+  purchase.append(n('p','Предварительный расчёт листов под размер. Возможность изготовления указанных длин необходимо подтвердить у производителя. Складская заготовка 6000 мм в этом режиме не применяется.'),n('p','Профиль, доступные длины, обмер, кромки и монтаж требуют проверки. Заказный экспорт запрещён. Повторное применение обрезков выключено.'),n('p','Далее приведены все исходные данные, индивидуальные номера листов, резы, стыки и ограничения текущего расчёта.'));
   const intro=page('Параметры и границы расчёта');intro.append(n('h1','Предварительный расчёт кровли'));
   intro.append(n('p','Статус: '+textValue(snapshot.status)+' · '+textValue(snapshot.factoryStatus??snapshot.simulationStatus??'DRAFT'),'print-note'));
   const template=snapshot.calculationInput?.roof.template??snapshot.input?.template,definition=connectedTemplates.find(t=>t.id===template);
@@ -137,8 +185,18 @@ export function renderPrint(snapshot,drawingDOM=document.getElementById('drawing
   if(snapshot.materialProfile)warnings.push(['Профиль','Условная модель по введённым параметрам. Производитель и артикул не подтверждены.']);
   flowTable('Проверка, предупреждения и происхождение',['Основание','Содержание'],warnings);
   const drawings=Array.from(drawingDOM?.children??[]).filter(el=>el.matches('svg')||el.querySelector('svg'));
-  drawings.forEach((source,i)=>{const p=page(source.dataset.faceId?'Развёртка · '+faceLabel(source.dataset.faceId):'Общий план крыши');p.classList.add('print-drawing-page');const holder=n('div',undefined,'print-drawing');holder.append(cleanClone(source,i));p.append(holder,n('p','Листы после подрезки: голубая заливка · нахлёсты: более тёмная заливка · удаляемый металл: светлая красная заливка · резы: красные линии · торцевые стыки: фиолетовый пунктир.','print-legend'),n('p','Размеры в миллиметрах. Координаты в таблицах и резах: сначала вдоль карниза от левого начала, затем вверх по поверхности. Номера листов совпадают с ведомостью. Масштаб страницы подбирается по скату. Положение замка, сторону подрезки и возможность крепления крайних полос нужно подтвердить по правилам профиля.','print-caption'));});
-  for(const face of snapshot.faces??[]){const id=face.faceId??face.id,rows=snapshot.schedule.filter(row=>row.faceId===id);flowTable('Ведомость · '+faceLabel(id)+' · '+rows.length+' листов',['Лист / ряд / часть','Вдоль / вверх, мм','Полная ширина, мм','Длина заготовки, мм','Резы'],rows.map(row=>[row.id+' / '+(row.rowId??row.sequence??'')+' / '+(row.part??1)+' из '+(row.parts??1),fmt(row.origin?.u??0)+' / '+fmt(row.origin?.v??0),fmt(row.widthMm),fmt(row.lengthMm,6)+(row.lengthRulesPassed===false?' · ОТКАЗ':''),cutsText(row.cuts)]),'print-schedule');}
+  drawings.forEach((source,i)=>{const title=source.dataset.faceId?'Развёртка · '+faceLabel(source.dataset.faceId):'Общий план крыши',p=page(title);p.classList.add('print-drawing-page');const holder=n('div',undefined,'print-drawing'),clone=cleanClone(source,i);holder.append(clone);p.append(holder,n('p','Листы после подрезки: голубая заливка · нахлёсты: более тёмная заливка · удаляемый металл: светлая красная заливка · резы: красные линии · торцевые стыки: фиолетовый пунктир.','print-legend'),n('p','Размеры в миллиметрах. Координаты в таблицах и резах: сначала вдоль карниза от левого начала, затем вверх по поверхности. Номера листов совпадают с ведомостью. Масштаб страницы подбирается по скату. Положение замка, сторону подрезки и возможность крепления крайних полос нужно подтвердить по правилам профиля.','print-caption'));
+    const labels=printLabels(clone,snapshot);
+    if(labels.rows.length){
+      p.append(n('p','Подписи, не помещающиеся на листах, вынесены в следующую таблицу «Подписи к схеме». Контуры показаны в прежнем масштабе.','print-caption'));
+      p.style.breakAfter='auto';
+      const legend=page('Подписи к схеме · '+title);legend.classList.add('print-label-legend');legend.style.breakInside='avoid';
+      legend.append(n('p','Положение: вдоль карниза от левой базы / вверх по поверхности, мм. ID совпадают с индивидуальной ведомостью.'));
+      legend.append(table(['ID листа','Положение: вдоль / вверх, мм','Полная ширина, мм','Длина заготовки, мм'],labels.rows,'print-labels'));
+      for(const note of labels.notes)legend.append(n('p',note,'print-caption'));
+    }else for(const note of labels.notes)p.append(n('p',note,'print-caption'));
+  });
+  for(const face of snapshot.faces??[]){const id=face.faceId??face.id,rows=snapshot.schedule.filter(row=>row.faceId===id);flowTable('Ведомость · '+faceLabel(id)+' · '+rows.length+' '+sheetNoun(rows.length),['Лист / ряд / часть','Вдоль / вверх, мм','Полная ширина, мм','Длина заготовки, мм','Резы'],rows.map(row=>[row.id+' / '+(row.rowId??row.sequence??'')+' / '+(row.part??1)+' из '+(row.parts??1),fmt(row.origin?.u??0)+' / '+fmt(row.origin?.v??0),fmt(row.widthMm),fmt(row.lengthMm,6)+(row.lengthRulesPassed===false?' · ОТКАЗ':''),cutsText(row.cuts)]),'print-schedule');}
   if(!(snapshot.faces?.length))flowTable('Полная ведомость листов',['Лист / скат','Вдоль / вверх, мм','Ширина, мм','Длина, мм','Резы'],snapshot.schedule.map(row=>[row.id+' / '+faceLabel(row.faceId),fmt(row.origin?.u??0)+' / '+fmt(row.origin?.v??0),fmt(row.widthMm),fmt(row.lengthMm,6),cutsText(row.cuts)]),'print-schedule');
   for(const face of snapshot.faces??[]){const id=face.faceId??face.id,rows=(snapshot.joints??[]).filter(j=>j.faceId===id);if(rows.length)flowTable('Торцевые стыки · '+faceLabel(id),['Стык / ряд','Нижний → верхний лист','Начало / конец, мм','Нахлёст, мм','Контур стыка Вдоль / вверх, мм'],rows.map(j=>[j.id+' / '+j.rowId,j.lowerSheetId+' → '+j.upperSheetId,fmt(j.startMm)+' / '+fmt(j.endMm),fmt(j.endLapMm),j.polygon.map(pt=>pt.map(v=>fmt(v)).join(' / ')).join('; ')]),'print-joints');}
   const groups=snapshot.groups??[];

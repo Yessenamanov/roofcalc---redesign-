@@ -1,6 +1,6 @@
 // Presentation and navigation only. The calculation snapshot stays the sole result.
 import {roofingText,faceLabel,diagnosticText} from './roofing-language.mjs';
-import {stockEdgeWarnings} from './standard-sheet-ui.mjs';
+import {stockEdgeWarnings,sheetNoun} from './standard-sheet-ui.mjs';
 export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,coverUI,stockUI}={}){
   const $=id=>document.getElementById(id),make=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
   const controls=document.querySelector('.controls'),results=document.querySelector('.results');
@@ -9,8 +9,8 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
   for(const [id,label,action]of [['cover-show-settings','Показать настройки свесов',()=>coverUI.showSettings()],['cover-reconcile','Согласовать свесы',()=>coverUI.reconcile()]]){const button=make('button',label);button.id=id;button.type='button';button.addEventListener('click',()=>{setStage('material',true);action();});recovery.append(button);}
   inputError.after(recovery);
   const criticalWarnings=make('div',undefined,'critical-warnings');criticalWarnings.id='critical-warnings';criticalWarnings.hidden=true;criticalWarnings.setAttribute('role','status');
-  criticalWarnings.style.cssText='padding:14px 16px;background:#fff7eb;border:1px solid #dfc9a8;border-radius:4px;color:#68431c;overflow-wrap:anywhere';
-  document.querySelector('.result-summary').after(criticalWarnings);
+  document.querySelector('.limitations').before(criticalWarnings);
+  const filterNote=make('p');filterNote.id='selected-filter-note';filterNote.hidden=true;filterNote.setAttribute('role','status');$('schedule-filter').after(filterNote);
   let stage='roof',view='overview',faceId=null;
   const labels={S19:'Двухскатная',S20:'Трёхскатная',S11:'Вальмовая · симметричная',S12:'Вальмовая · разные уклоны',S13:'Шатровая'};
   for(const option of $('family').options)option.textContent=labels[option.value]??option.textContent;
@@ -27,11 +27,12 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
   document.querySelector('.test-options').append($('reset'));
   const columns=$('schedule').closest('table').tHead.rows[0];columns.insertBefore(columns.cells[4],columns.cells[1]);
   $('calculate').textContent='Рассчитать кровлю';
+  $('result-edit-roof').textContent='Изменить крышу';$('result-edit-material').textContent='Изменить материал';
   $('continue-material').addEventListener('click',()=>setStage('material',true));
   $('result-edit-roof').addEventListener('click',()=>setStage('roof',true));
   $('result-edit-material').addEventListener('click',()=>setStage('material',true));
   document.querySelectorAll('button[data-stage]').forEach(b=>b.addEventListener('click',()=>setStage(b.dataset.stage,true)));
-  document.querySelectorAll('button[data-view]').forEach(b=>b.addEventListener('click',()=>{setView(b.dataset.view);document.querySelector(view==='schedule'?'.schedule-panel':'.drawing-panel').scrollIntoView({block:'start',behavior:'instant'});}));
+  document.querySelectorAll('button[data-view]').forEach(b=>b.addEventListener('click',()=>{setView(b.dataset.view);const panel=document.querySelector(view==='schedule'?'.schedule-panel':'.drawing-panel');panel.scrollIntoView({block:'start',behavior:'instant'});const heading=panel.querySelector('h2');heading.tabIndex=-1;heading.focus({preventScroll:true});}));
   function setStage(next,focus=false){
     stage=next;document.body.dataset.stage=stage;
     for(const b of document.querySelectorAll('button[data-stage]'))b.setAttribute('aria-current',b.dataset.stage===stage?'step':'false');
@@ -76,7 +77,8 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
   function sync(){
     const s=getSnapshot(),simulationRejected=!!s?.simulationStatus&&s.simulationStatus!=='SIMULATED_CANDIDATE_VALID';
     if(view==='cut'&&!s?.supply)setView('overview');
-    $('result-count').textContent=simulationRejected?'Нет раскладки':s?.schedule?.length?String(s.schedule.length)+' листов':'Нет расчёта';
+    results.dataset.supply=s?.supply?.mode??'';
+    $('result-count').textContent=simulationRejected?'Нет раскладки':s?.schedule?.length?String(s.schedule.length)+' '+sheetNoun(s.schedule.length):'Нет расчёта';
     for(const row of $('schedule').rows)if(!row.dataset.ordered){row.insertBefore(row.cells[4],row.cells[1]);row.dataset.ordered='true';}
     $('result-description').textContent=s?($('material').value==='METAL_TILE'?'Металлочерепица':'Профлист')+' · '+(s.kind==='CONNECTED_ROOF_DRAFT'?(labels[s.input.template]??'Связная крыша'):$('shape').selectedOptions[0].textContent):'Укажите размеры и параметры материала';
     $('calculate').textContent=s?'Пересчитать кровлю':'Рассчитать кровлю';
@@ -87,8 +89,8 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
     const switcher=$('face-switcher');switcher.replaceChildren();
     const ids=s?.drawings?.map(f=>f.faceId)??[];if(!ids.includes(faceId))faceId=ids[0]??null;
     for(const id of ids){const b=make('button',faceLabel(id));b.type='button';b.dataset.faceChoice=id;b.setAttribute('aria-pressed',String(id===faceId));b.addEventListener('click',()=>chooseFace(id));switcher.append(b);}
-    const metrics=[...$('metrics').children];metrics.forEach((m,i)=>m.classList.toggle('minor-metric',i>4));
-    $('more-metrics').hidden=metrics.length<=5;
+    const metrics=[...$('metrics').children],primaryCount=s?.supply?2:5;metrics.forEach((m,i)=>m.classList.toggle('minor-metric',i>=primaryCount));
+    $('more-metrics').hidden=metrics.length<=primaryCount;
     const rejected=!!s&&(!s.schedule?.length||simulationRejected),rulesFailed=s?.factoryStatus==='EXPLICIT_LENGTH_RULES_FAILED';
     const failed=$('status').classList.contains('invalid')||s?.status==='INVALID';
     $('result-empty').hidden=!!s||failed;
@@ -98,7 +100,11 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
     inputError.hidden=!failed&&!rejected&&!rulesFailed;inputError.textContent=inputError.hidden?'':$('explanation').textContent;
     recovery.hidden=!failed||$('status').dataset.diagnostic!=='INCOMPATIBLE_HIP_EAVES';
     criticalWarnings.replaceChildren();
-    const warningMessages=new Set();for(const d of [...s?.diagnostics??[],...stockEdgeWarnings(s)])if(/(?:NARROW|EDGE|TRIM|SURVEY|INTERIOR|DATUM|JOINT)/.test(d.code??'')){const message=diagnosticText(d);if(!warningMessages.has(message))criticalWarnings.append(make('p',message));warningMessages.add(message);}
+    const warningGroups=new Map();for(const d of [...s?.diagnostics??[],...stockEdgeWarnings(s)])if(/(?:NARROW|EDGE|TRIM|SURVEY|INTERIOR|DATUM|JOINT)/.test(d.code??'')){const message=diagnosticText(d),group=warningGroups.get(d.code)??new Set();group.add(message);warningGroups.set(d.code,group);}
+    if(warningGroups.size){
+      criticalWarnings.append(make('strong','Риски раскладки · '+warningGroups.size));
+      for(const [code,messages]of warningGroups){const details=make('details'),edge=code==='STOCK_EDGE_COVERAGE_ROUNDS_TO_ZERO';details.append(make('summary',edge?'Узкие крайние полосы · '+messages.size+' '+sheetNoun(messages.size):'Подробности риска · '+messages.size));if(edge)criticalWarnings.append(make('p','Крепление крайних полос не подтверждено. Проверьте обмер и каждый крайний лист.'));const list=make('ul');for(const message of messages)list.append(make('li',message));details.append(list);criticalWarnings.append(details);}
+    }
     criticalWarnings.hidden=!criticalWarnings.childElementCount;
     // Codes remain in the snapshot and source details, while the main list reads naturally.
     for(const li of $('diagnostics').children){if(!li.dataset.presented){li.textContent=roofingText(li.textContent.replace(/^[A-Z][A-Z_0-9]+:\s*/, ''));li.dataset.presented='true';}}
@@ -119,6 +125,11 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
     const face=$('schedule-face').value,query=$('sheet-search').value.trim().toUpperCase();let count=0;
     for(const row of $('schedule').rows){row.hidden=(!!face&&row.dataset.faceId!==face)||(!!query&&!row.dataset.sheetId.toUpperCase().includes(query));if(!row.hidden)count++;const button=document.querySelector('.stock-sheet-picker [data-sheet-id="'+row.dataset.sheetId+'"]');if(button)button.hidden=row.hidden;}
     $('filter-count').textContent=count+' из '+$('schedule').rows.length;
+    const selected=$('schedule').querySelector('[aria-selected=true]');
+    filterNote.hidden=(!selected?.hidden&&count>0)||!getSnapshot()?.schedule?.length;
+    filterNote.textContent=selected?.hidden?'Выбранный лист '+selected.dataset.sheetId+' вне фильтра. Нажмите «Сбросить».':count===0?'Листы не найдены. Измените поиск или нажмите «Сбросить».':'';
+    if(face||query)$('stock-table-details')?.setAttribute('open','');
+    for(const group of document.querySelectorAll('#stock-schedule-summary [data-face-id]'))group.hidden=!!face&&group.dataset.faceId!==face;
   }
   $('schedule-face').addEventListener('change',applyFilter);$('sheet-search').addEventListener('input',applyFilter);
   $('clear-sheet-search').addEventListener('click',()=>{$('sheet-search').value='';$('schedule-face').value='';applyFilter();});
@@ -133,7 +144,7 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
   controls.addEventListener('input',e=>{if(e.target.id==='material')return;inputSketch();});
   new MutationObserver(()=>sync()).observe($('schedule'),{childList:true});
   new MutationObserver(()=>{if(!getSnapshot())sync();}).observe($('explanation'),{childList:true});
-  document.addEventListener('roofcalculated',()=>{sync();if(getSnapshot()&&matchMedia('(max-width:860px)').matches)setStage('result',true);else if(!getSnapshot()){
+  document.addEventListener('roofcalculated',()=>{sync();if(getSnapshot())setStage('result',true);else if(!getSnapshot()){
     const invalid=controls.querySelector('[aria-invalid=true]');if(invalid){setStage(formRoof.contains(invalid)?'roof':'material');for(let p=invalid.parentElement;p&&p!==controls;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;invalid.focus();}
     if(matchMedia('(max-width:860px)').matches){if(!invalid)setStage('material');inputError.scrollIntoView({block:'start'});if(!invalid)inputError.focus({preventScroll:true});}else $('status').focus({preventScroll:true});
   }});
@@ -141,7 +152,7 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
   function trackSheet(id){
     const row=getSnapshot()?.schedule.find(r=>r.id===id);if(!row)return;faceId=row.faceId;
     document.querySelectorAll('[data-face-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.faceChoice===faceId)));
-    updateDrawing();
+    updateDrawing();applyFilter();
   }
   return {sync,setView,setStage,chooseFace,trackSheet};
 }

@@ -31,6 +31,55 @@ body{font-size:15px}.hint,.input-intro{font-size:13px}label{font-size:13px}input
 @media(min-width:1200px){body.survey-active[data-stage=roof] .workspace{grid-template-columns:minmax(480px,.95fr) minmax(0,1fr)}body.survey-active #survey-controls fieldset{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}body.survey-active #survey-controls fieldset>svg{grid-row:1/4;grid-column:2;align-self:start;margin-top:8px}body.survey-active #survey-controls fieldset>details,body.survey-active #survey-controls fieldset>p{grid-column:1/-1}body.survey-active #survey-controls .survey-datum{grid-template-columns:1fr 1fr}body.survey-active #survey-controls fieldset>div[id$="common-datum"]{grid-column:1/-1}}
 @media(max-width:860px){body{font-size:15px}.banner{font-size:12px}.hint,.input-intro{font-size:13px}label{font-size:14px}input,select{min-height:48px;font-size:16px}.action{position:static!important;margin-top:18px!important}body[data-stage=roof] #continue-material{display:block}.controls>.action{position:static;box-shadow:none;margin:18px -16px 0!important;padding:14px 16px!important}.page{padding-bottom:24px}.result-heading{flex-wrap:wrap}.result-heading>span{font-size:20px}.metrics dd{white-space:normal;font-size:20px}.critical-warnings{padding:12px}.survey-lengths{gap:10px}#survey-controls fieldset{display:block}.survey-lengths input{font-size:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,.sheet .metal,.plan-face{transition:none}}
+/* Stage 16: one task flow and one result, within the existing engineering palette. */
+@media screen{
+ body{font-size:16px;line-height:1.5}h1{font-size:24px}h2{font-size:20px}h3{font-size:18px}
+ .hint,.input-intro,.state,.result-summary #explanation,.face-dimensions,.schedule-panel>p,.diagnostics li,.rules,.proof{font-size:14px;line-height:1.5}
+ label,.field label,.controls details summary,.schedule-panel>details summary,.limitations summary{font-size:14px}
+ button,.text-button,.edit-links button,.view-nav button,.face-switcher button,.schedule-filter button,td button{font-size:14px;min-height:44px}
+ input,select,textarea,.field input,.field select{font-size:16px;min-height:44px}
+ summary{font-size:14px;min-height:44px}.field{margin-bottom:16px}button{transition:background-color 120ms ease}button:active:not(:disabled){transform:none}
+ .page{max-width:1560px;padding:24px 24px 32px}.workspace{display:block}
+ .panel{padding:24px}.controls{position:static;max-height:none;overflow:visible;max-width:900px;margin:auto;padding-bottom:0}
+ .controls>.action{position:static;margin:24px -24px 0;padding:16px 24px;box-shadow:none}.action>#calculate{min-height:48px}
+ #continue-material{display:block}body[data-stage=roof] #calculate{display:none}body[data-stage=material] #continue-material{display:none}
+ body[data-stage=result] .controls,body:not([data-stage=result]) .results{display:none}
+ .results{gap:24px}.result-heading h2{font-size:24px}.result-summary{padding:24px}.result-summary .state{font-size:14px}
+ .results[data-supply=STANDARD_6000] .result-heading>span{display:none}
+ #stock-purchase-summary{margin:16px 0}#stock-purchase-summary h2{font-size:20px;margin-bottom:8px}
+ .purchase-count{margin:0 0 16px;line-height:1.2}.purchase-count strong{display:block;font-size:40px;font-weight:650;font-variant-numeric:tabular-nums}.purchase-count span{display:block;font-size:18px;margin-top:8px}
+ .purchase-faces{display:flex;gap:8px 24px;flex-wrap:wrap}.purchase-faces p{font-size:16px;margin:0}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}.metrics>div:first-child{grid-column:auto;padding:0;border:0}.metrics dt{font-size:14px}.metrics dd{font-size:24px;white-space:normal}.metrics .minor-metric{display:none}.metrics.expanded .minor-metric{display:block}.metrics.expanded dd{font-size:20px}
+ #more-metrics{margin-top:16px}.result-tools{position:static;display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:start}.view-nav{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px}.view-nav button{font-size:14px;white-space:normal;min-height:44px;padding:8px}.edit-links{display:flex;width:100%;gap:12px;justify-content:flex-end}.edit-links button{padding:8px;color:var(--blue)}
+ .drawing-panel,.schedule-panel{scroll-margin-top:72px}.drawing-heading{align-items:start;flex-wrap:wrap;gap:12px}.drawing-heading h2{font-size:20px}.zoom-label{font-size:14px}.zoom-label select{font-size:14px;min-height:44px;width:88px}
+ .legend{font-size:14px;gap:8px 16px}.face-switcher button{padding:8px 16px}.selection-bar .selection{font-size:14px}.selection-bar button{flex-shrink:1}
+ #drawing{min-width:0}.stock-view{max-width:100%;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}.stock-view .stock-face-svg{min-width:760px;max-height:none}.stock-view .stock-roof-svg{min-width:650px;max-height:none}.stock-view .stock-face-svg text{font-size:180px}
+ .stock-card{margin-top:24px;padding-top:24px}.stock-card h3,.stock-cut-panel h3{font-size:18px}.stock-card p,.stock-cut-panel p,.stock-cut-panel ol,.stock-card details{font-size:16px}.stock-cut-summary .hint{font-size:14px}.stock-steps li{font-size:16px;margin:16px 0}.stock-steps span{font-size:14px}.stock-card .stock-retained{font-size:16px}
+ #stock-card p,#stock-cut-view .stock-cut-panel p,#stock-card .stock-steps li,#stock-cut-view .stock-steps li{font-size:16px}#stock-card .hint,#stock-card .stock-cut-summary .hint,#stock-cut-view .stock-cut-summary .hint{font-size:14px}#stock-card h3,#stock-cut-view h3{font-size:18px}
+ .sheet-actions{display:flex;gap:8px;flex-wrap:wrap}.stock-card .sheet-actions button{margin:8px 0 0}.stock-cut-panel details{font-size:14px}
+ .critical-warnings{margin:16px 0;padding:16px;color:#68431c;background:#fff7eb;border:1px solid #dfc9a8;border-radius:4px}.critical-warnings p,.critical-warnings li{font-size:14px}.critical-warnings p{margin:8px 0}.critical-warnings details{margin:8px 0 0}.critical-warnings ul{padding-left:20px}
+ .schedule-length-group{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.schedule-length-group p{font-size:16px}.schedule-length-group h3{font-size:16px}.schedule-filter{margin:24px 0 16px}.schedule-filter label{min-width:140px}.schedule-filter input{min-width:0}.schedule-panel #stock-table-details{margin-top:24px}#selected-filter-note{font-size:14px;padding:12px;background:#fff7eb;color:#68431c;border:1px solid #dfc9a8}
+ .tablewrap{max-width:100%;overflow:auto}.tablewrap table{font-size:14px}.tablewrap th,.tablewrap td,.tablewrap td:last-child{font-size:14px}.tablewrap td button{font-size:14px}
+ .project-current strong,.project-current span,.project-content p,.project-library .hint{font-size:14px}.project-content p{line-height:1.5}.project-content{overflow-wrap:anywhere}.project-content .project-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.project-content button{white-space:normal;overflow-wrap:anywhere}
+ .banner{font-size:14px}.stage-nav button{font-size:14px;margin-right:24px}.stage-nav button span{font-size:12px}.stage-nav{min-height:52px}.stage-nav button{min-height:52px}.brand span{font-size:14px}.header-actions{gap:12px}.app-header{height:auto;min-height:80px;padding:16px 24px}
+ body[data-stage=result] .results:not([data-supply=STANDARD_6000]) .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (min-width:1200px){
+ body[data-stage=result] .results{display:grid;grid-template-columns:minmax(0,.382fr) minmax(0,.618fr);grid-template-rows:auto auto 1fr;align-items:start;column-gap:24px}
+ .result-heading,.result-empty{grid-column:1/-1}.result-summary{grid-column:1;grid-row:2/4}.result-tools{grid-column:2;grid-row:2}.drawing-panel,.schedule-panel{grid-column:2;grid-row:3}
+}
+@media screen and (max-width:1199px){.result-summary{max-width:none}.purchase-count strong{display:inline;margin-right:12px}.purchase-count span{display:inline}.result-heading h2{font-size:22px}.edit-links{justify-content:flex-start}}
+@media screen and (max-width:860px){
+ .page{padding:16px 12px 24px}.panel{padding:16px}.controls{padding:16px 16px 0}.controls>.action{margin:24px -16px 0!important;padding:16px!important}.result-summary{padding:16px}.results{gap:16px}
+ .app-header{min-height:0;padding:12px;grid-template-columns:minmax(0,1fr) auto;gap:8px}.app-header h1{font-size:20px}.app-header .brand>svg{display:none}.app-header .project-current{gap:4px 12px}.header-actions{gap:8px}.header-actions #project-library-open{font-size:14px}.header-actions #print-calculation{min-width:44px}
+ .banner{padding:8px 12px}.stage-nav{position:static;padding:0 8px;gap:4px}.stage-nav button{font-size:14px;min-height:52px;margin:0;padding:8px 4px}.stage-nav button span{display:none}
+ .view-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.view-nav button{font-size:14px;min-height:48px;padding:8px}.edit-links{gap:8px;justify-content:space-between}.edit-links button{font-size:14px}
+ .purchase-count strong{font-size:32px;display:block;margin:0}.purchase-count span{font-size:18px;display:block;margin-top:8px}.metrics dd{font-size:24px}.metrics dt{font-size:14px}.metrics{gap:16px}.purchase-faces{gap:8px 24px}
+ .drawing-heading h2{font-size:18px}.drawing-panel,.schedule-panel{scroll-margin-top:16px}.stock-card p,.stock-cut-panel p{font-size:16px}.stock-cut-summary .hint{font-size:14px}.stock-steps li{font-size:16px}.stock-card .stock-retained{font-size:16px}.stock-view .stock-face-svg{min-height:0;min-width:760px}.stock-view .stock-roof-svg{min-width:650px;min-height:0}
+ .schedule-filter label{min-width:0;flex-basis:100%}.schedule-filter{gap:12px}.schedule-filter button{min-height:44px}.schedule-panel>details summary{font-size:14px}.selection-bar{gap:8px}.selection-bar .selection{font-size:14px}
+ .project-panel-heading h2{font-size:20px}.project-panel-heading button{font-size:14px}.project-current{min-width:0}.project-current span{font-size:14px}.project-fields label{font-size:14px}#connected-params{gap:0 16px}
+}
+@media screen and (max-width:350px){.app-header h1{font-size:18px}.app-header{gap:8px 4px}.header-actions #project-library-open{font-size:14px;padding:8px}.header-actions{gap:4px}.banner{font-size:14px}.stage-nav button{font-size:14px}#connected-params{grid-template-columns:1fr}.zoom-label{font-size:14px}.metrics dd{font-size:22px}}
 </style></head><body>
 <a class="skip" href="#roof-input-title">К вводу размеров</a>
 <header class="app-header"><div class="brand"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M3 17 18 4l15 13M7 14v13h22V14M18 4v23"/></svg><div><h1>Кровельный инженер</h1><span>Калькулятор листовой кровли</span></div></div><div class="header-actions"><span class="local-note">Локально · без передачи данных</span><button id="print-calculation" aria-label="Печать расчёта" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg>Печать</button></div></header>
