@@ -23,11 +23,13 @@ function parse(raw,key,optional=false,zero=false){
   if(v>(1000000n*U)||v<(zero?0n:1000n))throw new DraftInputError(labels[key]+': допустимо '+(zero?'0':'0,001')+'–1 000 000 мм.',key);
   return v;
 }
-export function calculateRectangularDraft(raw){
+export function calculateRectangularDraft(raw,{trimAllowanceMm='0'}={}){
   if(!isPhysicalDTO(raw)||!raw||Array.isArray(raw)||Object.keys(raw).sort().join()!==Object.keys(draftDefaults).sort().join())
     throw new DraftInputError('Повреждённый ввод параметров. Верните начальные значения.');
   if(!['CUSTOM','MP20'].includes(raw.profile))throw new DraftInputError('Неизвестный профиль.','profile');
   const v={};for(const key of Object.keys(labels))v[key]=parse(raw,key,['minMm','maxMm','stepMm'].includes(key),['eaveMm','ridgeMm'].includes(key));
+  // Explicit blank allowance. Required cover and retained footprint stay unchanged.
+  const allowance=parse({eaveMm:trimAllowanceMm},'eaveMm',false,true);
   if(raw.profile==='MP20'&&(v.grossWidthMm!==1150n*U||v.workingWidthMm!==1100n*U))
     throw new DraftInputError('Номинальные ширины МП-20×1100-R: 1150 / 1100 мм. Для иных ширин выберите пользовательский профиль.','profile');
   const {widthMm:E,grossWidthMm:G,workingWidthMm:W,minMm:min,maxMm:max,stepMm:step}=v;
@@ -40,7 +42,7 @@ export function calculateRectangularDraft(raw){
   for(const [f,key] of ['slope1Mm','slope2Mm'].entries()){
     const faceId='F'+(f+1),required=v[key]+v.eaveMm-v.ridgeMm;
     if(v.ridgeMm>=v[key])throw new DraftInputError('Отступ от конька должен быть меньше истинной длины '+faceId+'.','ridgeMm');
-    let length=required;if(min&&length<min)length=min;if(step)length=ceil(length,step)*step;
+    let length=required+allowance;if(min&&length<min)length=min;if(step)length=ceil(length,step)*step;
     const exceedsMax=!!max&&length>max;
     if(exceedsMax)diagnostics.push({code:'MAX_LENGTH_EXCEEDED',message:faceId+': требуется '+mm(required)+' мм, условная длина '+mm(length)+' мм превышает max '+mm(max)+' мм. Цельный лист по этим правилам недопустим.'});
     const sheets=[];

@@ -4,7 +4,7 @@ import {normalizeMetalProfile,metalProfileDefaults} from './metal-tile-rules.mjs
 import {calculateConnectedRoofDraft,connectedDefaults} from './connected-roof-draft.mjs';
 import {boundaryFromEave} from './required-cover.mjs';
 import {explainCandidateFailure} from './cover-layout.mjs';
-import {inputErrorText,diagnosticText,roofingText} from './roofing-language.mjs';
+import {inputErrorText,diagnosticText,roofingText,faceLabel,PRELIMINARY_WARNING} from './roofing-language.mjs';
 
 function caught(fn){try{fn();}catch(error){return error;}throw Error('Expected rejected input');}
 test('real numeric input errors name the field without exposing internal property names',()=>{
@@ -44,4 +44,11 @@ test('odd symmetric dimensions explain model limitation without rounding input',
   const before=structuredClone(error),text=inputErrorText(error);
   assert.match(text,/ограничение расчётной модели/);assert.match(text,/без округления/);
   assert.deepEqual(error,before);
+});
+
+test('face names explain surfaces while retaining unambiguous sheet and row identifiers',()=>{
+  assert.equal(faceLabel('F1'),'Скат 1');assert.equal(faceLabel('F2'),'Скат 2');
+  assert.equal(roofingText('Скат F1: 5000 мм; F2: 5200 мм; F1-02 / F2-R03 / F1-01.2'),'Скат 1: 5000 мм; скат 2: 5200 мм; F1-02 / F2-R03 / F1-01.2');
+  assert.doesNotMatch(roofingText('RequiredCover / SheetBlank / side lap / end lap / gross area'),/RequiredCover|SheetBlank|side lap|end lap|gross area/);
+  assert.equal(PRELIMINARY_WARNING,'Предварительный расчёт. Перед заказом проверьте размеры и параметры материала.');
 });

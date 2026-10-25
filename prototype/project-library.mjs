@@ -1,5 +1,5 @@
 import {openProjectStore} from './project-store.mjs';
-import {makeProject,parseProjectArchive,serializeProjectArchive,MAX_ARCHIVE_BYTES} from './project-data.mjs';
+import {makeProject,projectSchemaVersion,parseProjectArchive,serializeProjectArchive,MAX_ARCHIVE_BYTES} from './project-data.mjs';
 
 export async function mountProjectLibrary({form,workspace}){
   const $=id=>document.getElementById(id),controls=document.querySelector('.controls');
@@ -18,6 +18,7 @@ export async function mountProjectLibrary({form,workspace}){
   <button id="project-retry" type="button" hidden>Повторить сохранение</button>
   <h3>Резервные копии</h3><p class="hint">Объекты хранятся в этом браузере. Очистка его данных может удалить объекты. Сохраняйте копии JSON.</p>
   <div class="project-actions"><button id="project-backup" type="button">Резервная копия всех</button><button id="project-import" type="button">Импорт JSON</button></div>
+  <details><summary>Возврат к прежней версии</summary><p class="hint">Объекты с новым обмером требуют обновлённого приложения. Перед первым сохранением нового обмера старого объекта его прежняя версия резервируется отдельно. Эта копия не включает последующие правки.</p><button id="project-legacy-backup" type="button">Копия до нового обмера</button></details>
   <input id="project-file" type="file" accept="application/json,.json" hidden>
   <details><summary>О хранении данных</summary><p class="hint">Удаление профиля или приложения вместе с данными и смена адреса могут удалить объекты. Резервная копия включает несохранённые правки. Импорт добавляет отдельные копии. Файл не подтверждает пригодность расчёта для заказа.</p>
   <button id="project-persist" type="button">Запросить постоянное хранение</button><span id="project-persist-state" class="hint" role="status"></span>
@@ -50,7 +51,7 @@ export async function mountProjectLibrary({form,workspace}){
     const data=form.capture();
     if(active&&JSON.stringify(data)===JSON.stringify(active.data))return;
     if(!active){active=makeProject({name:'Объект 1',data:form.defaults()});stored=false;title();}
-    active.data=data;version++;dirty=true;state('Есть несохранённые изменения');schedule();
+    active.data=data;active.schemaVersion=projectSchemaVersion(data);version++;dirty=true;state('Есть несохранённые изменения');schedule();
   }
   function schedule(){clearTimeout(timer);if(!conflict)timer=setTimeout(()=>void flush(),300);}
   async function connect(){if(!store)store=await openProjectStore();return store;}
@@ -131,6 +132,11 @@ export async function mountProjectLibrary({form,workspace}){
     await connect();const projects=await store.exportProjects();
     if(active){const index=projects.findIndex(p=>p.id===active.id);if(index<0)projects.push(active);else projects[index]=active;}
     download(projects,'roofcalc-backup.json');
+  });
+  on('project-legacy-backup',async()=>{
+    if(!await flush())return;await connect();const projects=await store.exportLegacyProjects();
+    if(!projects.length)throw new Error('Копий до нового обмера пока нет. Они создаются при первом сохранении нового обмера в старом объекте.');
+    download(projects,'roofcalc-before-survey-v1.json');
   });
   on('project-retry',async()=>{await flush();});
   $('project-import').addEventListener('click',()=>{if(!busy&&!restoring)$('project-file').click();});

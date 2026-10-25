@@ -1,11 +1,46 @@
 // This runner uses the browser's real IndexedDB in an isolated, disposable database.
 // Invoke runProjectStoreChecks() through the local browser test harness.
 import {openProjectStore,ProjectConflictError} from './project-store.mjs';
-import {makeProject,parseProjectArchive} from './project-data.mjs';
+import {makeProject,parseProjectArchive,serializeProjectArchive} from './project-data.mjs';
 const same=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error('Unexpected persisted value');};
 const check=(value,message)=>{if(!value)throw Error(message);};
 async function rejects(run,code){try{await run();}catch(error){if(code)check(error.code===code,'Unexpected error code '+error.code);return error;}throw Error('Expected rejection');}
 const input=()=>({fields:{shape:'CONNECTED',mode:'CUSTOM',material:'PROFILED_SHEET',family:'S19',width:'', 'connected-L':'12000'},cover:{expanded:true,values:{F1:{eaveMm:'invalid draft',ridgeMm:''}}},sheetState:null});
+function rawSurvey(){
+  const datum=()=>({start:'UNKNOWN',end:'UNKNOWN',includedEaveMm:'',includedRidgeMm:''});
+  const face=()=>({datumMode:'COMMON',commonDatum:datum(),observations:{left:{lengthMm:'5000',datum:datum()},right:{lengthMm:'5200',datum:datum()},interior:{lengthMm:'5300',positionMm:'4250',datum:datum()}}});
+  return {version:1,mode:'SURVEY',trimAllowanceMm:'',trimEnd:'UNKNOWN',trimConfirmed:false,faces:{F1:face(),F2:face()}};
+}
+export async function runSurveyStoreChecks({indexedDB=globalThis.indexedDB,legacyStoreModuleUrl=null}={}){
+  const name='roofcalc-survey-storage-test-'+crypto.randomUUID(),results=[];let first,second,legacy;
+  const report=name=>results.push({name,passed:true});
+  try{
+    first=await openProjectStore({indexedDB,name});second=await openProjectStore({indexedDB,name});
+    const old=await first.create({name:'Старый объект',data:input()});check(old.schemaVersion===1,'Manual project upgraded implicitly');
+    const untouched=await first.create({name:'Старый объект без изменений',data:input()});same(await first.get(untouched.id),untouched);check((await first.exportLegacyProjects()).length===0,'Backup created without an upgrade');
+    const updated=await first.save({...old,schemaVersion:2,data:{...old.data,survey:rawSurvey()}});
+    check(updated.id===old.id&&updated.createdAt===old.createdAt&&updated.revision===old.revision+1,'Upgrade changed identity or revision semantics');
+    same((await first.exportLegacyProjects()),[old]);same((await second.get(updated.id)).data.survey,rawSurvey());report('v1 to v2 preserves identity, exact raw observations and atomically backs up original v1');
+    await rejects(()=>second.save({...old,schemaVersion:2,data:{...old.data,survey:rawSurvey()}}),'CONFLICT');same(await first.get(updated.id),updated);same(await first.exportLegacyProjects(),[old]);report('stale upgrade cannot overwrite survey or pre-upgrade backup');
+    const edited=structuredClone(updated);edited.data.survey.faces.F2.observations.left.lengthMm='incomplete draft';const next=await first.save(edited);same(await first.exportLegacyProjects(),[old]);
+    const backToManual=await first.save({...next,schemaVersion:1,data:input()});const secondUpgrade=await first.save({...backToManual,schemaVersion:2,data:{...input(),survey:rawSurvey()}});
+    same(await first.exportLegacyProjects(),[old]);report('editing, switching to legacy manual and reentering survey retain the first recoverable v1 record');
+    const archive=parseProjectArchive(serializeProjectArchive(await first.exportProjects()));same(archive.find(p=>p.id===untouched.id),untouched);same(archive.find(p=>p.id===old.id),secondUpgrade);
+    const copies=await first.importProjects(archive);for(const source of archive)same(copies.find(p=>p.name===source.name).data,source.data);check(copies.every(p=>!archive.some(s=>s.id===p.id)),'Import reused live identity');report('one complete readonly backup mixes v1 and v2; repeated imports retain raw data under fresh IDs');
+    if(legacyStoreModuleUrl){
+      legacy=await(await import(legacyStoreModuleUrl)).openProjectStore({indexedDB,name});
+      check((await legacy.list()).find(p=>p.id===old.id).readable===false,'Old application accepted new schema');same(await legacy.get(untouched.id),untouched);
+      await rejects(()=>legacy.get(old.id),'UNSUPPORTED_SCHEMA');await rejects(()=>legacy.save(old),'UNSUPPORTED_SCHEMA');await rejects(()=>legacy.remove(old.id,secondUpgrade.revision),'UNSUPPORTED_SCHEMA');await rejects(()=>legacy.exportProjects(),'UNSUPPORTED_SCHEMA');
+      same(await first.get(old.id),secondUpgrade);same(await first.exportLegacyProjects(),[old]);report('actual previous store lists v2 unreadable and refuses open/save/delete/backup without changing it; v1 stays readable');
+    }
+    first.close();first=null;second.close();second=null;first=await openProjectStore({indexedDB,name});same(await first.get(old.id),secondUpgrade);same(await first.exportLegacyProjects(),[old]);report('close/reopen retains new survey and original rollback backup');
+    await first.remove(old.id,secondUpgrade.revision);check((await first.exportLegacyProjects()).length===0,'Explicit deletion left an orphaned private backup');report('explicit object deletion also removes its private pre-upgrade backup');
+    return results;
+  }finally{
+    first?.close();second?.close();legacy?.close();
+    await new Promise((resolve,reject)=>{const request=indexedDB.deleteDatabase(name);request.onsuccess=resolve;request.onerror=()=>reject(request.error);request.onblocked=()=>reject(Error('Survey test cleanup blocked'));});
+  }
+}
 export async function runProjectStoreChecks({indexedDB=globalThis.indexedDB}={}){
   const name='roofcalc-storage-test-'+crypto.randomUUID(),results=[];let first,second;
   const report=(name,detail)=>results.push({name,passed:true,...detail});

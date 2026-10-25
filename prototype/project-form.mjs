@@ -1,15 +1,23 @@
 import {PROJECT_FIELD_IDS,validateProjectData} from './project-data.mjs';
 
 // Explicit, raw form DTO. No DOM, snapshots, results or executable content.
-export function createProjectForm({coverUI,setupConnectedParams,syncMode,invalidate,calculate,getSheetState,setSheetState}){
+export function createProjectForm({coverUI,surveyUI,setupConnectedParams,syncMode,invalidate,calculate,getSheetState,setSheetState}){
   const $=id=>document.getElementById(id);
   const choices=new Map([...document.querySelectorAll('.controls select')].map(n=>[n.id,new Set([...n.options].map(o=>o.value))]));
-  let retained={};
+  let retained={},retainedSurvey=null;
+  function emptyManualSurvey(survey){
+    if(!survey||survey.mode!=='MANUAL'||survey.trimAllowanceMm!==''||survey.trimEnd!=='UNKNOWN'||survey.trimConfirmed)return false;
+    const emptyDatum=datum=>datum?.start==='UNKNOWN'&&datum?.end==='UNKNOWN'&&datum.includedEaveMm===''&&datum.includedRidgeMm==='';
+    return ['F1','F2'].every(id=>{const f=survey.faces?.[id];return f?.datumMode==='COMMON'&&emptyDatum(f.commonDatum)&&['left','right','interior'].every(side=>{
+      const o=f.observations?.[side];return o?.lengthMm===''&&(side!=='interior'||o.positionMm==='')&&emptyDatum(o.datum);
+    });});
+  }
   function capture(){
     const fields={...retained};
     for(const id of PROJECT_FIELD_IDS){const input=$(id);if(input)fields[id]=input.value;}
     retained={...fields};
-    return {fields,cover:coverUI.capture(),sheetState:getSheetState()};
+    const survey=surveyUI?surveyUI.capture():retainedSurvey;
+    return {fields,cover:coverUI.capture(),sheetState:getSheetState(),...(survey&&(retainedSurvey||!emptyManualSurvey(survey))?{survey:structuredClone(survey)}:{})};
   }
   const defaults=capture();
   function unsupported(){
@@ -27,14 +35,14 @@ export function createProjectForm({coverUI,setupConnectedParams,syncMode,invalid
   }
   function restore(raw){
     const data=validateProjectData(raw);
-    retained={...data.fields};
+    retained={...data.fields};retainedSurvey=data.survey?structuredClone(data.survey):null;
     for(const input of document.querySelectorAll('option[data-unsupported]'))input.remove();
     // Restore discriminators before the dynamic fields, without firing edit events.
     const all={...defaults.fields,...data.fields};
     for(const id of ['material','shape','mode','family'])put(id,all[id]);
     setupConnectedParams();
     for(const [id,value]of Object.entries(all))put(id,value);
-    coverUI.restore(data.cover);setSheetState(data.sheetState);syncMode();invalidate();
+    coverUI.restore(data.cover);surveyUI?.restore(retainedSurvey);setSheetState(data.sheetState);syncMode();invalidate();
     calculate();
   }
   return {capture,restore,unsupported,defaults:()=>structuredClone(defaults)};

@@ -1,19 +1,23 @@
 // Presentation and navigation only. The calculation snapshot stays the sole result.
-import {roofingText} from './roofing-language.mjs';
-export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,coverUI}={}){
+import {roofingText,faceLabel,diagnosticText} from './roofing-language.mjs';
+import {stockEdgeWarnings} from './standard-sheet-ui.mjs';
+export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,coverUI,stockUI}={}){
   const $=id=>document.getElementById(id),make=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
   const controls=document.querySelector('.controls'),results=document.querySelector('.results');
   const inputError=make('p',undefined,'input-error invalid');inputError.id='input-error';inputError.hidden=true;inputError.tabIndex=-1;inputError.setAttribute('role','alert');controls.prepend(inputError);
   const recovery=make('div');recovery.id='cover-recovery';recovery.hidden=true;
   for(const [id,label,action]of [['cover-show-settings','Показать настройки свесов',()=>coverUI.showSettings()],['cover-reconcile','Согласовать свесы',()=>coverUI.reconcile()]]){const button=make('button',label);button.id=id;button.type='button';button.addEventListener('click',()=>{setStage('material',true);action();});recovery.append(button);}
   inputError.after(recovery);
+  const criticalWarnings=make('div',undefined,'critical-warnings');criticalWarnings.id='critical-warnings';criticalWarnings.hidden=true;criticalWarnings.setAttribute('role','status');
+  criticalWarnings.style.cssText='padding:14px 16px;background:#fff7eb;border:1px solid #dfc9a8;border-radius:4px;color:#68431c;overflow-wrap:anywhere';
+  document.querySelector('.result-summary').after(criticalWarnings);
   let stage='roof',view='overview',faceId=null;
   const labels={S19:'Двухскатная',S20:'Трёхскатная',S11:'Вальмовая · симметричная',S12:'Вальмовая · разные уклоны',S13:'Шатровая'};
   for(const option of $('family').options)option.textContent=labels[option.value]??option.textContent;
   const formRoof=$('input-roof'),formMaterial=$('input-material');
   const move=(target,...nodes)=>nodes.filter(Boolean).forEach(n=>target.append(n));
   move(formRoof,$('shape').closest('.field'),$('connected-fields'),$('width').closest('.field'),$('trapezoid-fields'),$('rectangle-surface'));
-  move(formMaterial,$('material').closest('.field'),$('mode').closest('.field'),$('metal-fields'),$('gross-width').closest('.field'),$('working-width').closest('.field'),$('rectangle-boundaries'),$('cover-fields'),$('min-length').closest('details'),$('legacy-note'),document.querySelector('.test-options'));
+  move(formMaterial,$('material').closest('.field'),$('supply-mode').closest('.field'),$('mode').closest('.field'),$('metal-fields'),$('gross-width').closest('.field'),$('working-width').closest('.field'),$('rectangle-boundaries'),$('cover-fields'),$('min-length').closest('details'),$('legacy-note'),document.querySelector('.test-options'));
   $('draft-fields').remove();
   // syncMode owns these original fields even after they move out of their old wrapper.
   const compatibility=make('div');compatibility.id='draft-fields';compatibility.hidden=true;controls.append(compatibility);
@@ -41,6 +45,7 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
     }
   }
   function setView(next){
+    if(next==='cut'&&!getSnapshot()?.supply)next='overview';
     view=next;results.dataset.view=view;
     document.querySelectorAll('button[data-view]').forEach(b=>{const on=b.dataset.view===view;b.setAttribute('aria-pressed',String(on));});
     $('drawing-title').textContent=view==='overview'?'Общая крыша':'Раскладка по скатам';
@@ -49,6 +54,7 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
     updateDrawing();
   }
   function updateDrawing(){
+    if(stockUI?.setView(view,faceId))return;
     const drawing=$('drawing'),plan=drawing.querySelector('.connected-plan,.roof-plan');
     const faces=[...drawing.querySelectorAll('.face')];
     if(plan)plan.hidden=view!=='overview';
@@ -69,29 +75,33 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
   }
   function sync(){
     const s=getSnapshot(),simulationRejected=!!s?.simulationStatus&&s.simulationStatus!=='SIMULATED_CANDIDATE_VALID';
+    if(view==='cut'&&!s?.supply)setView('overview');
     $('result-count').textContent=simulationRejected?'Нет раскладки':s?.schedule?.length?String(s.schedule.length)+' листов':'Нет расчёта';
     for(const row of $('schedule').rows)if(!row.dataset.ordered){row.insertBefore(row.cells[4],row.cells[1]);row.dataset.ordered='true';}
     $('result-description').textContent=s?($('material').value==='METAL_TILE'?'Металлочерепица':'Профлист')+' · '+(s.kind==='CONNECTED_ROOF_DRAFT'?(labels[s.input.template]??'Связная крыша'):$('shape').selectedOptions[0].textContent):'Укажите размеры и параметры материала';
     $('calculate').textContent=s?'Пересчитать кровлю':'Рассчитать кровлю';
     $('schedule-filter').hidden=!s?.schedule?.length;
     const filter=$('schedule-face'),oldFilter=filter.value;filter.replaceChildren(new Option('Все скаты',''));
-    for(const id of [...new Set(s?.schedule?.map(r=>r.faceId)??[])])filter.add(new Option('Скат '+id,id));
+    for(const id of [...new Set(s?.schedule?.map(r=>r.faceId)??[])])filter.add(new Option(faceLabel(id),id));
     if([...filter.options].some(o=>o.value===oldFilter))filter.value=oldFilter;
     const switcher=$('face-switcher');switcher.replaceChildren();
     const ids=s?.drawings?.map(f=>f.faceId)??[];if(!ids.includes(faceId))faceId=ids[0]??null;
-    for(const id of ids){const b=make('button','Скат '+id);b.type='button';b.dataset.faceChoice=id;b.setAttribute('aria-pressed',String(id===faceId));b.addEventListener('click',()=>chooseFace(id));switcher.append(b);}
+    for(const id of ids){const b=make('button',faceLabel(id));b.type='button';b.dataset.faceChoice=id;b.setAttribute('aria-pressed',String(id===faceId));b.addEventListener('click',()=>chooseFace(id));switcher.append(b);}
     const metrics=[...$('metrics').children];metrics.forEach((m,i)=>m.classList.toggle('minor-metric',i>4));
     $('more-metrics').hidden=metrics.length<=5;
     const rejected=!!s&&(!s.schedule?.length||simulationRejected),rulesFailed=s?.factoryStatus==='EXPLICIT_LENGTH_RULES_FAILED';
     const failed=$('status').classList.contains('invalid')||s?.status==='INVALID';
     $('result-empty').hidden=!!s||failed;
     $('result-tools').hidden=!s?.schedule?.length||rejected;
-    $('status').textContent=rulesFailed?'Ограничения длины нарушены · печать закрыта':failed?'Расчёт не выполнен':rejected?'Раскладка не получена':s?'Расчёт выполнен'+(s.faces?.length?' · '+s.faces.length+' ската':'')+(s.joints?.length?' · '+s.joints.length+' стыка':''):'Параметры изменены · нужен расчёт';
+    $('status').textContent=rulesFailed?'Ограничения длины нарушены · печать закрыта':failed?'Расчёт не выполнен':rejected?'Раскладка не получена':s?'Предварительная раскладка'+(s.faces?.length?' · '+s.faces.length+' ската':'')+(s.joints?.length?' · '+s.joints.length+' стыка':''):'Размеры изменены. Пересчитайте кровлю';
     if(rulesFailed){$('explanation').textContent='Есть листы, которые не соответствуют заданным ограничениям длины. Проверьте параметры материала. Ведомость показывает только математическую потребность.';document.querySelector('.limitations').open=true;}
     inputError.hidden=!failed&&!rejected&&!rulesFailed;inputError.textContent=inputError.hidden?'':$('explanation').textContent;
     recovery.hidden=!failed||$('status').dataset.diagnostic!=='INCOMPATIBLE_HIP_EAVES';
+    criticalWarnings.replaceChildren();
+    const warningMessages=new Set();for(const d of [...s?.diagnostics??[],...stockEdgeWarnings(s)])if(/(?:NARROW|EDGE|TRIM|SURVEY|INTERIOR|DATUM|JOINT)/.test(d.code??'')){const message=diagnosticText(d);if(!warningMessages.has(message))criticalWarnings.append(make('p',message));warningMessages.add(message);}
+    criticalWarnings.hidden=!criticalWarnings.childElementCount;
     // Codes remain in the snapshot and source details, while the main list reads naturally.
-    for(const li of $('diagnostics').children){if(!li.dataset.presented){li.textContent=li.textContent.replace(/^[A-Z][A-Z_0-9]+:\s*/, '');li.dataset.presented='true';}}
+    for(const li of $('diagnostics').children){if(!li.dataset.presented){li.textContent=roofingText(li.textContent.replace(/^[A-Z][A-Z_0-9]+:\s*/, ''));li.dataset.presented='true';}}
     $('warning-count').textContent=$('diagnostics').children.length?'Ограничения расчёта · '+$('diagnostics').children.length:'Ограничения и условия';
     $('machine-status').dataset.diagnostic=s?[s.status,s.factoryStatus??s.simulationStatus].filter(Boolean).join(' / '):'';
     $('machine-status').textContent=s?roofingText(s.factoryStatus??s.simulationStatus??s.status):'Нет актуального расчёта';
@@ -99,7 +109,7 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
     updateDrawing();applyFilter();inputSketch();
   }
   function drawingHelp(){
-    $('drawing-help').textContent=view==='overview'?($('shape').value==='CONNECTED'?'План сверху. Выберите скат, чтобы открыть его раскладку. Размеры и высота заданы в миллиметрах.':'Развёртки по поверхности. Размеры в миллиметрах. Выберите лист, чтобы увидеть его длину и подрезки.'):'Листы направлены от карниза вверх. Координаты листа и реза: сначала вдоль карниза от левого начала, затем вверх по поверхности от линии обмеренного карниза. Широкую схему можно прокрутить или увеличить.';
+    $('drawing-help').textContent=view==='overview'?($('shape').value==='CONNECTED'?'План сверху. Выберите скат, чтобы открыть его раскладку. Размеры и высота заданы в миллиметрах.':'Развёртки по поверхности, не план сверху. Размеры в миллиметрах. Выберите лист, чтобы увидеть длину заготовки и подрезки.'):'Листы направлены от карниза вверх. Первый и последний номер отмечают крайние полосы. Номер листа совпадает с ведомостью. Координаты реза: сначала вдоль карниза от левого начала, затем вверх по поверхности. Начало раскладки и кромки требуют проверки по правилам профиля.';
   }
   function chooseFace(id){
     faceId=id;setView('layout');selectFace?.(id,false);
@@ -107,7 +117,7 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
   }
   function applyFilter(){
     const face=$('schedule-face').value,query=$('sheet-search').value.trim().toUpperCase();let count=0;
-    for(const row of $('schedule').rows){row.hidden=(!!face&&row.dataset.faceId!==face)||(!!query&&!row.dataset.sheetId.toUpperCase().includes(query));if(!row.hidden)count++;}
+    for(const row of $('schedule').rows){row.hidden=(!!face&&row.dataset.faceId!==face)||(!!query&&!row.dataset.sheetId.toUpperCase().includes(query));if(!row.hidden)count++;const button=document.querySelector('.stock-sheet-picker [data-sheet-id="'+row.dataset.sheetId+'"]');if(button)button.hidden=row.hidden;}
     $('filter-count').textContent=count+' из '+$('schedule').rows.length;
   }
   $('schedule-face').addEventListener('change',applyFilter);$('sheet-search').addEventListener('input',applyFilter);
@@ -117,7 +127,7 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
   $('drawing').addEventListener('click',e=>{const face=e.target.closest('[data-plan-face]');if(face)chooseFace(face.dataset.planFace);});
   $('drawing').addEventListener('keydown',e=>{const face=e.target.closest('[data-plan-face]');if(face&&['Enter',' '].includes(e.key))chooseFace(face.dataset.planFace);});
   $('show-selected-sheet').addEventListener('click',()=>{const id=$('schedule').querySelector('[aria-selected=true]')?.dataset.sheetId;if(!id)return;chooseFace(getSnapshot().schedule.find(r=>r.id===id).faceId);selectSheet(id,false);});
-  $('show-selected-row').addEventListener('click',()=>{setView('schedule');const row=$('schedule').querySelector('[aria-selected=true]');if(row){$('sheet-search').value='';$('schedule-face').value='';applyFilter();row.scrollIntoView({block:'nearest'});row.querySelector('button')?.focus({preventScroll:true});}});
+  $('show-selected-row').addEventListener('click',()=>{setView('schedule');const row=$('schedule').querySelector('[aria-selected=true]');if(row){$('sheet-search').value='';$('schedule-face').value='';applyFilter();$('stock-table-details')?.setAttribute('open','');row.scrollIntoView({block:'nearest'});row.querySelector('button')?.focus({preventScroll:true});}});
   // Enter submits from the mounted advanced controls too. Search never recalculates.
   controls.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')&&!e.defaultPrevented){e.preventDefault();calculate();}});
   controls.addEventListener('input',e=>{if(e.target.id==='material')return;inputSketch();});
@@ -128,5 +138,10 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
     if(matchMedia('(max-width:860px)').matches){if(!invalid)setStage('material');inputError.scrollIntoView({block:'start'});if(!invalid)inputError.focus({preventScroll:true});}else $('status').focus({preventScroll:true});
   }});
   setStage('roof');setView('overview');sync();
-  return {sync,setView,setStage,chooseFace};
+  function trackSheet(id){
+    const row=getSnapshot()?.schedule.find(r=>r.id===id);if(!row)return;faceId=row.faceId;
+    document.querySelectorAll('[data-face-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.faceChoice===faceId)));
+    updateDrawing();
+  }
+  return {sync,setView,setStage,chooseFace,trackSheet};
 }

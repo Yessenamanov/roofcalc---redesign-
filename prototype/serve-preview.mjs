@@ -6,7 +6,7 @@ import {runtimeFiles} from '../scripts/prepare-static.mjs';
 
 // Fixed allowlist: this server cannot expose project documents or arbitrary paths.
 const files=new Map([
-  ...['project-data','project-store','project-form','project-library'].map(name=>['/prototype/'+name+'.mjs',[new URL('./'+name+'.mjs',import.meta.url),'text/javascript; charset=utf-8']]),
+  ...['project-data','project-store','project-form','project-library','survey-draft','survey-ui'].map(name=>['/prototype/'+name+'.mjs',[new URL('./'+name+'.mjs',import.meta.url),'text/javascript; charset=utf-8']]),
   ['/prototype/roofing-language.mjs',[new URL('./roofing-language.mjs',import.meta.url),'text/javascript; charset=utf-8']],
   ...['required-cover.mjs','cover-layout.mjs','cover-ui.mjs','cover-print.mjs','workspace-ui.mjs'].map(name=>['/prototype/'+name,[new URL('./'+name,import.meta.url),'text/javascript; charset=utf-8']]),
   ['/',[new URL('./physical-sheet-sim.html',import.meta.url),'text/html; charset=utf-8']],

@@ -9,6 +9,7 @@ export class ProjectConflictError extends ProjectStoreError{
   constructor(){super('Объект изменён в другом окне. Текущие изменения не перезаписаны.','CONFLICT');this.name='ProjectConflictError';}
 }
 const conflict=()=>new ProjectConflictError();
+const legacyBackupPrefix='survey-v1-backup:';
 function storageError(error){
   if(error instanceof ProjectStoreError||error instanceof ProjectDataError)return error;
   const quota=error?.name==='QuotaExceededError';return new ProjectStoreError(quota?'Хранилище переполнено. Выгрузите изменения в файл.':'Не удалось обратиться к хранилищу браузера. Выгрузите изменения в файл.',quota?'QUOTA':'STORAGE_ERROR',error);
@@ -35,6 +36,7 @@ export async function openProjectStore({indexedDB=globalThis.indexedDB,name=PROJ
   function checkedRequest(request,onSuccess,abort){request.onsuccess=()=>{try{onSuccess(request.result);}catch(error){abort(error);}};}
   const api={
     async exportProjects(){return transaction(['projects'],'readonly',(tx,done,abort)=>checkedRequest(tx.objectStore('projects').getAll(),rows=>done(rows.map(validateProject)),abort));},
+    async exportLegacyProjects(){return transaction(['meta'],'readonly',(tx,done,abort)=>checkedRequest(tx.objectStore('meta').getAll(),rows=>done(rows.filter(row=>typeof row.key==='string'&&row.key.startsWith(legacyBackupPrefix)).map(row=>validateProject(row.value))),abort));},
     async list(){return transaction(['projects'],'readonly',(tx,done)=>{const request=tx.objectStore('projects').getAll();request.onsuccess=()=>done(request.result.map(raw=>{
       try{const p=validateProject(raw);return {id:p.id,name:p.name,createdAt:p.createdAt,updatedAt:p.updatedAt,schemaVersion:p.schemaVersion,revision:p.revision,readable:true};}
       catch(error){return {id:typeof raw.id==='string'?raw.id:'',name:typeof raw.name==='string'?raw.name.slice(0,200):'Недоступный объект',createdAt:raw.createdAt,updatedAt:raw.updatedAt,schemaVersion:raw.schemaVersion,revision:raw.revision,readable:false,error:error.message};}
@@ -53,11 +55,16 @@ export async function openProjectStore({indexedDB=globalThis.indexedDB,name=PROJ
       if(raw===undefined)throw conflict();const current=validateProject(raw);if(current.revision!==expectedRevision||input.revision!==expectedRevision)throw conflict();
       if(input.createdAt!==current.createdAt)throw new ProjectDataError('Дата создания объекта не может измениться.');
       const updated=validateProject({...input,revision:current.revision+1,updatedAt:new Date(Math.max(Date.now(),Date.parse(current.updatedAt))).toISOString()});
-      tx.objectStore('projects').put(updated);tx.objectStore('meta').put({key:'lastId',value:updated.id});done(updated);
+      const write=()=>{tx.objectStore('projects').put(updated);tx.objectStore('meta').put({key:'lastId',value:updated.id});done(updated);};
+      if(current.schemaVersion===1&&updated.schemaVersion===2){
+        // The original v1 record is recoverable even after application rollback.
+        // Backup and replacement are one atomic transaction; never overwrite the first backup.
+        checkedRequest(tx.objectStore('meta').get(legacyBackupPrefix+current.id),backup=>{if(!backup)tx.objectStore('meta').put({key:legacyBackupPrefix+current.id,value:current});write();},abort);
+      }else write();
     },abort));},
     async remove(id,expectedRevision){return transaction(['projects','meta'],'readwrite',(tx,done,abort)=>checkedRequest(tx.objectStore('projects').get(id),raw=>{
       if(raw===undefined)throw conflict();const current=validateProject(raw);if(current.revision!==expectedRevision)throw conflict();
-      tx.objectStore('projects').delete(id);const request=tx.objectStore('meta').get('lastId');request.onsuccess=()=>{if(request.result?.value===id)tx.objectStore('meta').delete('lastId');};done(true);
+      tx.objectStore('projects').delete(id);tx.objectStore('meta').delete(legacyBackupPrefix+id);const request=tx.objectStore('meta').get('lastId');request.onsuccess=()=>{if(request.result?.value===id)tx.objectStore('meta').delete('lastId');};done(true);
     },abort));},
     async importProjects(projects){const valid=validateProjectArchive({format:'roofcalc-projects',version:1,projects});
       const imported=valid.map(p=>validateProject({...p,id:createProjectId(),revision:1}));

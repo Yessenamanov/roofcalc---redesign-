@@ -1,6 +1,7 @@
 import {connectedTemplates} from './connected-roof-draft.mjs';
 import {explainCandidateFailure} from './cover-layout.mjs';
-import {PRELIMINARY_WARNING,roofingText,diagnosticText,fieldNames} from './roofing-language.mjs';
+import {PRELIMINARY_WARNING,roofingText,diagnosticText,fieldNames,faceLabel} from './roofing-language.mjs';
+import {renderStandardPrint} from './standard-sheet-ui.mjs';
 const WARNING=PRELIMINARY_WARNING;
 const ROOT_ID='cover-print-root';
 const fmt=(v,d=3)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(numeric(v));
@@ -11,7 +12,7 @@ function styles(){
   const style=n('style');style.id='cover-print-style';style.textContent=`
   #${ROOT_ID}{display:none}.print-action{margin-top:10px}button.print-action:disabled{cursor:not-allowed}
   @page{size:A4 landscape;margin:17mm 12mm 13mm;
-    @top-left{content:"Предварительный расчёт — не проверено для заказа";font:700 8.5pt "Segoe UI",Arial,sans-serif;color:#66370d;vertical-align:middle}
+    @top-left{content:"Предварительный расчёт. Не проверено для заказа";font:700 8.5pt "Segoe UI",Arial,sans-serif;color:#66370d;vertical-align:middle}
     @bottom-right{content:counter(page) " / " counter(pages);font:8pt "Segoe UI",Arial,sans-serif;color:#526473}
   }
   @media print{
@@ -59,7 +60,7 @@ function pairs(rows){return chunks(rows,2).map(part=>[...part[0],...(part[1]??['
 const valuesRu={UNKNOWN:'Неизвестно',ALIGNED_MODULE_STARTS:'Начала листов через целые модули',EQUAL:'Равные части',LOW_FIRST:'Сначала нижняя часть',HIGH_FIRST:'Сначала верхняя часть',WHOLE:'Цельный лист',AUTO:'Цельные и составные ряды',CUSTOM:'Пользовательские размеры',PROFILED_SHEET:'Профнастил',METAL_TILE:'Металлочерепица',YES:'Явно разрешено в модели',NO:'Явно запрещено в модели',LEFT_TO_RIGHT:'Слева направо',RIGHT_TO_LEFT:'Справа налево',DRAFT:'Предварительный расчёт',UNVERIFIED_PROFILE:'Заводской профиль не подтверждён'};
 const labelsRu={source:'Источник параметра',state:'Подтверждение параметра',revision:'Редакция условий',conditions:'Условия применения',value:'Значение',eave:'Карниз',ridge:'Конёк',left:'Левая граница',right:'Правая граница',abutment:'Примыкание',roof:'Крыша',params:'Размеры',L:'Длина в плане L',W:'Ширина в плане W',h:'Высота над карнизами h',r:'Положение конька по ширине r',a:'Отступ начала конька a',c:'Отступ конца конька c',template:'Тип крыши',material:'Материал',metalProfile:'Условная модель металлочерепицы',profile:'Профиль',grossWidthMm:'Полная ширина листа',workingWidthMm:'Рабочая ширина листа',minMm:'Минимальная длина листа',maxMm:'Максимальная длина листа',stepMm:'Шаг сетки заказных длин',eaveMm:'Выпуск карниза по поверхности',ridgeMm:'Отступ от настоящего конька',boundary:'Контур покрытия',faces:'Скаты',rows:'Состав ряда',mode:'Режим рядов',endLapMm:'Нахлёст по длине',maxParts:'Максимум частей в ряду',metalJoint:'Условие стыка в модели',modulePitchMm:'Шаг модуля',modulePhaseMm:'Первая модульная линия от карниза',installationDirection:'Направление монтажа',orderLengthStepMm:'Шаг сетки заказных длин',orderLengthOriginMm:'Начало сетки заказных длин',forbiddenIntervals:'Запрещённые интервалы длины',fromMm:'Нижняя граница',toMm:'Верхняя граница',includeFrom:'Нижняя граница включена',includeTo:'Верхняя граница включена',lowerEndPhaseMm:'Модульная координата нижнего торца',upperEndPhaseMm:'Модульная координата верхнего торца',allowLowerTrim:'Подрезка нижнего торца',allowUpperTrim:'Подрезка верхнего торца',slope1Mm:'Длина ската F1 по поверхности',slope2Mm:'Длина ската F2 по поверхности',widthMm:'Ширина',bottomMm:'Нижнее основание',topMm:'Верхнее основание',heightMm:'Высота трапеции',offsetMm:'Смещение верхнего основания',model:'Обмеренная геометрия',vertices:'Координаты вершин',eaves:'Карнизные рёбра',boundaries:'Условия границ',coverAssumption:'Основание контура покрытия'};
 function textValue(v){if(v===null||v===undefined||v==='')return 'Неизвестно';if(typeof v==='boolean')return v?'Да':'Нет';if(Array.isArray(v))return v.length?v.map(textValue).join('; '):'Нет';if(typeof v==='object')return Object.values(v).map(textValue).join('; ');return valuesRu[v]??roofingText(v);}
-function inputLabel(key){return key.split('.').map(part=>{const m=part.match(/^([^[]+)(.*)$/);return (fieldNames[m?.[1]]??labelsRu[m?.[1]]??(m?.[1]?.match(/^(?:F\d+|E\d+|R\d+|A)$/)?m[1]:'Дополнительное условие'))+(m?.[2]??'');}).join(' · ');}
+function inputLabel(key){return key.split('.').map(part=>{const m=part.match(/^([^[]+)(.*)$/);return (fieldNames[m?.[1]]??labelsRu[m?.[1]]??(m?.[1]?.match(/^F\d+$/)?faceLabel(m[1]):m?.[1]?.match(/^(?:E\d+|R\d+|A)$/)?'Вершина '+m[1]:'Дополнительное условие'))+(m?.[2]??'');}).join(' · ');}
 function flatten(value,prefix='',rows=[]){
   if(value&&typeof value==='object'&&!Array.isArray(value))for(const [key,v]of Object.entries(value))flatten(v,prefix?prefix+'.'+key:key,rows);
   else if(Array.isArray(value)&&value.length&&value.every(x=>x&&typeof x==='object'))value.forEach((v,i)=>flatten(v,prefix+'['+(i+1)+']',rows));
@@ -78,6 +79,8 @@ function cleanClone(source,index){
     let value=attr.value;for(const [oldId,newId]of ids){value=value.split('url(#'+oldId+')').join('url(#'+newId+')');if((attr.name==='href'||attr.name==='xlink:href')&&value==='#'+oldId)value='#'+newId;}
     if(value!==attr.value)el.setAttribute(attr.name,value);
   }
+  const walker=document.createTreeWalker(clone,NodeFilter.SHOW_TEXT);let textNode;
+  while((textNode=walker.nextNode()))textNode.textContent=roofingText(textNode.textContent);
   return clone;
 }
 
@@ -87,6 +90,7 @@ export function renderPrint(snapshot,drawingDOM=document.getElementById('drawing
   styles();document.getElementById(ROOT_ID)?.remove();
   const root=n('main');root.id=ROOT_ID;root.setAttribute('aria-label','Предварительный расчёт для печати');root.dataset.diagnostics=JSON.stringify(snapshot?.diagnostics??snapshot?.validation?.diagnostics??[]);document.body.append(root);
   if(!printable(snapshot)){root.append(n('p',WARNING,'print-warning'),n('p','Актуального расчёта нет. Вернитесь к форме и выполните расчёт.'));return root;}
+  if(snapshot.supply?.mode==='STANDARD_6000')return renderStandardPrint(root,snapshot);
   // Let the browser fill physical pages. A fixed row count wasted most of the
   // previous 29-page document and could not account for wrapped cut coordinates.
   root.append(n('p',WARNING,'print-warning print-running-warning'));
@@ -96,30 +100,52 @@ export function renderPrint(snapshot,drawingDOM=document.getElementById('drawing
   intro.append(n('p','Статус: '+textValue(snapshot.status)+' · '+textValue(snapshot.factoryStatus??snapshot.simulationStatus??'DRAFT'),'print-note'));
   const template=snapshot.calculationInput?.roof.template??snapshot.input?.template,definition=connectedTemplates.find(t=>t.id===template);
   intro.append(n('p','Тип крыши: '+(definition?definition.name+' · '+definition.id:snapshot.kind==='RECTANGULAR_DRAFT'?'Два прямоугольных ската по обмеру':snapshot.kind==='TRAPEZOID_DRAFT'?'Один трапециевидный скат':'Два прямоугольных ската · тестовая модель S19')));
-  intro.append(n('p','Материал: '+(snapshot.material==='METAL_TILE'?'Металлочерепица':snapshot.material==='PROFILED_SHEET'?'Профнастил':textValue(snapshot.material))));
+  intro.append(n('p','Материал: '+(snapshot.material==='METAL_TILE'?'Металлочерепица':snapshot.material==='PROFILED_SHEET'||['RECTANGULAR_DRAFT','TRAPEZOID_DRAFT'].includes(snapshot.kind)?'Профлист':textValue(snapshot.material))));
   intro.append(n('p',roofingText(snapshot.source??'Геометрическая модель. Обмер и применимость заводских правил не подтверждены.')));
   intro.append(n('p',roofingText(snapshot.lengthRules??'Длины взяты из текущего снимка.')));
   intro.append(n('p','Заказный экспорт запрещён. Повторное использование обрезков выключено. Геометрия стыка не подтверждает монтаж, заводской замок, опоры или несущую способность.'));
   if(snapshot.optimization)intro.append(n('p',roofingText(snapshot.optimization.claim)+' Проверено вариантов: '+snapshot.optimization.checkedCandidates+'; предел: '+snapshot.optimization.candidateLimit+'.','print-note'));
   const m=snapshot.metrics??snapshot.validation?.metrics;
-  if(m){const metrics=[['Листов, шт.','blankCount',1],['Погонный метраж, м','runningLengthMm',1000],['Исходные скаты, м²','roofAreaMm2',1e6],['Требуемое покрытие, м²','coverAreaMm2',1e6],['Площадь заготовок (брутто), м²','grossAreaMm2',1e6],['Листы после подрезки, м²','retainedAreaMm2',1e6],['Боковые нахлёсты, м²','sideLapAreaMm2',1e6],['Нахлёсты по длине, м²','endLapAreaMm2',1e6],['Все нахлёсты, м²','lapAreaMm2',1e6],['Геометрическая подрезка, м²','geometricCutAreaMm2',1e6],['Добавка от правил длины, м²','roundingAreaMm2',1e6],['Отходы подрезки, м²','removedAreaMm2',1e6]].filter(([,k])=>m[k]!==undefined).map(([title,key,div])=>[title,fmt(numeric(m[key])/div,6)]);intro.append(table(['Показатель','Значение','Показатель','Значение'],pairs(metrics),'print-pairs'));}
+  if(m){const metrics=[['Листов, шт.','blankCount',1],['Погонный метраж, м','runningLengthMm',1000],[snapshot.survey?'Предварительная прямоугольная огибающая, м²':'Исходные скаты, м²','roofAreaMm2',1e6],['Требуемое покрытие, м²','coverAreaMm2',1e6],['Площадь заготовок (брутто), м²','grossAreaMm2',1e6],['Листы после подрезки, м²','retainedAreaMm2',1e6],['Боковые нахлёсты, м²','sideLapAreaMm2',1e6],['Торцевые нахлёсты, м²','endLapAreaMm2',1e6],['Все нахлёсты, м²','lapAreaMm2',1e6],['Геометрическая подрезка, м²','geometricCutAreaMm2',1e6],[snapshot.survey?'Добавка от запаса и правил длины, м²':'Добавка от правил длины, м²','roundingAreaMm2',1e6],['Отходы подрезки, м²','removedAreaMm2',1e6]].filter(([,k])=>m[k]!==undefined).map(([title,key,div])=>[title,fmt(numeric(m[key])/div,6)]);intro.append(table(['Показатель','Значение','Показатель','Значение'],pairs(metrics),'print-pairs'));}
+  if(snapshot.survey){
+    const survey=snapshot.survey;
+    intro.append(n('p','Площадь огибающей не равна точной площади неровного ската. Максимум известных замеров не подтверждает отсутствие большего размера между ними.','print-note'));
+    for(const face of survey.faces??[]){
+      const p=page('Обмер · '+faceLabel(face.faceId));
+      p.append(n('p','Предварительная длина покрытия: '+fmt(face.coverageLengthMm,6)+' мм. Разница приведённых замеров: '+fmt(face.spreadMm,6)+' мм. Запас на подрезку: '+fmt(face.trimAllowanceMm??survey.trimAllowanceMm,6)+' мм. Выбранная заготовка: '+fmt(face.blankLengthMm,6)+' мм.'));
+      p.append(table(['Замер / положение вдоль карниза','Исходный замер, мм','Нижняя поправка, мм','Верхняя поправка, мм','Длина покрытия, мм'],(face.observations??[]).map(o=>[o.name+' / '+fmt(o.positionMm,6)+' мм',fmt(o.measuredLengthMm,6),fmt(o.additionalEaveMm,6),fmt(o.upperCorrectionMm,6),fmt(o.coverageLengthMm,6)]),'print-survey'));
+      p.append(n('p',face.interiorObserved?'Дополнительный внутренний замер учтён. Остальные участки не обмерены непрерывно.':'Внутренний замер не задан. Между крайними точками возможна большая длина.','print-note'));
+    }
+    const datums={EAVE_LINE:'Конструктивная линия карниза',RIDGE_AXIS:'Ось конька',COVER_EDGE:'Выбранный край покрытия',UNKNOWN:'Неизвестная точка'};
+    const datumRows=[];
+    for(const [id,face] of Object.entries(survey.raw?.faces??{}))for(const [key,observation]of Object.entries(face.observations??{})){
+      if(key==='interior'&&observation.lengthMm==='')continue;
+      const datum=face.datumMode==='COMMON'?face.commonDatum:observation.datum;
+      datumRows.push([faceLabel(id)+' · '+({left:'слева',right:'справа',interior:'внутри'}[key]??'замер'),datums[datum.start]??'Неизвестно',datums[datum.end]??'Неизвестно',datum.start==='EAVE_LINE'?'0':datum.includedEaveMm||'Не задано',datum.end==='RIDGE_AXIS'?'0':datum.includedRidgeMm||'Не задано']);
+    }
+    flowTable('Исходные точки обмера',['Замер','Нижняя точка','Верхняя точка','Уже включённый выпуск, мм','Уже включённый отступ, мм'],datumRows,'print-survey');
+    flowTable('Проверка крайних полос',['Скат / крайние листы','Первая сохранённая ширина, мм','Последняя сохранённая ширина, мм','Боковой нахлёст последней, мм','Добавочное покрытие последней, мм'],(survey.edgeChecks??[]).map(e=>[faceLabel(e.faceId)+' / '+e.firstSheetId+' / '+e.lastSheetId,fmt(e.firstKeptWidthMm,6),fmt(e.lastKeptWidthMm,6),fmt(e.lastSideLapMm,6),fmt(e.lastUsefulCoverageMm,6)]));
+  }
   const raw=snapshot.calculationInput??snapshot.input;
-  flowTable('Исходные параметры · мм, если не указано иное',['Параметр','Введённое значение','Параметр','Введённое значение'],pairs(flatten(raw)),'print-pairs');
+  // The dormant manual values remain in the saved form, but do not take part
+  // in the survey calculation and must not masquerade as its measured lengths.
+  const displayRaw=snapshot.survey?Object.fromEntries(Object.entries(raw).filter(([key])=>!['slope1Mm','slope2Mm'].includes(key))):raw;
+  flowTable('Исходные параметры · мм, если не указано иное',['Параметр','Введённое значение','Параметр','Введённое значение'],pairs(flatten(displayRaw)),'print-pairs');
   const validation=snapshot.validation;
   const checks=validation?[['Покрытие скатов',validation.coverageProven?'Проверено в геометрической модели':'Не подтверждено'],['Баланс материала',validation.materialBalanceProven?'Проверен в геометрической модели':'Отдельный признак проверки отсутствует'],['Связность общей геометрии',validation.sharedTopologyProven?'Проверена в геометрической модели':'Отдельный признак проверки отсутствует'],...(validation.numericAreaErrorBoundMm2!==undefined?[['Вычислительная граница ошибки площади',fmt(validation.numericAreaErrorBoundMm2,12)+' мм². Это оценка арифметики, а не погрешность обмера.']]:[])]:[['Геометрическая проверка','Покрытие прямоугольных скатов и баланс материала проверены при расчёте.']];
   const warnings=[...(snapshot.diagnostics??validation?.diagnostics??[]).map(d=>['Ограничение расчёта',diagnosticText(d)]),...checks,['Сохранение источника','Результат и все страницы получены из одного неизменяемого снимка. Введённые параметры не подтверждают каталог, артикул, обмер или монтаж.']];
   if(snapshot.materialProfile)warnings.push(['Профиль','Условная модель по введённым параметрам. Производитель и артикул не подтверждены.']);
   flowTable('Проверка, предупреждения и происхождение',['Основание','Содержание'],warnings);
   const drawings=Array.from(drawingDOM?.children??[]).filter(el=>el.matches('svg')||el.querySelector('svg'));
-  drawings.forEach((source,i)=>{const p=page(source.dataset.faceId?'Развёртка ската '+source.dataset.faceId:'Общий план крыши');p.classList.add('print-drawing-page');const holder=n('div',undefined,'print-drawing');holder.append(cleanClone(source,i));p.append(holder,n('p','Листы после подрезки: голубая заливка · нахлёсты: более тёмная заливка · удаляемый металл: светлая красная заливка · резы: красные линии · торцевые стыки: фиолетовый пунктир.','print-legend'),n('p','Размеры в миллиметрах. Координаты в таблицах и резах: сначала вдоль карниза от левого начала, затем вверх по поверхности от линии обмеренного карниза. Рамка заготовки, покрытие, нахлёсты, резы и номера листов соответствуют ведомости. Масштаб страницы подбирается по скату.','print-caption'));});
-  for(const face of snapshot.faces??[]){const id=face.faceId??face.id,rows=snapshot.schedule.filter(row=>row.faceId===id);flowTable('Ведомость ската '+id+' · '+rows.length+' листов',['Лист / ряд / часть','Вдоль / вверх, мм','Ширина, мм','Длина, мм','Резы'],rows.map(row=>[row.id+' / '+(row.rowId??row.sequence??'')+' / '+(row.part??1)+' из '+(row.parts??1),fmt(row.origin?.u??0)+' / '+fmt(row.origin?.v??0),fmt(row.widthMm),fmt(row.lengthMm,6)+(row.lengthRulesPassed===false?' · ОТКАЗ':''),cutsText(row.cuts)]),'print-schedule');}
-  if(!(snapshot.faces?.length))flowTable('Полная ведомость листов',['Лист / скат','Вдоль / вверх, мм','Ширина, мм','Длина, мм','Резы'],snapshot.schedule.map(row=>[row.id+' / '+row.faceId,fmt(row.origin?.u??0)+' / '+fmt(row.origin?.v??0),fmt(row.widthMm),fmt(row.lengthMm,6),cutsText(row.cuts)]),'print-schedule');
-  for(const face of snapshot.faces??[]){const id=face.faceId??face.id,rows=(snapshot.joints??[]).filter(j=>j.faceId===id);if(rows.length)flowTable('Торцевые стыки · скат '+id,['Стык / ряд','Нижний → верхний лист','Начало / конец, мм','Нахлёст, мм','Контур стыка Вдоль / вверх, мм'],rows.map(j=>[j.id+' / '+j.rowId,j.lowerSheetId+' → '+j.upperSheetId,fmt(j.startMm)+' / '+fmt(j.endMm),fmt(j.endLapMm),j.polygon.map(pt=>pt.map(v=>fmt(v)).join(' / ')).join('; ')]),'print-joints');}
+  drawings.forEach((source,i)=>{const p=page(source.dataset.faceId?'Развёртка · '+faceLabel(source.dataset.faceId):'Общий план крыши');p.classList.add('print-drawing-page');const holder=n('div',undefined,'print-drawing');holder.append(cleanClone(source,i));p.append(holder,n('p','Листы после подрезки: голубая заливка · нахлёсты: более тёмная заливка · удаляемый металл: светлая красная заливка · резы: красные линии · торцевые стыки: фиолетовый пунктир.','print-legend'),n('p','Размеры в миллиметрах. Координаты в таблицах и резах: сначала вдоль карниза от левого начала, затем вверх по поверхности. Номера листов совпадают с ведомостью. Масштаб страницы подбирается по скату. Положение замка, сторону подрезки и возможность крепления крайних полос нужно подтвердить по правилам профиля.','print-caption'));});
+  for(const face of snapshot.faces??[]){const id=face.faceId??face.id,rows=snapshot.schedule.filter(row=>row.faceId===id);flowTable('Ведомость · '+faceLabel(id)+' · '+rows.length+' листов',['Лист / ряд / часть','Вдоль / вверх, мм','Полная ширина, мм','Длина заготовки, мм','Резы'],rows.map(row=>[row.id+' / '+(row.rowId??row.sequence??'')+' / '+(row.part??1)+' из '+(row.parts??1),fmt(row.origin?.u??0)+' / '+fmt(row.origin?.v??0),fmt(row.widthMm),fmt(row.lengthMm,6)+(row.lengthRulesPassed===false?' · ОТКАЗ':''),cutsText(row.cuts)]),'print-schedule');}
+  if(!(snapshot.faces?.length))flowTable('Полная ведомость листов',['Лист / скат','Вдоль / вверх, мм','Ширина, мм','Длина, мм','Резы'],snapshot.schedule.map(row=>[row.id+' / '+faceLabel(row.faceId),fmt(row.origin?.u??0)+' / '+fmt(row.origin?.v??0),fmt(row.widthMm),fmt(row.lengthMm,6),cutsText(row.cuts)]),'print-schedule');
+  for(const face of snapshot.faces??[]){const id=face.faceId??face.id,rows=(snapshot.joints??[]).filter(j=>j.faceId===id);if(rows.length)flowTable('Торцевые стыки · '+faceLabel(id),['Стык / ряд','Нижний → верхний лист','Начало / конец, мм','Нахлёст, мм','Контур стыка Вдоль / вверх, мм'],rows.map(j=>[j.id+' / '+j.rowId,j.lowerSheetId+' → '+j.upperSheetId,fmt(j.startMm)+' / '+fmt(j.endMm),fmt(j.endLapMm),j.polygon.map(pt=>pt.map(v=>fmt(v)).join(' / ')).join('; ')]),'print-joints');}
   const groups=snapshot.groups??[];
   // Split unusually large groups so no ID is clipped or omitted.
   const groupRows=groups.flatMap(g=>chunks(g.ids??[],12).map((ids,i)=>[fmt(g.lengthMm,6),i?'Продолжение':g.count,ids.join(', ')]));
-  if(groupRows.length)flowTable('Группы одинаковых длин',['Длина, мм','Всего листов','Идентификаторы'],groupRows,'print-groups');
-  if(snapshot.faces?.some(f=>f.metrics))flowTable('Баланс по скатам · м²',['Скат','Покрытие','Брутто','Боковой / торцевой нахлёст','Подрезка / добавка длины'],snapshot.faces.filter(f=>f.metrics).map(f=>{const m=f.metrics;return [f.faceId,fmt(m.coverAreaMm2/1e6,6),fmt(m.grossAreaMm2/1e6,6),fmt((m.sideLapAreaMm2??m.lapAreaMm2)/1e6,6)+' / '+fmt((m.endLapAreaMm2??0)/1e6,6),fmt((m.geometricCutAreaMm2??m.sideCutAreaMm2??0)/1e6,6)+' / '+fmt(m.roundingAreaMm2/1e6,6)];}));
+  if(groupRows.length)flowTable('Группы одинаковых длин',['Длина, мм','Всего листов','Номера листов'],groupRows,'print-groups');
+  if(snapshot.faces?.some(f=>f.metrics))flowTable('Баланс по скатам · м²',['Скат','Покрытие','Брутто','Боковой / торцевой нахлёст','Подрезка / добавка длины'],snapshot.faces.filter(f=>f.metrics).map(f=>{const m=f.metrics;return [faceLabel(f.faceId),fmt(m.coverAreaMm2/1e6,6),fmt(m.grossAreaMm2/1e6,6),fmt((m.sideLapAreaMm2??m.lapAreaMm2)/1e6,6)+' / '+fmt((m.endLapAreaMm2??0)/1e6,6),fmt((m.geometricCutAreaMm2??m.sideCutAreaMm2??0)/1e6,6)+' / '+fmt(m.roundingAreaMm2/1e6,6)];}));
   const opt=snapshot.optimization;
   if(opt?.rows?.length){
     const rejected=new Map();

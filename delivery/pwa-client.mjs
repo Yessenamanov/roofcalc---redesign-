@@ -11,6 +11,8 @@ panel.innerHTML = `<summary><span id="offline-state" role="status" aria-live="po
 <p id="install-help">В Chrome или Edge откройте меню браузера и выберите установку приложения. На iPhone или iPad: «Поделиться» → «На экран Домой».</p>
 <p>Перед выездом без связи проверьте готовность и пробный запуск. Размеры сохраняются в «Мои объекты» отдельно от файлов приложения. Дождитесь статуса «Изменения сохранены» и сделайте резервную копию JSON: браузер может очистить данные сайта.</p></div>`;
 document.querySelector('.banner').after(panel);
+const versionLine=document.createElement('p');versionLine.id='app-version';versionLine.textContent='Сборка '+VERSION+' · адрес '+location.origin+base.pathname;panel.querySelector('.delivery-details').append(versionLine);
+const workerLine=document.createElement('p');workerLine.id='worker-version';workerLine.textContent='Версия офлайн-комплекта пока не подтверждена.';panel.querySelector('.delivery-details').append(workerLine);
 const $ = id => panel.querySelector('#'+id);
 const state = text => { $('offline-state').textContent = text; };
 let registration, installPrompt, checking, preparationFailed=false, recheck=false;
@@ -40,6 +42,7 @@ async function check() {
     }
     try {
       const result = await requestStatus(worker, online());
+      workerLine.textContent='Офлайн-комплект '+result.version+(result.version===VERSION?' · совпадает с открытой сборкой.':' · отличается от открытой сборки. Сохраните изменения и закройте все окна калькулятора после подготовки обновления.');
       const ready = result.version === VERSION && result.ready;
       state(ready ? (online() ? 'Готово к работе без интернета' : 'Без сети: калькулятор готов к работе') : 'Работа без интернета пока не готова');
       $('offline-help').textContent = ready ? 'Оба материала, поддерживаемые крыши, схемы, ведомости и предварительная печать доступны без сети. Это состояние проверено сейчас.' : 'Не все файлы этой версии доступны. Подключитесь к сети и нажмите «Проверить готовность». Если версия на сайте обновилась, сохраните размеры и закройте все окна калькулятора перед повторным запуском.';

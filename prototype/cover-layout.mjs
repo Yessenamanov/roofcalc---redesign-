@@ -94,7 +94,7 @@ export function calculateCoverLayout(raw){
       const x=minX+col*W,right=Math.min(x+G,maxX),band=clipBox(poly,x,right),ar=polygonArea(band);
       if(ar<=0)fail('Полоса не имеет положительной площади.','rows','UNSUPPORTED');
       const low=Math.min(...band.map(p=>p[1])),high=Math.max(...band.map(p=>p[1])),height=high-low;
-      const rowId=face.faceId+'-R'+String(col+1).padStart(2,'0'),choices=[];
+      const rowId=face.faceId+'-R'+String(col+1).padStart(2,'0'),choices=[];let lengthFailure=null;
       for(let k=1;k<=(raw.rows.mode==='WHOLE'?1:maxParts);k++)for(const policy of k===1?['WHOLE']:['EQUAL','LOW_FIRST','HIGH_FIRST']){
         if(++out.optimization.checkedCandidates>out.optimization.candidateLimit)fail('Лимит 4096 кандидатов исчерпан. Увеличьте ширину полосы или уменьшите число частей.','rows','UNSUPPORTED');
         let reason=null;
@@ -120,7 +120,10 @@ export function calculateCoverLayout(raw){
             const kept=clipBox(band,x,right,start,top);
             if(polygonArea(kept)<=0){reason='EMPTY_PART';break;}
             const choice=lengthChoice(demand,start,low,j,k>1);
-            if(!choice.passed){reason=choice.reason;break;}
+            if(!choice.passed){reason=choice.reason;
+              // Error-only evidence from the existing choice, never a second calculation.
+              if(!p&&k===1&&reason==='MIN_MAX_STEP')lengthFailure={faceId:face.faceId,rowId,requiredLengthMm:demand,selectedLengthMm:choice.length,maxLengthMm:max};
+              break;}
             const needsTopCut=choice.length>demand||kept.some(pt=>pt[1]!==start&&pt[1]!==top);
             if(p&&p.allowUpperTrim==='NO'&&needsTopCut){reason='UPPER_OR_DIAGONAL_CUT_FORBIDDEN';break;}
             intervals.push({start,top,demand,kept,...choice});
@@ -130,7 +133,7 @@ export function calculateCoverLayout(raw){
       }
       const candidates=choices.filter(c=>c.accepted).sort((a,b)=>a.grossAreaMm2-b.grossAreaMm2||a.parts-b.parts||a.policy.localeCompare(b.policy));
       out.optimization.rows.push({faceId:face.faceId,rowId,candidates:choices.map(({intervals,...c})=>({...c,lengthsMm:intervals.map(x=>x.length),startsMm:intervals.map(x=>x.start)})),selected:candidates[0]?{parts:candidates[0].parts,policy:candidates[0].policy}:null});
-      if(!candidates.length)fail(rowId+': среди проверенных кандидатов нет полного покрытия при заданных правилах. '+[...new Set(choices.map(c=>explainCandidateFailure(c.reason)))].join(' '),'rows','INVALID');
+      if(!candidates.length){const error=new ConnectedInputError(rowId+': среди проверенных кандидатов нет полного покрытия при заданных правилах. '+[...new Set(choices.map(c=>explainCandidateFailure(c.reason)))].join(' '),'rows','INVALID');if(lengthFailure)error.lengthFailure=lengthFailure;throw error;}
       const chosen=candidates[0];let previousTop=low;
       for(let j=0;j<chosen.intervals.length;j++){
         if(++totalSheets>4096)fail('Больше 4096 листов в расчёте.','rows','UNSUPPORTED');
