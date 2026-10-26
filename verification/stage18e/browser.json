@@ -1,0 +1,311 @@
+{
+  "cases": [
+    {
+      "name": "Accepted S11/S12/P13 print DOM byte-equal, P13-only comparison preserved; exact resource SHA on / and /app/",
+      "pass": true
+    },
+    {
+      "name": "S20 30-source/3-face summary, three eaves, two free gable-side edges, one ridge/two hips; native keyboard face selection",
+      "pass": true
+    },
+    {
+      "name": "All 30 screen sheet/source/cut/schedule IDs agree; all 60 source/detail SVGs exported and inverse marking coordinates verified",
+      "pass": true
+    },
+    {
+      "name": "1440/390/320 no page overflow, numeric marks outside SVG; 200% layout equivalent (720 CSS px on 1440 desktop)",
+      "pass": true
+    },
+    {
+      "name": "Color and grayscale print: 30 working sheet pages /30 technical ledgers; no F4, co-cut IDs or scrolling hints",
+      "pass": true
+    },
+    {
+      "name": "Thin positive edge kept; h4472/c5196 fit, h4473/c5200 whole-roof STOP; stale SVG/PDF cleared, supply mode unchanged",
+      "pass": true
+    },
+    {
+      "name": "S19 22/T17 6 source browser regressions and S20 CUT_TO_SIZE preserved",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "viewports": [
+    {
+      "width": 1440,
+      "id": "F2-04",
+      "noPageOverflow": true,
+      "marking": [
+        {
+          "text": "От левого края: 0 мм",
+          "left": 595.5625,
+          "right": 845.03125,
+          "font": 16
+        },
+        {
+          "text": "От карнизного торца: ≈3 500,179 мм",
+          "left": 595.5625,
+          "right": 845.03125,
+          "font": 16
+        },
+        {
+          "text": "От левого края: 700 мм",
+          "left": 861.03125,
+          "right": 1110.5,
+          "font": 16
+        },
+        {
+          "text": "От карнизного торца: ≈4 242,641 мм",
+          "left": 861.03125,
+          "right": 1110.5,
+          "font": 16
+        },
+        {
+          "text": "От левого края: 1 150 мм",
+          "left": 1126.5,
+          "right": 1375.96875,
+          "font": 16
+        },
+        {
+          "text": "От карнизного торца: ≈3 765,344 мм",
+          "left": 1126.5,
+          "right": 1375.96875,
+          "font": 16
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "id": "F1-11",
+      "noPageOverflow": true,
+      "marking": [
+        {
+          "text": "От левого края: 0 мм",
+          "left": 595.5625,
+          "right": 845.03125,
+          "font": 16
+        },
+        {
+          "text": "От карнизного торца: ≈1 666,667 мм",
+          "left": 595.5625,
+          "right": 845.03125,
+          "font": 16
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "id": "F2-04",
+      "noPageOverflow": true,
+      "marking": [
+        {
+          "text": "От левого края: 0 мм",
+          "left": 29,
+          "right": 346,
+          "font": 16
+        },
+        {
+          "text": "От карнизного торца: ≈3 500,179 мм",
+          "left": 29,
+          "right": 346,
+          "font": 16
+        },
+        {
+          "text": "От левого края: 700 мм",
+          "left": 29,
+          "right": 346,
+          "font": 16
+        },
+        {
+          "text": "От карнизного торца: ≈4 242,641 мм",
+          "left": 29,
+          "right": 346,
+          "font": 16
+        },
+        {
+          "text": "От левого края: 1 150 мм",
+          "left": 29,
+          "right": 346,
+          "font": 16
+        },
+        {
+          "text": "От карнизного торца: ≈3 765,344 мм",
+          "left": 29,
+          "right": 346,
+          "font": 16
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "id": "F1-11",
+      "noPageOverflow": true,
+      "marking": [
+        {
+          "text": "От левого края: 0 мм",
+          "left": 29,
+          "right": 346,
+          "font": 16
+        },
+        {
+          "text": "От карнизного торца: ≈1 666,667 мм",
+          "left": 29,
+          "right": 346,
+          "font": 16
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "id": "F2-04",
+      "noPageOverflow": true,
+      "marking": [
+        {
+          "text": "От левого края: 0 мм",
+          "left": 29,
+          "right": 276,
+          "font": 16
+        },
+        {
+          "text": "От карнизного торца: ≈3 500,179 мм",
+          "left": 29,
+          "right": 276,
+          "font": 16
+        },
+        {
+          "text": "От левого края: 700 мм",
+          "left": 29,
+          "right": 276,
+          "font": 16
+        },
+        {
+          "text": "От карнизного торца: ≈4 242,641 мм",
+          "left": 29,
+          "right": 276,
+          "font": 16
+        },
+        {
+          "text": "От левого края: 1 150 мм",
+          "left": 29,
+          "right": 276,
+          "font": 16
+        },
+        {
+          "text": "От карнизного торца: ≈3 765,344 мм",
+          "left": 29,
+          "right": 276,
+          "font": 16
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "id": "F1-11",
+      "noPageOverflow": true,
+      "marking": [
+        {
+          "text": "От левого края: 0 мм",
+          "left": 29,
+          "right": 276,
+          "font": 16
+        },
+        {
+          "text": "От карнизного торца: ≈1 666,667 мм",
+          "left": 29,
+          "right": 276,
+          "font": 16
+        }
+      ]
+    }
+  ],
+  "zoom": {
+    "mode": "200_PERCENT_LAYOUT_EQUIVALENT",
+    "physicalDesktopWidth": 1440,
+    "cssViewportWidth": 720,
+    "notNativeOSZoom": true
+  },
+  "indexedDB": {
+    "projects": [
+      {
+        "name": "create/read raw draft",
+        "passed": true
+      },
+      {
+        "name": "two windows CAS prevents silent overwrite",
+        "passed": true
+      },
+      {
+        "name": "stale delete preserves current project",
+        "passed": true
+      },
+      {
+        "name": "concurrent transactions permit one revision winner",
+        "passed": true
+      },
+      {
+        "name": "repeated import creates independent copies",
+        "passed": true
+      },
+      {
+        "name": "blank-name draft can be saved and restored",
+        "passed": true
+      },
+      {
+        "name": "backup reads complete project records in one readonly snapshot",
+        "passed": true
+      },
+      {
+        "name": "unsupported import leaves database untouched",
+        "passed": true
+      },
+      {
+        "name": "aborted multi-object write rolls back rows and metadata",
+        "passed": true
+      },
+      {
+        "name": "backup snapshot remains complete during concurrent deletion",
+        "passed": true
+      },
+      {
+        "name": "delete and last project metadata commit together",
+        "passed": true
+      },
+      {
+        "name": "future schema refuses complete backup and preserves all records",
+        "passed": true
+      },
+      {
+        "name": "close/reopen preserves committed input and revision",
+        "passed": true
+      }
+    ],
+    "survey": [
+      {
+        "name": "v1 to v2 preserves identity, exact raw observations and atomically backs up original v1",
+        "passed": true
+      },
+      {
+        "name": "stale upgrade cannot overwrite survey or pre-upgrade backup",
+        "passed": true
+      },
+      {
+        "name": "editing, switching to legacy manual and reentering survey retain the first recoverable v1 record",
+        "passed": true
+      },
+      {
+        "name": "one complete readonly backup mixes v1 and v2; repeated imports retain raw data under fresh IDs",
+        "passed": true
+      },
+      {
+        "name": "close/reopen retains new survey and original rollback backup",
+        "passed": true
+      },
+      {
+        "name": "explicit object deletion also removes its private pre-upgrade backup",
+        "passed": true
+      }
+    ]
+  },
+  "status": "PASS"
+}

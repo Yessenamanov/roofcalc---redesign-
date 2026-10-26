@@ -1,0 +1,286 @@
+--- a/index.html
++++ b/index.html
+@@ -1,5 +1,5 @@
+ <!doctype html>
+-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" href="./icons/roof-192.png" type="image/png"><link rel="apple-touch-icon" href="./icons/roof-192.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#185775"><meta name="roof-build" content="36e619b59ac463245bfa3233"><title>Предварительный калькулятор кровли</title>
++<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" href="./icons/roof-192.png" type="image/png"><link rel="apple-touch-icon" href="./icons/roof-192.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#185775"><meta name="roof-build" content="2207cab3ef38e43114cef6ab"><title>Предварительный калькулятор кровли</title>
+ <style>
+ :root{--ink:#223548;--muted:#536779;--blue:#205a7d;--line:#ccd9e2;--paper:#fff;--ground:#f3f6f8;--amber:#784316;--error:#9f2828;--lap:#316878;--cut:#b64032}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--ground);font:15px/1.5 "Segoe UI",Arial,sans-serif}::selection{background:#c6dfe9;color:#17394e}button,input,select{font:inherit;font-size:16px}button,select,input{min-height:48px;border:1px solid #9db3c2;border-radius:6px;background:white;color:var(--ink);padding:9px 11px;width:100%}button{cursor:pointer;color:var(--blue);font-weight:650}button:hover{background:#e5f0f6}.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:#174561}a{color:var(--blue);text-underline-offset:4px}:focus-visible{outline:3px solid #237ea7;outline-offset:3px}header{padding:22px 30px;background:white;border-bottom:1px solid var(--line)}header>div,.banner>div{max-width:1500px;margin:auto}h1{font-size:27px;line-height:1.2;letter-spacing:-.025em;margin:7px 0 10px}h2{font-size:20px;line-height:1.3;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}p{margin:0 0 12px;max-width:75ch}.banner{position:sticky;top:0;z-index:5;background:#fff1df;color:var(--amber);border-bottom:1px solid #dcc6aa;padding:13px 30px;font-size:14px;font-weight:700}.page{max-width:1560px;margin:auto;padding:24px 30px 48px}.workspace{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}.panel{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0}.results{display:grid;gap:20px;min-width:0}.field{margin-bottom:15px}label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}.hint{font-size:14px;color:var(--muted)}.secondary{margin-top:10px}.state{font-weight:700;color:var(--amber);overflow-wrap:anywhere}.invalid{color:var(--error)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 0;font-variant-numeric:tabular-nums}.metrics>div{border-top:1px solid var(--line);padding-top:9px}.metrics dt{font-size:14px;color:var(--muted)}.metrics dd{font-size:21px;font-weight:650;margin:2px 0 0}.legend{display:flex;flex-wrap:wrap;gap:10px 20px;margin:12px 0;font-size:14px}.legend span{display:flex;align-items:center;gap:7px}.swatch{width:18px;height:12px;display:inline-block;border:1px solid #5a829a;background:#d8e7ef}.swatch.lap{background:var(--lap)}.swatch.removed{background:#f3c4bb;border-color:var(--cut)}.cut-key{width:20px;border-top:2px dashed var(--cut)}.drawing{overflow:auto;scrollbar-color:#789aac #edf3f6}.drawing svg{display:block;width:100%;min-width:440px;height:auto;max-height:480px;font-family:"Segoe UI",Arial,sans-serif}.sheet .metal{fill:#d8e7ef;stroke:#7c9daf;stroke-width:1;vector-effect:non-scaling-stroke}.sheet:nth-of-type(even) .metal{fill:#e7eff4}.sheet:hover .metal{fill:#bad4e2}.sheet[aria-pressed=true] .metal{fill:#9bc4d9;stroke:#153c53;stroke-width:3}.sheet:focus-visible{outline:none}.sheet:focus-visible .metal{stroke:#153c53;stroke-width:3}.sheet text{fill:#183e55;text-anchor:middle;pointer-events:none}.sheet .number{font-weight:750;font-size:210px}.sheet .length{font-size:182px}.roof-plan{display:block;width:100%;max-width:460px;margin:12px 0 22px}.test-options{margin:12px 0}.test-options select{font-size:14px}.test-options summary{font-size:14px}button:disabled{opacity:.6;cursor:wait}.fixed{border-top:1px solid var(--line);padding-top:12px}.jump{display:inline-block;min-height:44px;padding:10px 0}.overlap{fill:var(--lap);fill-opacity:.8;pointer-events:none}.removed{fill:#f3c4bb;stroke:var(--cut);stroke-width:.7;vector-effect:non-scaling-stroke;pointer-events:none}.cutline{stroke:var(--cut);stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke;pointer-events:none}.coverline{fill:none;stroke:#173c51;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}.direction{stroke:#205a7d;stroke-width:2;vector-effect:non-scaling-stroke}.face{padding-top:15px;border-top:1px solid var(--line);margin-top:15px}.tablewrap{overflow:auto;max-height:490px;scrollbar-color:#789aac #edf3f6}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{position:sticky;top:0;background:#eef4f7;font-weight:650}td button{min-width:90px;padding:6px 10px}tr[aria-selected=true]{background:#d8e9f2}details{margin-top:16px}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}code{font-size:14px;overflow-wrap:anywhere}.diagnostics{margin:8px 0 0;padding-left:20px}.diagnostics li{margin:5px 0;font-size:14px}.proof{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:14px}.rules{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2fr);gap:8px 14px;font-size:14px}.rules dt{color:var(--muted)}.rules dd{margin:0;overflow-wrap:anywhere}.empty{padding:20px 0;color:var(--muted)}.selection{padding:10px 0;font-size:14px;min-height:42px;font-weight:600}.sub{margin-top:14px}input[aria-invalid=true]{border-color:var(--error)}
+ .blank-outline{fill:none;stroke:#536779;stroke-width:1;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}[hidden]{display:none!important}.group{overflow-wrap:anywhere}.controls>div,.controls>details{min-width:0}input[readonly]{background:#eef4f7;color:#536779}#draft-summary{margin:12px 0}#length-groups{margin-bottom:18px}@media(max-width:900px){.workspace{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.controls h2,.controls .action,.controls>p{grid-column:1/-1}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){header{padding:20px 16px}.banner{padding:10px 16px;font-size:14px}.page{padding:16px 12px 32px}.panel{padding:18px}.controls{display:block}h1{font-size:24px}.metrics dd{font-size:20px}.rules{grid-template-columns:1fr}.rules dd{margin-bottom:8px}.legend{gap:8px 14px}}@media print{body:before{content:"Предварительный расчёт — не проверено для заказа";display:block;font-size:24px}.controls{display:none}.banner{position:static}}
+--- a/prototype/connected-stock-ui.mjs
++++ b/prototype/connected-stock-ui.mjs
+@@ -1,4 +1,5 @@
+ // S11/S12/S13 presentation: every polygon, coordinate, ID and quantity comes from one stock snapshot.
++import {mountSourceAllocationComparison} from './source-allocation-ui.mjs';
+ const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+ const n=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+ const v=(tag,attrs={},text)=>{const e=document.createElementNS(NS,tag);for(const [k,x]of Object.entries(attrs))e.setAttribute(k,String(x));if(text!==undefined)e.textContent=text;return e;};
+@@ -158,11 +159,13 @@
+ 
+ export function mountConnectedStockUI({getSnapshot,onSelect}){
+   const remembered=new Map();
++  let comparison=null;
+   // Face navigation recalls the last selected sheet of that face. The owning
+   // workspace still owns view, focus and selected-row state through onSelect.
+   document.querySelector('.results').addEventListener('click',e=>{const s=getSnapshot(),b=e.target.closest('[data-face-choice],[data-s11-face]');if(!isConnectedStock(s)||!b)return;const face=b.dataset.faceChoice??b.dataset.s11Face,id=remembered.get(face)??s.schedule.find(r=>r.faceId===face)?.id;if(id){e.stopImmediatePropagation();onSelect(id);document.querySelector('button[data-view=layout]').click();}},true);
+-  function clear(){remembered.clear();document.querySelector('.results').classList.remove('s11-stock');document.querySelectorAll('.s11-face-picker,.s11-picker').forEach(e=>e.remove());}
++  function clear(){comparison?.element.remove();comparison=null;remembered.clear();document.querySelector('.results').classList.remove('s11-stock');document.querySelectorAll('.s11-face-picker,.s11-picker').forEach(e=>e.remove());}
+   function select(id){const s=getSnapshot(),r=s.schedule.find(r=>r.id===id);if(!r)return;const d=s.drawings.find(d=>d.faceId===r.faceId);
++    comparison?.select(id);
+     document.querySelectorAll('#drawing [data-sheet-id],.s11-picker [data-sheet-id]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.sheetId===id)));
+     document.querySelectorAll('.s11-face-picker [data-s11-face]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.s11Face===r.faceId)));
+     remembered.set(r.faceId,id);document.querySelectorAll('.s11-selected-label').forEach(e=>e.textContent='Выбран '+id+' · '+names[r.faceId]+' скат');
+@@ -183,6 +186,7 @@
+     $('proof').replaceChildren(n('span','Один ID = один исходник 6000 мм'),n('span','Заказный экспорт запрещён'));
+     const purchase=n('section');purchase.id='stock-purchase-summary';purchase.append(n('h2','Для всей крыши · предварительная закупка'),n('p',s.metrics.blankCount+' исходных листов по 6000 мм','purchase-count'));const note=connectedContourNote(s);if(note)purchase.append(n('p',note,'s11-contour-note'));if(tent(s))purchase.append(n('p',dedicatedNote(s),'s13-dedicated-note'),n('p',topologyNote(s),'s13-topology-note'));purchase.append(n('p',f(s.metrics.runningLengthMm/1000)+' м · '+areaSummary(s.metrics.grossAreaMm2)+' брутто'));
+     for(const face of s.faces)purchase.append(n('p',face.faceId+' · '+names[face.faceId]+': '+face.count+' шт.'));$('metrics').before(purchase);
++    if(tent(s)){comparison=mountSourceAllocationComparison(s,{getSnapshot,onSelect});purchase.after(comparison.element);}
+     for(const [title,value]of metricRows(s)){const el=n('div');el.append(n('dt',title),n('dd',value));$('metrics').append(el);} $('draft-summary').replaceChildren();
+     $('diagnostics').replaceChildren(...s.diagnostics.map(d=>n('li',d.message)));$('profile').replaceChildren(n('p',CONNECTED_STOCK_NOTE),n('p',precision));
+     $('drawing').replaceChildren();const facePicker=n('div',undefined,'s11-face-picker');facePicker.setAttribute('aria-label','Скаты на плане');
+--- /dev/null
++++ b/prototype/source-allocation-draft.mjs
+@@ -0,0 +1,127 @@
++// Stage18D: fixed P13 existence witness, never an active purchasing ledger.
++import {calculateConnectedRoofDraft,connectedDefaults} from './connected-roof-draft.mjs';
++import {withConnectedStandardSheets} from './connected-stock-draft.mjs';
++import {freezeSnapshot} from '../poc/physical-sheet-validator.mjs';
++
++const EPS=1e-5; // numerical area comparison in mm², NOT a production tolerance
++const require=(ok,why)=>{if(!ok)throw new Error('COCUT_UNAVAILABLE: '+why);};
++const near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=EPS;
++const rect=(a,b)=>[[0,a],[1150,a],[1150,b],[0,b]];
++const shift=(p,y)=>p.map(([x,v])=>[x,v+y]);
++const signed=p=>p.reduce((a,v,i)=>{const q=p[(i+1)%p.length];return a+v[0]*q[1]-q[0]*v[1];},0)/2;
++const area=p=>Math.abs(signed(p));
++const cross=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
++// All regions are convex: inherited Stage18C half-plane trims, kept parts, tail.
++function intersection(a,b){
++  let p=a;const sign=Math.sign(signed(b));
++  for(let j=0;j<b.length&&p.length;j++){
++    const out=[],v=b[j],w=b[(j+1)%b.length];
++    for(let i=0;i<p.length;i++){
++      const x=p[i],y=p[(i+1)%p.length],dx=sign*cross(v,w,x),dy=sign*cross(v,w,y);
++      if(dx>=0)out.push(x);
++      if((dx>=0)!==(dy>=0)){const t=dx/(dx-dy);out.push(x.map((n,k)=>n+t*(y[k]-n)));}
++    }p=out;
++  }return p;
++}
++function polygon(p,start=0,end=6000){
++  require(Array.isArray(p)&&p.length>=3&&p.length<=16,'invalid polygon');
++  require(p.every(v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)&&v[0]>=0&&v[0]<=1150&&v[1]>=start&&v[1]<=end),'polygon outside full-width slot');
++  const sign=Math.sign(signed(p));require(sign&&area(p)>0,'empty polygon');
++  require(p.every((v,i)=>sign*cross(v,p[(i+1)%p.length],p[(i+2)%p.length])>=-1e-7),'non-convex or damaged polygon');
++  return area(p);
++}
++// Order is the supplied Main witness, not a general optimizer or a count override.
++const witness=[
++  ['F1-05','F1-10'],['F1-04','F1-09'],['F1-03','F1-08'],['F1-06','F1-01'],['F1-07','F1-02'],
++  ['F2-03','F2-08'],['F2-06','F2-01'],['F2-02','F2-07'],['F2-04'],['F2-05'],
++  ['F3-05','F3-10'],['F3-04','F3-09'],['F3-03','F3-08'],['F3-06','F3-01'],['F3-07','F3-02'],
++  ['F4-03','F4-08'],['F4-06','F4-01'],['F4-02','F4-07'],['F4-04'],['F4-05']
++];
++const raw={...connectedDefaults,template:'S13',params:{L:'10000',W:'8000',h:'3000'},stepMm:'10'};
++// Strict complete identity: reject stale/corrupt redundant drawings, IDs, ledgers,
++// topology and safety flags too. No second geometry algorithm and no persisted state.
++function canonical(x){
++  if(x===null||typeof x==='boolean'||typeof x==='string')return JSON.stringify(x);
++  if(typeof x==='number'){require(Number.isFinite(x),'nonfinite data');return JSON.stringify(x);}
++  if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';
++  require(x&&typeof x==='object'&&[Object.prototype,null].includes(Object.getPrototypeOf(x)),'invalid data');
++  return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
++}
++let fixedIdentity;
++function validateBase(base){
++  require(base?.input?.template==='S13'&&base?.material==='PROFILED_SHEET','only fixed P13 profiled sheet supported');
++  fixedIdentity??=canonical(withConnectedStandardSheets(calculateConnectedRoofDraft(raw)));
++  require(canonical(base)===fixedIdentity,'requires unchanged P13 10000×8000×3000, CUSTOM 1150/1100, step 10, no added offsets or joints');
++}
++function build(base){
++  const byId=new Map(base.schedule.map(r=>[r.id,r]));
++  const sources=witness.map((ids,i)=>{
++    const plannedSourceId='P13-SRC-'+String(i+1).padStart(2,'0');let at=0;
++    const pieces=ids.map((sheetId,j)=>{
++      const r=byId.get(sheetId),sourceStartMm=at;at+=r.lengthMm;
++      return {sheetId,baseSourceBlankId:r.sourceBlank.id,faceId:r.faceId,selectedLengthMm:r.lengthMm,
++        sourceStartMm,sourceEndMm:at,localToSource:{xOffsetMm:0,yOffsetMm:sourceStartMm,rotateDeg:0,mirrorX:false,mirrorY:false},
++        retainedPolygon:shift(r.installedFootprint.polygon,sourceStartMm),
++        slotRemovedRegions:r.offcuts.filter(o=>o.kind!=='SOURCE_LENGTH').map((o,k)=>({regionId:plannedSourceId+'-SLOT'+(j+1)+'-R'+String(k+1).padStart(2,'0'),polygon:shift(o.polygon,sourceStartMm),areaMm2:o.areaMm2,reusable:false})),
++        newCutEndStatus:j?'UNVERIFIED_NEW_EAVE_EDGE':'SOURCE_END_ASSUMPTION_UNVERIFIED'};
++    });
++    const retainedAreaMm2=pieces.reduce((v,p)=>v+area(p.retainedPolygon),0);
++    return {plannedSourceId,faceId:pieces[0].faceId,nominalSourceLengthMm:6000,grossWidthMm:1150,pieces,
++      cutLengthSumMm:at,fullWidthTailLengthMm:6000-at,fullWidthTailPolygon:rect(at,6000),
++      tailRegionId:plannedSourceId+'-TAIL',nominalGrossAreaMm2:6900000,retainedAreaMm2,
++      removedAreaMm2:6900000-retainedAreaMm2,factoryVerified:false};
++  });
++  const retainedAreaMm2=sources.reduce((v,s)=>v+s.retainedAreaMm2,0);
++  return {schema:'P13_SOURCE_ALLOCATION_TEST_ONLY_V1',status:'MATH_ONLY_UNVERIFIED_OPERATIONS',
++    fixture:'P13_10000_8000_3000_G1150_W1100_STEP10',coCutEnabled:false,offcutReuseAllowed:false,
++    orderExportAllowed:false,factoryVerified:false,kerfMm:null,edgePermission:'UNKNOWN',materialSku:'UNVERIFIED',
++    sameFaceOnly:true,newEndLapsOnRoof:false,reuseOfDiagonalOffcuts:false,sources,
++    summary:{installedSheetCount:base.schedule.length,dedicatedSourceBlankCount:base.metrics.blankCount,
++      dedicatedRunningLengthMm:base.metrics.runningLengthMm,dedicatedGrossAreaMm2:base.metrics.grossAreaMm2,
++      plannedSourceBlankCount:sources.length,plannedRunningLengthMm:sources.length*6000,
++      plannedGrossAreaMm2:sources.length*6900000,retainedAreaMm2,removedAreaMm2:sources.length*6900000-retainedAreaMm2,
++      roofCoverAreaMm2:base.metrics.coverAreaMm2,lapAreaMm2:base.metrics.lapAreaMm2,
++      pairedSources:sources.filter(s=>s.pieces.length===2).length,singleSources:sources.filter(s=>s.pieces.length===1).length,
++      selectedLengthSumMm:sources.reduce((v,s)=>v+s.cutLengthSumMm,0),
++      unallocatedFullWidthEquivalentLengthMm:sources.reduce((v,s)=>v+s.fullWidthTailLengthMm,0),
++      minPairedTailMm:Math.min(...sources.filter(s=>s.pieces.length===2).map(s=>s.fullWidthTailLengthMm)),
++      fixedSequentialLowerBound:base.schedule.filter(r=>r.lengthMm>3000).length}};
++}
++
++export function validateSourceAllocation(base,candidate){
++  validateBase(base);require(candidate?.sources?.length===20,'whole candidate requires 20 sources');
++  const sheets=new Map(base.schedule.map(r=>[r.id,r])),seen=new Set(),sourceIds=new Set(),regionIds=new Set();let kept=0,removed=0;
++  for(const src of candidate.sources){
++    require(!sourceIds.has(src.plannedSourceId),'duplicate source ID');sourceIds.add(src.plannedSourceId);
++    require(src.nominalSourceLengthMm===6000&&src.grossWidthMm===1150,'gross width/length changed');
++    require(src.pieces.length>=1&&src.pieces.length<=2,'invalid source piece count');
++    let at=0;const regions=[];
++    for(const p of src.pieces){
++      const r=sheets.get(p.sheetId);require(r&&!seen.has(p.sheetId),'unknown or duplicate sheet');seen.add(p.sheetId);
++      require(r.faceId===src.faceId&&p.faceId===r.faceId,'cross-face piece');
++      require(p.selectedLengthMm===r.lengthMm&&p.sourceStartMm===at&&p.sourceEndMm===at+r.lengthMm,'stale length or overlapping slots');
++      require(canonical(p.localToSource)===canonical({xOffsetMm:0,yOffsetMm:at,rotateDeg:0,mirrorX:false,mirrorY:false}),'orientation changed');
++      require(canonical(p.retainedPolygon)===canonical(shift(r.installedFootprint.polygon,at)),'retained shape changed');
++      kept+=polygon(p.retainedPolygon,at,at+r.lengthMm);regions.push(p.retainedPolygon);
++      for(const o of p.slotRemovedRegions){
++        require(!regionIds.has(o.regionId),'duplicate region ID');regionIds.add(o.regionId);
++        const a=polygon(o.polygon,at,at+r.lengthMm);require(near(a,o.areaMm2)&&o.reusable===false,'invalid removal region');removed+=a;regions.push(o.polygon);
++      }at+=r.lengthMm;
++    }
++    require(at<=6000&&at===src.cutLengthSumMm&&6000-at===src.fullWidthTailLengthMm,'source overflow or stale tail');
++    require(!regionIds.has(src.tailRegionId),'duplicate tail ID');regionIds.add(src.tailRegionId);
++    const tail=polygon(src.fullWidthTailPolygon,at,6000);removed+=tail;regions.push(src.fullWidthTailPolygon);
++    for(let i=0;i<regions.length;i++)for(let j=i+1;j<regions.length;j++)require(area(intersection(regions[i],regions[j]))<=EPS,'source regions overlap');
++    require(near(regions.reduce((v,p)=>v+area(p),0),6900000),'source has hole or wrong balance');
++  }
++  require(seen.size===36&&sourceIds.size===20,'incomplete allocation');
++  require(near(kept,base.metrics.retainedAreaMm2)&&near(kept+removed,138000000),'whole-roof balance changed');
++  // Also reject false approvals, unknown/extra metadata and tampered summaries.
++  require(canonical(candidate)===canonical(build(base)),'witness or authority metadata changed');
++  return true;
++}
++
++export function tryPlanSourceAllocation(base){
++  try{validateBase(base);const candidate=build(base);validateSourceAllocation(base,candidate);return freezeSnapshot({status:'AVAILABLE_TEST_ONLY',candidate});}
++  catch(error){return Object.freeze({status:'UNAVAILABLE',reason:error.message,candidate:null});}
++}
+--- /dev/null
++++ b/prototype/source-allocation-ui.mjs
+@@ -0,0 +1,104 @@
++import {tryPlanSourceAllocation} from './source-allocation-draft.mjs';
++
++const NS='http://www.w3.org/2000/svg';
++const n=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
++const v=(tag,attrs={},text)=>{const e=document.createElementNS(NS,tag);for(const [k,x]of Object.entries(attrs))e.setAttribute(k,String(x));if(text!==undefined)e.textContent=text;return e;};
++const fmt=x=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(x);
++const styles=`
++#cocut-comparison{margin:20px 0;padding:16px;border:1px solid #cbd5df;border-radius:12px;background:#f7f9fb;color:#132638;min-width:0;font-size:14px;line-height:1.5}
++#cocut-comparison summary{cursor:pointer;line-height:1.5;overflow-wrap:anywhere}
++#cocut-comparison>summary{font-weight:700;font-size:16px}
++#cocut-comparison p{margin:10px 0;max-width:72ch}
++#cocut-comparison h3{margin:24px 0 10px;font-size:18px}
++#cocut-comparison .cocut-warning{background:#f8e2bd;color:#71352b;padding:12px;border-radius:8px}
++#cocut-comparison .cocut-ledgers{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0}
++#cocut-comparison .cocut-ledgers p{margin:0;padding:12px;background:#fff;border:1px solid #cbd5df;border-radius:8px}
++#cocut-comparison strong{display:block;font-size:18px}
++#cocut-comparison label{display:block;margin:16px 0 6px;font-weight:700}
++#cocut-comparison select{width:100%;max-width:100%;min-height:44px;padding:8px;font:inherit;color:inherit;background:#fff;border:1px solid #7b8d9b;border-radius:6px}
++#cocut-comparison button{min-height:44px;padding:8px 12px;margin:4px 8px 4px 0;font:inherit;background:#fff;border:1px solid #7b8d9b;border-radius:6px;color:#134c60}
++#cocut-comparison button:hover{background:#e9f1f5}
++#cocut-comparison :focus-visible{outline:3px solid #176e85;outline-offset:3px}
++#cocut-comparison [aria-pressed=true]{background:#e1f1f1;border-color:#176e85;font-weight:700}
++#cocut-comparison .cocut-map{display:block;width:100%;height:auto;max-width:840px;margin:12px 0}
++#cocut-comparison .cocut-source-row{padding:16px 0;border-top:1px solid #cbd5df}
++#cocut-comparison .cocut-source-row p{margin:6px 0}
++#cocut-comparison .cocut-tiny{color:#71352b;font-weight:700}
++#cocut-comparison .cocut-detail{padding-top:8px}
++#cocut-comparison .cocut-key{color:#394e5e}
++@media(max-width:600px){#cocut-comparison{padding:12px}#cocut-comparison .cocut-ledgers{grid-template-columns:1fr;gap:10px}}
++@media print{#cocut-comparison{display:none!important}}
++`;
++
++export function sourceAllocationSVG(src,{instance='selected'}={}){
++  // Local source coordinates (u across G, v along length) -> horizontal paper.
++  const k=.12,ox=20,oy=182,xy=([u,w])=>[ox+w*k,oy-u*k];
++  const svg=v('svg',{xmlns:NS,viewBox:'0 0 760 222',class:'cocut-map',role:'img','aria-label':src.plannedSourceId+' · реальные контуры '+src.pieces.map(p=>p.sheetId).join(' и '),'data-planned-source-id':src.plannedSourceId,'data-scale':k,'data-origin-x':ox,'data-origin-y':oy});
++  svg.append(v('title',{},src.plannedSourceId+' · 6000 × 1150 мм; '+src.pieces.map(p=>p.sheetId+' '+p.selectedLengthMm+' мм').join('; ')),v('desc',{},'Только номинальная геометрия. Цвет: сохраняемые детали. Штриховка: удаление по контуру. Серый: полный хвост. Направление профиля вдоль длины, без поворота и зеркала.'));
++  const hatch='hatch-'+instance+'-'+src.plannedSourceId,defs=v('defs'),pattern=v('pattern',{id:hatch,patternUnits:'userSpaceOnUse',width:8,height:8});pattern.append(v('rect',{width:8,height:8,fill:'#f8e2bd'}),v('path',{d:'M0 8L8 0',stroke:'#b58b4b','stroke-width':.7}));defs.append(pattern);svg.append(defs);
++  const poly=(points,attrs)=>v('polygon',{points:points.map(xy).map(p=>p.join(',')).join(' '),...attrs});
++  for(const p of src.pieces)for(const o of p.slotRemovedRegions)svg.append(poly(o.polygon,{fill:'url(#'+hatch+')','data-region-id':o.regionId}));
++  svg.append(poly(src.fullWidthTailPolygon,{fill:'#d9e1e8','data-region-id':src.tailRegionId}));
++  src.pieces.forEach((p,i)=>{
++    svg.append(poly(p.retainedPolygon,{fill:i?'#65b6be':'#176e85',stroke:'#12394a','stroke-width':.7,'data-retained-sheet':p.sheetId}));
++    const x=ox+p.sourceStartMm*k;svg.append(v('line',{x1:x,x2:x,y1:oy-1150*k,y2:oy,stroke:i?'#a44136':'#132638','stroke-width':1.5,'stroke-dasharray':i?'5 3':'none','data-eave-sheet':p.sheetId}));
++  });
++  svg.append(v('rect',{x:ox,y:oy-1150*k,width:6000*k,height:1150*k,fill:'none',stroke:'#132638'}),
++    v('text',{x:ox,y:20,'font-size':15,fill:'#132638'},'6000 мм · направление профиля →'),
++    v('text',{x:ox,y:212,'font-size':15,fill:'#132638'},'Полная ширина 1150 мм · рабочая 1100 мм'));
++  return svg;
++}
++
++export function mountSourceAllocationComparison(base,{getSnapshot,onSelect}){
++  const result=tryPlanSourceAllocation(base),root=n('details');root.id='cocut-comparison';root.dataset.status=result.status;
++  const live=()=>getSnapshot()===base;
++  if(!document.getElementById('cocut-style')){const style=n('style',styles);style.id='cocut-style';document.head.append(style);}
++  if(result.status!=='AVAILABLE_TEST_ONLY'){
++    root.append(n('summary','Совместный раскрой: сравнение недоступно'),n('p','Проверен только эталон S13: 10 × 8 м, высота 3 м, профлист 1150/1100 мм, шаг 10 мм, без дополнительных отступов. Действующая закупка не меняется.'));
++    return {element:root,select:()=>{}};
++  }
++  const c=result.candidate;
++  root.append(n('summary','Возможный совместный раскрой: 20 исходников (предварительно, не проверено для производства)'));
++  root.append(n('p','TEST_ONLY · НЕ ДЛЯ ЗАКАЗА. Новые торцы и резы не подтверждены. Это математическое сравнение конкретного S13, а не выбранный способ покупки.','cocut-warning'));
++  const ledgers=n('div',undefined,'cocut-ledgers'),baseRow=n('p','Действующая закупка'),planned=n('p','Возможный совместный раскрой');
++  baseRow.append(n('strong','36 исходников · 216 м / 248,4 м²'),n('span','На крышу: 36 цельных деталей.'));
++  planned.append(n('strong','20 исходников · 120 м / 138 м²'),n('span','Те же 36 деталей: 16 пар + 4 одиночных.'));
++  ledgers.append(baseRow,planned);root.append(ledgers,n('p','Положение, контуры и ID всех 36 деталей на крыше сохраняются. Новых монтажных стыков нет. Повторное применение произвольных диагональных обрезков выключено.'));
++  const label=n('label','Посмотреть исходник'),select=n('select');label.htmlFor='cocut-source';select.id='cocut-source';
++  for(const src of c.sources){const o=n('option',src.plannedSourceId+' → '+src.pieces.map(p=>p.sheetId).join(' + '));o.value=src.plannedSourceId;select.append(o);}
++  const detail=n('section',undefined,'cocut-detail');detail.id='cocut-selected-source';detail.setAttribute('aria-live','polite');root.append(label,select,detail);
++  const pieceButton=(p)=>{const b=n('button',p.sheetId+' · '+fmt(p.selectedLengthMm)+' мм');b.type='button';b.dataset.cocutSheet=p.sheetId;b.addEventListener('click',()=>{if(live())onSelect(p.sheetId);});return b;};
++  function sourceContent(src,full){
++    const block=n('div');block.dataset.cocutSource=src.plannedSourceId;
++    block.append(n('h3',src.plannedSourceId+' · '+src.faceId+' · '+src.pieces.length+' '+(src.pieces.length===1?'деталь':'детали')),n('p','Источник 6000 × 1150 мм. Полная ширина 1150 мм, рабочая 1100 мм. Профиль вдоль длины →; детали без поворота и зеркала.'),sourceAllocationSVG(src,{instance:full?'selected':'all'}));
++    if(full)block.append(n('p','Тёмный и светлый бирюзовый: сохраняемые детали. Штриховка: удаление по контуру. Серый: полный хвост. Чёрный торец: начало первой детали; красный пунктир: новый карнизный торец второй.','cocut-key'));
++    for(const p of src.pieces){
++      const row=n('div'),points=p.retainedPolygon,x=points.map(v=>v[0]),y=points.map(v=>v[1]);row.append(pieceButton(p));
++      if(full)row.append(n('p','Слот '+p.sourceStartMm+'–'+p.sourceEndMm+' мм, полная полоса 1150 мм. Габарит контура: '+fmt(Math.max(...x)-Math.min(...x))+' × '+fmt(Math.max(...y)-Math.min(...y))+' мм.'));
++      if(full&&p.selectedLengthMm<=200){
++        const minX=Math.min(...x),minY=Math.min(...y),k=120/Math.max(Math.max(...x)-minX,Math.max(...y)-minY),svg=v('svg',{xmlns:NS,viewBox:'0 0 180 150',role:'img','aria-label':'Увеличенный настоящий контур '+p.sheetId,'data-enlarged-sheet':p.sheetId});
++        svg.style.width='180px';svg.style.maxWidth='100%';svg.append(v('polygon',{points:points.map(([u,w])=>[20+(u-minX)*k,135-(w-minY)*k].join(',')).join(' '),fill:'#65b6be',stroke:'#12394a'}));row.append(n('p','Увеличенный контур '+p.sheetId+'. Карниз снизу, профиль направлен вверх.'),svg);
++      }
++      if(p.sourceStartMm>0)row.append(n('p',p.sheetId+': новый поперечный карнизный торец; пригодность не подтверждена.','cocut-tiny'));
++      if(['F1-10','F3-10','F2-08','F4-08'].includes(p.sheetId))row.append(n('p',p.sheetId+': крайняя деталь; возможность крепления не подтверждена.','cocut-tiny'));
++      block.append(row);
++    }
++    block.append(n('p','Полный хвост: '+src.fullWidthTailLengthMm+' мм. Это не подтверждённый припуск на пропил.'));
++    if(full)block.append(n('p','Брутто 6,9 м² = оставлено '+fmt(src.retainedAreaMm2/1e6)+' + удаляется '+fmt(src.removedAreaMm2/1e6)+' м². ≈ Округлено только для чтения.','cocut-key'));
++    return block;
++  }
++  const all=n('details');all.id='cocut-all-sources';all.append(n('summary','Показать все 20 исходников'));
++  for(const src of c.sources){const row=sourceContent(src,false);row.className='cocut-source-row';all.append(row);}root.append(all);
++  const technical=n('details');technical.append(n('summary','Техническое сравнение и границы доказательства'),n('p','138 м² = ≈100,990613496 м² сохраняемого металла + ≈37,009386504 м² удаления. Покрытие ≈96,647615159 м²; боковой нахлёст ≈4,342998337 м². Сумма выбранных длин 109 560 мм; полный нераспределённый хвост 10 440 мм.'),n('p','20 деталей длиннее 3000 мм дают нижнюю границу 20 только для фиксированных полнополосных последовательных слотов. Глобальная оптимальность двумерного раскроя не заявлена. Минимальный хвост пары 350 мм не доказывает производственный допуск.'));
++  const pre=n('pre');pre.style.whiteSpace='pre-wrap';pre.style.overflowWrap='anywhere';pre.textContent=JSON.stringify(c,null,2);technical.append(pre);root.append(technical);
++  root.append(n('h3','Что не проверено для производства'),n('p','Конкретный SKU и наличие исходника; способ реза и ширина пропила; припуски, обработка и защита кромок; допустимость нового карнизного торца и новых поперечных торцов; верх/низ профиля, замки и направление монтажа; крепление коротких деталей, опирание и нагрузки. Стоимость и время изготовления не подтверждены.','cocut-warning'));
++  const show=src=>{if(!live())return;select.value=src.plannedSourceId;detail.replaceChildren(sourceContent(src,true));};
++  select.addEventListener('change',()=>{if(!live())return;const src=c.sources.find(s=>s.plannedSourceId===select.value);onSelect(src.pieces[0].sheetId);});
++  function selected(id){
++    if(!live())return;const src=c.sources.find(s=>s.pieces.some(p=>p.sheetId===id));if(!src)return;
++    const active=document.activeElement?.dataset.cocutSheet,refocus=active&&detail.contains(document.activeElement);
++    show(src);root.dataset.selectedSheet=id;for(const b of root.querySelectorAll('[data-cocut-sheet]'))b.setAttribute('aria-pressed',String(b.dataset.cocutSheet===id));
++    if(refocus)detail.querySelector('[data-cocut-sheet="'+active+'"]')?.focus({preventScroll:true});
++  }
++  show(c.sources[0]);return {element:root,select:selected};
++}
+--- a/sw.js
++++ b/sw.js
+@@ -1,5 +1,5 @@
+ /* The builder replaces this single configuration token with a hashed allowlist. */
+-const BUILD = {"version":"36e619b59ac463245bfa3233","resources":[{"path":"poc/geometry.mjs","sha256":"2a1fcce0e7a5b7c7f30f112055febff454db31adf993f0df7ca087f696dcee22","types":["text/javascript","application/javascript"]},{"path":"poc/gable-preview.mjs","sha256":"4e1aebe7b44bdd4c306eec65a41c3a70f90631aff4fee3fb1cf03853f0cea4cd","types":["text/javascript","application/javascript"]},{"path":"poc/multi-slope-preview.mjs","sha256":"c88efc79b75a947388ff1cebc98be3f4598a4a877be8309b5ab922b77acb9640","types":["text/javascript","application/javascript"]},{"path":"poc/physical-sheet-sim.mjs","sha256":"02f43947ae1f25beffa92276c9c676b6569f192f41f2281250b33238089bf482","types":["text/javascript","application/javascript"]},{"path":"poc/physical-sheet-validator.mjs","sha256":"4b0bd427690d3f5e49769535b9372be68d96f976e556e7211b986d8f9929aad6","types":["text/javascript","application/javascript"]},{"path":"prototype/physical-sheet-adapter.mjs","sha256":"e3398be0a3abf341976bcba61698f0cd37c5d9a013ef03988fe9f0a457dcca10","types":["text/javascript","application/javascript"]},{"path":"prototype/rectangular-draft.mjs","sha256":"d97775b477138cdfc84a32e342cd523f8c07fb76d2ee1c6f8032b7ea87884edd","types":["text/javascript","application/javascript"]},{"path":"prototype/trapezoid-draft.mjs","sha256":"95529340ecf31054d765471b03d17c3b0d3dd640f6dd3f42f864a5682c4c6661","types":["text/javascript","application/javascript"]},{"path":"prototype/connected-roof-draft.mjs","sha256":"06c21e75799e937cb66adb56f2778c1db0c60aa18d8f2ad8f7758745c3cbef15","types":["text/javascript","application/javascript"]},{"path":"prototype/metal-tile-draft.mjs","sha256":"eb0623dc8ef35115cf39e90a780159e9068aac00c1b9f661130121c69c2b5e87","types":["text/javascript","application/javascript"]},{"path":"prototype/metal-tile-rules.mjs","sha256":"bbced17b6f283e341772d3e55234e6d1cdc1920ce94ef1991dc74f88fdab532f","types":["text/javascript","application/javascript"]},{"path":"prototype/metal-tile-ui.mjs","sha256":"326c8c5c130bab8889c0f71ca5199c4bde42bccf34e44dc622371ebef9e8a284","types":["text/javascript","application/javascript"]},{"path":"prototype/required-cover.mjs","sha256":"1228fb19b904d0051d9b410ebc81295996b60594c701ebfdc330e37f28c47ae4","types":["text/javascript","application/javascript"]},{"path":"prototype/cover-layout.mjs","sha256":"4e3545fef2955bb9fabf2284e1ed43937bd2f3dd3d821cf5759a066f2a5888c5","types":["text/javascript","application/javascript"]},{"path":"prototype/cover-ui.mjs","sha256":"33663c9f6a0290245f324ab34e0087cfdd1c85ac4614b70eba416d705c4f6a6d","types":["text/javascript","application/javascript"]},{"path":"prototype/cover-print.mjs","sha256":"e85c360c67e3da131710afd7a767b1139286022574d5501190c713bf058ebbcd","types":["text/javascript","application/javascript"]},{"path":"prototype/workspace-ui.mjs","sha256":"5c6aeb1cc2776f7dbbc7c813adf6dd1ce9b44223bddd990e65ed608cc39283a2","types":["text/javascript","application/javascript"]},{"path":"prototype/roofing-language.mjs","sha256":"8ee28c021eca1780dca2bceacafbd0c57e021dd04e46a578c0a8f10be44a1d95","types":["text/javascript","application/javascript"]},{"path":"prototype/project-data.mjs","sha256":"6d25e3f8ecdf52379094aeac8ffbd1302066be21740de5b217b35cf6c901ba9b","types":["text/javascript","application/javascript"]},{"path":"prototype/project-store.mjs","sha256":"7aed9fe5e6540e55a243acc6eac88ef009b06916716b9e197b5b1a2954bde615","types":["text/javascript","application/javascript"]},{"path":"prototype/project-form.mjs","sha256":"70c9662a0b5d64ec9155a1ccf03d6b8889afe79215b58a88f36cd623400b0ea2","types":["text/javascript","application/javascript"]},{"path":"prototype/project-library.mjs","sha256":"13d81c27a4fd931a55dcc917f9907a8e28fe1038ae6f547b3edc40bce8f5d054","types":["text/javascript","application/javascript"]},{"path":"prototype/survey-draft.mjs","sha256":"ca106b9f6a6351ac6f6042638645d5454692eaaf58e7a69fc701c47d11e01a89","types":["text/javascript","application/javascript"]},{"path":"prototype/survey-ui.mjs","sha256":"fb0a25bb11053124fa3aab16c78687361ffc2e493de5b7550d0924bae572a6d9","types":["text/javascript","application/javascript"]},{"path":"prototype/standard-sheet-draft.mjs","sha256":"436cc8a2f03b636c065681dadd57405289f34a27a8e62bd400d75988df81b757","types":["text/javascript","application/javascript"]},{"path":"prototype/standard-sheet-ui.mjs","sha256":"33a67f587eb4097a04c8d153ea0a8818fd240e3b3d659cabd3560392e9c23fd7","types":["text/javascript","application/javascript"]},{"path":"prototype/trapezoid-stock-draft.mjs","sha256":"4b36ee512403768f66be9816290bff30bcbc98158e445767c7512e1b928e9604","types":["text/javascript","application/javascript"]},{"path":"prototype/trapezoid-stock-ui.mjs","sha256":"b01b2d29cc469fdeb5ef59ae31a0ff51c1db620dfb4623ea3bc5e7dfed50489d","types":["text/javascript","application/javascript"]},{"path":"prototype/connected-stock-draft.mjs","sha256":"5bf5c59529b2367551889f68f7fcc966d748b040530a2c50fdc3b43ccf9ad1b3","types":["text/javascript","application/javascript"]},{"path":"prototype/connected-stock-ui.mjs","sha256":"75b20d9c9eee63ff0cb5fb89bcadac35f53777bf41f9ab8275f72907003ea689","types":["text/javascript","application/javascript"]},{"path":"delivery/pwa-client.mjs","sha256":"edd332a45535263625b2488b62c70657a483643182b929ddcee890a68cc99266","types":["text/javascript","application/javascript"]},{"path":"icons/roof-192.png","sha256":"80e8a37de3b7b70115ca1d9b9b036342b957bbd860bec890477fa81502cc357f","types":["image/png"]},{"path":"icons/roof-512.png","sha256":"d4b5422e58d539459b4eddc9d5198e0181cea1133dd39e56bce3b22bff130cb2","types":["image/png"]},{"path":"manifest.webmanifest","sha256":"938ae64c646697179774644fb2c227a7d8a765ed24f3c3eddb1b0399c5ed736d","types":["application/manifest+json","application/json"]},{"path":"index.html","sha256":"b7218140a5734fc74dc38c397d814aa91f4e8affdcb9fe2abcd2cd193a205ba0","types":["text/html"]}]};
++const BUILD = {"version":"2207cab3ef38e43114cef6ab","resources":[{"path":"poc/geometry.mjs","sha256":"2a1fcce0e7a5b7c7f30f112055febff454db31adf993f0df7ca087f696dcee22","types":["text/javascript","application/javascript"]},{"path":"poc/gable-preview.mjs","sha256":"4e1aebe7b44bdd4c306eec65a41c3a70f90631aff4fee3fb1cf03853f0cea4cd","types":["text/javascript","application/javascript"]},{"path":"poc/multi-slope-preview.mjs","sha256":"c88efc79b75a947388ff1cebc98be3f4598a4a877be8309b5ab922b77acb9640","types":["text/javascript","application/javascript"]},{"path":"poc/physical-sheet-sim.mjs","sha256":"02f43947ae1f25beffa92276c9c676b6569f192f41f2281250b33238089bf482","types":["text/javascript","application/javascript"]},{"path":"poc/physical-sheet-validator.mjs","sha256":"4b0bd427690d3f5e49769535b9372be68d96f976e556e7211b986d8f9929aad6","types":["text/javascript","application/javascript"]},{"path":"prototype/physical-sheet-adapter.mjs","sha256":"e3398be0a3abf341976bcba61698f0cd37c5d9a013ef03988fe9f0a457dcca10","types":["text/javascript","application/javascript"]},{"path":"prototype/rectangular-draft.mjs","sha256":"d97775b477138cdfc84a32e342cd523f8c07fb76d2ee1c6f8032b7ea87884edd","types":["text/javascript","application/javascript"]},{"path":"prototype/trapezoid-draft.mjs","sha256":"95529340ecf31054d765471b03d17c3b0d3dd640f6dd3f42f864a5682c4c6661","types":["text/javascript","application/javascript"]},{"path":"prototype/connected-roof-draft.mjs","sha256":"06c21e75799e937cb66adb56f2778c1db0c60aa18d8f2ad8f7758745c3cbef15","types":["text/javascript","application/javascript"]},{"path":"prototype/metal-tile-draft.mjs","sha256":"eb0623dc8ef35115cf39e90a780159e9068aac00c1b9f661130121c69c2b5e87","types":["text/javascript","application/javascript"]},{"path":"prototype/metal-tile-rules.mjs","sha256":"bbced17b6f283e341772d3e55234e6d1cdc1920ce94ef1991dc74f88fdab532f","types":["text/javascript","application/javascript"]},{"path":"prototype/metal-tile-ui.mjs","sha256":"326c8c5c130bab8889c0f71ca5199c4bde42bccf34e44dc622371ebef9e8a284","types":["text/javascript","application/javascript"]},{"path":"prototype/required-cover.mjs","sha256":"1228fb19b904d0051d9b410ebc81295996b60594c701ebfdc330e37f28c47ae4","types":["text/javascript","application/javascript"]},{"path":"prototype/cover-layout.mjs","sha256":"4e3545fef2955bb9fabf2284e1ed43937bd2f3dd3d821cf5759a066f2a5888c5","types":["text/javascript","application/javascript"]},{"path":"prototype/cover-ui.mjs","sha256":"33663c9f6a0290245f324ab34e0087cfdd1c85ac4614b70eba416d705c4f6a6d","types":["text/javascript","application/javascript"]},{"path":"prototype/cover-print.mjs","sha256":"e85c360c67e3da131710afd7a767b1139286022574d5501190c713bf058ebbcd","types":["text/javascript","application/javascript"]},{"path":"prototype/workspace-ui.mjs","sha256":"5c6aeb1cc2776f7dbbc7c813adf6dd1ce9b44223bddd990e65ed608cc39283a2","types":["text/javascript","application/javascript"]},{"path":"prototype/roofing-language.mjs","sha256":"8ee28c021eca1780dca2bceacafbd0c57e021dd04e46a578c0a8f10be44a1d95","types":["text/javascript","application/javascript"]},{"path":"prototype/project-data.mjs","sha256":"6d25e3f8ecdf52379094aeac8ffbd1302066be21740de5b217b35cf6c901ba9b","types":["text/javascript","application/javascript"]},{"path":"prototype/project-store.mjs","sha256":"7aed9fe5e6540e55a243acc6eac88ef009b06916716b9e197b5b1a2954bde615","types":["text/javascript","application/javascript"]},{"path":"prototype/project-form.mjs","sha256":"70c9662a0b5d64ec9155a1ccf03d6b8889afe79215b58a88f36cd623400b0ea2","types":["text/javascript","application/javascript"]},{"path":"prototype/project-library.mjs","sha256":"13d81c27a4fd931a55dcc917f9907a8e28fe1038ae6f547b3edc40bce8f5d054","types":["text/javascript","application/javascript"]},{"path":"prototype/survey-draft.mjs","sha256":"ca106b9f6a6351ac6f6042638645d5454692eaaf58e7a69fc701c47d11e01a89","types":["text/javascript","application/javascript"]},{"path":"prototype/survey-ui.mjs","sha256":"fb0a25bb11053124fa3aab16c78687361ffc2e493de5b7550d0924bae572a6d9","types":["text/javascript","application/javascript"]},{"path":"prototype/standard-sheet-draft.mjs","sha256":"436cc8a2f03b636c065681dadd57405289f34a27a8e62bd400d75988df81b757","types":["text/javascript","application/javascript"]},{"path":"prototype/standard-sheet-ui.mjs","sha256":"33a67f587eb4097a04c8d153ea0a8818fd240e3b3d659cabd3560392e9c23fd7","types":["text/javascript","application/javascript"]},{"path":"prototype/trapezoid-stock-draft.mjs","sha256":"4b36ee512403768f66be9816290bff30bcbc98158e445767c7512e1b928e9604","types":["text/javascript","application/javascript"]},{"path":"prototype/trapezoid-stock-ui.mjs","sha256":"b01b2d29cc469fdeb5ef59ae31a0ff51c1db620dfb4623ea3bc5e7dfed50489d","types":["text/javascript","application/javascript"]},{"path":"prototype/connected-stock-draft.mjs","sha256":"5bf5c59529b2367551889f68f7fcc966d748b040530a2c50fdc3b43ccf9ad1b3","types":["text/javascript","application/javascript"]},{"path":"prototype/connected-stock-ui.mjs","sha256":"a28cc8604d15233011d798444cf3d9c6481e9b82078f95d53d1ff432aec2121a","types":["text/javascript","application/javascript"]},{"path":"prototype/source-allocation-draft.mjs","sha256":"5940a6869235544f42fe8d22e0e18307042ff67904938711785c305581ab45a1","types":["text/javascript","application/javascript"]},{"path":"prototype/source-allocation-ui.mjs","sha256":"eb4c48808754573ae08d83e1a0f393f98569964e79a98ed69985adae503d20f1","types":["text/javascript","application/javascript"]},{"path":"delivery/pwa-client.mjs","sha256":"edd332a45535263625b2488b62c70657a483643182b929ddcee890a68cc99266","types":["text/javascript","application/javascript"]},{"path":"icons/roof-192.png","sha256":"80e8a37de3b7b70115ca1d9b9b036342b957bbd860bec890477fa81502cc357f","types":["image/png"]},{"path":"icons/roof-512.png","sha256":"d4b5422e58d539459b4eddc9d5198e0181cea1133dd39e56bce3b22bff130cb2","types":["image/png"]},{"path":"manifest.webmanifest","sha256":"938ae64c646697179774644fb2c227a7d8a765ed24f3c3eddb1b0399c5ed736d","types":["application/manifest+json","application/json"]},{"path":"index.html","sha256":"69ea6c49c7f2758b8fe240e62e3c09b35eaf329e5dff25d9e48fd2283c6e50be","types":["text/html"]}]};
+ const BASE = new URL('./', self.location.href);
+ const PREFIX = 'roof-static-' + encodeURIComponent(BASE.pathname) + '-';
+ const CACHE = PREFIX + BUILD.version;

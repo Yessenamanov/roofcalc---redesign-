@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "verificationMode": "ACTUAL_CHECKOUT",
+  "version": "36e619b59ac463245bfa3233",
+  "candidate": "roofcalc-static-36e619b59ac463245bfa3233.zip",
+  "sha256": "8aaa07d5ba74f787556522b6a642ad9dff0a62552c42656da6b36b3a54fcd49c",
+  "bytes": 225922,
+  "baselineSHA256": "db16309c3197e6766bcaba7c6b49f54a175b36455ee9f195997c08b64f67f11d",
+  "runtimeFiles": 36,
+  "runtimeDelta": [
+    "index.html",
+    "prototype/connected-stock-draft.mjs",
+    "prototype/connected-stock-ui.mjs",
+    "sw.js"
+  ],
+  "unchangedRuntimeFiles": 32,
+  "LENGTH01SHA256": "4e3545fef2955bb9fabf2284e1ed43937bd2f3dd3d821cf5759a066f2a5888c5",
+  "serviceWorkerResourceHashes": 35,
+  "twoBuildsByteIdentical": true,
+  "zipBytesReproducible": true,
+  "runtimeDiffReplay": true,
+  "sourceDiffReplay": true,
+  "taskDiffReplay": true,
+  "preflightFilesChecked": 186,
+  "omittedPreflightFiles": [],
+  "sourceDelta": [
+    "PROJECT_CONTEXT.md",
+    "prototype/connected-stock-draft.mjs",
+    "prototype/connected-stock-ui.mjs",
+    "prototype/connected-stock.test.mjs",
+    "prototype/physical-sheet-sim.html"
+  ],
+  "distFilesUnchanged": 32,
+  "indexUnchanged": true,
+  "HEADUnchanged": true,
+  "newProductionDependencies": 0
+}

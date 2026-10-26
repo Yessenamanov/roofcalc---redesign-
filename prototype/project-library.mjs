@@ -1,6 +1,14 @@
 import {openProjectStore} from './project-store.mjs';
 import {makeProject,projectSchemaVersion,parseProjectArchive,serializeProjectArchive,MAX_ARCHIVE_BYTES} from './project-data.mjs';
 
+// DTO object key order is irrelevant; every saved user value must agree.
+function sameValues(a,b){
+  if(a===b)return true;
+  if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;
+  const keys=Object.keys(a);
+  return keys.length===Object.keys(b).length&&keys.every(key=>Object.hasOwn(b,key)&&sameValues(a[key],b[key]));
+}
+
 export async function mountProjectLibrary({form,workspace}){
   const $=id=>document.getElementById(id),controls=document.querySelector('.controls');
   const current=document.createElement('div');current.className='project-current';current.innerHTML=`<strong id="project-current">Первый расчёт</strong><span id="project-save-state" role="status" aria-live="polite">Открытие хранилища…</span>`;
@@ -20,7 +28,7 @@ export async function mountProjectLibrary({form,workspace}){
   <div class="project-actions"><button id="project-backup" type="button">Резервная копия всех</button><button id="project-import" type="button">Импорт JSON</button></div>
   <details><summary>Возврат к прежней версии</summary><p class="hint">Объекты с новым обмером требуют обновлённого приложения. Перед первым сохранением нового обмера старого объекта его прежняя версия резервируется отдельно. Эта копия не включает последующие правки.</p><button id="project-legacy-backup" type="button">Копия до нового обмера</button></details>
   <input id="project-file" type="file" accept="application/json,.json" hidden>
-  <details><summary>О хранении данных</summary><p class="hint">Удаление профиля или приложения вместе с данными и смена адреса могут удалить объекты. Резервная копия включает несохранённые правки. Импорт добавляет отдельные копии. Файл не подтверждает пригодность расчёта для заказа.</p>
+  <details><summary>О хранении данных</summary><p class="hint">Удаление профиля или приложения вместе с данными и смена адреса могут удалить объекты. Полная копия создаётся после сохранения правок. При конфликте или ошибке сохранения выгрузите черновик кнопкой «Объект в JSON». Импорт добавляет отдельные копии. Файл не подтверждает пригодность расчёта для заказа.</p>
   <button id="project-persist" type="button">Запросить постоянное хранение</button><span id="project-persist-state" class="hint" role="status"></span>
   </details><div class="project-danger"><button id="project-delete" type="button">Удалить открытый объект</button></div></div>`;
   document.body.append(panel);
@@ -41,7 +49,7 @@ export async function mountProjectLibrary({form,workspace}){
   panel.addEventListener('click',event=>{if(event.target===panel){const r=panel.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closePanel();}});
   // Native modal dialog supplies keyboard focus containment and Escape; scrolling
   // is contained separately so touch/wheel cannot move the calculator behind it.
-  let store=null,active=null,stored=false,dirty=false,conflict=false,restoring=true,busy=false,version=0,timer=null,pending=null;
+  let store=null,active=null,stored=false,dirty=false,conflict=false,restoring=true,busy=false,version=0,timer=null,pending=null,saveError=null;
   function state(text){$('project-save-state').textContent=text;}
   function error(e){$('project-error').hidden=false;$('project-error').textContent=e.message??String(e);$('project-retry').hidden=false;showPanel();}
   function clearError(){$('project-error').hidden=true;$('project-error').textContent='';$('project-retry').hidden=true;}
@@ -74,12 +82,12 @@ export async function mountProjectLibrary({form,workspace}){
           // A newer edit may have arrived during this transaction. Keep its raw values.
           for(const key of ['id','revision','createdAt','updatedAt'])active[key]=saved[key];
           $('project-current').dataset.projectId=active.id;
-          stored=true;dirty=version!==stamp;state(dirty?'Есть несохранённые изменения':'Изменения сохранены');clearError();
+          stored=true;dirty=version!==stamp;saveError=null;state(dirty?'Есть несохранённые изменения':'Изменения сохранены');clearError();
         }
         try{await refresh();}catch(e){error(e);}
         return true;
       }catch(e){
-        dirty=true;state('Не удалось сохранить');
+        dirty=true;saveError=e;state('Не удалось сохранить');
         if(e.code==='CONFLICT'){conflict=true;$('project-conflict').hidden=false;}
         error(e);return false;
       }
@@ -88,7 +96,7 @@ export async function mountProjectLibrary({form,workspace}){
     if(ok&&dirty)return flush();return ok;
   }
   async function activate(project){
-    restoring=true;try{active=structuredClone(project);stored=true;dirty=false;conflict=false;version++;clearTimeout(timer);$('project-conflict').hidden=true;clearError();title();form.restore(project.data);workspace.setStage('roof');state('Изменения сохранены');await refresh(project.id);}finally{restoring=false;}
+    restoring=true;try{active=structuredClone(project);stored=true;dirty=false;conflict=false;saveError=null;version++;clearTimeout(timer);$('project-conflict').hidden=true;clearError();title();form.restore(project.data);workspace.setStage('roof');state('Изменения сохранены');await refresh(project.id);}finally{restoring=false;}
   }
   function download(projects,name){
     const text=serializeProjectArchive(projects),url=URL.createObjectURL(new Blob([text],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -123,14 +131,25 @@ export async function mountProjectLibrary({form,workspace}){
   on('project-delete',async()=>{
     if(!active||!confirm('Удалить объект «'+active.name+'» из этого браузера?'))return;
     if(!await flush())return;await store.remove(active.id,active.revision);
-    active=null;stored=false;dirty=false;conflict=false;restoring=true;
+    active=null;stored=false;dirty=false;conflict=false;saveError=null;restoring=true;
     try{form.restore(form.defaults());title();$('project-conflict').hidden=true;clearError();state('Объект удалён');await refresh();}finally{restoring=false;}
   });
   on('project-export',async()=>exportCurrent());
   on('project-backup',async()=>{
-    // Include the in-memory draft even if writing has failed or conflicted.
+    const refuse=reason=>{throw new Error('Полная резервная копия не создана: '+reason+' Текущие правки можно выгрузить кнопкой «Объект в JSON».');};
+    // Let an in-flight explicit retry finish; do not silently retry a failed save.
+    if(!pending&&saveError)refuse(saveError.message);
+    if(!await flush())refuse(saveError?.message??'Не удалось подтвердить сохранение правок.');
+    // exportProjects reads all validated records in one readonly transaction.
+    // Compare against that result, never replace it with the in-memory branch.
     await connect();const projects=await store.exportProjects();
-    if(active){const index=projects.findIndex(p=>p.id===active.id);if(index<0)projects.push(active);else projects[index]=active;}
+    if(active){
+      if(!stored||dirty||pending||conflict)refuse('Не удалось подтвердить сохранение всех правок.');
+      const saved=projects.find(p=>p.id===active.id);
+      if(!saved)refuse('Открытый объект отсутствует в хранилище: возможно, он удалён в другом окне.');
+      if(saved.revision!==active.revision)refuse('Объект изменён в другом окне. Открытая версия устарела.');
+      if(!sameValues(saved,active))refuse('Открытые данные не совпадают с сохранённой версией объекта.');
+    }
     download(projects,'roofcalc-backup.json');
   });
   on('project-legacy-backup',async()=>{

@@ -94,7 +94,7 @@ body{font-size:15px}.hint,.input-intro{font-size:13px}label{font-size:13px}input
 <div id="connected-params"></div>
 <p class="hint" id="connected-help">Размеры в плане и высота задаются целыми миллиметрами, от 1 до 100 000. Истинные длины скатов вычисляются по геометрии. Покрытие по контуру, без добавок; составные ряды и повторное применение обрезков выключены.</p>
 </div>
-<div class="field"><label for="supply-mode">Способ снабжения</label><select id="supply-mode" aria-describedby="supply-help"><option value="CUT_TO_SIZE">Листы под размер</option><option value="STANDARD_6000">Стандартные листы 6 м</option></select><p id="supply-help" class="hint">6 м: предварительно для двух прямоугольных скатов профлиста, без стыков. Наличие, резы и крепление требуют проверки. Смена способа очищает старую ведомость.</p></div>
+<div class="field"><label for="supply-mode">Способ снабжения</label><select id="supply-mode" aria-describedby="supply-help"><option value="CUT_TO_SIZE">Листы под размер</option><option value="STANDARD_6000">Стандартные листы 6 м</option></select><p id="supply-help" class="hint">6 м: предварительно для двух прямоугольных скатов, одного трапециевидного ската и полных S11/S12/S13/S20 профлиста, без стыков. Наличие, резы и крепление требуют проверки. Смена способа очищает старую ведомость.</p></div>
 <div class="field"><label for="mode">Профиль</label><select id="mode"><option value="CUSTOM">Пользовательские параметры</option><option value="MP20">МП-20×1100-R · номинальные ширины</option><optgroup label="Технические проверки"><option value="TEST">Контрольный пример</option><option value="REAL">Проверка неподтверждённого профиля</option></optgroup></select></div>
 <div class="field"><label for="width">Общий карниз, мм</label><input id="width" type="text" inputmode="decimal" value="12000" aria-describedby="width-help"><p id="width-help" class="hint">Длина каждого из двух одинаковых карнизов вдоль его линии, от левого до правого края. Это также длина общего конька; два карниза не складывайте.</p></div>
 <div id="draft-fields">
@@ -140,6 +140,8 @@ import {calculateCoverLayout,explainCandidateFailure} from '/prototype/cover-lay
 import {mountCoverControls} from '/prototype/cover-ui.mjs';
 import {mountPrint} from '/prototype/cover-print.mjs';
 import {withStandardSheets,StockInputError} from '/prototype/standard-sheet-draft.mjs';
+import {withTrapezoidStandardSheets} from '/prototype/trapezoid-stock-draft.mjs';
+import {withConnectedStandardSheets,connectedStockSettings} from '/prototype/connected-stock-draft.mjs';
 import {mountStandardSheetUI,stockLengthMessage,stockSnapshotLengthFailure} from '/prototype/standard-sheet-ui.mjs';
 import {mountWorkspace} from '/prototype/workspace-ui.mjs';
 import {createSurveyUI} from '/prototype/survey-ui.mjs';
@@ -283,7 +285,7 @@ function renderSurveySummary(r){
 }
 
 function renderDraft(r){
-  if($('supply-mode').value==='STANDARD_6000'){const message=stockSnapshotLengthFailure(r);if(message)throw new StockInputError(message,'maxMm');r=withStandardSheets(r,{material:$('material').value});}
+  if($('supply-mode').value==='STANDARD_6000'){const isHipStock=r.kind==='CONNECTED_ROOF_DRAFT'&&['S11','S12','S13','S20'].includes(r.input.template);if(!isHipStock){const message=stockSnapshotLengthFailure(r);if(message)throw new StockInputError(message,'maxMm');}r=(isHipStock?withConnectedStandardSheets:r.kind==='TRAPEZOID_DRAFT'?withTrapezoidStandardSheets:withStandardSheets)(r,{material:$('material').value});}
   if(r.supply){snapshot=r;window.physicalSnapshot=r;$('status').className='state';stockUI.render(r);return;}
   const isConnected=r.kind==='CONNECTED_ROOF_DRAFT',isTrap=r.kind==='TRAPEZOID_DRAFT',hasContour=isTrap||isConnected;$('status').className='state';
   r=withEdgeWarnings(r);snapshot=r;window.physicalSnapshot=r;
@@ -305,9 +307,9 @@ function renderDraft(r){
 let projectForm=null;
 function calculate(){if(document.activeElement?.matches('input,select,textarea'))document.activeElement.blur();invalidate();$('calculate').disabled=true;try{
   const unsupported=projectForm?.unsupported();if(unsupported){const error=new Error(unsupported);error.projectInput=true;throw error;}
-  if($('supply-mode').value==='STANDARD_6000'&&(!practical()||metalUI.active||trap()||connected()&&$('family').value!=='S19'))throw new StockInputError('Стандартные листы 6 м поддержаны только для двух прямоугольных скатов профлиста. Выберите «Листы под размер» для этого материала или формы.','supply-mode');
+  if($('supply-mode').value==='STANDARD_6000'&&(!practical()||metalUI.active||connected()&&!['S19','S11','S12','S13','S20'].includes($('family').value)))throw new StockInputError('Стандартные листы 6 м поддержаны для двух прямоугольных скатов, одного трапециевидного ската или полных S11/S12/S13/S20 профлиста. Для неподдержанных случаев выберите «Листы под размер».','supply-mode');
   if(metalUI.active){const profile=metalUI.read(),roof={...connectedControls(),profile:'CUSTOM',grossWidthMm:profile.grossWidthMm,workingWidthMm:profile.workingWidthMm,minMm:'',maxMm:'',stepMm:''};renderDraft(calculateCoverLayout({roof,material:'METAL_TILE',metalProfile:profile,...coverUI.read(roof)}));}
-  else if(connected()){const roof=connectedControls();renderDraft(calculateCoverLayout({roof,material:'PROFILED_SHEET',metalProfile:null,...coverUI.read(roof)}));}else if(trap())renderDraft(trapezoidSession.calculate());else if(practical())renderDraft(surveyUI.active?calculateSurveyDraft(draftControls(),surveyUI.capture(),{material:$('material').value}):draftSession.calculate());else render(session.calculate());
+  else if(connected()){const roof=connectedControls(),settings={roof,material:'PROFILED_SHEET',metalProfile:null,...coverUI.read(roof)};if($('supply-mode').value==='STANDARD_6000'&&['S11','S12','S13','S20'].includes(roof.template)){connectedStockSettings(settings);renderDraft(connectedSession.calculate());}else renderDraft(calculateCoverLayout(settings));}else if(trap())renderDraft(trapezoidSession.calculate());else if(practical())renderDraft(surveyUI.active?calculateSurveyDraft(draftControls(),surveyUI.capture(),{material:$('material').value}):draftSession.calculate());else render(session.calculate());
 }catch(error){
   if($('supply-mode').value==='STANDARD_6000'&&error.lengthFailure){const message=stockLengthMessage(error.lengthFailure);if(message){error.message=message;error.field='maxMm';}}
   invalidate();$('status').textContent='Расчёт не выполнен';$('status').dataset.diagnostic=error.code??error.status??'INVALID';$('status').className='state invalid';

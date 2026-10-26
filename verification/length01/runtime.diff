@@ -1,0 +1,182 @@
+--- a/prototype/cover-layout.mjs
++++ b/prototype/cover-layout.mjs
+@@ -42,11 +42,103 @@
+   if(typeof s!=='string'||!/^\d{1,6}(?:\.\d{1,6})?$/.test(s)||!Number.isFinite(Number(s))||Number(s)>100000)fail(name+': нужны неотрицательные миллиметры до 100 000.',name);
+   return Number(s);
+ }
+-// Exact square of the represented binary64 demand for the existing metal rule API.
+-function squaredDTO(x){
+-  const v=new DataView(new ArrayBuffer(8));v.setFloat64(0,x);const bits=v.getBigUint64(0),e=Number((bits>>52n)&2047n)-1023-52;
+-  let n=(bits&((1n<<52n)-1n))|(1n<<52n),d=1n;if(e>=0)n<<=BigInt(e);else d<<=BigInt(-e);
+-  return {n:String(n*n),d:String(d*d)};
++function numericLengthFailure(){
++  const error=new ConnectedInputError('NUMERIC_LENGTH_UNPROVEN: точное требование к длине не согласуется с численной развёрткой. Раскладка не выдана.','rows','UNSUPPORTED');
++  error.code='NUMERIC_LENGTH_UNPROVEN';throw error;
++}
++// Length decisions only: no new contours, placements or roof model. Supported
++// charts have a level eave and one contained level top/apex. In their true plane
++// the sides are u=X*v/H and u=B-(B-X-T)*v/H; the changed limits are -e and H-r.
++// Thus a strip's extremum and each candidate part belong to Q(sqrt(vScale²)).
++// Keep that exact requirement until AFTER min/max/grid/metal-rule decisions.
++function exactLengthBasis(surface,face,boundary){
++  const gcd=(a,b)=>{a=a<0n?-a:a;while(b)[a,b]=[b,a%b];return a;};
++  const q=(n,d=1n)=>{if(!d)numericLengthFailure();if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};};
++  const read=value=>{
++    if(typeof value==='bigint')return q(value);
++    const [mantissa,exponent='0']=String(value).toLowerCase().split('e'),[whole,fraction='']=mantissa.split('.'),power=Number(exponent)-fraction.length,n=BigInt(whole+fraction);
++    return power>=0?q(n*10n**BigInt(power)):q(n,10n**BigInt(-power));
++  };
++  const add=(x,y)=>q(x.n*y.d+y.n*x.d,x.d*y.d),neg=x=>q(-x.n,x.d),sub=(x,y)=>add(x,neg(y)),mul=(x,y)=>q(x.n*y.n,x.d*y.d),div=(x,y)=>q(x.n*y.d,x.d*y.n);
++  const zero=q(0n),one=q(1n),factor=q(BigInt(face.vScaleSquared.n),BigInt(face.vScaleSquared.d));
++  const root=n=>{let a=0n,b=n+1n;while(a+1n<b){const m=(a+b)/2n;if(m*m<=n)a=m;else b=m;}return a;};
++  const sn=root(factor.n),sd=root(factor.d),rationalRoot=sn*sn===factor.n&&sd*sd===factor.d?q(sn,sd):null;
++  const make=(a,b=zero)=>rationalRoot?{a:add(a,mul(b,rationalRoot)),b:zero}:{a,b};
++  const E=x=>make(read(x)),sum=(x,y)=>make(add(x.a,y.a),add(x.b,y.b)),minus=x=>make(neg(x.a),neg(x.b)),difference=(x,y)=>sum(x,minus(y));
++  const product=(x,y)=>make(add(mul(x.a,y.a),mul(mul(x.b,y.b),factor)),add(mul(x.a,y.b),mul(x.b,y.a)));
++  const quotient=(x,y)=>{
++    const denominator=sub(mul(y.a,y.a),mul(mul(y.b,y.b),factor));
++    const numerator=product(x,make(y.a,neg(y.b)));return make(div(numerator.a,denominator),div(numerator.b,denominator));
++  };
++  const sign=x=>{
++    const a=x.a.n<0n?-1:x.a.n>0n?1:0,b=x.b.n<0n?-1:x.b.n>0n?1:0;
++    if(!a)return b;if(!b||a===b)return a;
++    const delta=sub(mul(x.a,x.a),mul(mul(x.b,x.b),factor)).n;return delta===0n?0:a*(delta>0n?1:-1);
++  };
++  const compare=(x,y)=>sign(difference(x,y)),minimum=(x,y)=>compare(x,y)<=0?x:y;
++  const number=x=>{
++    const value=r=>Number(r.n)/Number(r.d);
++    // Match the base selector's single sqrt for a pure radical, rather than a
++    // separately rounded scale multiplication (the original LENGTH-01 cause).
++    const result=!x.b.n?value(x.a):!x.a.n?Math.sign(Number(x.b.n))*Math.sqrt(value(mul(mul(x.b,x.b),factor))):value(x.a)+value(x.b)*Math.sqrt(value(factor));
++    if(!Number.isFinite(result))numericLengthFailure();return result;
++  };
++  const floor=x=>{
++    // Number supplies only a search seed. Both final inequalities are exact.
++    const seed=Math.floor(number(x));if(!Number.isSafeInteger(seed))numericLengthFailure();let n=BigInt(seed);
++    if(compare(x,E(n))<0)n--;else if(compare(x,E(n+1n))>=0)n++;
++    if(compare(x,E(n))<0||compare(x,E(n+1n))>=0)numericLengthFailure();return n;
++  };
++  const ceil=x=>-floor(minus(x));
++  const squareDTO=x=>{
++    const square=product(x,x);
++    // Respect the existing metal API's 160-digit rational limit as well.
++    if(!square.b.n&&String(square.a.n).length<=160&&String(square.a.d).length<=160)return {n:String(square.a.n),d:String(square.a.d)};
++    // The unchanged metal API compares only against INTEGER lengths: all its
++    // bounds, lattice points and forbidden interval endpoints are integers.
++    // A rational witness in the SAME open unit cell preserves every decision.
++    // Its artificial continuous length is never used as the selected length.
++    const n=floor(x),witness=compare(x,E(n))===0?read(n):q(2n*n+1n,2n),s=mul(witness,witness);
++    return {n:String(s.n),d:String(s.d)};
++  };
++  const lengthNumber=x=>{
++    const square=product(x,x);
++    const ratio=Number(square.a.n)/Number(square.a.d);
++    return !square.b.n&&Number.isFinite(ratio)?sign(x)*Math.sqrt(ratio):number(x);
++  };
++  const vertices=surface.geometryInput.model.vertices,[a,b]=face.eave.map(id=>vertices[id]),axis=a[0]!==b[0]?0:1,other=1-axis,direction=Math.sign(b[axis]-a[axis]);
++  const tops=face.vertexIds.filter(id=>!face.eave.includes(id)).map(id=>vertices[id]),run=Math.abs(tops[0][other]-a[other]);
++  const B=Math.abs(b[axis]-a[axis]),xs=tops.map(p=>(p[axis]-a[axis])*direction),X=Math.min(...xs),T=Math.max(...xs)-X;
++  const H=make(zero,read(run)),e=E(boundary.eaveMm),ridge=E(boundary.ridgeMm),low=minus(e),top=difference(H,ridge);
++  const left=minus(quotient(product(E(X),e),H)),right=sum(E(B),quotient(product(E(B-X-T),e),H));
++  return {
++    E,sum,difference,product,quotient,compare,number,lengthNumber,squareDTO,ceil,
++    band(col,G,W,count,minX,maxX,numericLow,numericHigh){
++      const width=difference(right,left),expected=compare(width,E(G))<=0?1:1+Number(ceil(quotient(difference(width,E(G)),E(W))));
++      if(expected!==count)numericLengthFailure();
++      const start=sum(left,E(col*W)),end=minimum(sum(start,E(G)),right);
++      let high=top;
++      if(X)high=minimum(high,quotient(product(end,H),E(X)));
++      if(B-X-T)high=minimum(high,quotient(product(difference(E(B),start),H),E(B-X-T)));
++      // Existing RequiredCover supplies a forward roundoff bound. Use it only
++      // to check correspondence to the rendered band, NEVER to accept a length.
++      const bound=face.validation.numericLengthErrorBoundMm;
++      if(compare(high,low)<=0||Math.abs(minX-number(left))>bound||Math.abs(maxX-number(right))>bound||Math.abs(numericLow-number(low))>bound||Math.abs(numericHigh-number(high))>bound)numericLengthFailure();
++      return {low,high};
++    },
++    parts(bounds,k,policy,lap,max,pitch){
++      const l=E(lap??0),nominal=quotient(sum(difference(bounds.high,bounds.low),product(E(k-1),l)),E(k)),ends=[];
++      for(let j=1;j<k;j++){
++        let end=difference(sum(bounds.low,product(E(j),nominal)),product(E(j-1),l));
++        if(policy==='LOW_FIRST'&&max!==null)end=difference(sum(bounds.low,E(j*max)),product(E(j-1),l));
++        if(policy==='HIGH_FIRST'&&max!==null)end=difference(bounds.high,product(E(k-j),difference(E(max),l)));
++        if(pitch!==null)end=sum(sum(bounds.low,E(floor(quotient(difference(difference(end,l),bounds.low),E(pitch)))*BigInt(pitch))),l);
++        ends.push(end);
++      }
++      const starts=[bounds.low,...ends.map(end=>difference(end,l))],tops=[...ends,bounds.high];
++      return starts.map((start,j)=>({start,top:tops[j],demand:difference(tops[j],start)}));
++    }
++  };
+ }
+ const mod=(x,m)=>((x%m)+m)%m;
+ const metrics=()=>({blankCount:0,runningLengthMm:0,roofAreaMm2:0,coverAreaMm2:0,grossAreaMm2:0,retainedAreaMm2:0,
+@@ -72,21 +164,25 @@
+     lengthRules:isMetal?'Применены отдельные синтетические правила металлочерепицы.':'Пользовательские min/max и сетка k × step от нуля. Пустое условие неизвестно.',
+     optimization:{checkedCandidates:0,candidateLimit:4096,perRowLimit:24,maxParts,complete:false,claim:'Лучший среди проверенных кандидатов; глобальный оптимум не доказан.',rows:[]}};
+   const globalWarnings=new Set();let totalSheets=0,totalModuleLines=0;
+-  function lengthChoice(demand,start,anchor,partIndex,compound){
+-    if(!p){let length=Math.max(demand,min??0);if(step!==null)length=Math.ceil(length/step)*step;
+-      return {length,passed:length>0&&(max===null||length<=max),reason:'MIN_MAX_STEP',lines:[]};}
+-    const relativeStart=start-anchor;
++  function lengthChoice(exact,basis,anchor,compound){
++    if(!p){
++      const requirement=min!==null&&basis.compare(exact.demand,basis.E(min))<0?basis.E(min):exact.demand;
++      const selected=step===null?requirement:basis.E(basis.ceil(basis.quotient(requirement,basis.E(step)))*BigInt(step));
++      return {length:step===null?basis.lengthNumber(selected):basis.number(selected),requiresLengthTrim:basis.compare(selected,exact.demand)>0,passed:basis.compare(selected,basis.E(0))>0&&(max===null||basis.compare(selected,basis.E(max))<=0),reason:'MIN_MAX_STEP',lines:[]};
++    }
++    const relativeStart=basis.number(basis.difference(exact.start,anchor));
+     const local={...p,modulePhaseMm:p.modulePitchMm!==null&&p.modulePhaseMm!==null?mod(p.modulePhaseMm-mod(relativeStart,p.modulePitchMm),p.modulePitchMm):p.modulePhaseMm};
+     // Existing rule normalization takes integer phases. Compound synthetic starts
+     // are snapped to whole module periods; unknown technology is simulated only
+     // when an exact integer local phase can be represented by that contract.
+     if(local.modulePhaseMm!==null&&!Number.isInteger(local.modulePhaseMm))return {passed:false,reason:'MODULE_START_PHASE_UNREPRESENTABLE'};
+     if(compound&&raw.rows.metalJoint==='ALIGNED_MODULE_STARTS'&&(p.modulePitchMm===null||p.modulePhaseMm===null||mod(relativeStart,p.modulePitchMm)!==0))return {passed:false,reason:'MODULE_JOINT_PHASE_CONFLICT'};
+-    const c=chooseMetalLength(squaredDTO(demand),local);for(const w of c.warnings)globalWarnings.add(w);
+-    return {length:c.lengthMm,passed:c.rulesPassed,reason:c.reason,localProfile:local};
++    const c=chooseMetalLength(basis.squareDTO(exact.demand),local);for(const w of c.warnings)globalWarnings.add(w);
++    return {length:c.conditionalLength?c.lengthMm:basis.lengthNumber(exact.demand),requiresLengthTrim:c.rulesPassed&&c.conditionalLength&&basis.compare(basis.E(c.lengthMm),exact.demand)>0,passed:c.rulesPassed,reason:c.reason,localProfile:local};
+   }
+   for(const face of surface.drawings){
+     const poly=face.coverPolygon,minX=Math.min(...poly.map(p=>p[0])),maxX=Math.max(...poly.map(p=>p[0]));
++    const basis=exactLengthBasis(surface,face,raw.boundary.faces[face.faceId]);
+     const count=maxX-minX<=G?1:1+Math.ceil((maxX-minX-G)/W);
+     if(count>512)fail('Больше 512 полос на скат.','workingWidthMm','UNSUPPORTED');
+     const fm=metrics(),drawing={...structuredClone(face),sheets:[],joints:[]};let previousRight=minX;
+@@ -94,6 +190,7 @@
+       const x=minX+col*W,right=Math.min(x+G,maxX),band=clipBox(poly,x,right),ar=polygonArea(band);
+       if(ar<=0)fail('Полоса не имеет положительной площади.','rows','UNSUPPORTED');
+       const low=Math.min(...band.map(p=>p[1])),high=Math.max(...band.map(p=>p[1])),height=high-low;
++      const exactBounds=basis.band(col,G,W,count,minX,maxX,low,high);
+       const rowId=face.faceId+'-R'+String(col+1).padStart(2,'0'),choices=[];let lengthFailure=null;
+       for(let k=1;k<=(raw.rows.mode==='WHOLE'?1:maxParts);k++)for(const policy of k===1?['WHOLE']:['EQUAL','LOW_FIRST','HIGH_FIRST']){
+         if(++out.optimization.checkedCandidates>out.optimization.candidateLimit)fail('Лимит 4096 кандидатов исчерпан. Увеличьте ширину полосы или уменьшите число частей.','rows','UNSUPPORTED');
+@@ -104,6 +201,7 @@
+         const intervals=[];
+         if(!reason){
+           const nominal=(height+(k-1)*(lap??0))/k,ends=[];
++          const exactParts=basis.parts(exactBounds,k,policy,raw.rows.endLapMm===''?null:raw.rows.endLapMm,max,isMetal?p.modulePitchMm:null);
+           for(let j=1;j<k;j++){
+             let end=low+j*nominal-(j-1)*lap;
+             if(policy==='LOW_FIRST'&&max!==null)end=low+j*max-(j-1)*lap;
+@@ -115,16 +213,18 @@
+           }
+           const starts=[low,...ends.map(e=>e-lap)],tops=[...ends,high];
+           for(let j=0;j<k;j++){
+-            const start=starts[j],top=tops[j],demand=top-start;
+-            if(demand<=0||j&&top<=tops[j-1]||j<k-1&&top>=high||j&&start<=starts[j-1]){reason='NO_POSITIVE_USEFUL_LENGTH';break;}
++            const start=starts[j],top=tops[j],exact=exactParts[j],demand=basis.lengthNumber(exact.demand);
++            const lengthBound=face.validation.numericLengthErrorBoundMm+128*Number.EPSILON*Math.max(1,Math.abs(start),Math.abs(top))*k;
++            if(Math.abs(start-basis.number(exact.start))>lengthBound||Math.abs(top-basis.number(exact.top))>lengthBound)numericLengthFailure();
++            if(basis.compare(exact.demand,basis.E(0))<=0||demand<=0||j&&top<=tops[j-1]||j<k-1&&top>=high||j&&start<=starts[j-1]){reason='NO_POSITIVE_USEFUL_LENGTH';break;}
+             const kept=clipBox(band,x,right,start,top);
+             if(polygonArea(kept)<=0){reason='EMPTY_PART';break;}
+-            const choice=lengthChoice(demand,start,low,j,k>1);
++            const choice=lengthChoice(exact,basis,exactBounds.low,k>1);
+             if(!choice.passed){reason=choice.reason;
+               // Error-only evidence from the existing choice, never a second calculation.
+               if(!p&&k===1&&reason==='MIN_MAX_STEP')lengthFailure={faceId:face.faceId,rowId,requiredLengthMm:demand,selectedLengthMm:choice.length,maxLengthMm:max};
+               break;}
+-            const needsTopCut=choice.length>demand||kept.some(pt=>pt[1]!==start&&pt[1]!==top);
++            const needsTopCut=choice.requiresLengthTrim||kept.some(pt=>pt[1]!==start&&pt[1]!==top);
+             if(p&&p.allowUpperTrim==='NO'&&needsTopCut){reason='UPPER_OR_DIAGONAL_CUT_FORBIDDEN';break;}
+             intervals.push({start,top,demand,kept,...choice});
+           }

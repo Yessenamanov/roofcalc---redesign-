@@ -1,0 +1,138 @@
+{
+  "cases": [
+    {
+      "name": "Accepted Stage18C print DOM captured from exact baseline ZIP",
+      "pass": true
+    },
+    {
+      "name": "Final candidate at / and /app/: every resource SHA, browser/Node snapshot equality and primary 36 sources",
+      "pass": true
+    },
+    {
+      "name": "All 20 sources /36 sheet IDs: selector, source buttons, roof keyboard selection, physical cut card and schedule share IDs; purchase unchanged",
+      "pass": true
+    },
+    {
+      "name": "20 standalone SVGs: all 36 true contours inverse-transform to runtime polygons; unique DOM IDs",
+      "pass": true
+    },
+    {
+      "name": "Desktop 1440 /mobile 390 and 320: collapsed/expanded comparison, numbers outside SVG, no page overflow",
+      "pass": true
+    },
+    {
+      "name": "Active print DOM byte-equal accepted baseline: 36 sources, 36 working diagrams; experimental allocation excluded from color and grayscale PDF",
+      "pass": true
+    },
+    {
+      "name": "Input mutation clears comparison, SVGs and print immediately; changed-valid P13 unsupported, return requires recalculation, >6000 whole-roof STOP",
+      "pass": true
+    },
+    {
+      "name": "Existing real-browser IndexedDB/JSON/CAS suite in isolated synthetic database",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "viewports": [
+    {
+      "width": 1440,
+      "noOverflow": true,
+      "textFontAtLeast14": true
+    },
+    {
+      "width": 390,
+      "noOverflow": true,
+      "textFontAtLeast14": true
+    },
+    {
+      "width": 320,
+      "noOverflow": true,
+      "textFontAtLeast14": true
+    }
+  ],
+  "indexedDB": {
+    "projects": [
+      {
+        "name": "create/read raw draft",
+        "passed": true
+      },
+      {
+        "name": "two windows CAS prevents silent overwrite",
+        "passed": true
+      },
+      {
+        "name": "stale delete preserves current project",
+        "passed": true
+      },
+      {
+        "name": "concurrent transactions permit one revision winner",
+        "passed": true
+      },
+      {
+        "name": "repeated import creates independent copies",
+        "passed": true
+      },
+      {
+        "name": "blank-name draft can be saved and restored",
+        "passed": true
+      },
+      {
+        "name": "backup reads complete project records in one readonly snapshot",
+        "passed": true
+      },
+      {
+        "name": "unsupported import leaves database untouched",
+        "passed": true
+      },
+      {
+        "name": "aborted multi-object write rolls back rows and metadata",
+        "passed": true
+      },
+      {
+        "name": "backup snapshot remains complete during concurrent deletion",
+        "passed": true
+      },
+      {
+        "name": "delete and last project metadata commit together",
+        "passed": true
+      },
+      {
+        "name": "future schema refuses complete backup and preserves all records",
+        "passed": true
+      },
+      {
+        "name": "close/reopen preserves committed input and revision",
+        "passed": true
+      }
+    ],
+    "survey": [
+      {
+        "name": "v1 to v2 preserves identity, exact raw observations and atomically backs up original v1",
+        "passed": true
+      },
+      {
+        "name": "stale upgrade cannot overwrite survey or pre-upgrade backup",
+        "passed": true
+      },
+      {
+        "name": "editing, switching to legacy manual and reentering survey retain the first recoverable v1 record",
+        "passed": true
+      },
+      {
+        "name": "one complete readonly backup mixes v1 and v2; repeated imports retain raw data under fresh IDs",
+        "passed": true
+      },
+      {
+        "name": "close/reopen retains new survey and original rollback backup",
+        "passed": true
+      },
+      {
+        "name": "explicit object deletion also removes its private pre-upgrade backup",
+        "passed": true
+      }
+    ]
+  },
+  "status": "PASS"
+}

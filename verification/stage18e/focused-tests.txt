@@ -1,0 +1,41 @@
+✔ S20 all 30 separate sources match independent Main per-source polygons, selected lengths, areas and physical IDs (43.8116ms)
+✔ S20 exact independent height and hip-run boundaries refuse whole roof, never a partial source ledger (60.1882ms)
+✔ S20 rejects corrupt input: missing F2 (6.4648ms)
+✔ S20 rejects corrupt input: fake F4 (7.7208ms)
+✔ S20 rejects corrupt input: extra gable eave (5.0692ms)
+✔ S20 rejects corrupt input: missing ridge (6.0282ms)
+✔ S20 rejects corrupt input: wrong hip (4.8554ms)
+✔ S20 rejects corrupt input: fake edge (5.002ms)
+✔ S20 rejects corrupt input: changed XYZ (5.5477ms)
+✔ S20 rejects corrupt input: reversed eave (9.2434ms)
+✔ S20 rejects corrupt input: invalid scale (8.403ms)
+✔ S20 rejects corrupt input: mirrored F3 contour (7.5252ms)
+✔ S20 rejects corrupt input: wrong true width (6.3373ms)
+✔ S20 rejects corrupt input: wrong true height (4.8408ms)
+✔ S20 rejects corrupt input: center cut undercoverage (6.7288ms)
+✔ S20 rejects corrupt input: duplicate sheet (5.2168ms)
+✔ S20 rejects corrupt input: missing sheet (7.3123ms)
+✔ S20 rejects corrupt input: missing drawing sheet (4.846ms)
+✔ S20 rejects corrupt input: changed origin (4.8095ms)
+✔ S20 rejects corrupt input: shifted contour (4.5465ms)
+✔ S20 rejects corrupt input: flipped retained (6.265ms)
+✔ S20 rejects corrupt input: NaN (4.8651ms)
+✔ S20 rejects corrupt input: Infinity (5.4539ms)
+✔ S20 rejects corrupt input: end lap (4.6035ms)
+✔ S20 rejects corrupt input: co-cut (4.6401ms)
+✔ S20 rejects corrupt input: source allocation (5.0951ms)
+✔ S20 rejects corrupt input: diagonal reuse (4.5199ms)
+✔ S20 rejects corrupt input: order enabled (4.5223ms)
+✔ S20 rejects corrupt input: false coverage (4.5486ms)
+✔ S20 rejects corrupt input: false geometry (5.3263ms)
+✔ S20 nonzero offsets, joints, material and incorrect three-face boundary settings rejected (22.6419ms)
+✔ S20 true strips and LENGTH-01 match existing cover layout for asymmetric and very narrow boundary cases (154.8739ms)
+✔ accepted S11/S12/P13 snapshots and P13 20-source comparison remain deeply equal (154.0428ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 744.4618

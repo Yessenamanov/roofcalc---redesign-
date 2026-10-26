@@ -1,0 +1,187 @@
+{
+  "name": "STAGE18A_MAIN_2D_DESIGN_KIT_V1",
+  "created": "2026-10-25",
+  "status": "DESIGN_REFERENCE_VERIFIED_LOCALLY/OWNER_GO_ON_TASK_FORWARD/RELEASE_STOP",
+  "files": [
+    {
+      "path": "00_PREVIEW_CONTACT.jpg",
+      "bytes": 361981,
+      "sha256": "05cc032880671c7e51baa213e5030ae3034b7ddd5fed1409a44ad6f3ed83a2e1"
+    },
+    {
+      "path": "data/S11_independent_geometry.json",
+      "bytes": 61882,
+      "sha256": "e68e67a80f6f4a40ce3019e26ce562c12a9073fc1c237e98762bff26f66e18b8"
+    },
+    {
+      "path": "data/connected_S11_existing_engine_step10.json",
+      "bytes": 1813,
+      "sha256": "ca8c6f1d0b3ccfefca0a36a9c29efca5ec81691fbbdee82b098614274f13dbd1"
+    },
+    {
+      "path": "data/render-log.txt",
+      "bytes": 411,
+      "sha256": "c8c1144284d2df0c7f20c254381cff45a6ebb880f113ffd265ffd9cfb4bbd141"
+    },
+    {
+      "path": "docs/00_START_HERE.md",
+      "bytes": 5616,
+      "sha256": "5dd5df9d18cb2eab30206713c3f24f24eea1b8d551176a98d69379ff39f051bd"
+    },
+    {
+      "path": "docs/01_ENGINEERING_CONTRACT.md",
+      "bytes": 12278,
+      "sha256": "3909c86f449e76726afc0196c1b6d6ef18248b08366963b61387f173ca1fc68a"
+    },
+    {
+      "path": "docs/02_PROVENANCE.md",
+      "bytes": 3215,
+      "sha256": "5c4cf29b383e82702079024178d1be2fb19ade4f6fce94ed5cdc7ca59122c046"
+    },
+    {
+      "path": "docs/03_RED_TEAM_MATRIX.md",
+      "bytes": 5633,
+      "sha256": "40b93b1b910749d62d3edea8b4878257ba2511b7f5383135e3cde82c5dba76af"
+    },
+    {
+      "path": "docs/04_MAIN_ACCEPTANCE_GATE.md",
+      "bytes": 2332,
+      "sha256": "aa3f11adc439721337b7030c14a1ec5484634ec81722f1bdc75b3b4aae5ee09b"
+    },
+    {
+      "path": "docs/05_RELEASE_NOTES.md",
+      "bytes": 1267,
+      "sha256": "8be01f0c2296113231098115cd5c7bbd4ebf9d557a4cfec9a62bc6852cb3316a"
+    },
+    {
+      "path": "docs/06_MAIN_QA_REPORT.md",
+      "bytes": 5588,
+      "sha256": "6159b067829b4d6b831459ff59734ad99f025190ccb93a3c15593717b50e0160"
+    },
+    {
+      "path": "docs/CODEX_TASK.md",
+      "bytes": 13365,
+      "sha256": "d45541754d499b171afaa1bf5d0504902fcd5ecf4a5c51defbd2e081d276b0b9"
+    },
+    {
+      "path": "docs/PROJECT_CONTEXT_v7.11.md",
+      "bytes": 256221,
+      "sha256": "c2434e629a8a2f223f6c3acfe6c5cda5bef2c3335d4933d9e9c03d18d5d8885b"
+    },
+    {
+      "path": "index.html",
+      "bytes": 6936,
+      "sha256": "dce2807d02fefa52d4d805d5ca4defc2b3e2abd866dbed07889de1d857681d61"
+    },
+    {
+      "path": "png/01_S11_plan.png",
+      "bytes": 137382,
+      "sha256": "20a83d6e271ed7ac702ac857f3af32a8483eeda82fdf6102484b22d43f2a4a55"
+    },
+    {
+      "path": "png/02_S11_unfolded.png",
+      "bytes": 148760,
+      "sha256": "e22f50a40bd113fb10169f440adf161412e03d9be5f3c86967bf9d596c913e1a"
+    },
+    {
+      "path": "png/03_F2-04_source_cut.png",
+      "bytes": 174273,
+      "sha256": "3cb156d9383199a924b60edf7e984e765709d48d0b4b938a26993731011c29f6"
+    },
+    {
+      "path": "png/04_T17_trapezoid_orientation.png",
+      "bytes": 140443,
+      "sha256": "23246e3ee722d0b0022ffeb0b1b6cb4e14837341057aaab69879ec93b6807f12"
+    },
+    {
+      "path": "png/05_desktop_connected.png",
+      "bytes": 176642,
+      "sha256": "eed0010c6463797b00eaa1cc7eac47f181630d319202c079fa0d7af5ee30363b"
+    },
+    {
+      "path": "png/06_mobile_sheet_navigation.png",
+      "bytes": 120570,
+      "sha256": "3920a5f4ee15a775a1d0735949468446bd7aa5ad34fb2e58290a988bd0ca9b0d"
+    },
+    {
+      "path": "png/07_print_sheet.png",
+      "bytes": 157218,
+      "sha256": "0aa27208bead26d1b023a33363d45f4c78e1d461482d5c972ad2325df9b5a90c"
+    },
+    {
+      "path": "png/08_no_partial_purchase.png",
+      "bytes": 148305,
+      "sha256": "edde0f5c9972309cc9d6f6383256e312f30c10da19c054fffe0c20a0cdbe2801"
+    },
+    {
+      "path": "png/09_roof_types.png",
+      "bytes": 97934,
+      "sha256": "219c844f0d31b74c738b27c52807b9646b645f4712001634bacd0e7fafa71a7d"
+    },
+    {
+      "path": "png/10_data_integrity.png",
+      "bytes": 143892,
+      "sha256": "26efdc9b5ac66f2b732dd96ac0c34a34e4c9b08b65f901cc29a216135526a06d"
+    },
+    {
+      "path": "source/generate.py",
+      "bytes": 30168,
+      "sha256": "98f37f39a3faa57f7ac1d6019f9c49b75228b34b4f46effafd3dd6502b25d3a3"
+    },
+    {
+      "path": "source/verify_kit.py",
+      "bytes": 3716,
+      "sha256": "df219660271473f5c467933812d53b330638b5e7155090f8352e3f5867629d7c"
+    },
+    {
+      "path": "svg/01_S11_plan.svg",
+      "bytes": 9475,
+      "sha256": "23c05f366c11acfea6abf32239f350a05e82dbd6ab7df450dfe545db114a85d0"
+    },
+    {
+      "path": "svg/02_S11_unfolded.svg",
+      "bytes": 6423,
+      "sha256": "8617838b9c873aaae7bc39d308ed2b01e25fe45bbbb7cb600d58f502f12c42bd"
+    },
+    {
+      "path": "svg/03_F2-04_source_cut.svg",
+      "bytes": 8768,
+      "sha256": "b4b47bccba6bb9270fdd0398c791149788daf402ec328d2b979e3576e8fd8f94"
+    },
+    {
+      "path": "svg/04_T17_trapezoid_orientation.svg",
+      "bytes": 6919,
+      "sha256": "cf203266d78690990dc86bbadf3a60b7f3211548bf1d2932b5b6c9e5bc45efbe"
+    },
+    {
+      "path": "svg/05_desktop_connected.svg",
+      "bytes": 9533,
+      "sha256": "211babcfb6a2a20721ed4724320dda0113065398d28581cd73eb987319bbbd0e"
+    },
+    {
+      "path": "svg/06_mobile_sheet_navigation.svg",
+      "bytes": 5540,
+      "sha256": "e5b34d1840e038976b13df22d7e79dae190a6ff75cc2b481edaded1550696505"
+    },
+    {
+      "path": "svg/07_print_sheet.svg",
+      "bytes": 7450,
+      "sha256": "bc92216e6f21be91ef1461e6bd39f6384132c286acd52ea0122433479f4e8c01"
+    },
+    {
+      "path": "svg/08_no_partial_purchase.svg",
+      "bytes": 5427,
+      "sha256": "5cd48c41a61339487d3db03b3b3ef48559a7c18b31fd78f040f81eb514c29fcd"
+    },
+    {
+      "path": "svg/09_roof_types.svg",
+      "bytes": 6189,
+      "sha256": "73d6c340f13ba6d73abef9b7910291529f49ed7e74db32ab97beaba5fe33c681"
+    },
+    {
+      "path": "svg/10_data_integrity.svg",
+      "bytes": 5387,
+      "sha256": "0d68358193ed1ce2bbc56446e6d8341978780baf9f3d33bac3fdf66e8a1d5816"
+    }
+  ]
+}

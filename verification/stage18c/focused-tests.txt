@@ -1,0 +1,41 @@
+✔ S12: all 38 immutable physical blanks match independent Main oracle by ID, polygon and every accounting class (84.8757ms)
+✔ S12 true length boundary 3968 PASS / 3969 selects 6010 and refuses whole roof, including no-grid (120.3006ms)
+✔ LENGTH-01 preserved: zero boundaries use same exact chosen lengths on S12, including reflections and no grid (498.0888ms)
+✔ S12 opposite apex marks and tiny terminal triangles remain physical blanks; no-lap uses 36 (50.243ms)
+✔ S12 reject corrupt geometry, changed contour, directions, IDs, max, reuse, joints and snapshots already processed (116.1997ms)
+✔ S12 input settings reject any changed edge/end lap/compound policy, without auto-zero (6.9585ms)
+✔ S11 snapshot equals exact accepted baseline; S12 UI predicate requires matching template and adapter (135.1508ms)
+✔ S13 all 36 dedicated sources: immutable contours, exact squares, IDs, every removal class match Main P13 oracle (78.8579ms)
+✔ S13 N13 historical geometry valid but whole stock rejects 6710; 3316/3317 exact 6000/6010 boundary (135.9314ms)
+✔ S13 9950/9951 discontinuity and narrow positive boundary details cannot disappear (129.1938ms)
+✔ S13 directed eaves, mirror pairs and LENGTH-01 match existing cover lengths at zero added boundaries (517.9165ms)
+✔ S13 rejects corrupt apex, topology, directed eave, contour, squares, IDs, nonfinite and repeated stock (155.2315ms)
+✔ S11/S12 frozen snapshots equal exact mandatory Stage18B baseline (70.7655ms)
+✔ all 38 sources match immutable independent Main oracle, every contour/quantity/ID (122.8903ms)
+✔ F2-04 apex, true length, symbolic projected coordinates and classified disjoint removals (47.2886ms)
+✔ whole-roof h4492 fails selected 6020, exact boundary 6000 passes, next grid fails (128.1225ms)
+✔ apex on strip boundary, last positive sliver, G=W and G=2W; >2W unsupported (112.3326ms)
+✔ S11/S12/S13 have explicit connected stock branches; historical S13 exceeds stock, S20 has no F4 (120.1399ms)
+✔ reject stale/tampered model, orientation, lengths, IDs, missing face, duplicate edge and compound input (92.7674ms)
+✔ UI settings explicitly reject shifted cover, end-lap and non-profiled material (3.7926ms)
+✔ no-grid integrity rejects even sub-nanometre edits to selected length (53.4109ms)
+✔ S19 and T17 protected numeric regressions remain 22/132m/151.8 and 6/36m/41.4 (50.8224ms)
+✔ LENGTH-01: exact 1730 boundary and both neighbouring geometries, including no-step max (203.8486ms)
+✔ LENGTH-01: zero-boundary whole rows retain exact base length decisions across every template (640.5453ms)
+✔ LENGTH-01: genuinely changed fractional cover below/on/above a step and max (99.8175ms)
+✔ LENGTH-01: a real sub-ULP extension cannot be rounded away at step or max (121.1282ms)
+✔ LENGTH-01: new nonzero cover is used instead of a previously selected base length (40.6585ms)
+✔ LENGTH-01: compound demand, end-lap, min/max/grid and module rules remain distinct (54.6684ms)
+✔ LENGTH-01: metal caller preserves the exact requirement before applying its own lattice (69.6625ms)
+✔ LENGTH-01: a sub-ULP length surplus cannot bypass forbidden metal upper trim (15.8525ms)
+✔ LENGTH-01: sloped fractional bands use their own changed eave origin (28.5393ms)
+✔ LENGTH-01: an irrational changed requirement retains metal forbidden-interval decisions (13.1025ms)
+✔ LENGTH-01: refuse when numeric strip count cannot represent the exact changed cover (8.2446ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1459.3096

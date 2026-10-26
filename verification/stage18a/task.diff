@@ -1,0 +1,884 @@
+--- a/PROJECT_CONTEXT.md
++++ b/PROJECT_CONTEXT.md
+@@ -1,6 +1,6 @@
+ # PROJECT_CONTEXT — Кровельный инженер
+ 
+-**Версия:** 7.11 · **Обновлён:** 25.10.2026 · **Статус:** Stage17 `MAIN_ACCEPTED_LIMITED_SCOPE / RELEASE_STOP` (§17.12); Stage18A `DESIGN_READY / LOCAL_GO_ONLY_ON_OWNER_TASK_FORWARD` (§18); D2 `MAIN_ACCEPTED_LIMITED_SCOPE` (§16.12); D1 `SAFE_STOP_KNOWN / FULL_BACKUP_UNPROVEN`. **Ни synthetic PASS, ни этот документ не дают GO на production-правки или установку.**
++**Версия:** 7.12 · **Обновлён:** 25.10.2026 · **Статус:** Stage17 `MAIN_ACCEPTED_LIMITED_SCOPE / RELEASE_STOP` (§17.12); Stage18A `STAGE18A_VERIFIED_LOCALLY / MAIN_ACCEPTANCE_PENDING` (§18.1); D2 `MAIN_ACCEPTED_LIMITED_SCOPE` (§16.12); D1 `SAFE_STOP_KNOWN / FULL_BACKUP_UNPROVEN`. **Ни synthetic PASS, ни этот документ не дают GO на production-правки или установку.**
+ 
+ **Приоритет:** новые явные решения владельца → Project Instructions → данный канон → подтверждённый фактический checkout. `UNIVERSAL_NEW_PROJECT_PROTOCOL_v1.1.md` — необязательный исторический справочник; действующий процесс Main/Codex/GSD/WIP=1 — §11. Старые GO не распространяются на новые работы.
+ 
+@@ -18,7 +18,7 @@
+ 
+ **OWNER LOCK / 2D BEFORE 3D + SEQUENCE (25.10.2026):** по явному решению владельца любая поддержанная крыша и её скаты/стороны/карнизы/конёк, положение и ID листа, точки отсчёта и резы должны быть понятны **без 3D, Img2Threejs, изображения-референса или инструкции по координатам**; 3D только дополнительный способ просмотра. Владелец сообщил, что Img2Threejs уже установлен и опробован в другом проекте (наличие/версия на данном checkout Main ещё не проверял). После закрытия текущего Stage17 и последующих физических задач на связанные 2–4 ската, формы и раскрой — **отдельное исследование/проба 3D с Img2Threejs до подготовки безопасного выпуска PWA**, без восстановления вымышленных размеров из фото и без превращения AI-модели в источник вычислений. Это план очередности, **не GO на код/3D**.
+ 
+-**CURRENT NEXT ONE OUTCOME / STAGE18A DESIGN READY (25.10.2026):** Main подготовил ограниченный Stage18A-контракт на **полную 4-скатную вальму S11** с физическими 6000-мм листами, независимый S11 числовой/полигональный оракул и **собственные** SVG/PNG макеты (10×2) для 2D-понимания; полный пакет `Stage18_Main_DesignKit.zip`, §18. Владелец попросил выдать задачу Codex вместе с ZIP: **передача владельцем точного `docs/CODEX_TASK.md` в Codex означает ограниченный локальный OWNER GO на Stage18A**, а не release и не расширение на S12/S13/S20. Вне переданного GO — DESIGN ONLY. Следующий результат: выполненный минимальный runtime diff Stage18A и независимая MAIN ENGINEERING/HUMAN UX приёмка. D1, несовместимый downgrade `supply-mode`, настоящие данные, производственные допуски и установка остаются RELEASE STOP.
++**CURRENT ONE OUTCOME / STAGE18A VERIFIED LOCALLY (25.10.2026):** по переданному владельцем `Stage18_Main_DesignKit_v1.zip` выполнена только полная S11 профлиста в STANDARD_6000: 38 исходников, 228 м, 262,2 м² брутто, общий snapshot и связанные план/4 развёртки/разметка/ведомость/PDF. Кандидат `roofcalc-static-12c64e4d81e5a4f2850a82c1.zip`, SHA-256 `6ab57d8e49d530c51036fcf2f80247cb8b7687108ff8f78b7f2cc92444a2773b`; evidence, точный diff и численные проверки в `verification/stage18a/`. Статус `STAGE18A_VERIFIED_LOCALLY / MAIN_ACCEPTANCE_PENDING`; это не Main acceptance и не release. Следующий единственный результат: независимая инженерная/HUMAN UX приёмка Main. Stage18B/3D/установка/заказ не начаты, прежние RELEASE STOP сохраняются.
+ 
+ **ПРАВИЛО ЧТЕНИЯ:** §0 → §17.12 (финальная ограниченная приёмка) → §17.11 (исторический corrective) → §17 (дизайн) → релевантные §§1–11/14/15/16.7; при работе с сохранением — §16.10–16.12. Исторические сборки — в §13 и архивных пакетах, а не самостоятельные инструкции. Контракт Stage16 §16.7 сохраняется как обязательный UX-регрессионный эталон, хотя его реализация уже локально принята.
+ 
+@@ -750,3 +750,16 @@
+ **LIMITS/NO GO:** никакого Stage18B с S12/S13/S20 stock, металлочерепицы, составных рядов, переворота листа, нового оптимизатора/Offcut reuse, внешних AI/3D, изменений IndexedDB/DTO/store/D2, реальных проектов и профиля, установки/release/commit/push/deploy и заказных документов. Ход Main→Codex/QA по §11 сохраняется. Подлинный пакет задаёт **визуальную норму**, а не код-выполненные Stage18A screenshots; приёмка ENGINEERING и HUMAN UX независима от отчёта Codex.
+ 
+ **MAIN ACCEPTANCE / ONE NEXT OUTCOME:** проверить source delta от Stage17 SHA, новый S11 oracle по всем 38 физическим blanks, idempotent/stable IDs, 6000/6020 отказ, 2D-ориентацию F1/F2/F3/F4, выбранный F2-04, мобильный/клавиатуру/PDF, D1/D2 и S19/T17 регрессии. Не принимать красивый UI, если закупочная модель неверна; не принимать правильный ledger, если пользователь не может отмерить точки или понять, какой скат/лист видит. Исполнитель сдаёт `STAGE18A_VERIFIED_LOCALLY / MAIN_ACCEPTANCE_PENDING`; Main отдельно выносит `ACCEPTED / ACCEPTED_LIMITED / STOP-CORRECTIVE`.
++
++
++### 18.1. Stage18A: локальная реализация и доказательства (25.10.2026)
++
++**CURRENT STATUS:** `STAGE18A_VERIFIED_LOCALLY / MAIN_ACCEPTANCE_PENDING`. Отдельно `ENGINEERING_VERIFIED_LOCALLY / HUMAN_UX_INTERNAL_ONLY`; независимая Main/монтажная приёмка не выполнена. OWNER GO ограничен этой реализацией.
++
++- **Реализация:** отдельные transient `connected-stock-draft.mjs` / `connected-stock-ui.mjs`; ядро connected/POC, трапеция/Stage17, DTO/store/library/D2 и supply-mode не менялись. Source-интеграция: HTML, standard-sheet-ui, allowlist preview и builder. От принятых Stage17 runtime-байтов изменены только `index.html`, `prototype/standard-sheet-ui.mjs`, `sw.js`; добавлены два connected-stock модуля.
++- **Числа:** F1/F3 по 11, F2/F4 по 8; 38×6000 = 228000 мм, gross 262200000 мм². Независимый Python oracle по XYZ и точному квадратичному полю Q(√d) подтвердил разбиение каждого из 38 исходников, отсутствие внутренних пересечений/дыр, unique cover/lap и 252 уникальных физических ID. Все 38 сопоставлены с неизменным Main oracle. F2-04: максимум 3000√2, выбранные 4250 мм, A/B/C и раздельные source/finish/contour polygons. h4492 → 6020: вся закупка отклонена.
++- **Локальные проверки:** 19 focused Node PASS; широкая регрессия 532 PASS / 4 HTTP EACCES / 7 SKIP, затем ровно эти 4 HTTP PASS с разрешённым loopback (в сумме 536 PASS, 7 SKIP). D1/D2/CAS через прежние runtime listeners и synthetic ports: 17 PASS; дополнительно native IndexedDB tests в изолированном Chrome. JSON round-trip 7 синтетических записей; Stage13 downgrade supply-mode остаётся SAFE_STOP. Защищены SHA 165 исходников, 35/35 SW hashes, 36/36 побайтовая повторная сборка.
++- **UI/печать:** Chrome/Playwright synthetic context: план → F2 → F2-04 → разметка → ведомость → PDF; desktop1440/1024, mobile390/320, клавиатура, инвалидирование, отрицательные формы/контур, S19/T17. Zoom-проверка: 720 CSS px reflow + CDP pageScaleFactor=2; нативный desktop browser zoom отдельно не аттестован. По 44 страницы A4 landscape цветной/монохромной PDF, все 252 ID, min glyph height ≈8pt, raster grayscale channel spread 0. Все страницы отрендерены; контактные листы и F2-04 визуально просмотрены исполнителем.
++- **Артефакты:** `verification/stage18a/REPORT.md`, `task.diff`, `runtime.diff`, `source-sha256.json`, `all-38-sources.csv`, `independent-oracle.json`, `browser/`, `S11-color.pdf`, `S11-grayscale.pdf`, runtime ZIP и evidence ZIP с SHA. Архив исходного Main Design Kit SHA-256 `0265fa7639c0f8c4a9794519baeba410101c2a53b148fa7cdbc6cc91737ca236`; все 36 записей его manifest проверены.
++
++**LIMITS / NEXT ONE:** только независимая Main acceptance. Настоящие IDB/профиль/PWA/установка/production не затрагивались; commit/push/deploy и заказного экспорта нет. Монтажник, физический принтер, factory SKU/kerf/locking/cutting остаются UNKNOWN/NOT_VERIFIED, offcut reuse OFF. Stage18B, S12/S13/S20 stock, 3D и новый release scope не разрешены.
+--- /dev/null
++++ b/prototype/connected-stock-draft.mjs
+@@ -0,0 +1,130 @@
++// Transient S11 stock ledger. The connected engine remains the layout authority.
++import {freezeSnapshot,isPhysicalDTO} from '../poc/physical-sheet-validator.mjs';
++import {templateInput} from '../poc/multi-slope-preview.mjs';
++import {StockInputError} from './standard-sheet-draft.mjs';
++
++const fail=message=>{throw new StockInputError('S11 · вся крыша: '+message,'supply-mode');};
++const gcd=(a,b)=>{a=a<0n?-a:a;while(b)[a,b]=[b,a%b];return a;};
++function q(n,d=1n){if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
++const Q=x=>Number.isSafeInteger(x)?q(BigInt(x)):q(BigInt(x*2),2n),Z=Q(0);
++const add=(a,b)=>q(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>q(a.n*b.d-b.n*a.d,a.d*b.d),
++  mul=(a,b)=>q(a.n*b.n,a.d*b.d),div=(a,b)=>q(a.n*b.d,a.d*b.n),neg=a=>q(-a.n,a.d),
++  cmp=(a,b)=>a.n*b.d-b.n*a.d,num=a=>Number(a.n)/Number(a.d),dto=a=>({n:String(a.n),d:String(a.d)});
++function parse(a){if(!a||!/^\-?\d{1,60}$/.test(a.n)||!/^\d{1,60}$/.test(a.d)||BigInt(a.d)<=0n)fail('Повреждена точная координата.');return q(BigInt(a.n),BigInt(a.d));}
++const same=(a,b)=>!cmp(a[0],b[0])&&!cmp(a[1],b[1]);
++function clean(p){return p.filter((v,i)=>!same(v,p[(i+p.length-1)%p.length]));}
++function area(p){let s=Z;for(let i=0;i<p.length;i++){const b=p[(i+1)%p.length];s=add(s,sub(mul(p[i][0],b[1]),mul(p[i][1],b[0])));}return div(s.n<0n?neg(s):s,Q(2));}
++const cross=(a,b,p)=>sub(mul(sub(b[0],a[0]),sub(p[1],a[1])),mul(sub(b[1],a[1]),sub(p[0],a[0])));
++function clip(p,value){
++  const out=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],da=value(a),db=value(b),ai=da.n>=0n,bi=db.n>=0n;
++    if(ai)out.push(a);if(ai!==bi){const t=div(da,sub(da,db));out.push(a.map((v,j)=>add(v,mul(t,sub(b[j],v)))));}}
++  const r=clean(out);return area(r).n?r:[];
++}
++const band=(p,a,b)=>clip(clip(p,v=>sub(v[0],Q(a))),v=>sub(Q(b),v[0]));
++const rect=(w,y0,y1)=>[[Z,y0],[Q(w),y0],[Q(w),y1],[Z,y1]];
++// Sequential half-plane difference: emitted pieces have disjoint interiors.
++function difference(blank,kept){let rest=blank;const pieces=[];
++  for(let i=0;i<kept.length;i++){const fn=p=>cross(kept[i],kept[(i+1)%kept.length],p),outside=clip(rest,p=>neg(fn(p)));
++    if(outside.length)pieces.push(outside);rest=clip(rest,fn);}
++  return pieces;
++}
++const approx=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=4096*Number.EPSILON*Math.max(1,Math.abs(a),Math.abs(b));
++const assertNear=(a,b)=>{if(!approx(a,b))fail('Контур или баланс расходится с исходным snapshot.');};
++const pointsDTO=p=>p.map(v=>v.map(dto));
++const surface=(p,scale)=>p.map(([x,y])=>[num(x),num(y)*scale]);
++const numericArea=p=>Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-a[1]*b[0];},0))/2;
++const polygonNear=(a,b)=>a?.length===b.length&&a.every((p,i)=>p?.length===2&&p.every((v,j)=>approx(v,b[i][j])));
++const cyclicNear=(a,b)=>a?.length===b.length&&b.some((_,i)=>polygonNear(a,[...b.slice(i),...b.slice(0,i)]));
++const metricKeys=['blankCount','runningLengthMm','grossAreaMm2','roofAreaMm2','coverAreaMm2','retainedAreaMm2','sideLapAreaMm2','lapAreaMm2','sourceLengthOffcutAreaMm2','finishingLengthOffcutAreaMm2','geometricCutAreaMm2','removedAreaMm2'];
++const empty=()=>Object.fromEntries(metricKeys.map(k=>[k,0]));
++
++export function connectedStockSettings(settings){
++  const zero=v=>typeof v==='string'&&v.length<=32&&/^0+(?:\.0+)?(?:e[+-]?\d{1,3})?$/i.test(v);
++  const parts=settings.rows?.maxParts;
++  if(settings.material!=='PROFILED_SHEET'||settings.metalProfile!==null||settings.rows?.endLapMm!==''||settings.rows?.metalJoint!=='UNKNOWN'||!['WHOLE','AUTO'].includes(settings.rows?.mode)||
++    typeof parts!=='string'||!/^\d{1,6}(?:\.\d{1,6})?$/.test(parts)||!Number.isInteger(Number(parts))||Number(parts)<1||Number(parts)>8||
++    Object.keys(settings.boundary?.faces??{}).sort().join()!=='F1,F2,F3,F4'||Object.values(settings.boundary.faces).some(b=>Object.keys(b).sort().join()!=='eaveMm,ridgeMm'||!['eaveMm','ridgeMm'].every(k=>zero(b[k]))))
++    fail('UNSUPPORTED: нужны профлист, цельные листы и нулевые свесы/отступы. Составные ряды и изменённый контур в Stage18A не поддержаны.');
++}
++
++export function withConnectedStandardSheets(base,{material='PROFILED_SHEET'}={}){
++  if(!isPhysicalDTO(base,0,{n:1000000})||base?.kind!=='CONNECTED_ROOF_DRAFT'||base.input?.template!=='S11'||material!=='PROFILED_SHEET'||base.material&&base.material!=='PROFILED_SHEET')
++    fail('UNSUPPORTED: Stage18A поддерживает только полную четырёхскатную S11 профлиста.');
++  if(base.supply||base.stage||base.requiredCover||base.survey||base.joints?.length||base.compoundRowsAllowed!==false||base.orderExportAllowed!==false||base.offcutReuseAllowed!==false||base.status!=='DRAFT')
++    fail('UNSUPPORTED: нужен исходный connected snapshot без изменённого контура, стыков или повторной stock-обработки.');
++  const raw=base.input,G=Number(raw.grossWidthMm),W=Number(raw.workingWidthMm),params=Object.fromEntries(Object.entries(raw.params).map(([k,v])=>[k,Number(v)]));
++  if(!Number.isSafeInteger(G)||!Number.isSafeInteger(W)||W<=0||G<W||G>2*W)fail('UNSUPPORTED: требуется 0 < W ≤ G ≤ 2W.');
++  const expected=templateInput('S11',params);
++  if(JSON.stringify(expected)!==JSON.stringify(base.geometryInput)||base.drawings?.length!==4||base.faces?.length!==4||!base.validation?.sharedTopologyProven||!base.validation?.coverageProven||!base.validation?.materialBalanceProven)
++    fail('Не подтверждены четыре связанные грани, вершины и оси исходной S11.');
++  // Validate shared edge identities and kinds against the existing model, without a new roof calculation.
++  const vertex=base.geometryInput.model.vertices,modelFaces=base.geometryInput.model.faces,edgeMap=new Map();
++  modelFaces.forEach((face,j)=>face.forEach((a,i)=>{const b=face[(i+1)%face.length],key=[a,b].sort().join('/');if(!edgeMap.has(key))edgeMap.set(key,[]);edgeMap.get(key).push('F'+(j+1));}));
++  if(base.edges?.length!==edgeMap.size||new Set(base.edges.map(e=>e.id)).size!==edgeMap.size)fail('Повреждён граф рёбер.');
++  for(const e of base.edges){const key=e.vertexIds.slice().sort().join('/'),faces=edgeMap.get(key),kind=faces?.length===1?'EXTERIOR':e.vertexIds.every(id=>id.startsWith('R'))?'RIDGE':'HIP';
++    if(!faces||JSON.stringify(e.faceIds)!==JSON.stringify(faces)||e.kind!==kind)fail('Повреждены общие рёбра или типы HIP/RIDGE.');edgeMap.delete(key);}
++  if(edgeMap.size)fail('Не хватает общего ребра.');
++  const min=raw.minMm===''?null:Number(raw.minMm),max=raw.maxMm===''?null:Number(raw.maxMm),step=raw.stepMm===''?null:Number(raw.stepMm);
++  for(const value of [min,max,step])if(value!==null&&(!Number.isSafeInteger(value)||value<=0))fail('Некорректное ограничение длины.');
++  if(min!==null&&max!==null&&min>max)fail('Минимум больше максимума.');
++  const schedule=[],drawings=[],faces=[],checks=[],allIds=new Set(),totals=empty();let projectedArea=0,selectedRun=0;
++  const idCheck=id=>{if(allIds.has(id))fail('Повтор ID: '+id);allIds.add(id);return id;};
++  for(let fi=0;fi<4;fi++){
++    const d=base.drawings[fi],faceId='F'+(fi+1),eave=expected.eaves[fi],vertexIds=modelFaces[fi];
++    if(d.faceId!==faceId||JSON.stringify(d.eave)!==JSON.stringify(eave)||JSON.stringify(d.vertexIds)!==JSON.stringify(vertexIds)||base.faces[fi].faceId!==faceId)fail('Неверное направление карниза '+faceId+'.');
++    const [a,b]=eave.map(id=>vertex[id]),axis=a[0]!==b[0]?0:1,other=1-axis,dir=Math.sign(b[axis]-a[axis]),top=vertexIds.map(id=>vertex[id]).find(p=>p[other]!==a[other]),inward=Math.sign(top[other]-a[other]),run=Math.abs(top[other]-a[other]),rise=top[2]-a[2];
++    const factor=parse(d.vScaleSquared),scale=Math.sqrt(num(factor));
++    if(cmp(factor,div(add(mul(Q(run),Q(run)),mul(Q(rise),Q(rise))),mul(Q(run),Q(run)))))fail('Неверный масштаб истинной поверхности '+faceId+'.');
++    const C=vertexIds.map(id=>{const p=vertex[id];return [Q((p[axis]-a[axis])*dir),Q((p[other]-a[other])*inward)];});
++    if(JSON.stringify(pointsDTO(C))!==JSON.stringify(d.polygonUw)||!polygonNear(d.coverPolygon,surface(C,scale)))fail('Локальный полигон не совпадает с XYZ '+faceId+'.');
++    const width=Math.abs(b[axis]-a[axis]),N=width<=G?1:1+Math.ceil((width-G)/W),rows=base.schedule.filter(r=>r.faceId===faceId),fm=empty(),sheets=[];
++    if(N>512||rows.length!==N||d.sheets?.length!==N||base.faces[fi].count!==N)fail('Неполное число полос '+faceId+'.');
++    let right=0,unique=Z,lap=Z,keptTotal=Z;
++    for(let i=0;i<N;i++){
++      const r=rows[i],sheet=d.sheets[i],id=faceId+'-'+String(i+1).padStart(2,'0'),u=i*W,global=band(C,u,u+G),K=global.map(([x,y])=>[sub(x,Q(u)),y]),local=surface(K,scale),globalTrue=surface(global,scale);
++      if(!area(K).n||r.id!==id||sheet.id!==id||r.sequence!==i+1||r.widthMm!==G||r.origin?.u!==u||r.origin?.v!==0||sheet.faceId!==faceId||!cyclicNear(r.cut_contour,globalTrue)||!cyclicNear(sheet.keptPolygon,globalTrue))fail('Нарушен контур/ID/начало полосы '+id+'.');
++      const R=K.reduce((v,p)=>cmp(p[1],v)>0n?p[1]:v,Z),square=mul(mul(R,R),factor),givenSquare=parse(r.requiredLengthSquaredMm2),required=Math.sqrt(num(square)),L=r.lengthMm;
++      if(cmp(square,givenSquare)||!approx(required,r.requiredLengthMm)||!approx(L,sheet.lengthMm)||!Number.isFinite(L)||L<=0)fail('Повреждена требуемая длина '+id+'.');
++      if(cmp(square,Q(6000*6000))>0n||L>6000||r.exceedsMax||max!==null&&L>max||base.factoryStatus!=='UNVERIFIED_PROFILE')
++        fail(id+': требуется ≈'+required+' мм, выбрано '+L+' мм; исходник 6000 мм. Общая закупка отклонена, частичного итога нет.');
++      if(step!==null){const prev=L-step;if(!Number.isSafeInteger(L)||L%step||cmp(square,Q(L*L))>0n||min!==null&&L<min||prev>=Math.max(1,min??1)&&cmp(square,Q(prev*prev))<=0n)fail('Нарушен выбор длины '+id+'.');}
++      else if(L!==Math.max(min??0,required))fail('Нарушен выбор длины без сетки '+id+'.');
++      const trueR=num(R)*scale,retained=num(area(K))*scale,fresh=band(C,right,Math.min(u+G,width)),overlap=band(C,u,Math.min(right,u+G)),lapArea=num(area(overlap))*scale;
++      unique=add(unique,area(fresh));lap=add(lap,area(overlap));keptTotal=add(keptTotal,area(K));right=Math.min(u+G,width);
++      assertNear(retained,r.retainedAreaMm2);assertNear(lapArea,r.lapAreaMm2);
++      const offcuts=[],operations=[],sourceBlank={id:idCheck(id+'-B6000'),sheetId:id,lengthMm:6000,widthMm:G,polygon:[[0,0],[G,0],[G,6000],[0,6000]]};idCheck(id);
++      const addOffcut=(kind,polygon,projected=null)=>{const ar=projected?num(area(projected))*scale:numericArea(polygon);if(ar>0)offcuts.push({id:idCheck(id+'-O'+(offcuts.length+1)),sheetId:id,sourceBlankId:sourceBlank.id,kind,polygon,areaMm2:ar,...(projected?{polygonUw:pointsDTO(projected),vScaleSquared:d.vScaleSquared}:{}),reusable:false});};
++      if(L<6000)addOffcut('SOURCE_LENGTH',[[0,L],[G,L],[G,6000],[0,6000]]);
++      if(L>trueR)addOffcut('FINISH_LENGTH',[[0,trueR],[G,trueR],[G,L],[0,L]]);
++      for(const p of difference(rect(G,Z,R),K))addOffcut('CONTOUR_TRIM',surface(p,scale),p);
++      const operation=(kind,from,to)=>operations.push({id:idCheck(id+'-C'+(operations.length+1)),sheetId:id,sourceBlankId:sourceBlank.id,kind,from,to,status:'UNVERIFIED'});
++      if(L<6000)operation('SOURCE_LENGTH',[0,L],[G,L]);
++      if(L>trueR)operation('FINISH_LENGTH',[0,trueR],[G,trueR]);
++      // Nominal contour segments only; no claim about machine sequence/reachability.
++      for(let j=0;j<local.length;j++){const p=local[j],t=local[(j+1)%local.length];if(p[1]===0&&t[1]===0||p[0]===0&&t[0]===0||p[0]===G&&t[0]===G||p[1]===trueR&&t[1]===trueR)continue;operation('CONTOUR_TRIM',p,t);}
++      const upper=local.filter(p=>p[1]>0).sort((a,b)=>a[0]-b[0]),markingPoints=upper.map((p,j)=>({id:String.fromCharCode(65+j),point:p,chartPoint:pointsDTO([K.find(k=>approx(num(k[0]),p[0])&&approx(num(k[1])*scale,p[1]))])[0],vScaleSquared:d.vScaleSquared}));
++      const removed=offcuts.reduce((s,o)=>s+o.areaMm2,0);assertNear(G*6000,retained+removed);
++      const row={...structuredClone(r),sourceBlank,cutTarget:{lengthMm:L,widthMm:G},requiredCover:{lengthMm:required},globalPolygon:globalTrue,
++        installedFootprint:{polygon:local,polygonUw:pointsDTO(K),vScaleSquared:d.vScaleSquared},planPolygon:local.map(([x,y])=>{const p=[a[0],a[1]];p[axis]+=(u+x)*dir;p[other]+=y/scale*inward;return p;}),
++        overlapPolygons:area(overlap).n?[surface(overlap.map(([x,y])=>[sub(x,Q(u)),y]),scale)]:[],markingPoints,offcuts,cutOperations:operations,
++        retainedAreaMm2:retained,lapAreaMm2:lapArea,removedAreaMm2:removed,newCoverAreaMm2:retained-lapArea};
++      schedule.push(row);sheets.push({...structuredClone(sheet),...row,blank:{x:u,y:0,width:G,height:6000}});selectedRun+=L;
++      const amount=kind=>offcuts.filter(o=>o.kind===kind).reduce((s,o)=>s+o.areaMm2,0);
++      const values={blankCount:1,runningLengthMm:6000,grossAreaMm2:G*6000,retainedAreaMm2:retained,sideLapAreaMm2:lapArea,lapAreaMm2:lapArea,
++        sourceLengthOffcutAreaMm2:amount('SOURCE_LENGTH'),finishingLengthOffcutAreaMm2:amount('FINISH_LENGTH'),geometricCutAreaMm2:amount('CONTOUR_TRIM'),removedAreaMm2:removed};
++      for(const [k,v]of Object.entries(values))fm[k]+=v;
++      checks.push({sheetId:id,sourceBlankId:sourceBlank.id,positiveProjectedArea: dto(area(K)),partitionAreaErrorMm2:G*6000-retained-removed});
++    }
++    if(cmp(unique,area(C))||cmp(keptTotal,add(area(C),lap)))fail('Точное покрытие '+faceId+' содержит пробел или двойной нахлёст.');
++    fm.roofAreaMm2=fm.coverAreaMm2=num(area(C))*scale;assertNear(base.faces[fi].metrics.coverAreaMm2,fm.coverAreaMm2);projectedArea+=num(area(C));
++    drawings.push({...structuredClone(d),sheets,chart:{origin:a,uAxis:axis,uSign:dir,inwardSign:inward,scale,run,rise},physicalFaceName:['Передний','Правый','Задний','Левый'][fi]});
++    faces.push({...structuredClone(base.faces[fi]),metrics:fm});for(const k of metricKeys)totals[k]+=fm[k];
++  }
++  if(schedule.length!==base.schedule.length||schedule.length!==base.metrics.blankCount)fail('Неполная общая ведомость.');
++  assertNear(totals.coverAreaMm2,base.metrics.coverAreaMm2);assertNear(totals.retainedAreaMm2,base.metrics.retainedAreaMm2);assertNear(totals.lapAreaMm2,base.metrics.lapAreaMm2);
++  return freezeSnapshot({...structuredClone(base),material:'PROFILED_SHEET',supply:{mode:'STANDARD_6000',stockLengthMm:6000,adapter:'S11_POLYGON_STOCK_18A',kerf:'UNKNOWN'},
++    schedule,drawings,faces,groups:[{key:'STOCK6000',lengthMm:6000,count:schedule.length,ids:schedule.map(r=>r.id)}],metrics:{...totals,endLapAreaMm2:0,projectedAreaMm2:projectedArea,selectedRunningLengthMm:selectedRun},
++    operations:schedule.flatMap(r=>r.cutOperations),offcuts:schedule.flatMap(r=>r.offcuts),
++    diagnostics:[...base.diagnostics,{code:'S11_STOCK_DRAFT',message:'Полная S11: четыре ската. Остатки номинальные, reuse выключен. Ширина реза, замок, крепление и диагональные резы не подтверждены. Узкие крайние части не аттестованы для монтажа.'}],
++    validation:{...base.validation,stockLedger:{checks,projectedPartitionExact:true,numericAreaErrorBoundMm2:4096*Number.EPSILON*totals.grossAreaMm2*schedule.length}}});
++}
+--- /dev/null
++++ b/prototype/connected-stock-ui.mjs
+@@ -0,0 +1,161 @@
++// S11 presentation: every polygon, coordinate, ID and quantity comes from one stock snapshot.
++const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
++const n=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
++const v=(tag,attrs={},text)=>{const e=document.createElementNS(NS,tag);for(const [k,x]of Object.entries(attrs))e.setAttribute(k,String(x));if(text!==undefined)e.textContent=text;return e;};
++const f=x=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:6}).format(x);
++const display=(x,d=3)=>{const r=Number(x.toFixed(d));return (r===x?'':'≈')+new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(r);};
++const sq=x=>display(x/1e6,6)+' м²';
++const names={F1:'Передний',F2:'Правый',F3:'Задний',F4:'Левый'},colors={F1:'#d9edf5',F2:'#ffe9d5',F3:'#ebe5f8',F4:'#d9f0e8'};
++const kindName={SOURCE_LENGTH:'По исходной длине',FINISH_LENGTH:'Доводка длины',CONTOUR_TRIM:'По контуру'};
++export const isConnectedStock=s=>s?.supply?.adapter==='S11_POLYGON_STOCK_18A';
++export const connectedStockHeaders=['Лист / исходник','Скат / карниз','Выбранная длина, мм','Оставленный металл, м²','Нахлёст, м²','Удаляется, м²','Остатки и их площади','Геометрические линии реза'];
++export const connectedStockCells=r=>[r.id+' / '+r.sourceBlank.id,r.faceId+' · '+names[r.faceId],f(r.lengthMm),sq(r.retainedAreaMm2),sq(r.lapAreaMm2),sq(r.removedAreaMm2),r.offcuts.map(o=>o.id+' '+kindName[o.kind]+': '+sq(o.areaMm2)).join('; ')||'Нет',r.cutOperations.map(o=>o.id+' ('+o.from.map(x=>display(x)).join('; ')+') → ('+o.to.map(x=>display(x)).join('; ')+') мм').join('; ')||'Нет'];
++export const CONNECTED_STOCK_NOTE='Предварительно. DRAFT + UNVERIFIED_PROFILE. Заказный экспорт запрещён. Ширина реза неизвестна. Повторное применение остатков выключено. Замок, резы и крепление не подтверждены.';
++const precision='≈ обозначает округление для чтения, а не точность обмера или допуск резки. Расчёт использует исходные значения.';
++const faceTitle=d=>d.faceId+' · '+names[d.faceId]+' · карниз '+d.eave.join('→');
++const orientation=d=>faceTitle(d)+'. Поперечный отсчёт от '+d.eave[0]+' к '+d.eave[1]+', свой карниз снизу. Стороны условны относительно показанного плана.';
++const pts=p=>p.map(x=>x.join(',')).join(' ');
++const text=(root,x,y,t,size=16,attrs={})=>root.append(v('text',{x,y,'font-size':size,...attrs},t));
++function sheetGroup(r,points,onSelect){const g=v('g',{'data-sheet-id':r.id,class:'s11-sheet',...(onSelect?{role:'button',tabindex:0,'aria-pressed':'false','aria-label':r.id+' · '+names[r.faceId]+' скат, исходник 6000 мм'}:{})});
++  g.append(v('title',{},r.id+' · '+r.sourceBlank.id),v('polygon',{points:pts(points),fill:colors[r.faceId],class:'s11-metal'}));
++  if(onSelect){g.addEventListener('click',()=>onSelect(r.id));g.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();onSelect(r.id);}});}return g;
++}
++export function connectedRoofSVG(s,onSelect){
++  const vertices=s.geometryInput.model.vertices,all=Object.values(vertices),minX=Math.min(...all.map(p=>p[0])),maxX=Math.max(...all.map(p=>p[0])),minY=Math.min(...all.map(p=>p[1])),maxY=Math.max(...all.map(p=>p[1])),k=Math.min(720/(maxX-minX),430/(maxY-minY));
++  const project=([x,y])=>[110+(x-minX)*k,100+(maxY-y)*k],width=220+(maxX-minX)*k,height=200+(maxY-minY)*k;
++  const root=v('svg',{viewBox:`0 0 ${width} ${height}`,class:'s11-roof-svg',role:'group','aria-label':'S11: план сверху. F1 передний, F2 правый, F3 задний, F4 левый.'});
++  for(const d of s.drawings){for(const r of s.schedule.filter(r=>r.faceId===d.faceId))root.append(sheetGroup(r,r.planPolygon.map(project),onSelect));
++    const polygon=d.vertexIds.map(id=>project(vertices[id])),center=polygon.reduce((p,a)=>[p[0]+a[0]/polygon.length,p[1]+a[1]/polygon.length],[0,0]);
++    text(root,center[0],center[1],d.faceId+' · '+names[d.faceId],17,{'text-anchor':'middle',class:'s11-face-label'});
++    const [a,b]=d.eave.map(id=>project(vertices[id])),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;
++    if(d.faceId==='F1'||d.faceId==='F3')text(root,x,y+(d.faceId==='F1'?38:-25),'Карниз '+d.eave.join('→'),16,{'text-anchor':'middle',fill:'#237364'});
++    else text(root,x+(d.faceId==='F2'?26:-26),y,'Карниз '+d.eave.join('→'),16,{'text-anchor':'middle',fill:'#237364',transform:`rotate(${d.faceId==='F2'?90:-90} ${x+(d.faceId==='F2'?26:-26)} ${y})`});
++  }
++  for(const edge of s.edges){const [a,b]=edge.vertexIds.map(id=>project(vertices[id]));root.append(v('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'s11-edge','data-edge-id':edge.id,'data-edge-kind':edge.kind,stroke:edge.kind==='EXTERIOR'?'#237364':'#183b50','stroke-width':edge.kind==='RIDGE'?4:2,'pointer-events':'none'}));
++    if(edge.kind==='RIDGE')text(root,(a[0]+b[0])/2,(a[1]+b[1])/2-16,'Конёк '+edge.vertexIds.slice().sort().join('–'),16,{'text-anchor':'middle'});
++  }
++  for(const [id,p]of Object.entries(vertices)){const [x,y]=project(p);root.append(v('circle',{cx:x,cy:y,r:3,fill:'#183b50'}));text(root,x+(x>width/2?8:-8),y+(id.startsWith('E')?(y>height/2?22:-12):-10),id,15,{'text-anchor':x>width/2?'start':'end'});}
++  text(root,width/2,height-12,display(maxX-minX)+' × '+display(maxY-minY)+' мм в плане; длина листа измеряется по поверхности',15,{'text-anchor':'middle'});
++  return root;
++}
++export function connectedFaceSVG(s,d,onSelect){
++  const W=d.cover.width,H=d.cover.height,k=Math.min(760/W,420/H),w=220+W*k,h=180+H*k,root=v('svg',{viewBox:`0 0 ${w} ${h}`,class:'s11-face-svg',role:'group','aria-label':orientation(d)}),flip=([x,y])=>[110+x*k,70+(H-y)*k];
++  for(const r of s.schedule.filter(r=>r.faceId===d.faceId)){const group=sheetGroup(r,r.globalPolygon.map(flip),onSelect);
++    for(const p of r.overlapPolygons)group.append(v('polygon',{points:pts(p.map(([x,y])=>flip([x+r.origin.u,y]))),fill:'#607b8b','fill-opacity':.4,'pointer-events':'none'}));
++    const x=110+(r.origin.u+Math.min(r.widthMm,W-r.origin.u)/2)*k;
++    group.append(v('text',{x,y:70+H*k+25,'font-size':15,'text-anchor':'middle',class:'s11-number'},String(r.sequence)));root.append(group);
++  }
++  root.append(v('polygon',{points:pts(d.coverPolygon.map(flip)),fill:'none',stroke:'#183b50','stroke-width':2,'pointer-events':'none'}));
++  const top=d.vertexIds.filter(id=>!d.eave.includes(id));text(root,110,35,top.length===1?'Вальмовые рёбра HIP → вершина '+top[0]:'Верх: конёк '+top.slice().sort().join('–'),17);
++  text(root,110,h-48,'Карниз '+d.eave.join('→')+' · '+display(W)+' мм · поперечный отсчёт →',17);
++  text(root,110,h-18,'Истинная высота '+display(H)+' мм; номера соответствуют ID '+d.faceId+'-…',15);
++  text(root,90,70+H*k,d.eave[0],15,{'text-anchor':'end'});text(root,120+W*k,70+H*k,d.eave[1],15);
++  return root;
++}
++function dataList(entries){const dl=n('dl',undefined,'s11-data');for(const [key,value]of entries)dl.append(n('dt',key),n('dd',value));return dl;}
++function sheetData(r,d){return dataList([
++  ['Скат и положение',faceTitle(d)],['Физический исходник',r.sourceBlank.id+' · 6000 × '+f(r.widthMm)+' мм'],
++  ['Вдоль карниза от '+d.eave[0],f(r.origin.u)+'…'+f(r.origin.u+r.widthMm)+' мм; вне ската металл удаляется'],
++  ['Выбранная длина',display(r.lengthMm)+' мм; требуется '+display(r.requiredLengthMm)+' мм по поверхности'],
++  ['Оставленный металл с нахлёстом',sq(r.retainedAreaMm2)],['Из него боковой нахлёст',sq(r.lapAreaMm2)],['Новое покрытие',sq(r.newCoverAreaMm2)],['Удаляется номинально',sq(r.removedAreaMm2)]
++]);}
++function markingTable(r){const block=n('div',undefined,'s11-marking');block.append(n('h3','Точки верхнего контура · откуда мерить'),n('p','Лист без переворота. Левый продольный край: x=0; карнизный торец: y=0. Поперёк вправо, вверх по истинной поверхности.'));
++  for(const m of r.markingPoints)block.append(n('p',m.id+': от левого края '+display(m.point[0])+' мм; от карнизного торца '+display(m.point[1])+' мм.'));
++  return block;
++}
++export function connectedCutSVG(r,{print=false}={}){
++  // Uniform scale: the 6000×G source is physical, labels live outside its boundary.
++  const k=Math.min(470/6000,210/r.widthMm),x=170,y=65,w=r.widthMm*k,h=6000*k,root=v('svg',{viewBox:'0 0 600 620',class:'s11-cut-svg',role:'img','aria-label':r.id+' физический исходник 6000 × '+r.widthMm+' мм. Карниз снизу, без переворота.'}),flip=([u,t])=>[x+u*k,y+(6000-t)*k];
++  const patternId=(print?'print-':'')+r.id+'-removed',defs=v('defs'),pattern=v('pattern',{id:patternId,patternUnits:'userSpaceOnUse',width:8,height:8});pattern.append(v('path',{d:'M0 8L8 0',stroke:'#77858c','stroke-width':1}));defs.append(pattern);root.append(defs);
++  root.append(v('polygon',{points:pts(r.sourceBlank.polygon.map(flip)),fill:'#f1f4f6',stroke:'#5d7483'}));
++  for(const o of r.offcuts)root.append(v('polygon',{points:pts(o.polygon.map(flip)),fill:`url(#${patternId})`,stroke:'#83939b','stroke-width':.6,'data-offcut-id':o.id}));
++  root.append(v('polygon',{points:pts(r.installedFootprint.polygon.map(flip)),fill:'#aed9df',stroke:'#157994','stroke-width':2,'data-retained-sheet':r.id}));
++  for(const o of r.overlapPolygons)root.append(v('polygon',{points:pts(o.map(flip)),fill:'#607b8b','fill-opacity':.5}));
++  for(const op of r.cutOperations){const [a,b]=[op.from,op.to].map(flip);root.append(v('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#a64f28','stroke-width':1.5,'stroke-dasharray':'6 4','data-cut-id':op.id}));}
++  for(const m of r.markingPoints){const [px,py]=flip(m.point);root.append(v('circle',{cx:px,cy:py,r:4,fill:'#a64f28','data-point-id':m.id}));text(root,px+9,py-10,m.id,18,{fill:'#913b1a'});}
++  text(root,x+w/2,35,display(r.widthMm)+' мм',18,{'text-anchor':'middle'});text(root,105,y+h/2,'6000 мм',18,{'text-anchor':'middle',transform:`rotate(-90 105 ${y+h/2})`});
++  text(root,x+w/2,y+h+28,'КАРНИЗНЫЙ ТОРЕЦ · y=0',16,{'text-anchor':'middle',fill:'#237364'});
++  text(root,15,590,'Заливка: оставить; штриховка: удалить',18);
++  return root;
++}
++function ledger(r){const block=n('div',undefined,'s11-ledger');block.append(n('h3','Остатки · без повторного применения'));
++  for(const o of r.offcuts)block.append(n('p',o.id+' · '+kindName[o.kind]+': '+sq(o.areaMm2)));
++  block.append(n('h3','Геометрические линии · не порядок станочных операций'));
++  for(const op of r.cutOperations)block.append(n('p',op.id+' · '+kindName[op.kind]+': ('+op.from.map(x=>display(x)).join('; ')+') → ('+op.to.map(x=>display(x)).join('; ')+') мм'));
++  return block;
++}
++export function connectedCutPanel(r,d,{print=false}={}){const block=n('section',undefined,'s11-cut-panel');block.dataset.sheetId=r.id;
++  block.append(n('h3',r.id+' · '+names[r.faceId]+' скат · без переворота'),n('p',orientation(d)));
++  const columns=n('div',undefined,'s11-cut-columns'),data=n('div');data.append(sheetData(r,d),markingTable(r));columns.append(connectedCutSVG(r,{print}),data);block.append(columns,ledger(r),n('p',precision,'hint'));
++  if(!print)block.append(n('p',CONNECTED_STOCK_NOTE,'hint'));
++  return block;
++}
++function metricRows(s){const m=s.metrics;return [['Закупочный метраж',f(m.runningLengthMm/1000)+' м'],['Закупка брутто',sq(m.grossAreaMm2)],['Истинная площадь скатов',sq(m.coverAreaMm2)],['Площадь плана',sq(m.projectedAreaMm2)],['Оставлено с нахлёстами',sq(m.retainedAreaMm2)],['Боковые нахлёсты',sq(m.sideLapAreaMm2)],['Удалено номинально',sq(m.removedAreaMm2)],['Листы под размер: сумма выбранных длин',display(m.selectedRunningLengthMm/1000)+' м; это не закупка 6-метровых исходников']];}
++export const connectedStockStyles=`
++ .s11-roof-svg,.s11-face-svg,.s11-cut-svg{display:block;width:100%;height:auto;max-height:560px;color:#183b50;font-family:'Segoe UI',Arial,sans-serif}
++ .s11-roof-svg text,.s11-face-svg text,.s11-cut-svg text{fill:currentColor;pointer-events:none}.s11-face-label{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;font-weight:700}
++ .s11-metal{stroke:#7b919f;stroke-width:1;vector-effect:non-scaling-stroke}.s11-sheet[aria-pressed=true] .s11-metal{fill:#eab16c;stroke:#88441d;stroke-width:3}.s11-sheet{cursor:pointer}.s11-sheet:focus-visible .s11-metal{stroke:#083951;stroke-width:4}.s11-sheet:hover .s11-metal{stroke:#083951;stroke-width:2}
++ .s11-data{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,1.3fr);gap:7px 16px;margin:12px 0;font-size:14px}.s11-data dt{color:#526776}.s11-data dd{margin:0;font-weight:600;overflow-wrap:anywhere}
++ .s11-cut-columns{display:grid;grid-template-columns:minmax(200px,1fr) minmax(260px,1.25fr);gap:20px}.s11-cut-panel h3{margin:18px 0 8px}.s11-cut-panel p,.s11-marking p,.s11-ledger p{font-size:14px;overflow-wrap:anywhere;line-height:1.5}.s11-marking{border-top:1px solid #c9d6de;margin-top:16px;padding-top:8px}.s11-legend{font-size:13px;margin:12px 0}.s11-face-picker{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.s11-face-picker button{min-height:44px}.s11-face-picker [aria-pressed=true]{background:#185775;color:#fff}.s11-picker{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.s11-picker button{min-height:44px;min-width:70px}.s11-picker [aria-pressed=true]{background:#185775;color:#fff}.s11-orientation{font-size:14px;margin:12px 0;line-height:1.5}
++ .s11-stock .s11-roof-svg,.s11-stock .s11-face-svg{min-width:0}.s11-stock .stock-view{overflow:auto}.s11-stock #stock-card{margin-top:14px}.s11-stock .stock-view .s11-cut-svg{min-height:0}.s11-print-page{break-before:page}.s11-print-page:first-child{break-before:auto}
++ @media(max-width:900px){.s11-cut-columns{grid-template-columns:1fr}.s11-cut-svg{max-height:480px}.s11-data{grid-template-columns:1fr}.s11-data dd{margin-bottom:5px}.s11-stock .result-tools{position:static}.s11-stock button,.s11-stock .s11-sheet{scroll-margin-block:90px 40px}}
++ @media print{#cover-print-root.s11-print{font-size:10pt}#cover-print-root .s11-print-page{width:273mm;margin:0;padding:0;break-before:page;break-inside:avoid}#cover-print-root .s11-print-page:first-child{break-before:auto}
++ #cover-print-root.s11-print .s11-roof-svg,#cover-print-root.s11-print .s11-face-svg{height:108mm;width:250mm;max-height:none}#cover-print-root.s11-print .s11-cut-svg{width:110mm;height:105mm;max-height:none}
++ #cover-print-root.s11-print svg text{font-size:18px}
++ #cover-print-root.s11-print .s11-cut-columns{display:grid;grid-template-columns:110mm 1fr;gap:8mm}#cover-print-root.s11-print .s11-data{display:grid;grid-template-columns:1fr 1.3fr;gap:1.4mm 3mm;font-size:9pt;margin:2mm 0}#cover-print-root.s11-print .s11-data dd{margin:0}
++ #cover-print-root.s11-print p,#cover-print-root.s11-print .s11-ledger p,#cover-print-root.s11-print .s11-marking p{font-size:9pt;line-height:1.25;margin:0 0 1.5mm}#cover-print-root.s11-print .s11-marking{margin-top:2mm;padding-top:1mm}#cover-print-root.s11-print h3{font-size:10pt;margin:2mm 0}
++ #cover-print-root.s11-print .s11-ledger{columns:2;column-gap:8mm}#cover-print-root.s11-print .s11-ledger h3{break-after:avoid}#cover-print-root.s11-print .s11-ledger p{break-inside:avoid}#cover-print-root.s11-print table{font-size:9pt}#cover-print-root.s11-print th,#cover-print-root.s11-print td{font-size:9pt;padding:1mm}
++ }`;
++
++export function mountConnectedStockUI({getSnapshot,onSelect}){
++  function clear(){document.querySelector('.results').classList.remove('s11-stock');document.querySelectorAll('.s11-face-picker,.s11-picker').forEach(e=>e.remove());}
++  function select(id){const s=getSnapshot(),r=s.schedule.find(r=>r.id===id);if(!r)return;const d=s.drawings.find(d=>d.faceId===r.faceId);
++    document.querySelectorAll('#drawing [data-sheet-id],.s11-picker [data-sheet-id]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.sheetId===id)));
++    document.querySelectorAll('.s11-face-picker [data-s11-face]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.s11Face===r.faceId)));
++    const card=$('stock-card');card.dataset.sheetId=id;card.replaceChildren(n('h3',id+' · '+faceTitle(d)),sheetData(r,d));const actions=n('div');
++    for(const [label,click]of [['Показать резы',()=>document.querySelector('button[data-view=cut]').click()],['В ведомости',()=>$('show-selected-row').click()]]){const b=n('button',label);b.type='button';b.addEventListener('click',click);actions.append(b);}card.append(actions);
++    $('stock-cut-view').replaceChildren(connectedCutPanel(r,d));$('selection').textContent=id+' · '+faceTitle(d)+' · исходник 6000 × '+f(r.widthMm)+' мм';
++    for(const b of document.querySelectorAll('.s11-picker button'))b.hidden=b.dataset.sheetId.split('-')[0]!==r.faceId;
++  }
++  function setView(view,faceId){
++    for(const el of $('drawing').querySelectorAll('.stock-view'))el.hidden=el.dataset.stockView!==view||(view==='layout'&&faceId&&el.dataset.faceId!==faceId);
++    $('drawing-title').textContent={overview:'Вся крыша · S11 в плане',layout:'Скат · истинная поверхность',cut:'Физический исходник · разметка',schedule:'Общая ведомость четырёх скатов'}[view];
++    $('drawing-legend').hidden=true;$('drawing-help').textContent='F1 передний · F2 правый · F3 задний · F4 левый. Стороны условны по плану, не географические. Каждый скат развёрнут своим карнизом вниз; лист без переворота.';
++  }
++  function render(s){
++    document.querySelector('.results').classList.add('s11-stock');document.querySelector('button[data-view=cut]').hidden=false;
++    document.querySelector('button[data-view=overview]').textContent='На крыше';document.querySelector('button[data-view=layout]').textContent='Скат подробно';
++    $('explanation').textContent='Одна полная S11, четыре связанных ската. Закупка общая; профиль, резы и монтаж требуют проверки.';
++    $('proof').replaceChildren(n('span','Один ID = один исходник 6000 мм'),n('span','Заказный экспорт запрещён'));
++    const purchase=n('section');purchase.id='stock-purchase-summary';purchase.append(n('h2','Для всей крыши · предварительная закупка'),n('p',s.metrics.blankCount+' исходников по 6000 мм','purchase-count'),n('p',f(s.metrics.runningLengthMm/1000)+' м · '+sq(s.metrics.grossAreaMm2)+' брутто'));
++    for(const face of s.faces)purchase.append(n('p',face.faceId+' · '+names[face.faceId]+': '+face.count+' шт.'));$('metrics').before(purchase);
++    for(const [title,value]of metricRows(s)){const el=n('div');el.append(n('dt',title),n('dd',value));$('metrics').append(el);} $('draft-summary').replaceChildren();
++    $('diagnostics').replaceChildren(...s.diagnostics.map(d=>n('li',d.message)));$('profile').replaceChildren(n('p',CONNECTED_STOCK_NOTE),n('p',precision));
++    $('drawing').replaceChildren();const facePicker=n('div',undefined,'s11-face-picker');facePicker.setAttribute('aria-label','Скаты на плане');
++    for(const d of s.drawings){const b=n('button',d.faceId+' · '+names[d.faceId]);b.type='button';b.dataset.s11Face=d.faceId;b.dataset.planFace=d.faceId;facePicker.append(b);}$('drawing').append(facePicker);
++    const picker=n('div',undefined,'s11-picker');picker.setAttribute('aria-label','Выбрать лист текущего ската');for(const row of s.schedule){const b=n('button',row.id);b.type='button';b.dataset.sheetId=row.id;b.addEventListener('click',()=>onSelect(row.id));picker.append(b);}$('drawing').append(picker);
++    const overview=n('div',undefined,'stock-view');overview.dataset.stockView='overview';overview.append(connectedRoofSVG(s,onSelect),n('p','Зелёный внешний край: карнизы. Общая линия R0–R1: конёк. Наклонные внутренние линии: вальмы (HIP). Плановая проекция '+sq(s.metrics.projectedAreaMm2)+' отличается от истинной площади '+sq(s.metrics.coverAreaMm2)+'.','s11-legend'));$('drawing').append(overview);
++    for(const d of s.drawings){const el=n('div',undefined,'stock-view');el.dataset.stockView='layout';el.dataset.faceId=d.faceId;el.append(n('p',orientation(d),'s11-orientation'),connectedFaceSVG(s,d,onSelect));$('drawing').append(el);}
++    const cut=n('div',undefined,'stock-view');cut.dataset.stockView='cut';cut.id='stock-cut-view';$('drawing').append(cut);
++    const card=n('section',undefined,'stock-card');card.id='stock-card';card.setAttribute('aria-live','polite');$('drawing').after(card);
++    const table=$('schedule').closest('table'),head=n('thead'),hr=n('tr');for(const title of connectedStockHeaders){const th=n('th',title);th.scope='col';hr.append(th);}head.append(hr);table.tHead.replaceWith(head);table.classList.add('stock-schedule');$('schedule').replaceChildren();
++    for(const r of s.schedule){const tr=n('tr');tr.dataset.sheetId=r.id;tr.dataset.faceId=r.faceId;tr.dataset.ordered='true';tr.setAttribute('aria-selected','false');connectedStockCells(r).forEach((cell,i)=>{const td=n('td');if(i===0){const b=n('button',r.id);b.type='button';b.addEventListener('click',()=>onSelect(r.id));td.append(b,n('p',r.sourceBlank.id));}else td.textContent=cell;tr.append(td);});$('schedule').append(tr);}
++    const summary=n('section');summary.id='stock-schedule-summary';summary.append(n('h3','Все исходники одной длины: 6000 мм'));
++    for(const d of s.drawings){const p=n('p',faceTitle(d)+' · '+d.sheets.length+' исходников');p.dataset.faceId=d.faceId;summary.append(p);}summary.append(n('p','Выбранные длины после реза не уменьшают закупку. '+precision));table.closest('.tablewrap').before(summary);$('schedule-note').textContent=CONNECTED_STOCK_NOTE;
++    onSelect(s.schedule[0].id);setView(document.querySelector('.results').dataset.view,s.drawings[0].faceId);
++  }
++  return {clear,select,setView,render};
++}
++
++export function renderConnectedPrint(root,s){
++  root.classList.add('s11-print');root.dataset.stockSnapshot='STANDARD_6000';
++  const page=(title)=>{const section=n('section',undefined,'s11-print-page');section.append(n('h2',title),n('p','Предварительный расчёт · не проверено для заказа. '+CONNECTED_STOCK_NOTE,'print-warning'));root.append(section);return section;};
++  const intro=page('S11 · общая закупка четырёх скатов');intro.append(n('h1',s.metrics.blankCount+' исходников по 6000 мм'),dataList(metricRows(s)));
++  const table=n('table'),head=n('tr');for(const t of ['Скат / карниз','Исходников','Метраж, м','Брутто, м²','Оставлено, м²','Нахлёст, м²','Удалено, м²'])head.append(n('th',t));table.append(head);
++  for(const d of s.drawings){const m=s.faces.find(f=>f.faceId===d.faceId).metrics,tr=n('tr');for(const val of [faceTitle(d),m.blankCount,f(m.runningLengthMm/1000),sq(m.grossAreaMm2),sq(m.retainedAreaMm2),sq(m.sideLapAreaMm2),sq(m.removedAreaMm2)])tr.append(n('td',val));table.append(tr);}intro.append(table,n('p',precision),n('p','Брутто ≈ оставленный металл + удалено. Оставленный металл ≈ истинное покрытие + боковые нахлёсты. Нахлёст не является дополнительным исходником.'));
++  const plan=page('На крыше · план, ориентация условная');plan.append(connectedRoofSVG(s),n('p','F1 передний; F2 правый; F3 задний; F4 левый. Каждый карниз и общие вершины соответствуют исходной XYZ-модели. Конёк R0–R1, наклонные общие рёбра HIP, внешние карнизы.'));
++  for(const d of s.drawings){const p=page(faceTitle(d)+' · развёртка');p.append(n('p',orientation(d)),connectedFaceSVG(s,d),n('p',d.sheets.map(r=>r.id).join(' · ')),n('p','Истинная высота '+display(d.cover.height)+' мм; все номера и контуры взяты из общего snapshot. '+precision));}
++  const selected=$('stock-card')?.dataset.sheetId,rows=[...s.schedule].sort((a,b)=>Number(b.id===selected)-Number(a.id===selected));
++  for(const r of rows){const p=page('Раскрой исходного листа · '+r.id+(r.id===selected?' · выбран на экране':''));p.dataset.printSheet=r.id;p.append(connectedCutPanel(r,s.drawings.find(d=>d.faceId===r.faceId),{print:true}));}
++  return root;
++}
+--- /dev/null
++++ b/prototype/connected-stock.test.mjs
+@@ -0,0 +1,85 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {calculateConnectedRoofDraft,connectedDefaults,connectedTemplates} from './connected-roof-draft.mjs';
++import {withConnectedStandardSheets as stock,connectedStockSettings} from './connected-stock-draft.mjs';
++import {withStandardSheets,StockInputError} from './standard-sheet-draft.mjs';
++import {withTrapezoidStandardSheets} from './trapezoid-stock-draft.mjs';
++import {calculateTrapezoidDraft,trapezoidDefaults} from './trapezoid-draft.mjs';
++const oracle=JSON.parse(readFileSync(new URL('../verification/stage18a/kit/Stage18_Main_DesignKit/data/S11_independent_geometry.json',import.meta.url)));
++const raw=(template='S11',params={},other={})=>({...connectedDefaults,template,params:Object.fromEntries(Object.entries({...connectedTemplates.find(t=>t.id===template).defaults,...params}).map(([k,v])=>[k,String(v)])),stepMm:'10',...other});
++const near=(a,b)=>assert.ok(Math.abs(a-b)<Math.max(1e-6,Math.abs(b)*1e-11),`${a} ≠ ${b}`);
++const area=p=>Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1];},0))/2;
++const points=(a,b)=>{assert.equal(a.length,b.length);for(const p of a)assert.ok(b.some(t=>p.every((v,i)=>Math.abs(v-t[i])<1e-7)),JSON.stringify({a,b}));};
++
++test('all 38 sources match immutable independent Main oracle, every contour/quantity/ID',()=>{
++  const base=calculateConnectedRoofDraft(raw()),before=JSON.stringify(base),s=stock(base);
++  assert.equal(JSON.stringify(base),before);assert.equal(s.schedule.length,38);assert.equal(s.metrics.runningLengthMm,228000);assert.equal(s.metrics.grossAreaMm2,262200000);
++  assert.equal(s.metrics.selectedRunningLengthMm,131100);assert.equal(s.metrics.projectedAreaMm2,96000000);
++  near(s.metrics.coverAreaMm2,123941125.49695429);near(s.metrics.retainedAreaMm2,129532491.16055444);near(s.metrics.lapAreaMm2,5591365.66360016);near(s.metrics.removedAreaMm2,132667508.83944556);
++  const ids=[];for(const d of s.drawings){const ref=oracle.faces[d.faceId];assert.equal(d.sheets.length,ref.sheetCount);
++    assert.deepEqual(d.eave,base.drawings.find(x=>x.faceId===d.faceId).eave);
++    for(const r of s.schedule.filter(r=>r.faceId===d.faceId)){const expected=ref.sheets.find(t=>t.id===r.id);
++      assert.equal(r.sourceBlank.lengthMm,6000);assert.equal(r.lengthMm,expected.selectedLengthMm);near(r.requiredLengthMm,expected.needLengthMm);
++      points(r.installedFootprint.polygon,expected.keepPolygonLocal);near(r.retainedAreaMm2,expected.keepAreaMm2);near(r.lapAreaMm2,expected.lapAreaMm2);near(r.removedAreaMm2,expected.wasteAreaMm2);
++      near(area(r.installedFootprint.polygon)+r.offcuts.reduce((a,o)=>a+area(o.polygon),0),6000*r.widthMm);
++      ids.push(r.id,r.sourceBlank.id,...r.offcuts.map(o=>o.id),...r.cutOperations.map(o=>o.id));
++      assert.ok(Object.isFrozen(r.installedFootprint.polygon[0]));assert.ok(r.offcuts.every(o=>!o.reusable));
++    }
++  }
++  assert.equal(ids.length,new Set(ids).size);assert.deepEqual(s.geometryInput,base.geometryInput);assert.deepEqual(s.edges,base.edges);assert.deepEqual(stock(base),s);
++  assert.equal(s.orderExportAllowed,false);assert.equal(s.offcutReuseAllowed,false);assert.equal(s.compoundRowsAllowed,false);
++  assert.throws(()=>stock(s),StockInputError);
++});
++test('F2-04 apex, true length, symbolic projected coordinates and classified disjoint removals',()=>{
++  const r=stock(calculateConnectedRoofDraft(raw())).schedule.find(r=>r.id==='F2-04');
++  assert.equal(r.origin.u,3300);assert.equal(r.lengthMm,4250);points(r.markingPoints.map(m=>m.point),[[0,2475*Math.SQRT2],[700,3000*Math.SQRT2],[1150,2662.5*Math.SQRT2]]);
++  assert.deepEqual(r.markingPoints.map(m=>m.id),['A','B','C']);
++  for(const [kind,expected]of [['SOURCE_LENGTH',2012500],['FINISH_LENGTH',8463.209812822424],['CONTOUR_TRIM',367253.58447876316]])near(r.offcuts.filter(o=>o.kind===kind).reduce((s,o)=>s+o.areaMm2,0),expected);
++  assert.equal(r.offcuts.filter(o=>o.kind==='CONTOUR_TRIM').length,2);
++});
++test('whole-roof h4492 fails selected 6020, exact boundary 6000 passes, next grid fails',()=>{
++  const bad=calculateConnectedRoofDraft(raw('S11',{h:4492}));assert.equal(Math.max(...bad.schedule.map(r=>r.lengthMm)),6020);assert.throws(()=>stock(bad),/вся крыша.*6020.*Общая закупка отклонена/);
++  const exact=stock(calculateConnectedRoofDraft(raw('S11',{W:9600,h:3600})));assert.equal(Math.max(...exact.schedule.map(r=>r.lengthMm)),6000);
++  assert.throws(()=>stock(calculateConnectedRoofDraft(raw('S11',{W:9600,h:3601}))),/6010/);
++  assert.throws(()=>stock(calculateConnectedRoofDraft(raw('S11',{}, {minMm:'6001'}))),/6010/);
++  assert.throws(()=>stock(calculateConnectedRoofDraft(raw('S11',{}, {maxMm:'4999'}))),/Общая закупка отклонена/);
++});
++test('apex on strip boundary, last positive sliver, G=W and G=2W; >2W unsupported',()=>{
++  for(const patch of [{grossWidthMm:'1000',workingWidthMm:'1000'},{grossWidthMm:'2200',workingWidthMm:'1100'}]){
++    const s=stock(calculateConnectedRoofDraft(raw('S11',{},patch)));for(const r of s.schedule)assert.ok(r.retainedAreaMm2>0&&r.newCoverAreaMm2>0);
++    near(s.metrics.retainedAreaMm2,s.metrics.coverAreaMm2+s.metrics.lapAreaMm2);
++  }
++  const s=stock(calculateConnectedRoofDraft(raw('S11',{W:7751}))),tail=s.schedule.find(r=>r.id==='F2-08');assert.ok(tail.newCoverAreaMm2>0&&tail.newCoverAreaMm2<10);assert.equal(tail.installedFootprint.polygon.length,3);
++  assert.throws(()=>stock(calculateConnectedRoofDraft(raw('S11',{}, {grossWidthMm:'2201',workingWidthMm:'1100'}))),/G ≤ 2W/);
++});
++test('reflection and non-S11 families never gain a stock branch; S13 has no ridge, S20 no F4',()=>{
++  for(const id of ['S12','S13','S20','S19'])assert.throws(()=>stock(calculateConnectedRoofDraft(raw(id))),/UNSUPPORTED/);
++  const tent=calculateConnectedRoofDraft(raw('S13')),three=calculateConnectedRoofDraft(raw('S20'));
++  assert.equal(tent.edges.filter(e=>e.kind==='RIDGE').length,0);assert.equal(three.drawings.length,3);assert.ok(!three.schedule.some(r=>r.faceId==='F4'));
++  const a=calculateConnectedRoofDraft(raw('S12')),b=calculateConnectedRoofDraft(raw('S12',{r:4500,a:2400,c:2000}));near(a.metrics.roofAreaMm2,b.metrics.roofAreaMm2);assert.notDeepEqual(a.schedule,b.schedule);
++});
++test('reject stale/tampered model, orientation, lengths, IDs, missing face, duplicate edge and compound input',()=>{
++  const baseline=calculateConnectedRoofDraft(raw());
++  const edits=[b=>b.drawings[2].eave.reverse(),b=>b.geometryInput.model.vertices.R1[0]++,b=>b.schedule[13].id='F1-01',b=>b.schedule[13].origin.u++,b=>b.schedule[13].cut_contour[0][0]++,b=>b.schedule[13].requiredLengthSquaredMm2.n='2',b=>b.schedule[13].lengthMm=4240,b=>b.drawings.pop(),b=>b.edges[1].vertexIds.reverse(),b=>b.edges[0].kind='HIP',b=>b.edges[0].id=b.edges[1].id,b=>b.compoundRowsAllowed=true,b=>b.material='METAL_TILE',b=>b.schedule[0].widthMm=1100];
++  // Reversing an undirected edge is legal; it cannot change its position or semantics.
++  edits.splice(8,1);
++  for(const edit of edits){const b=structuredClone(baseline);edit(b);assert.throws(()=>stock(b),StockInputError);}
++  assert.throws(()=>stock(baseline,{material:'METAL_TILE'}),/UNSUPPORTED/);
++});
++test('UI settings explicitly reject shifted cover, end-lap and non-profiled material',()=>{
++  const settings={material:'PROFILED_SHEET',metalProfile:null,boundary:{faces:Object.fromEntries(['F1','F2','F3','F4'].map(id=>[id,{eaveMm:'0',ridgeMm:'0'}]))},rows:{mode:'AUTO',endLapMm:'',metalJoint:'UNKNOWN',maxParts:'8'}};
++  connectedStockSettings(settings);
++  for(const edit of [s=>s.boundary.faces.F3.eaveMm='1',s=>s.boundary.faces.F1.ridgeMm='1',s=>s.rows.endLapMm='150',s=>s.material='METAL_TILE']){const s=structuredClone(settings);edit(s);assert.throws(()=>connectedStockSettings(s),/UNSUPPORTED/);}
++  for(const value of ['',' ','0x0','1e-1000','0.0000000000000000000000001','-0','NaN']){const s=structuredClone(settings);s.boundary.faces.F1.eaveMm=value;assert.throws(()=>connectedStockSettings(s),/UNSUPPORTED/);}
++  for(const value of ['','garbage','0','1.5','9']){const s=structuredClone(settings);s.rows.maxParts=value;assert.throws(()=>connectedStockSettings(s),/UNSUPPORTED/);}
++});
++test('no-grid integrity rejects even sub-nanometre edits to selected length',()=>{
++  const base=calculateConnectedRoofDraft(raw('S11',{}, {stepMm:''}));stock(base);
++  const bad=structuredClone(base);bad.schedule.find(r=>r.id==='F2-04').lengthMm-=1e-9;assert.throws(()=>stock(bad),/выбор длины без сетки/);
++});
++test('S19 and T17 protected numeric regressions remain 22/132m/151.8 and 6/36m/41.4',()=>{
++  const s19=withStandardSheets(calculateConnectedRoofDraft(raw('S19')));assert.deepEqual([s19.metrics.blankCount,s19.metrics.runningLengthMm,s19.metrics.grossAreaMm2],[22,132000,151800000]);
++  const t17=withTrapezoidStandardSheets(calculateTrapezoidDraft({...trapezoidDefaults,bottomMm:'6000',topMm:'4500',offsetMm:'500',heightMm:'4000',grossWidthMm:'1150',workingWidthMm:'1100'}));
++  assert.deepEqual([t17.metrics.blankCount,t17.metrics.runningLengthMm,t17.metrics.grossAreaMm2],[6,36000,41400000]);assert.deepEqual(t17.schedule.at(-1).installedFootprint.polygon,[[0,0],[500,0],[0,2000]]);
++});
+--- a/prototype/physical-sheet-sim.html
++++ b/prototype/physical-sheet-sim.html
+@@ -94,7 +94,7 @@
+ <div id="connected-params"></div>
+ <p class="hint" id="connected-help">Размеры в плане и высота задаются целыми миллиметрами, от 1 до 100 000. Истинные длины скатов вычисляются по геометрии. Покрытие по контуру, без добавок; составные ряды и повторное применение обрезков выключены.</p>
+ </div>
+-<div class="field"><label for="supply-mode">Способ снабжения</label><select id="supply-mode" aria-describedby="supply-help"><option value="CUT_TO_SIZE">Листы под размер</option><option value="STANDARD_6000">Стандартные листы 6 м</option></select><p id="supply-help" class="hint">6 м: предварительно для двух прямоугольных скатов профлиста, без стыков. Наличие, резы и крепление требуют проверки. Смена способа очищает старую ведомость.</p></div>
++<div class="field"><label for="supply-mode">Способ снабжения</label><select id="supply-mode" aria-describedby="supply-help"><option value="CUT_TO_SIZE">Листы под размер</option><option value="STANDARD_6000">Стандартные листы 6 м</option></select><p id="supply-help" class="hint">6 м: предварительно для двух прямоугольных скатов, одного трапециевидного ската и полной S11 профлиста, без стыков. Наличие, резы и крепление требуют проверки. Смена способа очищает старую ведомость.</p></div>
+ <div class="field"><label for="mode">Профиль</label><select id="mode"><option value="CUSTOM">Пользовательские параметры</option><option value="MP20">МП-20×1100-R · номинальные ширины</option><optgroup label="Технические проверки"><option value="TEST">Контрольный пример</option><option value="REAL">Проверка неподтверждённого профиля</option></optgroup></select></div>
+ <div class="field"><label for="width">Общий карниз, мм</label><input id="width" type="text" inputmode="decimal" value="12000" aria-describedby="width-help"><p id="width-help" class="hint">Длина каждого из двух одинаковых карнизов вдоль его линии, от левого до правого края. Это также длина общего конька; два карниза не складывайте.</p></div>
+ <div id="draft-fields">
+@@ -141,6 +141,7 @@
+ import {mountPrint} from '/prototype/cover-print.mjs';
+ import {withStandardSheets,StockInputError} from '/prototype/standard-sheet-draft.mjs';
+ import {withTrapezoidStandardSheets} from '/prototype/trapezoid-stock-draft.mjs';
++import {withConnectedStandardSheets,connectedStockSettings} from '/prototype/connected-stock-draft.mjs';
+ import {mountStandardSheetUI,stockLengthMessage,stockSnapshotLengthFailure} from '/prototype/standard-sheet-ui.mjs';
+ import {mountWorkspace} from '/prototype/workspace-ui.mjs';
+ import {createSurveyUI} from '/prototype/survey-ui.mjs';
+@@ -284,7 +285,7 @@
+ }
+ 
+ function renderDraft(r){
+-  if($('supply-mode').value==='STANDARD_6000'){const message=stockSnapshotLengthFailure(r);if(message)throw new StockInputError(message,'maxMm');r=(r.kind==='TRAPEZOID_DRAFT'?withTrapezoidStandardSheets:withStandardSheets)(r,{material:$('material').value});}
++  if($('supply-mode').value==='STANDARD_6000'){const isS11=r.kind==='CONNECTED_ROOF_DRAFT'&&r.input.template==='S11';if(!isS11){const message=stockSnapshotLengthFailure(r);if(message)throw new StockInputError(message,'maxMm');}r=(isS11?withConnectedStandardSheets:r.kind==='TRAPEZOID_DRAFT'?withTrapezoidStandardSheets:withStandardSheets)(r,{material:$('material').value});}
+   if(r.supply){snapshot=r;window.physicalSnapshot=r;$('status').className='state';stockUI.render(r);return;}
+   const isConnected=r.kind==='CONNECTED_ROOF_DRAFT',isTrap=r.kind==='TRAPEZOID_DRAFT',hasContour=isTrap||isConnected;$('status').className='state';
+   r=withEdgeWarnings(r);snapshot=r;window.physicalSnapshot=r;
+@@ -306,9 +307,9 @@
+ let projectForm=null;
+ function calculate(){if(document.activeElement?.matches('input,select,textarea'))document.activeElement.blur();invalidate();$('calculate').disabled=true;try{
+   const unsupported=projectForm?.unsupported();if(unsupported){const error=new Error(unsupported);error.projectInput=true;throw error;}
+-  if($('supply-mode').value==='STANDARD_6000'&&(!practical()||metalUI.active||connected()&&$('family').value!=='S19'))throw new StockInputError('Стандартные листы 6 м поддержаны для двух прямоугольных скатов или одного трапециевидного ската профлиста. Выберите «Листы под размер» для других материалов и форм.','supply-mode');
++  if($('supply-mode').value==='STANDARD_6000'&&(!practical()||metalUI.active||connected()&&!['S19','S11'].includes($('family').value)))throw new StockInputError('Стандартные листы 6 м поддержаны для двух прямоугольных скатов, одного трапециевидного ската или полной S11 профлиста. S12/S13/S20 пока UNSUPPORTED: выберите «Листы под размер».','supply-mode');
+   if(metalUI.active){const profile=metalUI.read(),roof={...connectedControls(),profile:'CUSTOM',grossWidthMm:profile.grossWidthMm,workingWidthMm:profile.workingWidthMm,minMm:'',maxMm:'',stepMm:''};renderDraft(calculateCoverLayout({roof,material:'METAL_TILE',metalProfile:profile,...coverUI.read(roof)}));}
+-  else if(connected()){const roof=connectedControls();renderDraft(calculateCoverLayout({roof,material:'PROFILED_SHEET',metalProfile:null,...coverUI.read(roof)}));}else if(trap())renderDraft(trapezoidSession.calculate());else if(practical())renderDraft(surveyUI.active?calculateSurveyDraft(draftControls(),surveyUI.capture(),{material:$('material').value}):draftSession.calculate());else render(session.calculate());
++  else if(connected()){const roof=connectedControls(),settings={roof,material:'PROFILED_SHEET',metalProfile:null,...coverUI.read(roof)};if($('supply-mode').value==='STANDARD_6000'&&roof.template==='S11'){connectedStockSettings(settings);renderDraft(connectedSession.calculate());}else renderDraft(calculateCoverLayout(settings));}else if(trap())renderDraft(trapezoidSession.calculate());else if(practical())renderDraft(surveyUI.active?calculateSurveyDraft(draftControls(),surveyUI.capture(),{material:$('material').value}):draftSession.calculate());else render(session.calculate());
+ }catch(error){
+   if($('supply-mode').value==='STANDARD_6000'&&error.lengthFailure){const message=stockLengthMessage(error.lengthFailure);if(message){error.message=message;error.field='maxMm';}}
+   invalidate();$('status').textContent='Расчёт не выполнен';$('status').dataset.diagnostic=error.code??error.status??'INVALID';$('status').className='state invalid';
+--- a/prototype/serve-preview.mjs
++++ b/prototype/serve-preview.mjs
+@@ -17,7 +17,7 @@
+   ['/prototype/physical-sheet-sim.html',[new URL('./physical-sheet-sim.html',import.meta.url),'text/html; charset=utf-8']],
+   ['/prototype/physical-sheet-adapter.mjs',[new URL('./physical-sheet-adapter.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/prototype/trapezoid-draft.mjs',[new URL('./trapezoid-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+-  ...['standard-sheet-draft','standard-sheet-ui','trapezoid-stock-draft','trapezoid-stock-ui'].map(name=>['/prototype/'+name+'.mjs',[new URL('./'+name+'.mjs',import.meta.url),'text/javascript; charset=utf-8']]),
++  ...['standard-sheet-draft','standard-sheet-ui','trapezoid-stock-draft','trapezoid-stock-ui','connected-stock-draft','connected-stock-ui'].map(name=>['/prototype/'+name+'.mjs',[new URL('./'+name+'.mjs',import.meta.url),'text/javascript; charset=utf-8']]),
+   ['/prototype/metal-tile-draft.mjs',[new URL('./metal-tile-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/prototype/metal-tile-rules.mjs',[new URL('./metal-tile-rules.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/prototype/metal-tile-ui.mjs',[new URL('./metal-tile-ui.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+--- a/prototype/standard-sheet-ui.mjs
++++ b/prototype/standard-sheet-ui.mjs
+@@ -1,5 +1,6 @@
+ // All representations consume the same stock snapshot. No dimension is calculated from labels.
+ import {faceLabel,PRELIMINARY_WARNING} from './roofing-language.mjs';
++import {isConnectedStock,mountConnectedStockUI,renderConnectedPrint,connectedStockStyles} from './connected-stock-ui.mjs';
+ import {isTrapezoidStock,trapezoidFaceSVG,trapezoidCutPanel,trapezoidSheetSummary,trapezoidStockCells,trapezoidStockHeaders,trapezoidStockStyles,trapezoidOrientation,trapezoidLegend,renderTrapezoidPrint} from './trapezoid-stock-ui.mjs';
+ export const stockFormat=v=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:6}).format(v);
+ export function sheetNoun(count,source=false){
+@@ -206,6 +207,7 @@
+  #cover-print-root .stock-cut-panel svg{margin-top:2mm}
+  }`;
+ export function renderStandardPrint(root,s){
++  if(isConnectedStock(s))return renderConnectedPrint(root,s);
+   if(isTrapezoidStock(s))return renderTrapezoidPrint(root,s);
+   root.classList.add('stock-print');root.dataset.stockSnapshot='STANDARD_6000';
+   const intro=n('section',undefined,'stock-print-intro');
+@@ -235,9 +237,11 @@
+  @media(max-width:520px){.stock-face-svg{min-width:0}.stock-face-summary p,.stock-steps li{font-size:14px}.stock-view .stock-face-svg text{font-size:180px}.stock-view .stock-face-svg{min-height:0}.stock-cut-panel .stock-cut-svg{min-height:0}.stock-cut-summary p{font-size:14px}.stock-cut-summary .hint{font-size:12px}.stock-card .stock-retained{font-size:15px}}
+  ${stockPrintStyles}
+  ${trapezoidStockStyles}
++ ${connectedStockStyles}
+  `;document.head.append(e);}
+ export function mountStandardSheetUI({getSnapshot,onSelect,onFace}){
+   styles();let selected=null,legacyHeader=null,legacyLabels=null;
++  const connectedUI=mountConnectedStockUI({getSnapshot,onSelect});
+   const originalFields=new Map(['min-length','max-length','step-length'].map(id=>[id,{label:document.querySelector('label[for="'+id+'"]').textContent,help:$(id+'-help').textContent}]));
+   function syncFields(){const active=$('supply-mode').value==='STANDARD_6000',copy={
+     'min-length':['Минимум после первого реза, мм','Нижняя граница выбранной длины: покрытие с запасом сначала доводится до этого минимума, затем округляется вверх по шагу. Пусто: без дополнительного минимума.'],
+@@ -247,11 +251,13 @@
+   }
+   const cutButton=n('button','Раскрой 6 м');cutButton.type='button';cutButton.dataset.view='cut';cutButton.hidden=true;document.querySelector('.view-nav').insertBefore(cutButton,document.querySelector('button[data-view=schedule]'));
+   function clear(){
++    connectedUI.clear();
+     selected=null;$('stock-card')?.remove();$('stock-schedule-summary')?.remove();$('stock-purchase-summary')?.remove();const details=$('stock-table-details');if(details){details.before(details.querySelector('.tablewrap'));details.remove();}cutButton.hidden=true;
+     if(legacyHeader){$('schedule').closest('table').tHead.replaceWith(legacyHeader);legacyHeader=null;$('schedule').closest('table').classList.remove('stock-schedule');}
+     if(legacyLabels){for(const [v,t]of Object.entries(legacyLabels))document.querySelector('button[data-view='+v+']').textContent=t;legacyLabels=null;}
+   }
+   function select(id){const s=getSnapshot();if(!s?.supply)return;const r=s.schedule.find(r=>r.id===id);if(!r)return;selected=id;
++    if(isConnectedStock(s))return connectedUI.select(id);
+     document.querySelectorAll('#drawing [data-sheet-id]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.sheetId===id)));
+     document.querySelectorAll('.stock-sheet-picker [data-sheet-id]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.sheetId===id)));
+     const card=$('stock-card');if(card){card.dataset.sheetId=id;card.replaceChildren(n('h3',label(r)+' · '+id),...(isTrapezoidStock(s)?[trapezoidSheetSummary(r)]:[cutSummary(r),sheetDetails(r)]));const actions=n('div',undefined,'sheet-actions');for(const [view,text]of [['cut','Показать резы'],['schedule','В ведомости']]){const button=n('button',text);button.type='button';button.addEventListener('click',()=>view==='schedule'?$('show-selected-row').click():document.querySelector('button[data-view=cut]').click());actions.append(button);}card.append(actions);}
+@@ -260,6 +266,7 @@
+     document.querySelectorAll('.trap-picker [data-sheet-id]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.sheetId===id)));
+   }
+   function setView(view,faceId){const s=getSnapshot();if(!s?.supply)return false;
++    if(isConnectedStock(s)){connectedUI.setView(view,faceId);return true;}
+     for(const el of $('drawing').querySelectorAll('.stock-view'))el.hidden=el.dataset.stockView!==view||(view==='layout'&&faceId&&el.dataset.faceId!==faceId);
+     $('drawing-title').textContent={overview:'На крыше',layout:'Скат подробно',cut:'Раскрой листа 6 м',schedule:'Ведомость'}[view];
+     $('drawing-legend').hidden=true;$('drawing-help').textContent=(view==='overview'?(s.geometryInput?'Скат 1 и скат 2 показаны по расчётным координатам, без натурного обмера. Выберите лист; голубым отмечен выбранный.':'Развёртки по заданным длинам. Уклон и пространственное положение неизвестны. Выберите лист.'):'Все размеры в миллиметрах. Первый рез задаёт выбранную длину; после доводки остаётся требуемый контур. Выбранный лист связан с ведомостью.')+(view==='overview'||view==='layout'?' Схему можно прокручивать внутри её рамки.':'');
+@@ -268,6 +275,7 @@
+   }
+   function render(s){
+     legacyHeader=$('schedule').closest('table').tHead.cloneNode(true);legacyLabels={overview:document.querySelector('button[data-view=overview]').textContent,layout:document.querySelector('button[data-view=layout]').textContent};
++    if(isConnectedStock(s))return connectedUI.render(s);
+     document.querySelector('button[data-view=overview]').textContent='На крыше';document.querySelector('button[data-view=layout]').textContent='Скат подробно';cutButton.hidden=false;
+     $('status').textContent='Предварительно · не для заказа';$('explanation').textContent='Резы и монтаж требуют проверки. Обрезки не уменьшают закупку.';
+     $('proof').replaceChildren(n('span','Одна заготовка 6000 мм на каждый ID'),n('span','Заказный экспорт запрещён'));
+--- /dev/null
++++ b/scripts/check-stage18a-browser.mjs
+@@ -0,0 +1,67 @@
++// Existing installed Chrome + bundled Playwright, fresh synthetic context only.
++import assert from 'node:assert/strict';
++import {createRequire} from 'node:module';
++import {createServer} from 'node:http';
++import {readFile,writeFile,mkdir} from 'node:fs/promises';
++import {resolve} from 'node:path';
++const {chromium}=createRequire(import.meta.url)('C:/Users/ASUS/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
++const root=resolve('verification/stage18a'),out=resolve(root,'browser');await mkdir(out,{recursive:true});
++const origin='http://127.0.0.1:4388',permitted=new Set([origin]),report={cases:[],responsive:[],errors:[],external:[]};
++const server=createServer(async(req,res)=>{const path=req.url.split('?')[0],m=path.match(/^\/(app|accepted)\/(.*)$/);if(!m||m[2].includes('..'))return res.writeHead(404).end();let file=resolve(root,m[1],m[2]||'index.html');if(m[2]==='prototype/project-store.test.mjs')file=resolve('prototype/project-store.test.mjs');try{res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type',/\.(mjs|js)$/.test(file)?'text/javascript':file.endsWith('.html')?'text/html':file.endsWith('.png')?'image/png':'application/json');res.end(await readFile(file));}catch{res.writeHead(404).end();}});
++await new Promise(r=>server.listen(4388,'127.0.0.1',r));
++const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}),ctx=await browser.newContext({viewport:{width:1440,height:1000}}),p=await ctx.newPage();
++p.setDefaultTimeout(12000);p.on('pageerror',e=>report.errors.push(e.message));ctx.on('request',r=>{if(/^https?:/.test(r.url())&&![...permitted].some(o=>r.url().startsWith(o+'/')))report.external.push(r.url());});
++const pass=name=>{report.cases.push({name,pass:true});console.log('PASS',name);},snap=()=>p.evaluate(()=>window.physicalSnapshot),stage=s=>p.locator('button[data-stage='+s+']').click();
++async function ready(path='app'){await p.goto(origin+'/'+path+'/');await p.waitForFunction(()=>!document.querySelector('.controls').inert);}
++async function set(id,value){const e=p.locator('#'+id);await stage(await e.evaluate(e=>e.closest('#input-roof')?'roof':'material'));await e.evaluate(e=>{for(let n=e.parentElement;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;});if(await e.evaluate(e=>e.tagName==='SELECT'))await e.selectOption(value);else await e.fill(value);}
++async function setup(){await set('mode','CUSTOM');await set('shape','CONNECTED');await set('family','S11');for(const [id,value]of Object.entries({'connected-L':'12000','connected-W':'8000','connected-a':'3000','connected-h':'3000','gross-width':'1150','working-width':'1100','step-length':'10','supply-mode':'STANDARD_6000'}))await set(id,value);}
++async function calc(valid=true){await stage('material');await p.locator('#calculate').click();await p.waitForFunction(()=>window.physicalSnapshot||document.querySelector('#status').classList.contains('invalid'));assert.equal(!!await snap(),valid,await p.locator('#explanation').textContent());}
++async function noStale(){assert.equal(await snap(),null);assert.equal(await p.locator('#drawing svg,#stock-cut-view svg,#stock-card,#cover-print-root').count(),0);assert.equal(await p.locator('#schedule tr').count(),0);assert.equal(await p.locator('#print-calculation').isDisabled(),true);}
++async function view(name){await p.locator('button[data-view='+name+']').click();}
++async function exportSVG(selector,name){await writeFile(resolve(out,name),await p.locator(selector).evaluate(e=>{const copy=e.cloneNode(true),style=document.createElementNS('http://www.w3.org/2000/svg','style');style.textContent=document.querySelector('#stock-style').textContent;copy.prepend(style);return new XMLSerializer().serializeToString(copy);}));}
++async function selectF204(){await view('overview');await p.locator('.s11-face-picker [data-s11-face=F2]').click();await p.locator('.s11-picker button[data-sheet-id="F2-04"]').click();assert.equal(await p.locator('#stock-card').getAttribute('data-sheet-id'),'F2-04');}
++try{
++ if(process.argv.includes('--additional')){
++  await ready();await setup();await calc();await selectF204();
++  for(const id of ['F1','F2','F3','F4']){await view('layout');await p.locator('[data-face-choice='+id+']').click();await p.locator('.stock-view[data-stock-view=layout][data-face-id='+id+']').screenshot({path:resolve(out,'02-unfolded-'+id+'.png')});}
++  const standalone=await ctx.newPage();for(const name of ['01-S11-plan.svg','02-F1-unfolded.svg','02-F2-unfolded.svg','02-F3-unfolded.svg','02-F4-unfolded.svg','03-F2-04-source.svg']){await standalone.goto('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(await readFile(resolve(out,name),'utf8')));assert.equal(await standalone.locator('parsererror').count(),0);await standalone.screenshot({path:resolve(out,'standalone-'+name+'.png')});}await standalone.close();pass('Six standalone SVGs render without XML/parser errors or app/network dependencies');
++  await set('family','S19');await set('connected-W','9000');await calc();let r=await snap();assert.deepEqual([r.metrics.blankCount,r.metrics.runningLengthMm,r.metrics.grossAreaMm2],[22,132000,151800000]);await view('overview');await p.screenshot({path:resolve(out,'regression-S19.png'),fullPage:true});pass('Real S19 UI remains 22 sources / 132 m / 151.8 m²');
++  await set('shape','TRAPEZOID');for(const [id,value]of Object.entries({'trap-bottom':'6000','trap-top':'4500','trap-offset':'500','trap-height':'4000'}))await set(id,value);await calc();r=await snap();assert.deepEqual([r.metrics.blankCount,r.metrics.runningLengthMm,r.metrics.grossAreaMm2],[6,36000,41400000]);await view('overview');await p.locator('.trap-picker [data-sheet-id="F1-06"]').click();await view('cut');await p.screenshot({path:resolve(out,'04-T17-F1-06.png'),fullPage:true});pass('Real T17 UI remains 6 / 36 m / 41.4 m², F1-06 triangle and accepted marking');
++  const {createPreviewServer}=await import('../prototype/serve-preview.mjs');const sourceServer=createPreviewServer();await new Promise(r=>sourceServer.listen(4389,'127.0.0.1',r));permitted.add('http://127.0.0.1:4389');try{await p.goto('http://127.0.0.1:4389/');await p.waitForFunction(()=>!document.querySelector('.controls').inert);await setup();await calc();assert.equal((await snap()).metrics.blankCount,38);pass('Existing read-only source preview loads both new modules and computes S11');}finally{await new Promise(r=>sourceServer.close(r));}
++ }else{
++  await ready('accepted');await setup();await calc(false);await p.screenshot({path:resolve(out,'before-unsupported-1440.png'),fullPage:true});pass('Accepted Stage17 bytes reject S11 STANDARD_6000 (baseline distinguishing negative)');
++  await ready();await setup();await calc();let s=await snap();assert.equal(s.metrics.blankCount,38);assert.equal(s.metrics.runningLengthMm,228000);assert.equal(s.metrics.grossAreaMm2,262200000);assert.equal(s.orderExportAllowed,false);await writeFile(resolve(out,'snapshot.json'),JSON.stringify(s,null,2));
++  assert.equal(await p.locator('#schedule tr').count(),38);pass('Real UI yields full 38-source stock snapshot, protected safety flags, all rows');
++  await ctx.tracing.start({screenshots:true,snapshots:true,sources:true});
++  await view('overview');await p.locator('.s11-roof-svg [data-sheet-id="F2-04"]').click();assert.equal(await p.locator('#stock-card').getAttribute('data-sheet-id'),'F2-04');
++  await exportSVG('.s11-roof-svg','01-S11-plan.svg');
++  for(const width of [1440,1024]){await p.setViewportSize({width,height:1000});await p.screenshot({path:resolve(out,'desktop-plan-'+width+'.png'),fullPage:true});}
++  await p.locator('.s11-face-picker [data-s11-face=F2]').click();await p.locator('.s11-picker button[data-sheet-id="F2-04"]').click();await view('layout');
++  for(const id of ['F1','F2','F3','F4']){await p.locator('[data-face-choice='+id+']').click();const face=p.locator('.stock-view[data-stock-view=layout][data-face-id='+id+']');assert.equal(await face.isVisible(),true);await exportSVG('.stock-view[data-stock-view=layout][data-face-id='+id+'] svg','02-'+id+'-unfolded.svg');}
++  await selectF204();await view('cut');assert.match(await p.locator('.s11-marking').textContent(),/A:.*B:.*C:/s);await exportSVG('#stock-cut-view svg','03-F2-04-source.svg');await p.locator('#stock-cut-view').screenshot({path:resolve(out,'F2-04-panel.png')});
++  // Current selection follows native keyboard interaction; focus remains usable.
++  await view('overview');const key=p.locator('.s11-roof-svg [data-sheet-id="F2-04"]');await key.focus();await p.keyboard.press('Enter');assert.equal(await p.locator('#stock-card').getAttribute('data-sheet-id'),'F2-04');await p.keyboard.press('Tab');pass('Native mouse and keyboard: plan F2-04 → F2 unwrap → source A/B/C, same ID everywhere');
++  for(const width of [390,320]){await p.setViewportSize({width,height:844});await selectF204();await view('cut');assert.ok(await p.locator('.s11-marking').isVisible());assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:resolve(out,'mobile-cut-'+width+'.png'),fullPage:true});await view('overview');await p.screenshot({path:resolve(out,'mobile-plan-'+width+'.png'),fullPage:true});report.responsive.push({width,noDocumentOverflow:true,pointsOutsideSVG:true});}
++  // 200% reflow equivalent (720px CSS on 1440 physical) + actual CDP page scale.
++  await p.setViewportSize({width:720,height:500});await selectF204();await view('cut');const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setPageScaleFactor',{pageScaleFactor:2});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:resolve(out,'zoom-200.png'),fullPage:true});await cdp.send('Emulation.setPageScaleFactor',{pageScaleFactor:1});await cdp.detach();pass('320/390 CSS px and 200% reflow/scale: numbers and A/B/C outside SVG, no page overflow');
++  await p.setViewportSize({width:1440,height:1000});await selectF204();await p.locator('#stock-card').getByRole('button',{name:'В ведомости',exact:true}).click();assert.equal(await p.locator('#schedule tr[aria-selected=true]').getAttribute('data-sheet-id'),'F2-04');await p.screenshot({path:resolve(out,'schedule-1440.png'),fullPage:true});
++  if(!process.argv.includes('--no-pdf')){
++    await p.emulateMedia({media:'print'});await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));assert.equal(await p.locator('[data-print-sheet]').first().getAttribute('data-print-sheet'),'F2-04');
++    assert.ok(await p.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.length===new Set(ids).size;}),'Screen and print must never duplicate SVG pattern IDs');
++    await p.pdf({path:resolve(root,'S11-color.pdf'),preferCSSPageSize:true,printBackground:true});
++    await p.addStyleTag({content:'@page{@top-left{color:#333}@bottom-right{color:#666}}'});
++    await p.evaluate(()=>{window.evidenceGray=()=>{const root=document.querySelector('#cover-print-root');if(!root)return;const rows=[root,...root.querySelectorAll('*')].map(e=>[e,...['color','background-color','border-top-color','border-right-color','border-bottom-color','border-left-color','fill','stroke'].map(k=>[k,getComputedStyle(e).getPropertyValue(k)])]);for(const [e,...props]of rows)for(const [key,value]of props){const m=value.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/);if(m){const g=Math.round(+m[1]*.2126 + +m[2]*.7152 + +m[3]*.0722);e.style.setProperty(key,`rgba(${g},${g},${g},${m[4]??1})`,'important');}}};addEventListener('beforeprint',window.evidenceGray);window.evidenceGray();});
++    await p.pdf({path:resolve(root,'S11-grayscale.pdf'),preferCSSPageSize:true,printBackground:true});await p.evaluate(()=>{removeEventListener('beforeprint',window.evidenceGray);delete window.evidenceGray;});await p.emulateMedia({media:'screen'});pass('Color and vector grayscale A4 landscape PDF; selected F2-04 source first, all 38 IDs');
++  }
++  await ctx.tracing.stop({path:resolve(out,'user-path.trace.zip')});
++  for(const [id,value,restore]of [['connected-h','3100','3000'],['connected-a','2999','3000'],['gross-width','1160','1150'],['working-width','1090','1100'],['step-length','20','10'],['supply-mode','CUT_TO_SIZE','STANDARD_6000'],['mode','MP20','CUSTOM']]){await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));await set(id,value);await noStale();await set(id,restore);await calc();pass(id+': invalidates snapshot, selected IDs, SVG, all rows and print');}
++  await set('connected-h','4492');await calc(false);await noStale();assert.match(await p.locator('#explanation').textContent(),/6020/);await p.screenshot({path:resolve(out,'08-refusal-6020.png'),fullPage:true});pass('h4492 → selected 6020: no partial roof totals, rows, SVG or enabled print');await set('connected-h','3000');
++  for(const id of ['S12','S13','S20']){await set('family',id);await calc(false);await noStale();pass(id+' stock UNSUPPORTED, no fake F4 or ridge');}
++  await set('family','S11');await set('cover-eave','10');await calc(false);await set('cover-eave','0');await set('cover-endLapMm','150');await calc(false);await set('cover-endLapMm','');pass('Shifted cover and compound settings explicitly refused');
++  await stage('material');await p.locator('#cover-fields').getByRole('button',{name:'Задать параметры каждого ската',exact:true}).click();await set('cover-F1-eaveMm','');await calc(false);await noStale();pass('Empty individual F1 release safely refused, never coerced to zero');await set('cover-F1-eaveMm','0');
++  await set('supply-mode','CUT_TO_SIZE');await calc();assert.equal((await snap()).supply,undefined);pass('CUT_TO_SIZE keeps existing connected cover path');
++  await ready();const storage=await p.evaluate(async()=>{const m=await import('./prototype/project-store.test.mjs');return {projects:await m.runProjectStoreChecks(),survey:await m.runSurveyStoreChecks()};});report.storage=storage;pass('Real isolated IndexedDB: existing JSON/CAS/project-store and survey upgrade tests');
++ }
++  assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);report.status='PASS';
++}catch(e){report.status='FAIL';report.failure=e.stack;await p.screenshot({path:resolve(out,'failure.png'),fullPage:true}).catch(()=>{});throw e;}
++finally{await writeFile(resolve(out,process.argv.includes('--additional')?'results-additional.json':'results.json'),JSON.stringify(report,null,2));await browser.close();await new Promise(r=>server.close(r));}
+--- /dev/null
++++ b/scripts/check-stage18a-integrity.mjs
+@@ -0,0 +1,25 @@
++import assert from 'node:assert/strict';
++import {readFile,writeFile,readdir} from 'node:fs/promises';
++import {createHash} from 'node:crypto';
++import {resolve} from 'node:path';
++import {pathToFileURL} from 'node:url';
++import {prepareStatic} from './prepare-static.mjs';
++import * as data from '../prototype/project-data.mjs';
++const out=resolve('verification/stage18a'),hash=b=>createHash('sha256').update(b).digest('hex'),read=path=>readFile(resolve(path));
++const baseline=JSON.parse(await read(resolve(out,'baseline-sha256.json'))),allowed=new Set(['PROJECT_CONTEXT.md','prototype/physical-sheet-sim.html','prototype/standard-sheet-ui.mjs','prototype/serve-preview.mjs','scripts/prepare-static.mjs']);
++const protectedFiles=[];for(const [path,sha]of Object.entries(baseline))if(!allowed.has(path)){assert.equal(hash(await read(path)),sha,path);protectedFiles.push({path,sha256:sha});}
++const kit=resolve(out,'kit/Stage18_Main_DesignKit'),manifest=JSON.parse(await read(resolve(kit,'MANIFEST.sha256.json')));for(const file of manifest.files){const b=await read(resolve(kit,file.path));assert.equal(hash(b),file.sha256,file.path);assert.equal(b.length,file.bytes);}
++const app=resolve(out,'app'),sw=(await read(resolve(app,'sw.js'))).toString('utf8'),build=JSON.parse(sw.match(/const BUILD = (\{.*\});/)[1]);
++for(const resource of build.resources)assert.equal(hash(await read(resolve(app,resource.path))),resource.sha256,resource.path);
++const rebuild=await prepareStatic(resolve(out,'rebuild'));assert.equal(rebuild.version,build.version);for(const file of rebuild.files)assert.deepEqual(await read(resolve(app,file.path)),await read(resolve(rebuild.out,file.path)),file.path);
++async function files(dir,prefix=''){const list=[];for(const item of await readdir(dir,{withFileTypes:true})){const path=prefix+item.name;if(item.isDirectory())list.push(...await files(resolve(dir,item.name),path+'/'));else list.push(path);}return list;}
++const accepted=resolve(out,'accepted'),before=await files(accepted),after=await files(app),changed=[],added=[];
++for(const path of before){assert.ok(after.includes(path));if(hash(await read(resolve(accepted,path)))!==hash(await read(resolve(app,path))))changed.push(path);}
++for(const path of after)if(!before.includes(path))added.push(path);
++assert.deepEqual(changed.sort(),['index.html','prototype/standard-sheet-ui.mjs','sw.js']);assert.deepEqual(added.sort(),['prototype/connected-stock-draft.mjs','prototype/connected-stock-ui.mjs']);
++const fixtures=JSON.parse(await read('verification/compatibility-2026-10-25/fixtures.json')),old=await import(pathToFileURL(resolve('verification/compatibility-2026-10-25/stage13/prototype/project-data.mjs')));
++assert.deepEqual(data.parseProjectArchive(data.serializeProjectArchive(fixtures)),fixtures);
++const downgrade=[];for(const fixture of fixtures){data.validateProject(fixture);if(fixture.data.fields['supply-mode']||fixture.data.survey?.version===2){assert.throws(()=>old.validateProject(fixture));downgrade.push({id:fixture.id,status:'SAFE_STOP'});}else old.validateProject(fixture);}
++await writeFile(resolve(out,'protected-sha256.json'),JSON.stringify(protectedFiles,null,2));
++const report={status:'PASS',build:build.version,protectedFilesUnchanged:protectedFiles.length,kitManifestFiles:manifest.files.length,serviceWorkerHashes:build.resources.length,byteExactRebuild:rebuild.files.length,runtimeDelta:{changed,added,deleted:[]},jsonRoundTrip:fixtures.length,downgrade};
++await writeFile(resolve(out,'integrity.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+--- /dev/null
++++ b/scripts/check-stage18a-oracle.py
+@@ -0,0 +1,107 @@
++"""Independent XYZ + exact Q(sqrt(d)) polygon partition audit, no JS helpers."""
++from pathlib import Path
++from fractions import Fraction as F
++from math import isqrt, sqrt
++from itertools import combinations
++import json,csv
++ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/'verification/stage18a'
++s=json.loads((OUT/'browser/snapshot.json').read_text('utf-8'))
++ref=json.loads((OUT/'kit/Stage18_Main_DesignKit/data/S11_independent_geometry.json').read_text('utf-8'))
++
++def field(d):
++    d=F(d); sn,sd=isqrt(d.numerator),isqrt(d.denominator)
++    rational=F(sn,sd) if sn*sn==d.numerator and sd*sd==d.denominator else None
++    class E:
++        def __init__(self,a=0,b=0):
++            self.a,self.b=F(a),F(b)
++            if rational is not None: self.a+=self.b*rational; self.b=F(0)
++        def __add__(x,y):
++            y=y if isinstance(y,E) else E(y);return E(x.a+y.a,x.b+y.b)
++        __radd__=__add__
++        def __neg__(x):return E(-x.a,-x.b)
++        def __sub__(x,y):return x+-y if isinstance(y,E) else x+E(-y)
++        def __rsub__(x,y):return E(y)+-x
++        def __mul__(x,y):
++            y=y if isinstance(y,E) else E(y);return E(x.a*y.a+x.b*y.b*d,x.a*y.b+x.b*y.a)
++        __rmul__=__mul__
++        def __truediv__(x,y):
++            y=y if isinstance(y,E) else E(y);den=y.a*y.a-y.b*y.b*d
++            return x*E(y.a/den,-y.b/den)
++        def sign(x):
++            a,b=x.a,x.b
++            if not b:return (a>0)-(a<0)
++            if not a:return (b>0)-(b<0)
++            if (a>0)==(b>0):return 1 if a>0 else -1
++            delta=a*a-b*b*d;return ((delta>0)-(delta<0))*(1 if a>0 else -1)
++        def __eq__(x,y):return (x-y).sign()==0
++        def __lt__(x,y):return (x-y).sign()<0
++        def __le__(x,y):return (x-y).sign()<=0
++        def __gt__(x,y):return (x-y).sign()>0
++        def __ge__(x,y):return (x-y).sign()>=0
++        def __abs__(x):return -x if x.sign()<0 else x
++        def value(x):return float(x.a)+float(x.b)*sqrt(float(d))
++        def exact(x):return str(x.a) if not x.b else f'{x.a} + ({x.b})*sqrt({d})'
++    return E
++
++def area(p):return abs(sum((a[0]*b[1]-a[1]*b[0] for a,b in zip(p,p[1:]+p[:1])),0))/2 if p else 0
++def cross(a,b,c):return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
++def clip(p,a,b):
++    out=[]
++    for c,t in zip(p,p[1:]+p[:1]):
++        ca,ta=cross(a,b,c),cross(a,b,t)
++        if ca>=0:out.append(c)
++        if (ca>=0)!=(ta>=0):
++            k=ca/(ca-ta);out.append(tuple(c[i]+k*(t[i]-c[i]) for i in range(2)))
++    return out
++def intersect(p,k):
++    for a,b in zip(k,k[1:]+k[:1]):p=clip(p,a,b)
++    return p
++def near(a,b):assert abs(a-b)<max(1e-6,abs(b)*1e-11),(a,b)
++def band(p,a,b,E):return clip(clip(p,(E(a),E(1)),(E(a),E(0))),(E(b),E(0)),(E(b),E(1)))
++def q(x):return F(int(x['n']),int(x['d']))
++rows=[];faces=[];ids=[]
++for fi,d in enumerate(s['drawings']):
++    vertex=s['geometryInput']['model']['vertices'];face=s['geometryInput']['model']['faces'][fi]
++    a,b=(vertex[id] for id in d['eave']);axis=0 if a[0]!=b[0] else 1;other=1-axis;direction=1 if b[axis]>a[axis] else -1
++    top=next(vertex[id] for id in face if vertex[id][other]!=a[other]);inward=1 if top[other]>a[other] else -1
++    run=abs(top[other]-a[other]);rise=top[2]-a[2];factor=F(run*run+rise*rise,run*run);E=field(factor)
++    assert factor==q(d['vScaleSquared']);C=[(E((vertex[id][axis]-a[axis])*direction),E(0,(vertex[id][other]-a[other])*inward)) for id in face]
++    count=0;freshArea=E(0);keptArea=E(0);lapArea=E(0);wasteArea=E(0);right=0
++    for r in (r for r in s['schedule'] if r['faceId']==d['faceId']):
++        G=r['widthMm'];u=r['origin']['u'];L=r['lengthMm'];count+=1
++        K=band(C,u,u+G,E);local=[(x-u,y) for x,y in K];R=max(y for x,y in K)
++        declared=[(E(q(p[0])),E(0,q(p[1]))) for p in r['installedFootprint']['polygonUw']]
++        assert area(intersect(local,declared))==area(local)==area(declared)
++        blank=[(E(0),E(0)),(E(G),E(0)),(E(G),E(6000)),(E(0),E(6000))]
++        pieces=[]
++        for o in r['offcuts']:
++            if o['kind']=='CONTOUR_TRIM':p=[(E(q(t[0])),E(0,q(t[1]))) for t in o['polygonUw']]
++            elif o['kind']=='SOURCE_LENGTH':p=[(E(0),E(L)),(E(G),E(L)),(E(G),E(6000)),(E(0),E(6000))]
++            elif o['kind']=='FINISH_LENGTH':p=[(E(0),R),(E(G),R),(E(G),E(L)),(E(0),E(L))]
++            else:raise AssertionError(o['kind'])
++            assert len(p)==len(o['polygon']);assert area(p)>0
++            for x,y in p:assert any(abs(x.value()-cx)<1e-7 and abs(y.value()-cy)<1e-7 for cx,cy in o['polygon'])
++            near(area(p).value(),o['areaMm2']);pieces.append(p)
++        regions=[local,*pieces]
++        for p in regions:assert area(p)>0 and area(intersect(p,blank))==area(p)
++        for p,t in combinations(regions,2):assert area(intersect(p,t))==0,(r['id'],'overlap')
++        assert sum((area(p) for p in regions),E(0))==E(6000*G),(r['id'],'gap')
++        fresh=band(K,right,u+G,E);kept=area(local);new=area(fresh);lap=kept-new
++        freshArea+=new;keptArea+=kept;lapArea+=lap;waste=E(6000*G)-kept;wasteArea+=waste;right=u+G
++        near(kept.value(),r['retainedAreaMm2']);near(lap.value(),r['lapAreaMm2']);near(waste.value(),r['removedAreaMm2'])
++        expected=next(t for t in ref['faces'][d['faceId']]['sheets'] if t['id']==r['id'])
++        for key,value in [('keepAreaMm2',kept),('lapAreaMm2',lap),('wasteAreaMm2',waste)]:near(expected[key],value.value())
++        assert L==expected['selectedLengthMm'];near(R.value(),r['requiredLengthMm'])
++        for (x,y),(px,py) in zip(r['installedFootprint']['polygon'],r['planPolygon']):
++            uv=[(px-a[0])*direction,(py-a[1])*direction] # choose physical eave axis below
++            near((([px,py][axis]-a[axis])*direction),u+x);near(([px,py][other]-a[other])*inward,y/sqrt(float(factor)))
++        ids += [r['id'],r['sourceBlank']['id'],*[o['id'] for o in r['offcuts']],*[o['id'] for o in r['cutOperations']]]
++        rows.append({'faceID':d['faceId'],'sheetID':r['id'],'eave':d['eave'],'sourceBlankID':r['sourceBlank']['id'],'sourceLengthMm':6000,'grossWidthMm':G,'selectedLengthMm':L,'retainedMm2':kept.value(),'lapMm2':lap.value(),'removedMm2':waste.value(),'retainedExact':kept.exact(),'lapExact':lap.exact(),'removedExact':waste.exact(),'partitionExact':True,'interiorsDisjointExact':True,'offcutIDs':[o['id'] for o in r['offcuts']],'cutIDs':[o['id'] for o in r['cutOperations']]})
++    assert freshArea==area(C) and keptArea==freshArea+lapArea
++    faces.append({'faceId':d['faceId'],'count':count,'sourceLengthMm':count*6000,'grossAreaMm2':count*6000*G,'retainedMm2':keptArea.value(),'coverMm2':freshArea.value(),'lapMm2':lapArea.value(),'removedMm2':wasteArea.value(),'eave':d['eave']})
++assert len(ids)==len(set(ids)) and len(rows)==38
++report={'status':'PASS','method':'Independent Python exact quadratic-field polygon intersection/partition from XYZ; Main per-source oracle comparison; inverse chart orientation check','sources':rows,'faces':faces,'uniqueIDs':len(ids)}
++(OUT/'independent-oracle.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
++with (OUT/'all-38-sources.csv').open('w',encoding='utf-8-sig',newline='') as f:
++    writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
++print('PASS exact polygon partition/disjointness/union and Main oracle for all 38 sources;',len(ids),'unique IDs')
+--- /dev/null
++++ b/scripts/check-stage18a-pdf.py
+@@ -0,0 +1,53 @@
++"""All-page PDF text/layout/grayscale checks and PNG renders; standalone SVG XML."""
++from pathlib import Path
++import re,json,hashlib,subprocess
++import xml.etree.ElementTree as ET
++from pypdf import PdfReader
++import pdfplumber
++from PIL import Image,ImageOps,ImageChops,ImageDraw
++ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'verification/stage18a'
++s=json.loads((OUT/'browser/snapshot.json').read_text('utf-8'))
++ids=[id for r in s['schedule'] for id in [r['id'],r['sourceBlank']['id'],*[o['id'] for o in r['offcuts']],*[o['id'] for o in r['cutOperations']]]]
++xml=[]
++for path in (OUT/'browser').glob('*.svg'):
++    tree=ET.parse(path);assert tree.getroot().tag.endswith('svg')
++    assert tree.findall('.//{http://www.w3.org/2000/svg}polygon')
++    xml.append({'file':path.name,'status':'PASS','sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
++reports=[]
++for path in [OUT/'S11-color.pdf',OUT/'S11-grayscale.pdf']:
++    reader=PdfReader(path);texts=[p.extract_text() or '' for p in reader.pages];text=''.join(texts);compact=re.sub(r'\s+','',''.join(texts))
++    assert len(texts)==44,(path.name,len(texts))
++    assert all(id in compact for id in ids),[id for id in ids if id not in compact]
++    assert 'F2-04' in texts[6] and 'выбран на экране' in texts[6]
++    assert len([t for t in texts if 'Раскрой исходного листа' in t])==38
++    for t in texts:assert 'не проверено для заказа' in t.lower() and len(t)>250
++    assert '≈' in texts[6] and all(name in texts[6] for name in ['A:','B:','C:'])
++    minimum=100
++    with pdfplumber.open(path) as pdf:
++        for i,page in enumerate(pdf.pages):
++            assert abs(page.width-841.89)<1 and abs(page.height-595.28)<1
++            chars=[c for c in page.chars if c['text'].strip()]
++            # pdfminer reports rotated glyph advance as `size`; its orthogonal
++            # width is the actual font height for our 90-degree dimension labels.
++            sizes=[c['size'] if c['upright'] else c['width'] for c in chars];minimum=min(minimum,min(sizes))
++            assert min(sizes)>=7.99,(path.name,i,min(sizes))
++            for w in page.extract_words():assert w['x0']>=8 and w['x1']<=page.width-8 and w['top']>=5 and w['bottom']<=page.height-5,(path.name,i,w)
++    render=OUT/'pdf-render'/path.stem;render.mkdir(parents=True,exist_ok=True)
++    subprocess.run(['pdftoppm','-r','100','-png',str(path),str(render/'page')],check=True,capture_output=True)
++    pages=sorted(render.glob('page-*.png'));assert len(pages)==44
++    max_chroma=0
++    for image in pages:
++        with Image.open(image) as im:
++            if 'grayscale' in path.stem:
++                r,g,b=im.convert('RGB').split();spread=max(ImageChops.difference(r,g).getextrema()[1],ImageChops.difference(g,b).getextrema()[1]);max_chroma=max(max_chroma,spread)
++                assert spread<=2,(image.name,spread)
++    for start in range(0,len(pages),12):
++        batch=pages[start:start+12];canvas=Image.new('RGB',(1800,440*((len(batch)+2)//3)),'#e1e7eb');draw=ImageDraw.Draw(canvas)
++        for j,img in enumerate(batch):
++            with Image.open(img) as im:
++                thumb=ImageOps.contain(im.convert('RGB'),(580,410));canvas.paste(thumb,((j%3)*600+(600-thumb.width)//2,(j//3)*440+5))
++            draw.text(((j%3)*600+12,(j//3)*440+418),f'{path.stem} / page {start+j+1}',fill='black')
++        canvas.save(render/f'contact-{start//12+1}.jpg',quality=90)
++    reports.append({'file':path.name,'status':'PASS','pages':44,'allPhysicalIDs':len(ids),'minimumFontPt':minimum,'noOrphanSourcePages':True,'paper':'A4 landscape','allTextInsidePaper':True,'maxPixelChroma':max_chroma if 'grayscale' in path.stem else None,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
++(OUT/'pdf-results.json').write_text(json.dumps({'status':'PASS','svg':xml,'pdf':reports},ensure_ascii=False,indent=2),encoding='utf-8')
++print(json.dumps(reports,ensure_ascii=False))
+--- /dev/null
++++ b/scripts/package-stage18a.py
+@@ -0,0 +1,76 @@
++"""Package only this local outcome; no Git mutation, install, or publication."""
++from pathlib import Path
++import json,hashlib,shutil,difflib,subprocess,zipfile
++ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'verification/stage18a'
++sha=lambda b:hashlib.sha256(b).hexdigest()
++meta=json.loads((OUT/'runtime-package.json').read_text('utf-8'))
++integrity=json.loads((OUT/'integrity.json').read_text('utf-8'));assert integrity['status']=='PASS' and integrity['build']==meta['build']
++assert json.loads((OUT/'browser/results.json').read_text())['status']=='PASS'
++assert json.loads((OUT/'browser/results-additional.json').read_text())['status']=='PASS'
++assert json.loads((OUT/'pdf-results.json').read_text())['status']=='PASS'
++assert json.loads((OUT/'independent-oracle.json').read_text())['status']=='PASS'
++baseline=json.loads((OUT/'baseline-sha256.json').read_text())
++added=['prototype/connected-stock-draft.mjs','prototype/connected-stock-ui.mjs','prototype/connected-stock.test.mjs',
++       'scripts/check-stage18a-browser.mjs','scripts/check-stage18a-oracle.py','scripts/check-stage18a-pdf.py','scripts/check-stage18a-integrity.mjs','scripts/package-stage18a.py']
++source=sorted(set(baseline)|set(added));delta=[];source_sha=[]
++for rel in source:
++    before=OUT/'source-before'/rel;after=ROOT/rel
++    a=before.read_bytes() if before.exists() else b'';b=after.read_bytes()
++    if a!=b:delta.append(rel)
++    source_sha.append({'path':rel,'beforeSha256':sha(a) if before.exists() else None,'afterSha256':sha(b),'changed':a!=b})
++    dest=OUT/'source-final'/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
++for name in ['ROOF_GEOMETRY_ORACLES.json','ROOF_TEST_CONTRACT.json','FACTORY_RULE_EVIDENCE.json']:
++    shutil.copy2(ROOT/name,OUT/'source-final'/name)
++
++def diff_file(before,after,path):
++    a=before.read_bytes().decode('utf-8').splitlines(True) if before.exists() else []
++    b=after.read_bytes().decode('utf-8').splitlines(True)
++    return ''.join(difflib.unified_diff(a,b,fromfile='a/'+path if before.exists() else '/dev/null',tofile='b/'+path))
++task=''.join(diff_file(OUT/'source-before'/p,ROOT/p,p) for p in delta)
++(OUT/'task.diff').write_bytes(task.encode('utf-8'))
++runtime_paths=integrity['runtimeDelta']['changed']+integrity['runtimeDelta']['added']
++(OUT/'runtime.diff').write_bytes(''.join(diff_file(OUT/'accepted'/p,OUT/'app'/p,p) for p in runtime_paths).encode('utf-8'))
++# Replay both diffs onto their real baselines and compare every final byte.
++for name,old,patch,paths,target in [('source-replay','source-before','task.diff',source,None),('runtime-replay','accepted','runtime.diff',[f.relative_to(OUT/'app').as_posix() for f in (OUT/'app').rglob('*') if f.is_file()],OUT/'app')]:
++    replay=OUT/name
++    if not replay.exists():
++        shutil.copytree(OUT/old,replay)
++        args=['git','apply','--check','--directory='+replay.relative_to(ROOT).as_posix(),str(OUT/patch)]
++        subprocess.run(args,cwd=ROOT,check=True,capture_output=True)
++        subprocess.run([x for x in args if x!='--check'],cwd=ROOT,check=True,capture_output=True)
++    for rel in paths:assert (replay/rel).read_bytes()==((target or ROOT)/rel).read_bytes(),(name,rel)
++(OUT/'diff-replay.json').write_text(json.dumps({'status':'PASS','sourceFiles':len(source),'runtimeFiles':36,'sourceDelta':delta,'runtimeDelta':runtime_paths},ensure_ascii=False,indent=2),encoding='utf-8')
++(OUT/'source-sha256.json').write_text(json.dumps(source_sha,ensure_ascii=False,indent=2),encoding='utf-8')
++
++oracle=json.loads((OUT/'independent-oracle.json').read_text('utf-8'))
++table='| Скат | Карниз | Исходников | Закупка, м | Брутто, м² | Оставлено, м² | Нахлёст, м² | Удалено, м² |\n|---|---|---:|---:|---:|---:|---:|---:|\n'
++for f in oracle['faces']:table+=f"| {f['faceId']} | {'→'.join(f['eave'])} | {f['count']} | {f['sourceLengthMm']/1000:g} | {f['grossAreaMm2']/1e6:g} | ≈{f['retainedMm2']/1e6:.9f} | ≈{f['lapMm2']/1e6:.9f} | ≈{f['removedMm2']/1e6:.9f} |\n"
++report=f'''# Stage18A · локальная сдача Main\n\n`STAGE18A_VERIFIED_LOCALLY / MAIN_ACCEPTANCE_PENDING`\n\n`ENGINEERING_VERIFIED_LOCALLY / HUMAN_UX_INTERNAL_ONLY`\n\nВыполнена одна полная S11 профлиста: 38 индивидуальных исходников 6000 мм, общий ledger, план по XYZ, четыре развёртки, физический раскрой, ведомость и печать из одного frozen snapshot.\n\n## Артефакты и границы\n\nRuntime: `{meta['runtimeZip']}`\nSHA-256: `{meta['runtimeSha256']}`\n\nИсходная Main-accepted Stage17 база: `roofcalc-static-518a31d9e274c993ddf59997.zip`, SHA-256 `54e3dccb0228e44f7a8b3225292b36c4dade78a96df034342b0a4df37585f60a`. Текущие runtime sources до задачи побайтно совпали с этой базой.\n\n`task.diff` содержит только изменения Stage18A к сохранённому исходному WIP; `runtime.diff` применим к принятому runtime Stage17. Оба diff применены к копиям baseline и побайтно сверены. `source-sha256.json` содержит before/after SHA, `protected-sha256.json` подтверждает неизменность 165 источников. В runtime изменены index.html, standard-sheet-ui.mjs и sw.js; добавлены два connected-stock модуля. Allowlist preview и builder расширены ровно этими модулями.\n\n## Числовой результат\n\n{table}\nВсего: **38 × 6000 мм = 228 м, 262,2 м² брутто**. Истинное покрытие ≈123,941125497 м²; retained ≈129,532491161; lap ≈5,591365664; removed ≈132,667508839 м². План 96 м² и сумма выбранных длин под размер 131,1 м не выдаются за закупку. Подробно по каждому исходнику: `all-38-sources.csv` и `independent-oracle.json`.\n\nF2-04: u=3300…4450, выбранные 4250 мм; A=(0;2475√2), B=(700;3000√2), C=(1150;2662,5√2). SOURCE_LENGTH=2,0125 м²; FINISH_LENGTH≈0,008463210; CONTOUR_TRIM≈0,367253584, две отдельные контурные области.\n\n## Проверка\n\n- Независимый Python oracle по XYZ и точному квадратичному полю Q(√d): у всех 38 retained+offcuts точно заполняют blank, внутренние пересечения нулевые, unique cover/lap точны. Все исходники сверены с неизменным Main oracle. 252 уникальных физических ID.\n- 19 focused Node PASS. Широкий запуск: 532 PASS / 4 HTTP EACCES / 7 SKIP; четыре HTTP-теста затем отдельно PASS вне sandbox с разрешённым loopback. Итог объединённой регрессии 536 PASS / 7 SKIP; это не два полных запуска.\n- h4492 → требуется ≈6014,820363, выбрано6020: отказ всей закупки без частичной ведомости/печати. Проверены точные6000, следующий grid, apex на границе, положительная узкая полоса, G=W/G=2W, G>2W, неверные ID/оси/контуры, пустые/hex/underflow поля, неизвестные правила, S12/S13/S20 отказ. S13 без ridge, S20 без F4.\n- Playwright с установленным Chrome: native click/fill/select/keyboard, synthetic context; S11 путь и trace, desktop1440/1024, mobile390/320, stale-инвалидация входов, выбранный лист/строка/PDF. Дополнительно реальный S19 22/132м/151,8м² и T17 6/36м/41,4м² с F1-06. Штатный source preview также вычисляет S11. Шесть standalone SVG: XML/parser/render PASS.\n- Zoom evidence: 720 CSS px reflow (эквивалент 1440 при 200%) + CDP pageScaleFactor=2. Нативный desktop browser zoom через меню Chrome отдельно не проверен.\n- D1/D2/CAS: 17 проверок прежних runtime listeners с synthetic ports PASS; native IndexedDB/project-store/survey checks в отдельном Chrome PASS. JSON round-trip7 записей; V1 downgrade supply-mode SAFE_STOP. Это не проверка настоящего профиля/данных владельца.\n- PDF: по44 страницы A4 landscape, все252 ID, min glyph height≈8pt, без одиночных переносов источников/выхода текста за лист. Все88 страниц отрендерены. Цвет/монохром просмотрены на контактных листах и крупно F2-04; raster channel spread grayscale=0. SVG pattern IDs печати отделены от экрана.\n- Main kit manifest36/36 PASS; SW hashes35/35; повторная сборка36/36 побайтно PASS.\n\n## Ревью и ограничения\n\nДва ограниченных независимых agent review по `code-review`: Standards и Spec. Ошибки пустого индивидуального выпуска и допуска в no-grid length validation исправлены и повторно проверены. Нет оставшихся подтверждённых findings в bounded delta. `REVIEW.md` фиксирует детали.\n\nДетектор Impeccable отметил два существовавших CSS предупреждения в HTML (табличный inset и shadow). Они вне diff Stage18A и не являются изменением новой геометрии или основанием для общего redesign.\n\nHUMAN UX оценён только исполнителем. Независимая Main/монтажная приёмка, физический принтер, SKU/kerf/замок/монтажная применимость UNKNOWN/NOT_VERIFIED. DRAFT+UNVERIFIED_PROFILE; orderExportAllowed=false, reuse OFF. Настоящие IndexedDB/PWA/установка не затронуты. Commit/push/merge/deploy/заказного экспорта нет. Старый WIP, удаления исторических архивов и другие файлы сохранены.\n\n**Следующий единственный шаг:** независимая Main acceptance. Stage18B/3D/release не начинались.\n\n## Воспроизведение\n\nВ корне исходного проекта: `node --test prototype/connected-stock.test.mjs`; `node scripts/check-stage18a-browser.mjs` (разрешённый localhost); `node scripts/check-stage18a-browser.mjs --additional`; `python scripts/check-stage18a-oracle.py`; bundled Python: `scripts/check-stage18a-pdf.py`; `node scripts/check-stage18a-integrity.mjs`.\n\n`source-final/` содержит конечные исходники. Новый unit-тест читает предоставленный Main oracle из `verification/stage18a/kit/.../data`; при запуске source-final отдельно скопировать туда эту неизменную fixture. `source-before/` сохраняет исходный локальный baseline. Evidence ZIP не является установщиком или разрешением release.\n'''
++(OUT/'REPORT.md').write_text(report,encoding='utf-8')
++(OUT/'REVIEW.md').write_text('''# Bounded review Stage18A\n\n## Standards\n\nПодтверждён P2: Number(value)===0 принимал пустые/hex/underflow индивидуальные параметры. Исправлено строгим zero grammar, сохранён валидатор maxParts; негативные unit-тесты и реальная UI-проверка пустого F1 PASS. Отдельное замечание о подмене выбранной длины без сетки на −1e−9 мм устранено строгим сравнением с выбором принятого core. Ревьюер повторил9 новых тестов: PASS.\n\n## Spec\n\nНезакрытых материальных нарушений контракта в bounded delta не найдено. Независимый reviewer проверил162 попарных пересечения частей38 источников: max intersection0, max численная ошибка баланса9,31e−10 мм². Основной Python oracle дополнительно подтвердил точные квадратичные разбиения.\n\n## Final corrective\n\nПечатные pattern IDs префиксованы print-, screen/print не имеют дубликатов ID. Это устраняет исчезновение штриховки при скрытом экранном SVG. Отдельный source-preview allowlist изменён ровно для двух новых модулей. Оба reviewer просмотрели corrective delta и не подтвердили оставшихся findings. Browser/PDF evidence выполнены основным исполнителем, не приписываются reviewer/Main.\n''',encoding='utf-8')
++comparisons=[('01','S11_plan','browser/standalone-01-S11-plan.svg.png'),('02','S11_unfolded','browser/02-unfolded-F2.png'),('03','F2-04_source_cut','browser/F2-04-panel.png'),('04','T17_trapezoid_orientation','browser/04-T17-F1-06.png'),('05','desktop_connected','browser/desktop-plan-1440.png'),('06','mobile_sheet_navigation','browser/mobile-cut-390.png'),('07','print_sheet','pdf-render/S11-color/page-07.png'),('08','no_partial_purchase','browser/08-refusal-6020.png')]
++html='''<!doctype html><meta charset="utf-8"><title>Stage18A · Main reference / candidate</title><style>body{font:16px/1.5 Segoe UI,sans-serif;margin:30px;background:#f3f6f7;color:#143349}section{border-top:1px solid #bbcbd4;padding:20px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}img{display:block;max-width:100%;max-height:700px;object-fit:contain;background:white}a{color:#185775}@media(max-width:800px){.pair{grid-template-columns:1fr}}</style><h1>Stage18A: эталон Main и реализация</h1><p>Слева авторский дизайн Main, справа реальные артефакты кандидата. Это не сравнение двух работающих S11 stock версий: принятая Stage17 база отказала S11 STANDARD_6000. Её фактический экран отказа: <a href="browser/before-unsupported-1440.png">baseline</a>. Геометрия кандидата исходит из расчётного snapshot, не из PNG.</p>'''
++for number,title,candidate in comparisons:
++    reference=f'kit/Stage18_Main_DesignKit/png/{number}_{title}.png';assert (OUT/candidate).exists()
++    html+=f'<section><h2>{number} · {title}</h2><div class="pair"><div><h3>Эталон Main</h3><a href="{reference}"><img src="{reference}"></a></div><div><h3>Кандидат Stage18A</h3><a href="{candidate}"><img src="{candidate}"></a></div></div></section>'
++html+='<p>Все четыре развёртки: '+ ' · '.join(f'<a href="browser/02-unfolded-F{i}.png">F{i}</a>' for i in range(1,5))+'</p>'
++(OUT/'REFERENCE_COMPARISON.html').write_text(html,encoding='utf-8')
++(OUT/'STATUS.txt').write_text('STAGE18A_VERIFIED_LOCALLY / MAIN_ACCEPTANCE_PENDING\nENGINEERING_VERIFIED_LOCALLY / HUMAN_UX_INTERNAL_ONLY\n',encoding='utf-8')
++(OUT/'final-status.txt').write_bytes(subprocess.check_output(['git','status','--short'],cwd=ROOT))
++assert subprocess.check_output(['git','diff','--cached','--binary'],cwd=ROOT)==(OUT/'preflight-staged.diff').read_bytes()
++excluded_dirs={'accepted','app','rebuild','source-replay','runtime-replay'}
++excluded_names={'package.json','evidence-sha256.txt','evidence-manifest.json','review.diff','initial-snapshot.json','failure.png','browser-smoke-log.txt','preflight.diff','preflight-staged.diff'}
++files=[p for p in OUT.rglob('*') if p.is_file() and not any(part in excluded_dirs for part in p.relative_to(OUT).parts) and p.name not in excluded_names and not p.name.endswith('-evidence.zip')]
++entries=[{'path':p.relative_to(OUT).as_posix(),'sha256':sha(p.read_bytes()),'bytes':p.stat().st_size} for p in sorted(files)]
++(OUT/'evidence-manifest.json').write_text(json.dumps({'files':entries},ensure_ascii=False,indent=2),encoding='utf-8');files.append(OUT/'evidence-manifest.json')
++archive=OUT/'stage18a-evidence.zip'
++with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
++    for p in sorted(files):
++        info=zipfile.ZipInfo(p.relative_to(OUT).as_posix(),(2026,10,25,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;z.writestr(info,p.read_bytes())
++with zipfile.ZipFile(archive) as z:
++    assert z.testzip() is None
++    for row in entries:assert sha(z.read(row['path']))==row['sha256']
++result={**meta,'status':'STAGE18A_VERIFIED_LOCALLY / MAIN_ACCEPTANCE_PENDING','evidenceZip':archive.name,'evidenceSha256':sha(archive.read_bytes()),'evidenceFiles':len(files),'evidenceBytes':archive.stat().st_size,'diffReplay':'PASS'}
++(OUT/'package.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
++(OUT/'evidence-sha256.txt').write_text(result['evidenceSha256']+'  '+archive.name+'\n'+meta['runtimeSha256']+'  '+meta['runtimeZip']+'\n',encoding='utf-8')
++print(json.dumps(result,ensure_ascii=False))
+--- a/scripts/prepare-static.mjs
++++ b/scripts/prepare-static.mjs
+@@ -10,6 +10,7 @@
+   ...['physical-sheet-adapter','rectangular-draft','trapezoid-draft','connected-roof-draft','metal-tile-draft','metal-tile-rules','metal-tile-ui','required-cover','cover-layout','cover-ui','cover-print','workspace-ui','roofing-language'].map(n=>'prototype/'+n+'.mjs'),
+   ...['project-data','project-store','project-form','project-library','survey-draft','survey-ui'].map(n=>'prototype/'+n+'.mjs'),
+   ...['standard-sheet-draft','standard-sheet-ui','trapezoid-stock-draft','trapezoid-stock-ui'].map(n=>'prototype/'+n+'.mjs'),
++  ...['connected-stock-draft','connected-stock-ui'].map(n=>'prototype/'+n+'.mjs'),
+   'delivery/pwa-client.mjs'
+ ];
+ const sha = bytes => createHash('sha256').update(bytes).digest('hex');

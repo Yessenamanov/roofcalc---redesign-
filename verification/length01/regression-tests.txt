@@ -1,0 +1,3361 @@
+TAP version 13
+# Subtest: /: complete preparation precedes readiness; update preserves an open old version
+ok 1 - /: complete preparation precedes readiness; update preserves an open old version
+  ---
+  duration_ms: 106.3
+  type: 'test'
+  ...
+# Subtest: /: http failure rejects partial update and preserves working cache
+ok 2 - /: http failure rejects partial update and preserves working cache
+  ---
+  duration_ms: 43.1355
+  type: 'test'
+  ...
+# Subtest: /: hash failure rejects partial update and preserves working cache
+ok 3 - /: hash failure rejects partial update and preserves working cache
+  ---
+  duration_ms: 29.4489
+  type: 'test'
+  ...
+# Subtest: /: mime failure rejects partial update and preserves working cache
+ok 4 - /: mime failure rejects partial update and preserves working cache
+  ---
+  duration_ms: 23.2702
+  type: 'test'
+  ...
+# Subtest: /: network failure rejects partial update and preserves working cache
+ok 5 - /: network failure rejects partial update and preserves working cache
+  ---
+  duration_ms: 18.8975
+  type: 'test'
+  ...
+# Subtest: /: missing resource refuses a different release, then repairs only verified bytes
+ok 6 - /: missing resource refuses a different release, then repairs only verified bytes
+  ---
+  duration_ms: 42.8551
+  type: 'test'
+  ...
+# Subtest: /: evicted complete cache is honestly reported and can be restored
+ok 7 - /: evicted complete cache is honestly reported and can be restored
+  ---
+  duration_ms: 47.948
+  type: 'test'
+  ...
+# Subtest: /: unrelated routes, query URLs, origins and methods are never intercepted
+ok 8 - /: unrelated routes, query URLs, origins and methods are never intercepted
+  ---
+  duration_ms: 56.4193
+  type: 'test'
+  ...
+# Subtest: /: activation keeps current plus preceding cache and leaves other scopes untouched
+ok 9 - /: activation keeps current plus preceding cache and leaves other scopes untouched
+  ---
+  duration_ms: 199.2623
+  type: 'test'
+  ...
+# Subtest: /app/: complete preparation precedes readiness; update preserves an open old version
+ok 10 - /app/: complete preparation precedes readiness; update preserves an open old version
+  ---
+  duration_ms: 59.2532
+  type: 'test'
+  ...
+# Subtest: /app/: http failure rejects partial update and preserves working cache
+ok 11 - /app/: http failure rejects partial update and preserves working cache
+  ---
+  duration_ms: 53.4236
+  type: 'test'
+  ...
+# Subtest: /app/: hash failure rejects partial update and preserves working cache
+ok 12 - /app/: hash failure rejects partial update and preserves working cache
+  ---
+  duration_ms: 61.6409
+  type: 'test'
+  ...
+# Subtest: /app/: mime failure rejects partial update and preserves working cache
+ok 13 - /app/: mime failure rejects partial update and preserves working cache
+  ---
+  duration_ms: 33.2957
+  type: 'test'
+  ...
+# Subtest: /app/: network failure rejects partial update and preserves working cache
+ok 14 - /app/: network failure rejects partial update and preserves working cache
+  ---
+  duration_ms: 52.7117
+  type: 'test'
+  ...
+# Subtest: /app/: missing resource refuses a different release, then repairs only verified bytes
+ok 15 - /app/: missing resource refuses a different release, then repairs only verified bytes
+  ---
+  duration_ms: 99.1551
+  type: 'test'
+  ...
+# Subtest: /app/: evicted complete cache is honestly reported and can be restored
+ok 16 - /app/: evicted complete cache is honestly reported and can be restored
+  ---
+  duration_ms: 56.2962
+  type: 'test'
+  ...
+# Subtest: /app/: unrelated routes, query URLs, origins and methods are never intercepted
+ok 17 - /app/: unrelated routes, query URLs, origins and methods are never intercepted
+  ---
+  duration_ms: 44.0247
+  type: 'test'
+  ...
+# Subtest: /app/: activation keeps current plus preceding cache and leaves other scopes untouched
+ok 18 - /app/: activation keeps current plus preceding cache and leaves other scopes untouched
+  ---
+  duration_ms: 99.0102
+  type: 'test'
+  ...
+# Subtest: S19 through the accepted core; virtual arithmetic and last width
+ok 19 - S19 through the accepted core; virtual arithmetic and last width
+  ---
+  duration_ms: 16.5557
+  type: 'test'
+  ...
+# Subtest: manual input and changed L change the complete snapshot
+ok 20 - manual input and changed L change the complete snapshot
+  ---
+  duration_ms: 3.1812
+  type: 'test'
+  ...
+# Subtest: exact strip threshold L=11000
+ok 21 - exact strip threshold L=11000
+  ---
+  duration_ms: 1.1104
+  type: 'test'
+  ...
+# Subtest: exact strip threshold L=11000.000000000002
+ok 22 - exact strip threshold L=11000.000000000002
+  ---
+  duration_ms: 1.2941
+  type: 'test'
+  ...
+# Subtest: exact strip threshold L=11001
+ok 23 - exact strip threshold L=11001
+  ---
+  duration_ms: 1.2263
+  type: 'test'
+  ...
+# Subtest: exact strip threshold L=12100
+ok 24 - exact strip threshold L=12100
+  ---
+  duration_ms: 1.1639
+  type: 'test'
+  ...
+# Subtest: exact strip threshold L=12100.000000000002
+ok 25 - exact strip threshold L=12100.000000000002
+  ---
+  duration_ms: 4.601
+  type: 'test'
+  ...
+# Subtest: hard-bound width crossing 10 to 11 is explicitly ambiguous
+ok 26 - hard-bound width crossing 10 to 11 is explicitly ambiguous
+  ---
+  duration_ms: 3.6456
+  type: 'test'
+  ...
+# Subtest: area enclosure includes all eight endpoint corners; no statistical independence claim
+ok 27 - area enclosure includes all eight endpoint corners; no statistical independence claim
+  ---
+  duration_ms: 2.2851
+  type: 'test'
+  ...
+# Subtest: one bounded dimension is not a real-roof area interval
+ok 28 - one bounded dimension is not a real-roof area interval
+  ---
+  duration_ms: 1.6332
+  type: 'test'
+  ...
+# Subtest: UNKNOWN bounds cannot certify the real roof
+ok 29 - UNKNOWN bounds cannot certify the real roof
+  ---
+  duration_ms: 1.8629
+  type: 'test'
+  ...
+# Subtest: STATISTICAL bounds cannot certify the real roof
+ok 30 - STATISTICAL bounds cannot certify the real roof
+  ---
+  duration_ms: 6.3543
+  type: 'test'
+  ...
+# Subtest: numeric bounds with missing provenance remain unproven
+ok 31 - numeric bounds with missing provenance remain unproven
+  ---
+  duration_ms: 2.1666
+  type: 'test'
+  ...
+# Subtest: distinct true slope lengths, rounding just above a multiple
+ok 32 - distinct true slope lengths, rounding just above a multiple
+  ---
+  duration_ms: 1.16
+  type: 'test'
+  ...
+# Subtest: independent diagonal gap refutes only the rectangle candidate
+ok 33 - independent diagonal gap refutes only the rectangle candidate
+  ---
+  duration_ms: 1.3044
+  type: 'test'
+  ...
+# Subtest: second slope diagonal can independently refute its candidate
+ok 34 - second slope diagonal can independently refute its candidate
+  ---
+  duration_ms: 1.9457
+  type: 'test'
+  ...
+# Subtest: touching diagonal intervals are compatible, never prove the shape
+ok 35 - touching diagonal intervals are compatible, never prove the shape
+  ---
+  duration_ms: 2.7838
+  type: 'test'
+  ...
+# Subtest: dependent or absent control false cannot refute
+ok 36 - dependent or absent control false cannot refute
+  ---
+  duration_ms: 1.7459
+  type: 'test'
+  ...
+# Subtest: dependent or absent control undefined cannot refute
+ok 37 - dependent or absent control undefined cannot refute
+  ---
+  duration_ms: 1.9695
+  type: 'test'
+  ...
+# Subtest: unknown dimensional bounds cannot refute using only a nominal diagonal
+ok 38 - unknown dimensional bounds cannot refute using only a nominal diagonal
+  ---
+  duration_ms: 1.0528
+  type: 'test'
+  ...
+# Subtest: absent diagonal explicitly leaves shape unproven
+ok 39 - absent diagonal explicitly leaves shape unproven
+  ---
+  duration_ms: 0.8605
+  type: 'test'
+  ...
+# Subtest: invalid dimension -1
+ok 40 - invalid dimension -1
+  ---
+  duration_ms: 0.4209
+  type: 'test'
+  ...
+# Subtest: invalid dimension 0
+ok 41 - invalid dimension 0
+  ---
+  duration_ms: 0.2472
+  type: 'test'
+  ...
+# Subtest: invalid dimension 12000
+ok 42 - invalid dimension 12000
+  ---
+  duration_ms: 0.2708
+  type: 'test'
+  ...
+# Subtest: invalid dimension NaN
+ok 43 - invalid dimension NaN
+  ---
+  duration_ms: 0.2402
+  type: 'test'
+  ...
+# Subtest: invalid dimension NaN
+ok 44 - invalid dimension NaN
+  ---
+  duration_ms: 0.3785
+  type: 'test'
+  ...
+# Subtest: invalid dimension Infinity
+ok 45 - invalid dimension Infinity
+  ---
+  duration_ms: 0.23
+  type: 'test'
+  ...
+# Subtest: invalid dimension -Infinity
+ok 46 - invalid dimension -Infinity
+  ---
+  duration_ms: 0.2482
+  type: 'test'
+  ...
+# Subtest: invalid dimension null
+ok 47 - invalid dimension null
+  ---
+  duration_ms: 0.2995
+  type: 'test'
+  ...
+# Subtest: invalid dimension undefined
+ok 48 - invalid dimension undefined
+  ---
+  duration_ms: 0.2086
+  type: 'test'
+  ...
+# Subtest: invalid dimension [object Object]
+ok 49 - invalid dimension [object Object]
+  ---
+  duration_ms: 0.2328
+  type: 'test'
+  ...
+# Subtest: invalid dimension true
+ok 50 - invalid dimension true
+  ---
+  duration_ms: 0.31
+  type: 'test'
+  ...
+# Subtest: invalid bounds and malformed diagonal do not throw or render a layout
+ok 51 - invalid bounds and malformed diagonal do not throw or render a layout
+  ---
+  duration_ms: 1.4144
+  type: 'test'
+  ...
+# Subtest: resource and number limits return diagnostics promptly
+ok 52 - resource and number limits return diagnostics promptly
+  ---
+  duration_ms: 2.0283
+  type: 'test'
+  ...
+# Subtest: a small finite positive dimension is not arbitrarily rejected
+ok 53 - a small finite positive dimension is not arbitrarily rejected
+  ---
+  duration_ms: 1.1226
+  type: 'test'
+  ...
+# Subtest: unique strip IDs, positions, nominal widths and aggregate arithmetic agree
+ok 54 - unique strip IDs, positions, nominal widths and aggregate arithmetic agree
+  ---
+  duration_ms: 1.8068
+  type: 'test'
+  ...
+# Subtest: metadata and test markers cannot promote order or profile authority
+ok 55 - metadata and test markers cannot promote order or profile authority
+  ---
+  duration_ms: 3.3335
+  type: 'test'
+  ...
+# Subtest: snapshot and supplied inputs are separate recursively frozen objects
+ok 56 - snapshot and supplied inputs are separate recursively frozen objects
+  ---
+  duration_ms: 3.3714
+  type: 'test'
+  ...
+# Subtest: deterministic negative sweep: no injected flags ever authorize orders
+ok 57 - deterministic negative sweep: no injected flags ever authorize orders
+  ---
+  duration_ms: 33.433
+  type: 'test'
+  ...
+# Subtest: accepted geometry and fixture bytes retain their SHA-256
+ok 58 - accepted geometry and fixture bytes retain their SHA-256
+  ---
+  duration_ms: 51.3317
+  type: 'test'
+  ...
+# Subtest: local HTTP serves only the preview modules, denies writes and DNS rebinding
+not ok 59 - local HTTP serves only the preview modules, denies writes and DNS rebinding
+  ---
+  duration_ms: 85.6588
+  type: 'test'
+  location: 'C:\\Users\\ASUS\\Documents\\ChatGPT\\Калькулятор кровли\\poc\\gable-preview.test.mjs:153:1'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+# Subtest: real browser: input → snapshot → SVG/table; invalidation, diagonals, offline and mobile
+ok 60 - real browser: input → snapshot → SVG/table; invalidation, diagonals, offline and mobile # SKIP
+  ---
+  duration_ms: 2.9694
+  type: 'test'
+  ...
+# {"oracle":"S11","geometryStatus":"GEOMETRY_VALID","areaM2":123.94112549695427,"projectedAreaM2":96,"faceCount":4,"vertexCount":6,"edgeCount":9,"interiorEdgeCount":5,"exteriorEdgeCount":4,"projectionCheck":"NO_OVERLAPS_SINGLE_BOUNDARY_DISK","orderExportAllowed":false}
+# {"oracle":"S12","geometryStatus":"GEOMETRY_VALID","areaM2":124.38042382772613,"projectedAreaM2":95.99999999999999,"faceCount":4,"vertexCount":6,"edgeCount":9,"interiorEdgeCount":5,"exteriorEdgeCount":4,"projectionCheck":"NO_OVERLAPS_SINGLE_BOUNDARY_DISK","orderExportAllowed":false}
+# {"oracle":"S13","geometryStatus":"GEOMETRY_VALID","areaM2":113.66563145999493,"projectedAreaM2":96,"faceCount":4,"vertexCount":5,"edgeCount":8,"interiorEdgeCount":4,"exteriorEdgeCount":4,"projectionCheck":"NO_OVERLAPS_SINGLE_BOUNDARY_DISK","orderExportAllowed":false}
+# {"oracle":"S19","geometryStatus":"GEOMETRY_VALID","areaM2":129.9714227381436,"projectedAreaM2":108,"faceCount":2,"vertexCount":6,"edgeCount":7,"interiorEdgeCount":1,"exteriorEdgeCount":6,"projectionCheck":"NO_OVERLAPS_SINGLE_BOUNDARY_DISK","orderExportAllowed":false}
+# {"oracle":"S20","geometryStatus":"GEOMETRY_VALID","areaM2":121.97056274847714,"projectedAreaM2":96,"faceCount":3,"vertexCount":6,"edgeCount":8,"interiorEdgeCount":3,"exteriorEdgeCount":5,"projectionCheck":"NO_OVERLAPS_SINGLE_BOUNDARY_DISK","orderExportAllowed":false}
+# NOT_RUN_OUT_OF_SCOPE: S07, S09, S10, S17A, S17B, M04
+# NOT_RUN_OUT_OF_SCOPE: S07, S09, S10, S17A, S17B, M04; API scope guards only, no factory acceptance
+# Subtest: S01 mathematical oracle / no order export
+ok 61 - S01 mathematical oracle / no order export
+  ---
+  duration_ms: 19.0918
+  type: 'test'
+  ...
+# Subtest: S02 mathematical oracle / no order export
+ok 62 - S02 mathematical oracle / no order export
+  ---
+  duration_ms: 1.1184
+  type: 'test'
+  ...
+# Subtest: S03 mathematical oracle / no order export
+ok 63 - S03 mathematical oracle / no order export
+  ---
+  duration_ms: 8.8086
+  type: 'test'
+  ...
+# Subtest: S04 mathematical oracle / no order export
+ok 64 - S04 mathematical oracle / no order export
+  ---
+  duration_ms: 5.9818
+  type: 'test'
+  ...
+# Subtest: S05 mathematical oracle / no order export
+ok 65 - S05 mathematical oracle / no order export
+  ---
+  duration_ms: 0.9392
+  type: 'test'
+  ...
+# Subtest: S06 mathematical oracle / no order export
+ok 66 - S06 mathematical oracle / no order export
+  ---
+  duration_ms: 0.8938
+  type: 'test'
+  ...
+# Subtest: S11 area, local planes, incidence, no overlaps or holes
+ok 67 - S11 area, local planes, incidence, no overlaps or holes
+  ---
+  duration_ms: 16.9641
+  type: 'test'
+  ...
+# Subtest: S11 metamorphic translate
+ok 68 - S11 metamorphic translate
+  ---
+  duration_ms: 17.6203
+  type: 'test'
+  ...
+# Subtest: S11 metamorphic rotate90
+ok 69 - S11 metamorphic rotate90
+  ---
+  duration_ms: 23.0755
+  type: 'test'
+  ...
+# Subtest: S11 deterministic and input remains unchanged
+ok 70 - S11 deterministic and input remains unchanged
+  ---
+  duration_ms: 14.1932
+  type: 'test'
+  ...
+# Subtest: S12 area, local planes, incidence, no overlaps or holes
+ok 71 - S12 area, local planes, incidence, no overlaps or holes
+  ---
+  duration_ms: 6.2881
+  type: 'test'
+  ...
+# Subtest: S12 metamorphic translate
+ok 72 - S12 metamorphic translate
+  ---
+  duration_ms: 27.2799
+  type: 'test'
+  ...
+# Subtest: S12 metamorphic rotate90
+ok 73 - S12 metamorphic rotate90
+  ---
+  duration_ms: 15.8994
+  type: 'test'
+  ...
+# Subtest: S12 deterministic and input remains unchanged
+ok 74 - S12 deterministic and input remains unchanged
+  ---
+  duration_ms: 29.9121
+  type: 'test'
+  ...
+# Subtest: S13 area, local planes, incidence, no overlaps or holes
+ok 75 - S13 area, local planes, incidence, no overlaps or holes
+  ---
+  duration_ms: 9.5593
+  type: 'test'
+  ...
+# Subtest: S13 metamorphic translate
+ok 76 - S13 metamorphic translate
+  ---
+  duration_ms: 9.2114
+  type: 'test'
+  ...
+# Subtest: S13 metamorphic rotate90
+ok 77 - S13 metamorphic rotate90
+  ---
+  duration_ms: 11.151
+  type: 'test'
+  ...
+# Subtest: S13 deterministic and input remains unchanged
+ok 78 - S13 deterministic and input remains unchanged
+  ---
+  duration_ms: 10.0501
+  type: 'test'
+  ...
+# Subtest: S19 area, local planes, incidence, no overlaps or holes
+ok 79 - S19 area, local planes, incidence, no overlaps or holes
+  ---
+  duration_ms: 5.8553
+  type: 'test'
+  ...
+# Subtest: S19 metamorphic translate
+ok 80 - S19 metamorphic translate
+  ---
+  duration_ms: 15.7637
+  type: 'test'
+  ...
+# Subtest: S19 metamorphic rotate90
+ok 81 - S19 metamorphic rotate90
+  ---
+  duration_ms: 25.0613
+  type: 'test'
+  ...
+# Subtest: S19 deterministic and input remains unchanged
+ok 82 - S19 deterministic and input remains unchanged
+  ---
+  duration_ms: 4.5816
+  type: 'test'
+  ...
+# Subtest: S20 area, local planes, incidence, no overlaps or holes
+ok 83 - S20 area, local planes, incidence, no overlaps or holes
+  ---
+  duration_ms: 18.5293
+  type: 'test'
+  ...
+# Subtest: S20 metamorphic translate
+ok 84 - S20 metamorphic translate
+  ---
+  duration_ms: 7.5468
+  type: 'test'
+  ...
+# Subtest: S20 metamorphic rotate90
+ok 85 - S20 metamorphic rotate90
+  ---
+  duration_ms: 6.5889
+  type: 'test'
+  ...
+# Subtest: S20 deterministic and input remains unchanged
+ok 86 - S20 deterministic and input remains unchanged
+  ---
+  duration_ms: 7.3039
+  type: 'test'
+  ...
+# Subtest: S08 constraint diagnostic from JSON input
+ok 87 - S08 constraint diagnostic from JSON input
+  ---
+  duration_ms: 1.9299
+  type: 'test'
+  ...
+# Subtest: S14 constraint diagnostic from JSON input
+ok 88 - S14 constraint diagnostic from JSON input
+  ---
+  duration_ms: 1.4135
+  type: 'test'
+  ...
+# Subtest: S15 constraint diagnostic from JSON input
+ok 89 - S15 constraint diagnostic from JSON input
+  ---
+  duration_ms: 0.7105
+  type: 'test'
+  ...
+# Subtest: S16 constraint diagnostic from JSON input
+ok 90 - S16 constraint diagnostic from JSON input
+  ---
+  duration_ms: 0.741
+  type: 'test'
+  ...
+# Subtest: S18A constraint diagnostic from JSON input
+ok 91 - S18A constraint diagnostic from JSON input
+  ---
+  duration_ms: 0.4641
+  type: 'test'
+  ...
+# Subtest: S18B constraint diagnostic from JSON input
+ok 92 - S18B constraint diagnostic from JSON input
+  ---
+  duration_ms: 0.2767
+  type: 'test'
+  ...
+# Subtest: M01 constraint diagnostic from JSON input
+ok 93 - M01 constraint diagnostic from JSON input
+  ---
+  duration_ms: 0.6261
+  type: 'test'
+  ...
+# Subtest: M02 constraint diagnostic from JSON input
+ok 94 - M02 constraint diagnostic from JSON input
+  ---
+  duration_ms: 0.3946
+  type: 'test'
+  ...
+# Subtest: M03 constraint diagnostic from JSON input
+ok 95 - M03 constraint diagnostic from JSON input
+  ---
+  duration_ms: 0.2328
+  type: 'test'
+  ...
+# Subtest: M05 constraint diagnostic from JSON input
+ok 96 - M05 constraint diagnostic from JSON input
+  ---
+  duration_ms: 0.4117
+  type: 'test'
+  ...
+# Subtest: S19 distinct true slope lengths; S20 exactly three connected faces
+ok 97 - S19 distinct true slope lengths; S20 exactly three connected faces
+  ---
+  duration_ms: 11.3368
+  type: 'test'
+  ...
+# Subtest: mutation face zero area
+ok 98 - mutation face zero area
+  ---
+  duration_ms: 0.8423
+  type: 'test'
+  ...
+# Subtest: mutation face repeat coordinate
+ok 99 - mutation face repeat coordinate
+  ---
+  duration_ms: 0.2717
+  type: 'test'
+  ...
+# Subtest: mutation face self intersection
+ok 100 - mutation face self intersection
+  ---
+  duration_ms: 0.2199
+  type: 'test'
+  ...
+# Subtest: mutation face nonparallel quadrilateral
+ok 101 - mutation face nonparallel quadrilateral
+  ---
+  duration_ms: 0.2295
+  type: 'test'
+  ...
+# Subtest: mutation face concave quadrilateral
+ok 102 - mutation face concave quadrilateral
+  ---
+  duration_ms: 0.1642
+  type: 'test'
+  ...
+# Subtest: mutation roof repeat vertex ID
+ok 103 - mutation roof repeat vertex ID
+  ---
+  duration_ms: 2.0306
+  type: 'test'
+  ...
+# Subtest: mutation roof same shared direction
+ok 104 - mutation roof same shared direction
+  ---
+  duration_ms: 2.6882
+  type: 'test'
+  ...
+# Subtest: mutation roof three incident faces
+ok 105 - mutation roof three incident faces
+  ---
+  duration_ms: 3.4239
+  type: 'test'
+  ...
+# Subtest: mutation roof unknown vertex
+ok 106 - mutation roof unknown vertex
+  ---
+  duration_ms: 0.7632
+  type: 'test'
+  ...
+# Subtest: mutation roof NaN
+ok 107 - mutation roof NaN
+  ---
+  duration_ms: 0.8155
+  type: 'test'
+  ...
+# Subtest: mutation roof Infinity
+ok 108 - mutation roof Infinity
+  ---
+  duration_ms: 0.443
+  type: 'test'
+  ...
+# Subtest: mutation positive plan overlap across opposite shared edge
+ok 109 - mutation positive plan overlap across opposite shared edge
+  ---
+  duration_ms: 5.4244
+  type: 'test'
+  ...
+# Subtest: mutation shift one observation of shared vertex by 50 mm
+ok 110 - mutation shift one observation of shared vertex by 50 mm
+  ---
+  duration_ms: 1.1608
+  type: 'test'
+  ...
+# Subtest: mutation missing physical orientation and missing provenance
+ok 111 - mutation missing physical orientation and missing provenance
+  ---
+  duration_ms: 15.8084
+  type: 'test'
+  ...
+# Subtest: mutation negative length, NaN and Infinity
+ok 112 - mutation negative length, NaN and Infinity
+  ---
+  duration_ms: 0.5895
+  type: 'test'
+  ...
+# Subtest: missing critical lengths stay DRAFT rather than zero or conflict
+ok 113 - missing critical lengths stay DRAFT rather than zero or conflict
+  ---
+  duration_ms: 1.3345
+  type: 'test'
+  ...
+# Subtest: finite inputs with overflowing derived results cannot return valid geometry
+ok 114 - finite inputs with overflowing derived results cannot return valid geometry
+  ---
+  duration_ms: 0.7173
+  type: 'test'
+  ...
+# Subtest: mutation disconnected faces
+ok 115 - mutation disconnected faces
+  ---
+  duration_ms: 3.4165
+  type: 'test'
+  ...
+# Subtest: mutation hole: four conforming trapezoids surrounding an empty square
+ok 116 - mutation hole: four conforming trapezoids surrounding an empty square
+  ---
+  duration_ms: 5.2453
+  type: 'test'
+  ...
+# Subtest: exact coplanarity rejects tiny nonzero perturbation without epsilon
+ok 117 - exact coplanarity rejects tiny nonzero perturbation without epsilon
+  ---
+  duration_ms: 0.6797
+  type: 'test'
+  ...
+# Subtest: fractional exact rectangle and explicit parallelogram classification
+ok 118 - fractional exact rectangle and explicit parallelogram classification
+  ---
+  duration_ms: 2.3357
+  type: 'test'
+  ...
+# Subtest: strip extrema include first/last boundaries and internal apex
+ok 119 - strip extrema include first/last boundaries and internal apex
+  ---
+  duration_ms: 6.4729
+  type: 'test'
+  ...
+# Subtest: measurement diagnostics respond to changed inputs rather than fixture IDs
+ok 120 - measurement diagnostics respond to changed inputs rather than fixture IDs
+  ---
+  duration_ms: 1.5901
+  type: 'test'
+  ...
+# Subtest: fixture inventory: every negative is either implemented or explicitly out of scope
+ok 121 - fixture inventory: every negative is either implemented or explicitly out of scope
+  ---
+  duration_ms: 1.1859
+  type: 'test'
+  ...
+# Subtest: Corrective 01 provenance: reject blank, unknown and incorrectly typed fields
+ok 122 - Corrective 01 provenance: reject blank, unknown and incorrectly typed fields
+  ---
+  duration_ms: 141.8926
+  type: 'test'
+  ...
+# Subtest: Corrective 01 provenance: orientation and control require boolean true
+ok 123 - Corrective 01 provenance: orientation and control require boolean true
+  ---
+  duration_ms: 84.06
+  type: 'test'
+  ...
+# Subtest: Corrective 01 provenance: permitted enums and trimmed nonempty text remain usable
+ok 124 - Corrective 01 provenance: permitted enums and trimmed nonempty text remain usable
+  ---
+  duration_ms: 72.5309
+  type: 'test'
+  ...
+# Subtest: Corrective 01 width remnants: negative is invalid; zero remains valid
+ok 125 - Corrective 01 width remnants: negative is invalid; zero remains valid
+  ---
+  duration_ms: 1.3673
+  type: 'test'
+  ...
+# Subtest: Corrective 01 strip: touching vertex, touching edge and empty intersection have zero area
+ok 126 - Corrective 01 strip: touching vertex, touching edge and empty intersection have zero area
+  ---
+  duration_ms: 5.4814
+  type: 'test'
+  ...
+# Subtest: Corrective 01 strip: clipped polygon determines maximum in both windings
+ok 127 - Corrective 01 strip: clipped polygon determines maximum in both windings
+  ---
+  duration_ms: 11.5159
+  type: 'test'
+  ...
+# Subtest: Corrective 01 measurements: missing critical dimensions are DRAFT
+ok 128 - Corrective 01 measurements: missing critical dimensions are DRAFT
+  ---
+  duration_ms: 1.4436
+  type: 'test'
+  ...
+# Subtest: Corrective 01 measurements: explicit invalid dimensions stay INVALID
+ok 129 - Corrective 01 measurements: explicit invalid dimensions stay INVALID
+  ---
+  duration_ms: 1.2478
+  type: 'test'
+  ...
+# Subtest: Corrective 01 face input: all four reported TypeErrors return diagnostics
+ok 130 - Corrective 01 face input: all four reported TypeErrors return diagnostics
+  ---
+  duration_ms: 1.5864
+  type: 'test'
+  ...
+# Subtest: Corrective 01 face input: absent contours stay DRAFT across UV entry points
+ok 131 - Corrective 01 face input: absent contours stay DRAFT across UV entry points
+  ---
+  duration_ms: 0.7254
+  type: 'test'
+  ...
+# Subtest: Corrective 01 face input: malformed and sparse contours cannot reach geometry calculations
+ok 132 - Corrective 01 face input: malformed and sparse contours cannot reach geometry calculations
+  ---
+  duration_ms: 0.8939
+  type: 'test'
+  ...
+# Subtest: Corrective 01 clipping does not mutate caller coordinates or strip bounds
+ok 133 - Corrective 01 clipping does not mutate caller coordinates or strip bounds
+  ---
+  duration_ms: 2.9588
+  type: 'test'
+  ...
+# Subtest: Corrective 02 site measurement: explicit non-booleans cannot confirm a survey
+ok 134 - Corrective 02 site measurement: explicit non-booleans cannot confirm a survey
+  ---
+  duration_ms: 28.8165
+  type: 'test'
+  ...
+# Subtest: Corrective 02 existing roof: explicit non-booleans have a distinct diagnostic
+ok 135 - Corrective 02 existing roof: explicit non-booleans have a distinct diagnostic
+  ---
+  duration_ms: 64.168
+  type: 'test'
+  ...
+# Subtest: Corrective 02 site measurement: absent or false boolean stays unconfirmed
+ok 136 - Corrective 02 site measurement: absent or false boolean stays unconfirmed
+  ---
+  duration_ms: 6.3504
+  type: 'test'
+  ...
+# Subtest: Corrective 02 site measurement: actual boolean true permits exact controlled geometry
+ok 137 - Corrective 02 site measurement: actual boolean true permits exact controlled geometry
+  ---
+  duration_ms: 3.9711
+  type: 'test'
+  ...
+# Subtest: Corrective 02 synthetic marker cannot conceal malformed survey flags
+ok 138 - Corrective 02 synthetic marker cannot conceal malformed survey flags
+  ---
+  duration_ms: 9.8943
+  type: 'test'
+  ...
+# Subtest: Corrective 02 observations: malformed containers and holes are INVALID
+ok 139 - Corrective 02 observations: malformed containers and holes are INVALID
+  ---
+  duration_ms: 2.5564
+  type: 'test'
+  ...
+# Subtest: Corrective 02 observations: malformed entries are INVALID
+ok 140 - Corrective 02 observations: malformed entries are INVALID
+  ---
+  duration_ms: 2.7685
+  type: 'test'
+  ...
+# Subtest: Corrective 02 observations: malformed coordinate structures are INVALID
+ok 141 - Corrective 02 observations: malformed coordinate structures are INVALID
+  ---
+  duration_ms: 1.7077
+  type: 'test'
+  ...
+# Subtest: Corrective 02 observations: valid record is preserved; scalar missing coordinate is DRAFT
+ok 142 - Corrective 02 observations: valid record is preserved; scalar missing coordinate is DRAFT
+  ---
+  duration_ms: 8.0194
+  type: 'test'
+  ...
+# Subtest: Corrective 02 analyzeFace: sparse outer arrays and coordinate arrays cannot throw
+ok 143 - Corrective 02 analyzeFace: sparse outer arrays and coordinate arrays cannot throw
+  ---
+  duration_ms: 0.7812
+  type: 'test'
+  ...
+# Subtest: Corrective 02 coplanarity measurement: sparse coordinates cannot throw
+ok 144 - Corrective 02 coplanarity measurement: sparse coordinates cannot throw
+  ---
+  duration_ms: 0.6145
+  type: 'test'
+  ...
+# Subtest: Corrective 02 analyzeFace: malformed contours, options and declarations are rejected
+ok 145 - Corrective 02 analyzeFace: malformed contours, options and declarations are rejected
+  ---
+  duration_ms: 0.7661
+  type: 'test'
+  ...
+# Subtest: Corrective 02 analyzeRoof: malformed model and options are rejected
+ok 146 - Corrective 02 analyzeRoof: malformed model and options are rejected
+  ---
+  duration_ms: 0.589
+  type: 'test'
+  ...
+# Subtest: Corrective 02 analyzeRoof: vertex dictionary and coordinate structures are checked
+ok 147 - Corrective 02 analyzeRoof: vertex dictionary and coordinate structures are checked
+  ---
+  duration_ms: 0.9104
+  type: 'test'
+  ...
+# Subtest: Corrective 02 analyzeRoof: sparse faces and malformed vertex references are rejected
+ok 148 - Corrective 02 analyzeRoof: sparse faces and malformed vertex references are rejected
+  ---
+  duration_ms: 0.8533
+  type: 'test'
+  ...
+# Subtest: Corrective 02 declaredShapes: container, length, density and enum are mandatory when present
+ok 149 - Corrective 02 declaredShapes: container, length, density and enum are mandatory when present
+  ---
+  duration_ms: 3.1078
+  type: 'test'
+  ...
+# Subtest: Corrective 02 missing required measurements stay DRAFT
+ok 150 - Corrective 02 missing required measurements stay DRAFT
+  ---
+  duration_ms: 1.9655
+  type: 'test'
+  ...
+# Subtest: Corrective 02 all structures are checked before face geometry
+ok 151 - Corrective 02 all structures are checked before face geometry
+  ---
+  duration_ms: 0.7836
+  type: 'test'
+  ...
+# Subtest: Corrective 02 S11: explicit shape declarations preserve the connected oracle
+ok 152 - Corrective 02 S11: explicit shape declarations preserve the connected oracle
+  ---
+  duration_ms: 4.4936
+  type: 'test'
+  ...
+# Subtest: Corrective 02 S12: explicit shape declarations preserve the connected oracle
+ok 153 - Corrective 02 S12: explicit shape declarations preserve the connected oracle
+  ---
+  duration_ms: 17.9061
+  type: 'test'
+  ...
+# Subtest: Corrective 02 S13: explicit shape declarations preserve the connected oracle
+ok 154 - Corrective 02 S13: explicit shape declarations preserve the connected oracle
+  ---
+  duration_ms: 5.7542
+  type: 'test'
+  ...
+# Subtest: Corrective 02 S19: explicit shape declarations preserve the connected oracle
+ok 155 - Corrective 02 S19: explicit shape declarations preserve the connected oracle
+  ---
+  duration_ms: 4.148
+  type: 'test'
+  ...
+# Subtest: Corrective 02 S20: explicit shape declarations preserve the connected oracle
+ok 156 - Corrective 02 S20: explicit shape declarations preserve the connected oracle
+  ---
+  duration_ms: 4.4769
+  type: 'test'
+  ...
+# Subtest: C01-C04 supported_face_shape strict shape_known
+ok 157 - C01-C04 supported_face_shape strict shape_known
+  ---
+  duration_ms: 13.0163
+  type: 'test'
+  ...
+# Subtest: C01-C04 rectangle_or_trapezoid strict exact_measurements
+ok 158 - C01-C04 rectangle_or_trapezoid strict exact_measurements
+  ---
+  duration_ms: 1.3104
+  type: 'test'
+  ...
+# Subtest: C01-C04 rectangle_or_trapezoid strict known_parallel_bases
+ok 159 - C01-C04 rectangle_or_trapezoid strict known_parallel_bases
+  ---
+  duration_ms: 1.8826
+  type: 'test'
+  ...
+# Subtest: C01-C04 rectangle_or_trapezoid strict explicit_shape_change_confirmed
+ok 160 - C01-C04 rectangle_or_trapezoid strict explicit_shape_change_confirmed
+  ---
+  duration_ms: 2.4458
+  type: 'test'
+  ...
+# Subtest: C01-C04 existing_roof_with_old_plan strict roof_is_existing
+ok 161 - C01-C04 existing_roof_with_old_plan strict roof_is_existing
+  ---
+  duration_ms: 1.7414
+  type: 'test'
+  ...
+# Subtest: C01-C04 existing_roof_with_old_plan strict only_old_documented_plan
+ok 162 - C01-C04 existing_roof_with_old_plan strict only_old_documented_plan
+  ---
+  duration_ms: 1.2999
+  type: 'test'
+  ...
+# Subtest: C01-C04 existing_roof_with_old_plan strict current_site_measurement
+ok 163 - C01-C04 existing_roof_with_old_plan strict current_site_measurement
+  ---
+  duration_ms: 1.2481
+  type: 'test'
+  ...
+# Subtest: C01-C04 measurement_intervals_and_lateral_orientation strict lateral_boundary_control
+ok 164 - C01-C04 measurement_intervals_and_lateral_orientation strict lateral_boundary_control
+  ---
+  duration_ms: 1.5767
+  type: 'test'
+  ...
+# Subtest: C01 local supported shape distinguishes boolean false and true
+ok 165 - C01 local supported shape distinguishes boolean false and true
+  ---
+  duration_ms: 6.7289
+  type: 'test'
+  ...
+# Subtest: C04 roof strict existingRoof
+ok 166 - C04 roof strict existingRoof
+  ---
+  duration_ms: 28.1044
+  type: 'test'
+  ...
+# Subtest: C04 roof strict currentSiteMeasurement
+ok 167 - C04 roof strict currentSiteMeasurement
+  ---
+  duration_ms: 31.3612
+  type: 'test'
+  ...
+# Subtest: C04 roof strict orientationKnown
+ok 168 - C04 roof strict orientationKnown
+  ---
+  duration_ms: 37.2515
+  type: 'test'
+  ...
+# Subtest: C04 roof strict independentControl
+ok 169 - C04 roof strict independentControl
+  ---
+  duration_ms: 28.681
+  type: 'test'
+  ...
+# Subtest: C03 old plan remains unconfirmed across both naming contracts
+ok 170 - C03 old plan remains unconfirmed across both naming contracts
+  ---
+  duration_ms: 17.1042
+  type: 'test'
+  ...
+# Subtest: C05 declaration conflict precedes alternative parallelogram draft
+ok 171 - C05 declaration conflict precedes alternative parallelogram draft
+  ---
+  duration_ms: 5.8831
+  type: 'test'
+  ...
+# Subtest: C06 dense shared Z arrays with valid negative coordinates
+ok 172 - C06 dense shared Z arrays with valid negative coordinates
+  ---
+  duration_ms: 7.6273
+  type: 'test'
+  ...
+# Subtest: C07 all array boundaries reject oversized lengths before traversal
+ok 173 - C07 all array boundaries reject oversized lengths before traversal
+  ---
+  duration_ms: 1115.0381
+  type: 'test'
+  ...
+# Subtest: C08 C17 public boundary analyzeFace: valid DTO immutable finite serializable
+ok 174 - C08 C17 public boundary analyzeFace: valid DTO immutable finite serializable
+  ---
+  duration_ms: 1.9318
+  type: 'test'
+  ...
+# Subtest: C08 C17 public boundary analyzeRoof: valid DTO immutable finite serializable
+ok 175 - C08 C17 public boundary analyzeRoof: valid DTO immutable finite serializable
+  ---
+  duration_ms: 3.7372
+  type: 'test'
+  ...
+# Subtest: C08 C17 public boundary rectanglePair: valid DTO immutable finite serializable
+ok 176 - C08 C17 public boundary rectanglePair: valid DTO immutable finite serializable
+  ---
+  duration_ms: 0.8708
+  type: 'test'
+  ...
+# Subtest: C08 C17 public boundary trueLength: valid DTO immutable finite serializable
+ok 177 - C08 C17 public boundary trueLength: valid DTO immutable finite serializable
+  ---
+  duration_ms: 0.4935
+  type: 'test'
+  ...
+# Subtest: C08 C17 public boundary stripMaximum: valid DTO immutable finite serializable
+ok 178 - C08 C17 public boundary stripMaximum: valid DTO immutable finite serializable
+  ---
+  duration_ms: 1.4389
+  type: 'test'
+  ...
+# Subtest: C08 C17 public boundary trapezoid: valid DTO immutable finite serializable
+ok 179 - C08 C17 public boundary trapezoid: valid DTO immutable finite serializable
+  ---
+  duration_ms: 1.4571
+  type: 'test'
+  ...
+# Subtest: C08 C17 public boundary widthRemnants: valid DTO immutable finite serializable
+ok 180 - C08 C17 public boundary widthRemnants: valid DTO immutable finite serializable
+  ---
+  duration_ms: 0.5536
+  type: 'test'
+  ...
+# Subtest: C08 C17 public boundary rectangleDiagonal: valid DTO immutable finite serializable
+ok 181 - C08 C17 public boundary rectangleDiagonal: valid DTO immutable finite serializable
+  ---
+  duration_ms: 0.4077
+  type: 'test'
+  ...
+# Subtest: C08 C17 public boundary assessMeasurement: valid DTO immutable finite serializable
+ok 182 - C08 C17 public boundary assessMeasurement: valid DTO immutable finite serializable
+  ---
+  duration_ms: 0.346
+  type: 'test'
+  ...
+# Subtest: C08 C13 rectanglePair scalar argument 0
+ok 183 - C08 C13 rectanglePair scalar argument 0
+  ---
+  duration_ms: 1.2176
+  type: 'test'
+  ...
+# Subtest: C08 C13 rectanglePair scalar argument 2
+ok 184 - C08 C13 rectanglePair scalar argument 2
+  ---
+  duration_ms: 0.8864
+  type: 'test'
+  ...
+# Subtest: C08 C13 trueLength scalar argument 0
+ok 185 - C08 C13 trueLength scalar argument 0
+  ---
+  duration_ms: 0.8304
+  type: 'test'
+  ...
+# Subtest: C08 C13 trueLength scalar argument 1
+ok 186 - C08 C13 trueLength scalar argument 1
+  ---
+  duration_ms: 2.24
+  type: 'test'
+  ...
+# Subtest: C08 C13 widthRemnants scalar argument 0
+ok 187 - C08 C13 widthRemnants scalar argument 0
+  ---
+  duration_ms: 1.1843
+  type: 'test'
+  ...
+# Subtest: C08 C13 widthRemnants scalar argument 1
+ok 188 - C08 C13 widthRemnants scalar argument 1
+  ---
+  duration_ms: 1.1382
+  type: 'test'
+  ...
+# Subtest: C08 C13 widthRemnants scalar argument 2
+ok 189 - C08 C13 widthRemnants scalar argument 2
+  ---
+  duration_ms: 0.7048
+  type: 'test'
+  ...
+# Subtest: C08 C13 widthRemnants scalar argument 3
+ok 190 - C08 C13 widthRemnants scalar argument 3
+  ---
+  duration_ms: 0.6783
+  type: 'test'
+  ...
+# Subtest: C08 C13 rectangleDiagonal scalar argument 0
+ok 191 - C08 C13 rectangleDiagonal scalar argument 0
+  ---
+  duration_ms: 0.935
+  type: 'test'
+  ...
+# Subtest: C08 C13 rectangleDiagonal scalar argument 1
+ok 192 - C08 C13 rectangleDiagonal scalar argument 1
+  ---
+  duration_ms: 1.5385
+  type: 'test'
+  ...
+# Subtest: C08 C13 rectangleDiagonal scalar argument 2
+ok 193 - C08 C13 rectangleDiagonal scalar argument 2
+  ---
+  duration_ms: 0.8514
+  type: 'test'
+  ...
+# Subtest: C08 array density and positional shape across scalar and geometric exports
+ok 194 - C08 array density and positional shape across scalar and geometric exports
+  ---
+  duration_ms: 3.6077
+  type: 'test'
+  ...
+# Subtest: C08 enum validation and unknown controls never silently ignored
+ok 195 - C08 enum validation and unknown controls never silently ignored
+  ---
+  duration_ms: 4.6917
+  type: 'test'
+  ...
+# Subtest: C09 independent INVALID is collected despite missing measurements or provenance
+ok 196 - C09 independent INVALID is collected despite missing measurements or provenance
+  ---
+  duration_ms: 2.217
+  type: 'test'
+  ...
+# Subtest: C10 declarations observations cross references and late structures
+ok 197 - C10 declarations observations cross references and late structures
+  ---
+  duration_ms: 2.6667
+  type: 'test'
+  ...
+# Subtest: C11 finite conditional arithmetic and invalid triangle frames
+ok 198 - C11 finite conditional arithmetic and invalid triangle frames
+  ---
+  duration_ms: 1.8827
+  type: 'test'
+  ...
+# Subtest: C12 finite intervals zero uncertainty disjoint candidates and negative Z
+ok 199 - C12 finite intervals zero uncertainty disjoint candidates and negative Z
+  ---
+  duration_ms: 4.545
+  type: 'test'
+  ...
+# Subtest: C13 scalar arithmetic overflow subnormal and exact zero boundary
+ok 200 - C13 scalar arithmetic overflow subnormal and exact zero boundary
+  ---
+  duration_ms: 3.6461
+  type: 'test'
+  ...
+# Subtest: C14 exact strip intersections extrema boundary tangency and thin positive strips
+ok 201 - C14 exact strip intersections extrema boundary tangency and thin positive strips
+  ---
+  duration_ms: 35.986
+  type: 'test'
+  ...
+# Subtest: C15 C18 independent exact area vectors and metamorphic seed 0x36c020
+ok 202 - C15 C18 independent exact area vectors and metamorphic seed 0x36c020
+  ---
+  duration_ms: 854.8787
+  type: 'test'
+  ...
+# Subtest: C16 unchanged connected JSON oracles and topology regressions remain covered
+ok 203 - C16 unchanged connected JSON oracles and topology regressions remain covered
+  ---
+  duration_ms: 32.2528
+  type: 'test'
+  ...
+# Subtest: C18 determinant-one counterexample exact area or justified safe refusal
+ok 204 - C18 determinant-one counterexample exact area or justified safe refusal
+  ---
+  duration_ms: 8.2778
+  type: 'test'
+  ...
+# Subtest: C18 extreme scales never publish zero or contradictory positive areas
+ok 205 - C18 extreme scales never publish zero or contradictory positive areas
+  ---
+  duration_ms: 4.5073
+  type: 'test'
+  ...
+# Subtest: C19 shared_edge_consistency: plain-record boundary and local-only success
+ok 206 - C19 shared_edge_consistency: plain-record boundary and local-only success
+  ---
+  duration_ms: 1.4231
+  type: 'test'
+  ...
+# Subtest: C19 shared_vertex_z: plain-record boundary and local-only success
+ok 207 - C19 shared_vertex_z: plain-record boundary and local-only success
+  ---
+  duration_ms: 0.6376
+  type: 'test'
+  ...
+# Subtest: C19 hip_ridge_coordinates_required: plain-record boundary and local-only success
+ok 208 - C19 hip_ridge_coordinates_required: plain-record boundary and local-only success
+  ---
+  duration_ms: 0.4433
+  type: 'test'
+  ...
+# Subtest: C19 face_coplanarity: plain-record boundary and local-only success
+ok 209 - C19 face_coplanarity: plain-record boundary and local-only success
+  ---
+  duration_ms: 1.8261
+  type: 'test'
+  ...
+# Subtest: C19 supported_face_shape: plain-record boundary and local-only success
+ok 210 - C19 supported_face_shape: plain-record boundary and local-only success
+  ---
+  duration_ms: 2.0242
+  type: 'test'
+  ...
+# Subtest: C19 measurement_intervals_and_lateral_orientation: plain-record boundary and local-only success
+ok 211 - C19 measurement_intervals_and_lateral_orientation: plain-record boundary and local-only success
+  ---
+  duration_ms: 0.4666
+  type: 'test'
+  ...
+# Subtest: C19 rectangle_or_trapezoid: plain-record boundary and local-only success
+ok 212 - C19 rectangle_or_trapezoid: plain-record boundary and local-only success
+  ---
+  duration_ms: 0.3512
+  type: 'test'
+  ...
+# Subtest: C19 existing_roof_with_old_plan: plain-record boundary and local-only success
+ok 213 - C19 existing_roof_with_old_plan: plain-record boundary and local-only success
+  ---
+  duration_ms: 0.2918
+  type: 'test'
+  ...
+# Subtest: C19 triangle_vertex_not_located: plain-record boundary and local-only success
+ok 214 - C19 triangle_vertex_not_located: plain-record boundary and local-only success
+  ---
+  duration_ms: 0.3784
+  type: 'test'
+  ...
+# Subtest: C08 C19 shared_edge_consistency measurement edge_a_mm
+ok 215 - C08 C19 shared_edge_consistency measurement edge_a_mm
+  ---
+  duration_ms: 1.0098
+  type: 'test'
+  ...
+# Subtest: C08 C19 shared_edge_consistency measurement edge_b_mm
+ok 216 - C08 C19 shared_edge_consistency measurement edge_b_mm
+  ---
+  duration_ms: 0.775
+  type: 'test'
+  ...
+# Subtest: C08 C19 measurement_intervals_and_lateral_orientation measurement lower_width_mm
+ok 217 - C08 C19 measurement_intervals_and_lateral_orientation measurement lower_width_mm
+  ---
+  duration_ms: 0.9711
+  type: 'test'
+  ...
+# Subtest: C08 C19 measurement_intervals_and_lateral_orientation measurement upper_width_mm
+ok 218 - C08 C19 measurement_intervals_and_lateral_orientation measurement upper_width_mm
+  ---
+  duration_ms: 0.9018
+  type: 'test'
+  ...
+# Subtest: C08 C19 rectangle_or_trapezoid measurement lower_width_mm
+ok 219 - C08 C19 rectangle_or_trapezoid measurement lower_width_mm
+  ---
+  duration_ms: 0.8162
+  type: 'test'
+  ...
+# Subtest: C08 C19 rectangle_or_trapezoid measurement upper_width_mm
+ok 220 - C08 C19 rectangle_or_trapezoid measurement upper_width_mm
+  ---
+  duration_ms: 0.7833
+  type: 'test'
+  ...
+# Subtest: C08 C19 rectangle_or_trapezoid measurement height_mm
+ok 221 - C08 C19 rectangle_or_trapezoid measurement height_mm
+  ---
+  duration_ms: 0.7649
+  type: 'test'
+  ...
+# Subtest: C08 C19 rectangle_or_trapezoid measurement x_offset_mm
+ok 222 - C08 C19 rectangle_or_trapezoid measurement x_offset_mm
+  ---
+  duration_ms: 0.8394
+  type: 'test'
+  ...
+# Subtest: C08 C19 triangle_vertex_not_located measurement base_mm
+ok 223 - C08 C19 triangle_vertex_not_located measurement base_mm
+  ---
+  duration_ms: 0.7486
+  type: 'test'
+  ...
+# Subtest: C08 C19 triangle_vertex_not_located measurement altitude_mm
+ok 224 - C08 C19 triangle_vertex_not_located measurement altitude_mm
+  ---
+  duration_ms: 0.8229
+  type: 'test'
+  ...
+# Subtest: C19 ridge Vec3 and optional dimensions are validated independently
+ok 225 - C19 ridge Vec3 and optional dimensions are validated independently
+  ---
+  duration_ms: 2.9437
+  type: 'test'
+  ...
+# Subtest: C19 six factory rules remain explicit NOT_RUN_OUT_OF_SCOPE
+ok 226 - C19 six factory rules remain explicit NOT_RUN_OUT_OF_SCOPE
+  ---
+  duration_ms: 1.8476
+  type: 'test'
+  ...
+# Subtest: C20 deterministic malformed DTO fuzz seed 0xC020F00D with all public entries
+ok 227 - C20 deterministic malformed DTO fuzz seed 0xC020F00D with all public entries
+  ---
+  duration_ms: 19.5508
+  type: 'test'
+  ...
+# Subtest: C08 non-JSON scalar and callable values are rejected at every public boundary
+ok 228 - C08 non-JSON scalar and callable values are rejected at every public boundary
+  ---
+  duration_ms: 4.9576
+  type: 'test'
+  ...
+# Subtest: C09 explicit malformed fields outrank independent missing information
+ok 229 - C09 explicit malformed fields outrank independent missing information
+  ---
+  duration_ms: 1.0718
+  type: 'test'
+  ...
+# Subtest: C14 C20 independent triangular strip maxima seed 0xC11F0020
+ok 230 - C14 C20 independent triangular strip maxima seed 0xC11F0020
+  ---
+  duration_ms: 29.0416
+  type: 'test'
+  ...
+# Subtest: C15 trapezoid fractional translation reflection rotation and cyclic area invariants
+ok 231 - C15 trapezoid fractional translation reflection rotation and cyclic area invariants
+  ---
+  duration_ms: 28.8127
+  type: 'test'
+  ...
+# Subtest: C09 additional parallelogram declaration draft cannot conceal a known overlap
+ok 232 - C09 additional parallelogram declaration draft cannot conceal a known overlap
+  ---
+  duration_ms: 2.7814
+  type: 'test'
+  ...
+# Subtest: C09 additional unknown third face cannot conceal overlap of two complete faces
+ok 233 - C09 additional unknown third face cannot conceal overlap of two complete faces
+  ---
+  duration_ms: 3.047
+  type: 'test'
+  ...
+# Subtest: C09 additional known duplicate points remain invalid with another unknown point
+ok 234 - C09 additional known duplicate points remain invalid with another unknown point
+  ---
+  duration_ms: 0.3576
+  type: 'test'
+  ...
+# Subtest: C09 additional declared vertex count conflict is independent of unknown coordinates
+ok 235 - C09 additional declared vertex count conflict is independent of unknown coordinates
+  ---
+  duration_ms: 0.2618
+  type: 'test'
+  ...
+# Subtest: C08 additional synthetic evidence validates explicitly supplied fields
+ok 236 - C08 additional synthetic evidence validates explicitly supplied fields
+  ---
+  duration_ms: 38.0121
+  type: 'test'
+  ...
+# Subtest: C09 additional absent roof still validates all independent options structures
+ok 237 - C09 additional absent roof still validates all independent options structures
+  ---
+  duration_ms: 1.51
+  type: 'test'
+  ...
+# Subtest: C13 additional subnormal scalar enclosure must meet the declared precision domain
+ok 238 - C13 additional subnormal scalar enclosure must meet the declared precision domain
+  ---
+  duration_ms: 0.4015
+  type: 'test'
+  ...
+# Subtest: C09 shared contour guard detects known duplicates across UV and diagnostic paths
+ok 239 - C09 shared contour guard detects known duplicates across UV and diagnostic paths
+  ---
+  duration_ms: 0.3816
+  type: 'test'
+  ...
+# Subtest: C09 known negative width remnant is independent of another absent width
+ok 240 - C09 known negative width remnant is independent of another absent width
+  ---
+  duration_ms: 0.3113
+  type: 'test'
+  ...
+# Subtest: C04 synthetic marker does not override an explicitly unconfirmed flag
+ok 241 - C04 synthetic marker does not override an explicitly unconfirmed flag
+  ---
+  duration_ms: 5.2663
+  type: 'test'
+  ...
+# Subtest: C18 independent squared enclosures for 96 roots and 96 exact area vectors seed 0x1ee754
+ok 242 - C18 independent squared enclosures for 96 roots and 96 exact area vectors seed 0x1ee754
+  ---
+  duration_ms: 145.705
+  type: 'test'
+  ...
+# Subtest: C10 missing face list does not refute a structurally valid declaration list
+ok 243 - C10 missing face list does not refute a structurally valid declaration list
+  ---
+  duration_ms: 0.2788
+  type: 'test'
+  ...
+# Subtest: SB observations real zero axis 0: 0/1/10/11/1000
+ok 244 - SB observations real zero axis 0: 0/1/10/11/1000
+  ---
+  duration_ms: 6.5293
+  type: 'test'
+  ...
+# Subtest: SB observations real zero axis 1: 0/1/10/11/1000
+ok 245 - SB observations real zero axis 1: 0/1/10/11/1000
+  ---
+  duration_ms: 8.0301
+  type: 'test'
+  ...
+# Subtest: SB observations real zero axis 2: 0/1/10/11/1000
+ok 246 - SB observations real zero axis 2: 0/1/10/11/1000
+  ---
+  duration_ms: 1.6556
+  type: 'test'
+  ...
+# Subtest: SB observations real positive axis 0: 0/1/10/11/1000
+ok 247 - SB observations real positive axis 0: 0/1/10/11/1000
+  ---
+  duration_ms: 6.48
+  type: 'test'
+  ...
+# Subtest: SB observations real positive axis 1: 0/1/10/11/1000
+ok 248 - SB observations real positive axis 1: 0/1/10/11/1000
+  ---
+  duration_ms: 16.337
+  type: 'test'
+  ...
+# Subtest: SB observations real positive axis 2: 0/1/10/11/1000
+ok 249 - SB observations real positive axis 2: 0/1/10/11/1000
+  ---
+  duration_ms: 4.9522
+  type: 'test'
+  ...
+# Subtest: SB observations real absent axis 0: 0/1/10/11/1000
+ok 250 - SB observations real absent axis 0: 0/1/10/11/1000
+  ---
+  duration_ms: 6.3522
+  type: 'test'
+  ...
+# Subtest: SB observations real absent axis 1: 0/1/10/11/1000
+ok 251 - SB observations real absent axis 1: 0/1/10/11/1000
+  ---
+  duration_ms: 5.41
+  type: 'test'
+  ...
+# Subtest: SB observations real absent axis 2: 0/1/10/11/1000
+ok 252 - SB observations real absent axis 2: 0/1/10/11/1000
+  ---
+  duration_ms: 6.9307
+  type: 'test'
+  ...
+# Subtest: SB observations real null axis 0: 0/1/10/11/1000
+ok 253 - SB observations real null axis 0: 0/1/10/11/1000
+  ---
+  duration_ms: 9.7283
+  type: 'test'
+  ...
+# Subtest: SB observations real null axis 1: 0/1/10/11/1000
+ok 254 - SB observations real null axis 1: 0/1/10/11/1000
+  ---
+  duration_ms: 4.1855
+  type: 'test'
+  ...
+# Subtest: SB observations real null axis 2: 0/1/10/11/1000
+ok 255 - SB observations real null axis 2: 0/1/10/11/1000
+  ---
+  duration_ms: 5.8366
+  type: 'test'
+  ...
+# Subtest: SB observations real UNKNOWN axis 0: 0/1/10/11/1000
+ok 256 - SB observations real UNKNOWN axis 0: 0/1/10/11/1000
+  ---
+  duration_ms: 4.8363
+  type: 'test'
+  ...
+# Subtest: SB observations real UNKNOWN axis 1: 0/1/10/11/1000
+ok 257 - SB observations real UNKNOWN axis 1: 0/1/10/11/1000
+  ---
+  duration_ms: 4.185
+  type: 'test'
+  ...
+# Subtest: SB observations real UNKNOWN axis 2: 0/1/10/11/1000
+ok 258 - SB observations real UNKNOWN axis 2: 0/1/10/11/1000
+  ---
+  duration_ms: 4.3588
+  type: 'test'
+  ...
+# Subtest: SB observations synthetic absent axis 0: 0/1/10/11/1000
+ok 259 - SB observations synthetic absent axis 0: 0/1/10/11/1000
+  ---
+  duration_ms: 1.55
+  type: 'test'
+  ...
+# Subtest: SB observations synthetic absent axis 1: 0/1/10/11/1000
+ok 260 - SB observations synthetic absent axis 1: 0/1/10/11/1000
+  ---
+  duration_ms: 1.2524
+  type: 'test'
+  ...
+# Subtest: SB observations synthetic absent axis 2: 0/1/10/11/1000
+ok 261 - SB observations synthetic absent axis 2: 0/1/10/11/1000
+  ---
+  duration_ms: 1.2036
+  type: 'test'
+  ...
+# Subtest: SB observations synthetic zero axis 0: 0/1/10/11/1000
+ok 262 - SB observations synthetic zero axis 0: 0/1/10/11/1000
+  ---
+  duration_ms: 1.4949
+  type: 'test'
+  ...
+# Subtest: SB observations synthetic zero axis 1: 0/1/10/11/1000
+ok 263 - SB observations synthetic zero axis 1: 0/1/10/11/1000
+  ---
+  duration_ms: 1.1028
+  type: 'test'
+  ...
+# Subtest: SB observations synthetic zero axis 2: 0/1/10/11/1000
+ok 264 - SB observations synthetic zero axis 2: 0/1/10/11/1000
+  ---
+  duration_ms: 1.0592
+  type: 'test'
+  ...
+# Subtest: SB observations synthetic positive axis 0: 0/1/10/11/1000
+ok 265 - SB observations synthetic positive axis 0: 0/1/10/11/1000
+  ---
+  duration_ms: 5.958
+  type: 'test'
+  ...
+# Subtest: SB observations synthetic positive axis 1: 0/1/10/11/1000
+ok 266 - SB observations synthetic positive axis 1: 0/1/10/11/1000
+  ---
+  duration_ms: 5.9836
+  type: 'test'
+  ...
+# Subtest: SB observations synthetic positive axis 2: 0/1/10/11/1000
+ok 267 - SB observations synthetic positive axis 2: 0/1/10/11/1000
+  ---
+  duration_ms: 4.2372
+  type: 'test'
+  ...
+# Subtest: SB observations synthetic UNKNOWN axis 0: 0/1/10/11/1000
+ok 268 - SB observations synthetic UNKNOWN axis 0: 0/1/10/11/1000
+  ---
+  duration_ms: 4.1163
+  type: 'test'
+  ...
+# Subtest: SB observations synthetic UNKNOWN axis 1: 0/1/10/11/1000
+ok 269 - SB observations synthetic UNKNOWN axis 1: 0/1/10/11/1000
+  ---
+  duration_ms: 7.0899
+  type: 'test'
+  ...
+# Subtest: SB observations synthetic UNKNOWN axis 2: 0/1/10/11/1000
+ok 270 - SB observations synthetic UNKNOWN axis 2: 0/1/10/11/1000
+  ---
+  duration_ms: 6.0117
+  type: 'test'
+  ...
+# Subtest: SB observations repeated records keep identities and every exact conflict path
+ok 271 - SB observations repeated records keep identities and every exact conflict path
+  ---
+  duration_ms: 1.1163
+  type: 'test'
+  ...
+# Subtest: SB observations zero uncertainty alone is not confirmed exact research evidence
+ok 272 - SB observations zero uncertainty alone is not confirmed exact research evidence
+  ---
+  duration_ms: 2.9677
+  type: 'test'
+  ...
+# Subtest: SB observations structure and unknown ID outrank uncertain evidence
+ok 273 - SB observations structure and unknown ID outrank uncertain evidence
+  ---
+  duration_ms: 0.578
+  type: 'test'
+  ...
+# Subtest: SB independent noncoplanarity stays INVALID with uncertain differing observations
+ok 274 - SB independent noncoplanarity stays INVALID with uncertain differing observations
+  ---
+  duration_ms: 0.2997
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=measured uncertainty=0 existing=true
+ok 275 - SB site synthetic=false origin=measured uncertainty=0 existing=true
+  ---
+  duration_ms: 3.6712
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=measured uncertainty=0 existing=false
+ok 276 - SB site synthetic=false origin=measured uncertainty=0 existing=false
+  ---
+  duration_ms: 5.9137
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=measured uncertainty=0 existing=Symbol(ABSENT)
+ok 277 - SB site synthetic=false origin=measured uncertainty=0 existing=Symbol(ABSENT)
+  ---
+  duration_ms: 3.5435
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=measured uncertainty=5 existing=true
+ok 278 - SB site synthetic=false origin=measured uncertainty=5 existing=true
+  ---
+  duration_ms: 6.8772
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=measured uncertainty=5 existing=false
+ok 279 - SB site synthetic=false origin=measured uncertainty=5 existing=false
+  ---
+  duration_ms: 3.9464
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=measured uncertainty=5 existing=Symbol(ABSENT)
+ok 280 - SB site synthetic=false origin=measured uncertainty=5 existing=Symbol(ABSENT)
+  ---
+  duration_ms: 6.0015
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=derived uncertainty=0 existing=true
+ok 281 - SB site synthetic=false origin=derived uncertainty=0 existing=true
+  ---
+  duration_ms: 6.3077
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=derived uncertainty=0 existing=false
+ok 282 - SB site synthetic=false origin=derived uncertainty=0 existing=false
+  ---
+  duration_ms: 6.0751
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=derived uncertainty=0 existing=Symbol(ABSENT)
+ok 283 - SB site synthetic=false origin=derived uncertainty=0 existing=Symbol(ABSENT)
+  ---
+  duration_ms: 3.1493
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=derived uncertainty=5 existing=true
+ok 284 - SB site synthetic=false origin=derived uncertainty=5 existing=true
+  ---
+  duration_ms: 8.9876
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=derived uncertainty=5 existing=false
+ok 285 - SB site synthetic=false origin=derived uncertainty=5 existing=false
+  ---
+  duration_ms: 2.7398
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=derived uncertainty=5 existing=Symbol(ABSENT)
+ok 286 - SB site synthetic=false origin=derived uncertainty=5 existing=Symbol(ABSENT)
+  ---
+  duration_ms: 2.9238
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=documented_plan uncertainty=0 existing=true
+ok 287 - SB site synthetic=false origin=documented_plan uncertainty=0 existing=true
+  ---
+  duration_ms: 2.9614
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=documented_plan uncertainty=0 existing=false
+ok 288 - SB site synthetic=false origin=documented_plan uncertainty=0 existing=false
+  ---
+  duration_ms: 4.5132
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=documented_plan uncertainty=0 existing=Symbol(ABSENT)
+ok 289 - SB site synthetic=false origin=documented_plan uncertainty=0 existing=Symbol(ABSENT)
+  ---
+  duration_ms: 3.297
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=documented_plan uncertainty=5 existing=true
+ok 290 - SB site synthetic=false origin=documented_plan uncertainty=5 existing=true
+  ---
+  duration_ms: 6.6666
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=documented_plan uncertainty=5 existing=false
+ok 291 - SB site synthetic=false origin=documented_plan uncertainty=5 existing=false
+  ---
+  duration_ms: 4.3807
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=false origin=documented_plan uncertainty=5 existing=Symbol(ABSENT)
+ok 292 - SB site synthetic=false origin=documented_plan uncertainty=5 existing=Symbol(ABSENT)
+  ---
+  duration_ms: 4.3249
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=measured uncertainty=0 existing=true
+ok 293 - SB site synthetic=true origin=measured uncertainty=0 existing=true
+  ---
+  duration_ms: 3.3229
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=measured uncertainty=0 existing=false
+ok 294 - SB site synthetic=true origin=measured uncertainty=0 existing=false
+  ---
+  duration_ms: 4.7351
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=measured uncertainty=0 existing=Symbol(ABSENT)
+ok 295 - SB site synthetic=true origin=measured uncertainty=0 existing=Symbol(ABSENT)
+  ---
+  duration_ms: 3.3306
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=measured uncertainty=5 existing=true
+ok 296 - SB site synthetic=true origin=measured uncertainty=5 existing=true
+  ---
+  duration_ms: 2.7446
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=measured uncertainty=5 existing=false
+ok 297 - SB site synthetic=true origin=measured uncertainty=5 existing=false
+  ---
+  duration_ms: 3.1397
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=measured uncertainty=5 existing=Symbol(ABSENT)
+ok 298 - SB site synthetic=true origin=measured uncertainty=5 existing=Symbol(ABSENT)
+  ---
+  duration_ms: 3.0078
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=derived uncertainty=0 existing=true
+ok 299 - SB site synthetic=true origin=derived uncertainty=0 existing=true
+  ---
+  duration_ms: 4.6542
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=derived uncertainty=0 existing=false
+ok 300 - SB site synthetic=true origin=derived uncertainty=0 existing=false
+  ---
+  duration_ms: 3.1159
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=derived uncertainty=0 existing=Symbol(ABSENT)
+ok 301 - SB site synthetic=true origin=derived uncertainty=0 existing=Symbol(ABSENT)
+  ---
+  duration_ms: 3.325
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=derived uncertainty=5 existing=true
+ok 302 - SB site synthetic=true origin=derived uncertainty=5 existing=true
+  ---
+  duration_ms: 5.1556
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=derived uncertainty=5 existing=false
+ok 303 - SB site synthetic=true origin=derived uncertainty=5 existing=false
+  ---
+  duration_ms: 6.0214
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=derived uncertainty=5 existing=Symbol(ABSENT)
+ok 304 - SB site synthetic=true origin=derived uncertainty=5 existing=Symbol(ABSENT)
+  ---
+  duration_ms: 5.2658
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=documented_plan uncertainty=0 existing=true
+ok 305 - SB site synthetic=true origin=documented_plan uncertainty=0 existing=true
+  ---
+  duration_ms: 5.5228
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=documented_plan uncertainty=0 existing=false
+ok 306 - SB site synthetic=true origin=documented_plan uncertainty=0 existing=false
+  ---
+  duration_ms: 3.4855
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=documented_plan uncertainty=0 existing=Symbol(ABSENT)
+ok 307 - SB site synthetic=true origin=documented_plan uncertainty=0 existing=Symbol(ABSENT)
+  ---
+  duration_ms: 3.9651
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=documented_plan uncertainty=5 existing=true
+ok 308 - SB site synthetic=true origin=documented_plan uncertainty=5 existing=true
+  ---
+  duration_ms: 2.6813
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=documented_plan uncertainty=5 existing=false
+ok 309 - SB site synthetic=true origin=documented_plan uncertainty=5 existing=false
+  ---
+  duration_ms: 4.7062
+  type: 'test'
+  ...
+# Subtest: SB site synthetic=true origin=documented_plan uncertainty=5 existing=Symbol(ABSENT)
+ok 310 - SB site synthetic=true origin=documented_plan uncertainty=5 existing=Symbol(ABSENT)
+  ---
+  duration_ms: 3.0805
+  type: 'test'
+  ...
+# Subtest: SB site missing provenance cannot conceal independent remeasurement barrier
+ok 311 - SB site missing provenance cannot conceal independent remeasurement barrier
+  ---
+  duration_ms: 4.9343
+  type: 'test'
+  ...
+# Subtest: SB site assessor preserves snake_case local diagnostic scope for all boolean combinations
+ok 312 - SB site assessor preserves snake_case local diagnostic scope for all boolean combinations
+  ---
+  duration_ms: 0.5749
+  type: 'test'
+  ...
+# Subtest: SB trapezoid S04 every cyclic start and reverse has explicit signed base convention
+ok 313 - SB trapezoid S04 every cyclic start and reverse has explicit signed base convention
+  ---
+  duration_ms: 34.6397
+  type: 'test'
+  ...
+# Subtest: SB trapezoid fractional coordinates and parallelogram arbitrary first edge
+ok 314 - SB trapezoid fractional coordinates and parallelogram arbitrary first edge
+  ---
+  duration_ms: 33.1926
+  type: 'test'
+  ...
+# Subtest: SB trapezoid near parallel never gains epsilon and wrong declaration stays invalid
+ok 315 - SB trapezoid near parallel never gains epsilon and wrong declaration stays invalid
+  ---
+  duration_ms: 0.3624
+  type: 'test'
+  ...
+# Subtest: SB independent Pythagorean base projection and shoelace family
+ok 316 - SB independent Pythagorean base projection and shoelace family
+  ---
+  duration_ms: 47.1461
+  type: 'test'
+  ...
+# Subtest: SB early roof refusals retain the independent current survey diagnostic
+ok 317 - SB early roof refusals retain the independent current survey diagnostic
+  ---
+  duration_ms: 0.4723
+  type: 'test'
+  ...
+# Subtest: SB exact observation conflict is independent of current survey sufficiency
+ok 318 - SB exact observation conflict is independent of current survey sufficiency
+  ---
+  duration_ms: 0.3203
+  type: 'test'
+  ...
+# Subtest: S19: original JSON, independent envelope and 3D fan
+ok 319 - S19: original JSON, independent envelope and 3D fan
+  ---
+  duration_ms: 42.0365
+  type: 'test'
+  ...
+# Subtest: S20: original JSON, independent envelope and 3D fan
+ok 320 - S20: original JSON, independent envelope and 3D fan
+  ---
+  duration_ms: 19.6382
+  type: 'test'
+  ...
+# Subtest: S11: original JSON, independent envelope and 3D fan
+ok 321 - S11: original JSON, independent envelope and 3D fan
+  ---
+  duration_ms: 26.0863
+  type: 'test'
+  ...
+# Subtest: S12: original JSON, independent envelope and 3D fan
+ok 322 - S12: original JSON, independent envelope and 3D fan
+  ---
+  duration_ms: 31.112
+  type: 'test'
+  ...
+# Subtest: S13: original JSON, independent envelope and 3D fan
+ok 323 - S13: original JSON, independent envelope and 3D fan
+  ---
+  duration_ms: 13.9175
+  type: 'test'
+  ...
+# Subtest: S19 exact length grid, 22 blanks / 119.24 m / 137.126 m²
+ok 324 - S19 exact length grid, 22 blanks / 119.24 m / 137.126 m²
+  ---
+  duration_ms: 10.0225
+  type: 'test'
+  ...
+# Subtest: S03/S04 standalone chart: maxima over all cut vertices; clipped extremes
+ok 325 - S03/S04 standalone chart: maxima over all cut vertices; clipped extremes
+  ---
+  duration_ms: 10.2112
+  type: 'test'
+  ...
+# Subtest: zero area contact is omitted; positive sliver remains
+ok 326 - zero area contact is omitted; positive sliver remains
+  ---
+  duration_ms: 3.2946
+  type: 'test'
+  ...
+# Subtest: exact sqrt boundary and one integer rise above it
+ok 327 - exact sqrt boundary and one integer rise above it
+  ---
+  duration_ms: 19.2763
+  type: 'test'
+  ...
+# Subtest: independent validator rejects midpoint undercoverage, gaps, duplicates, zero and wrong area
+ok 328 - independent validator rejects midpoint undercoverage, gaps, duplicates, zero and wrong area
+  ---
+  duration_ms: 20.6248
+  type: 'test'
+  ...
+# Subtest: validator rejects double-traversal triangle masquerading as full rectangular coverage
+ok 329 - validator rejects double-traversal triangle masquerading as full rectangular coverage
+  ---
+  duration_ms: 4.1525
+  type: 'test'
+  ...
+# Subtest: S19: translations, quarter turns, reflections, reversed eaves
+ok 330 - S19: translations, quarter turns, reflections, reversed eaves
+  ---
+  duration_ms: 149.9233
+  type: 'test'
+  ...
+# Subtest: S20: translations, quarter turns, reflections, reversed eaves
+ok 331 - S20: translations, quarter turns, reflections, reversed eaves
+  ---
+  duration_ms: 176.1711
+  type: 'test'
+  ...
+# Subtest: S11: translations, quarter turns, reflections, reversed eaves
+ok 332 - S11: translations, quarter turns, reflections, reversed eaves
+  ---
+  duration_ms: 274.5607
+  type: 'test'
+  ...
+# Subtest: S12: translations, quarter turns, reflections, reversed eaves
+ok 333 - S12: translations, quarter turns, reflections, reversed eaves
+  ---
+  duration_ms: 254.5657
+  type: 'test'
+  ...
+# Subtest: S13: translations, quarter turns, reflections, reversed eaves
+ok 334 - S13: translations, quarter turns, reflections, reversed eaves
+  ---
+  duration_ms: 169.7928
+  type: 'test'
+  ...
+# Subtest: invalid edge and orientation refusal; no invented chart
+ok 335 - invalid edge and orientation refusal; no invented chart
+  ---
+  duration_ms: 25.002
+  type: 'test'
+  ...
+# Subtest: outboard contour flags eave anchorage without inventing support
+ok 336 - outboard contour flags eave anchorage without inventing support
+  ---
+  duration_ms: 4.2506
+  type: 'test'
+  ...
+# Subtest: schema, sparse, non-numeric, resource budgets, absent inputs
+ok 337 - schema, sparse, non-numeric, resource budgets, absent inputs
+  ---
+  duration_ms: 92.1018
+  type: 'test'
+  ...
+# Subtest: all template parameters rebuild shared vertex model; invalid constraints refused
+ok 338 - all template parameters rebuild shared vertex model; invalid constraints refused
+  ---
+  duration_ms: 69.2259
+  type: 'test'
+  ...
+# Subtest: 128-strip budget is supported; 129 strips refused before clipping
+ok 339 - 128-strip budget is supported; 129 strips refused before clipping
+  ---
+  duration_ms: 138.6303
+  type: 'test'
+  ...
+# Subtest: deterministic parameter families: independent area, coverage and exact square rounding
+ok 340 - deterministic parameter families: independent area, coverage and exact square rounding
+  ---
+  duration_ms: 1089.5407
+  type: 'test'
+  ...
+# Subtest: metadata cannot elevate authority on refusals or any supported branch
+ok 341 - metadata cannot elevate authority on refusals or any supported branch
+  ---
+  duration_ms: 71.0972
+  type: 'test'
+  ...
+# Subtest: malformed template error cannot inject result fields or freeze caller objects
+ok 342 - malformed template error cannot inject result fields or freeze caller objects
+  ---
+  duration_ms: 0.5491
+  type: 'test'
+  ...
+# Subtest: immutable frozen result, finite JSON DTO, inert authority metadata
+ok 343 - immutable frozen result, finite JSON DTO, inert authority metadata
+  ---
+  duration_ms: 27.3832
+  type: 'test'
+  ...
+# Subtest: read-only local HTTP allowlist, no JSON/context/traversal or writes
+not ok 344 - read-only local HTTP allowlist, no JSON/context/traversal or writes
+  ---
+  duration_ms: 124.4652
+  type: 'test'
+  location: 'C:\\Users\\ASUS\\Documents\\ChatGPT\\Калькулятор кровли\\poc\\multi-slope-preview.test.mjs:214:1'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+# Subtest: Chrome desktop/mobile: SVG/schedule IDs, keyboard, invalidate, offline, all templates
+ok 345 - Chrome desktop/mobile: SVG/schedule IDs, keyboard, invalidate, offline, all templates # SKIP
+  ---
+  duration_ms: 32.8606
+  type: 'test'
+  ...
+# Subtest: S19: 22 physical blanks, exact gross/running/retained/removed/lap balances, frozen input and snapshot
+ok 346 - S19: 22 physical blanks, exact gross/running/retained/removed/lap balances, frozen input and snapshot
+  ---
+  duration_ms: 76.4861
+  type: 'test'
+  ...
+# Subtest: F01 removed blank: independent sweep proves positive-area hole
+ok 347 - F01 removed blank: independent sweep proves positive-area hole
+  ---
+  duration_ms: 47.0197
+  type: 'test'
+  ...
+# Subtest: F02 one millimetre shift: exact hole, no epsilon
+ok 348 - F02 one millimetre shift: exact hole, no epsilon
+  ---
+  duration_ms: 22.8266
+  type: 'test'
+  ...
+# Subtest: F03 wrong lock side
+ok 349 - F03 wrong lock side
+  ---
+  duration_ms: 22.0225
+  type: 'test'
+  ...
+# Subtest: F04 mandatory edge removed
+ok 350 - F04 mandatory edge removed
+  ---
+  duration_ms: 49.1282
+  type: 'test'
+  ...
+# Subtest: F05 last right trim forbidden
+ok 351 - F05 last right trim forbidden
+  ---
+  duration_ms: 64.1439
+  type: 'test'
+  ...
+# Subtest: F06 5840 not in factory allow-list
+ok 352 - F06 5840 not in factory allow-list
+  ---
+  duration_ms: 39.9536
+  type: 'test'
+  ...
+# Subtest: F07 forbidden length interval
+ok 353 - F07 forbidden length interval
+  ---
+  duration_ms: 41.6296
+  type: 'test'
+  ...
+# Subtest: F08 downward rounded length undercovers exact root
+ok 354 - F08 downward rounded length undercovers exact root
+  ---
+  duration_ms: 23.0551
+  type: 'test'
+  ...
+# Subtest: F09 geometric overlap without permitted edge pair
+ok 355 - F09 geometric overlap without permitted edge pair
+  ---
+  duration_ms: 42.5207
+  type: 'test'
+  ...
+# Subtest: F10 unknown capillary side
+ok 356 - F10 unknown capillary side
+  ---
+  duration_ms: 39.7567
+  type: 'test'
+  ...
+# Subtest: F11 unknown ridge clearance: no coverage claim
+ok 357 - F11 unknown ridge clearance: no coverage claim
+  ---
+  duration_ms: 27.5988
+  type: 'test'
+  ...
+# Subtest: F12 unknown production line
+ok 358 - F12 unknown production line
+  ---
+  duration_ms: 31.4119
+  type: 'test'
+  ...
+# Subtest: F13 conflicting revisions: no automatic selection
+ok 359 - F13 conflicting revisions: no automatic selection
+  ---
+  duration_ms: 21.8521
+  type: 'test'
+  ...
+# Subtest: F14 real SKU cannot acquire TEST_ONLY authority via metadata
+ok 360 - F14 real SKU cannot acquire TEST_ONLY authority via metadata
+  ---
+  duration_ms: 57.76
+  type: 'test'
+  ...
+# Subtest: F15 overlap exceeds 50 mm
+ok 361 - F15 overlap exceeds 50 mm
+  ---
+  duration_ms: 36.611
+  type: 'test'
+  ...
+# Subtest: F16 END joint lacks exact support and composite rows stay blocked
+ok 362 - F16 END joint lacks exact support and composite rows stay blocked
+  ---
+  duration_ms: 27.481
+  type: 'test'
+  ...
+# Subtest: F17 end lap must be deducted once, not twice
+ok 363 - F17 end lap must be deducted once, not twice
+  ---
+  duration_ms: 0.6324
+  type: 'test'
+  ...
+# Subtest: F18 geometry exists but cut rule is unknown
+ok 364 - F18 geometry exists but cut rule is unknown
+  ---
+  duration_ms: 27.0685
+  type: 'test'
+  ...
+# Subtest: F19 offcut reuse forbidden
+ok 365 - F19 offcut reuse forbidden
+  ---
+  duration_ms: 42.8027
+  type: 'test'
+  ...
+# Subtest: F20 conservation or running length violated
+ok 366 - F20 conservation or running length violated
+  ---
+  duration_ms: 114.6186
+  type: 'test'
+  ...
+# Subtest: F21 polygon/footprint disagrees with ordered blank
+ok 367 - F21 polygon/footprint disagrees with ordered blank
+  ---
+  duration_ms: 39.0179
+  type: 'test'
+  ...
+# Subtest: F22 dimensions or rule version changed: snapshot stale
+ok 368 - F22 dimensions or rule version changed: snapshot stale
+  ---
+  duration_ms: 31.7465
+  type: 'test'
+  ...
+# Subtest: F23 triangular/trapezoid surface cannot acquire diagonal cut permission
+ok 369 - F23 triangular/trapezoid surface cannot acquire diagonal cut permission
+  ---
+  duration_ms: 73.3836
+  type: 'test'
+  ...
+# Subtest: F24 installation sequence missing or incorrect
+ok 370 - F24 installation sequence missing or incorrect
+  ---
+  duration_ms: 126.73
+  type: 'test'
+  ...
+# Subtest: F25 published MP-20-R range/widths never become an exact allow-list
+ok 371 - F25 published MP-20-R range/widths never become an exact allow-list
+  ---
+  duration_ms: 2.4317
+  type: 'test'
+  ...
+# Subtest: different length grid/phase is enforced independently of allow-list
+ok 372 - different length grid/phase is enforced independently of allow-list
+  ---
+  duration_ms: 25.2822
+  type: 'test'
+  ...
+# Subtest: independent review: coherent metadata cannot make two UNDER edges compatible
+ok 373 - independent review: coherent metadata cannot make two UNDER edges compatible
+  ---
+  duration_ms: 58.5125
+  type: 'test'
+  ...
+# Subtest: retained/removed/lap/new-cover regions are validated, not trusted
+ok 374 - retained/removed/lap/new-cover regions are validated, not trusted
+  ---
+  duration_ms: 128.5088
+  type: 'test'
+  ...
+# Subtest: malformed inputs fail closed without exceptions, including sparse/cyclic/resource payloads
+ok 375 - malformed inputs fail closed without exceptions, including sparse/cyclic/resource payloads
+  ---
+  duration_ms: 14.737
+  type: 'test'
+  ...
+# Subtest: independent hand-built 3000-4000-5000 roofs and integer cross-sections, not S19 fixture
+ok 376 - independent hand-built 3000-4000-5000 roofs and integer cross-sections, not S19 fixture
+  ---
+  duration_ms: 301.9128
+  type: 'test'
+  ...
+# Subtest: claims of validation from generator are inert
+ok 377 - claims of validation from generator are inert
+  ---
+  duration_ms: 22.5447
+  type: 'test'
+  ...
+# Subtest: hand-authored physical candidate: 4 blanks, 2200 mm cover, independent of generator
+ok 378 - hand-authored physical candidate: 4 blanks, 2200 mm cover, independent of generator
+  ---
+  duration_ms: 14.9241
+  type: 'test'
+  ...
+# Subtest: every critical rule UNKNOWN blocks a positive simulation; null DTOs never freeze or mutate callers
+ok 379 - every critical rule UNKNOWN blocks a positive simulation; null DTOs never freeze or mutate callers
+  ---
+  duration_ms: 607.1604
+  type: 'test'
+  ...
+# Subtest: local routes are read only with CSP, no documents or export endpoints
+not ok 380 - local routes are read only with CSP, no documents or export endpoints
+  ---
+  duration_ms: 144.5062
+  type: 'test'
+  location: 'C:\\Users\\ASUS\\Documents\\ChatGPT\\Калькулятор кровли\\poc\\physical-sheet-sim.test.mjs:176:1'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+# Subtest: Chrome desktop/mobile: snapshot links, invalidation, real-profile refusal and zero external network
+ok 381 - Chrome desktop/mobile: snapshot links, invalidation, real-profile refusal and zero external network # SKIP
+  ---
+  duration_ms: 12.7712
+  type: 'test'
+  ...
+# Subtest: S19: unmodified JSON, full gross-strip lengths, per-face and roof ledger
+ok 382 - S19: unmodified JSON, full gross-strip lengths, per-face and roof ledger
+  ---
+  duration_ms: 52.9503
+  type: 'test'
+  ...
+# Subtest: S20: unmodified JSON, full gross-strip lengths, per-face and roof ledger
+ok 383 - S20: unmodified JSON, full gross-strip lengths, per-face and roof ledger
+  ---
+  duration_ms: 28.7859
+  type: 'test'
+  ...
+# Subtest: S11: unmodified JSON, full gross-strip lengths, per-face and roof ledger
+ok 384 - S11: unmodified JSON, full gross-strip lengths, per-face and roof ledger
+  ---
+  duration_ms: 32.7762
+  type: 'test'
+  ...
+# Subtest: S12: unmodified JSON, full gross-strip lengths, per-face and roof ledger
+ok 385 - S12: unmodified JSON, full gross-strip lengths, per-face and roof ledger
+  ---
+  duration_ms: 21.5348
+  type: 'test'
+  ...
+# Subtest: S13: unmodified JSON, full gross-strip lengths, per-face and roof ledger
+ok 386 - S13: unmodified JSON, full gross-strip lengths, per-face and roof ledger
+  ---
+  duration_ms: 18.8309
+  type: 'test'
+  ...
+# Subtest: all families recalculate sizes; reflected asymmetric hips preserve area but change strips
+ok 387 - all families recalculate sizes; reflected asymmetric hips preserve area but change strips
+  ---
+  duration_ms: 344.143
+  type: 'test'
+  ...
+# Subtest: edge strips, peak inside gross width, exact grid ceiling, multi-overlaps and no-lap
+ok 388 - edge strips, peak inside gross width, exact grid ceiling, multi-overlaps and no-lap
+  ---
+  duration_ms: 172.3097
+  type: 'test'
+  ...
+# Subtest: max and impossible grids diagnose exact failing leaves; MP20 gains no authority
+ok 389 - max and impossible grids diagnose exact failing leaves; MP20 gains no authority
+  ---
+  duration_ms: 88.2563
+  type: 'test'
+  ...
+# Subtest: degenerate geometry, uncontained ridge, strict DTO/constraints fail closed before arithmetic
+ok 390 - degenerate geometry, uncontained ridge, strict DTO/constraints fail closed before arithmetic
+  ---
+  duration_ms: 2.2988
+  type: 'test'
+  ...
+# Subtest: shared topology defects cannot hide as disconnected valid faces
+ok 391 - shared topology defects cannot hide as disconnected valid faces
+  ---
+  duration_ms: 72.2126
+  type: 'test'
+  ...
+# Subtest: session removes stale snapshot on every geometry/profile update and after failure
+ok 392 - session removes stale snapshot on every geometry/profile update and after failure
+  ---
+  duration_ms: 64.6935
+  type: 'test'
+  ...
+# Subtest: bounded deterministic parameter changes retain global accounting and numerical core area
+ok 393 - bounded deterministic parameter changes retain global accounting and numerical core area
+  ---
+  duration_ms: 870.7247
+  type: 'test'
+  ...
+# Subtest: all 38 sources match immutable independent Main oracle, every contour/quantity/ID
+ok 394 - all 38 sources match immutable independent Main oracle, every contour/quantity/ID
+  ---
+  duration_ms: 298.8991
+  type: 'test'
+  ...
+# Subtest: F2-04 apex, true length, symbolic projected coordinates and classified disjoint removals
+ok 395 - F2-04 apex, true length, symbolic projected coordinates and classified disjoint removals
+  ---
+  duration_ms: 81.5141
+  type: 'test'
+  ...
+# Subtest: whole-roof h4492 fails selected 6020, exact boundary 6000 passes, next grid fails
+ok 396 - whole-roof h4492 fails selected 6020, exact boundary 6000 passes, next grid fails
+  ---
+  duration_ms: 229.5552
+  type: 'test'
+  ...
+# Subtest: apex on strip boundary, last positive sliver, G=W and G=2W; >2W unsupported
+ok 397 - apex on strip boundary, last positive sliver, G=W and G=2W; >2W unsupported
+  ---
+  duration_ms: 243.5726
+  type: 'test'
+  ...
+# Subtest: reflection and non-S11 families never gain a stock branch; S13 has no ridge, S20 no F4
+ok 398 - reflection and non-S11 families never gain a stock branch; S13 has no ridge, S20 no F4
+  ---
+  duration_ms: 281.5085
+  type: 'test'
+  ...
+# Subtest: reject stale/tampered model, orientation, lengths, IDs, missing face, duplicate edge and compound input
+ok 399 - reject stale/tampered model, orientation, lengths, IDs, missing face, duplicate edge and compound input
+  ---
+  duration_ms: 306.9038
+  type: 'test'
+  ...
+# Subtest: UI settings explicitly reject shifted cover, end-lap and non-profiled material
+ok 400 - UI settings explicitly reject shifted cover, end-lap and non-profiled material
+  ---
+  duration_ms: 3.127
+  type: 'test'
+  ...
+# Subtest: no-grid integrity rejects even sub-nanometre edits to selected length
+ok 401 - no-grid integrity rejects even sub-nanometre edits to selected length
+  ---
+  duration_ms: 67.4495
+  type: 'test'
+  ...
+# Subtest: S19 and T17 protected numeric regressions remain 22/132m/151.8 and 6/36m/41.4
+ok 402 - S19 and T17 protected numeric regressions remain 22/132m/151.8 and 6/36m/41.4
+  ---
+  duration_ms: 77.6458
+  type: 'test'
+  ...
+# Subtest: S19 whole and compound cover all faces; material partition
+ok 403 - S19 whole and compound cover all faces; material partition
+  ---
+  duration_ms: 341.651
+  type: 'test'
+  ...
+# Subtest: S20 whole and compound cover all faces; material partition
+ok 404 - S20 whole and compound cover all faces; material partition
+  ---
+  duration_ms: 271.1895
+  type: 'test'
+  ...
+# Subtest: S11 whole and compound cover all faces; material partition
+ok 405 - S11 whole and compound cover all faces; material partition
+  ---
+  duration_ms: 329.1226
+  type: 'test'
+  ...
+# Subtest: S12 whole and compound cover all faces; material partition
+ok 406 - S12 whole and compound cover all faces; material partition
+  ---
+  duration_ms: 268.0275
+  type: 'test'
+  ...
+# Subtest: S13 whole and compound cover all faces; material partition
+ok 407 - S13 whole and compound cover all faces; material partition
+  ---
+  duration_ms: 310.5476
+  type: 'test'
+  ...
+# Subtest: long rectangular independent lower bounds and min/max/grid
+ok 408 - long rectangular independent lower bounds and min/max/grid
+  ---
+  duration_ms: 143.5705
+  type: 'test'
+  ...
+# Subtest: eave changes nominal area, raw measured geometry stays identical
+ok 409 - eave changes nominal area, raw measured geometry stays identical
+  ---
+  duration_ms: 159.8948
+  type: 'test'
+  ...
+# Subtest: no impossible whole sheet or missing/end lap swallowed as a valid solution
+ok 410 - no impossible whole sheet or missing/end lap swallowed as a valid solution
+  ---
+  duration_ms: 80.665
+  type: 'test'
+  ...
+# Subtest: wide side overlaps and seam intersections counted once
+ok 411 - wide side overlaps and seam intersections counted once
+  ---
+  duration_ms: 247.5967
+  type: 'test'
+  ...
+# Subtest: metal compound geometric simulation preserves global module anchor
+ok 412 - metal compound geometric simulation preserves global module anchor
+  ---
+  duration_ms: 265.9264
+  type: 'test'
+  ...
+# Subtest: metal impossible grid and upper end phase cannot pass by splitting
+ok 413 - metal impossible grid and upper end phase cannot pass by splitting
+  ---
+  duration_ms: 28.8248
+  type: 'test'
+  ...
+# Subtest: accepted right-to-left installation order survives the cover extension
+ok 414 - accepted right-to-left installation order survives the cover extension
+  ---
+  duration_ms: 38.4166
+  type: 'test'
+  ...
+# Subtest: module line resource cap is enforced across the whole roof
+ok 415 - module line resource cap is enforced across the whole roof
+  ---
+  duration_ms: 31.6425
+  type: 'test'
+  ...
+# Subtest: S12 moved eave removed polygons do not contain retained sheet metal
+ok 416 - S12 moved eave removed polygons do not contain retained sheet metal
+  ---
+  duration_ms: 152.7269
+  type: 'test'
+  ...
+# Subtest: strict DTOs and resource limits reject damaged inputs
+ok 417 - strict DTOs and resource limits reject damaged inputs
+  ---
+  duration_ms: 9.9502
+  type: 'test'
+  ...
+# Subtest: LENGTH-01: exact 1730 boundary and both neighbouring geometries, including no-step max
+ok 418 - LENGTH-01: exact 1730 boundary and both neighbouring geometries, including no-step max
+  ---
+  duration_ms: 385.8117
+  type: 'test'
+  ...
+# Subtest: LENGTH-01: zero-boundary whole rows retain exact base length decisions across every template
+ok 419 - LENGTH-01: zero-boundary whole rows retain exact base length decisions across every template
+  ---
+  duration_ms: 1413.274
+  type: 'test'
+  ...
+# Subtest: LENGTH-01: genuinely changed fractional cover below/on/above a step and max
+ok 420 - LENGTH-01: genuinely changed fractional cover below/on/above a step and max
+  ---
+  duration_ms: 226.7367
+  type: 'test'
+  ...
+# Subtest: LENGTH-01: a real sub-ULP extension cannot be rounded away at step or max
+ok 421 - LENGTH-01: a real sub-ULP extension cannot be rounded away at step or max
+  ---
+  duration_ms: 369.0557
+  type: 'test'
+  ...
+# Subtest: LENGTH-01: new nonzero cover is used instead of a previously selected base length
+ok 422 - LENGTH-01: new nonzero cover is used instead of a previously selected base length
+  ---
+  duration_ms: 82.5497
+  type: 'test'
+  ...
+# Subtest: LENGTH-01: compound demand, end-lap, min/max/grid and module rules remain distinct
+ok 423 - LENGTH-01: compound demand, end-lap, min/max/grid and module rules remain distinct
+  ---
+  duration_ms: 194.4792
+  type: 'test'
+  ...
+# Subtest: LENGTH-01: metal caller preserves the exact requirement before applying its own lattice
+ok 424 - LENGTH-01: metal caller preserves the exact requirement before applying its own lattice
+  ---
+  duration_ms: 260.9318
+  type: 'test'
+  ...
+# Subtest: LENGTH-01: a sub-ULP length surplus cannot bypass forbidden metal upper trim
+ok 425 - LENGTH-01: a sub-ULP length surplus cannot bypass forbidden metal upper trim
+  ---
+  duration_ms: 69.5237
+  type: 'test'
+  ...
+# Subtest: LENGTH-01: sloped fractional bands use their own changed eave origin
+ok 426 - LENGTH-01: sloped fractional bands use their own changed eave origin
+  ---
+  duration_ms: 75.8201
+  type: 'test'
+  ...
+# Subtest: LENGTH-01: an irrational changed requirement retains metal forbidden-interval decisions
+ok 427 - LENGTH-01: an irrational changed requirement retains metal forbidden-interval decisions
+  ---
+  duration_ms: 46.5889
+  type: 'test'
+  ...
+# Subtest: LENGTH-01: refuse when numeric strip count cannot represent the exact changed cover
+ok 428 - LENGTH-01: refuse when numeric strip count cannot represent the exact changed cover
+  ---
+  duration_ms: 17.4543
+  type: 'test'
+  ...
+# Subtest: S19: source geometry retained, real blanks, phases, diagonal cuts and one schedule
+ok 429 - S19: source geometry retained, real blanks, phases, diagonal cuts and one schedule
+  ---
+  duration_ms: 148.4957
+  type: 'test'
+  ...
+# Subtest: S20: source geometry retained, real blanks, phases, diagonal cuts and one schedule
+ok 430 - S20: source geometry retained, real blanks, phases, diagonal cuts and one schedule
+  ---
+  duration_ms: 80.5191
+  type: 'test'
+  ...
+# Subtest: S11: source geometry retained, real blanks, phases, diagonal cuts and one schedule
+ok 431 - S11: source geometry retained, real blanks, phases, diagonal cuts and one schedule
+  ---
+  duration_ms: 85.836
+  type: 'test'
+  ...
+# Subtest: S12: source geometry retained, real blanks, phases, diagonal cuts and one schedule
+ok 432 - S12: source geometry retained, real blanks, phases, diagonal cuts and one schedule
+  ---
+  duration_ms: 90.9734
+  type: 'test'
+  ...
+# Subtest: S13: source geometry retained, real blanks, phases, diagonal cuts and one schedule
+ok 433 - S13: source geometry retained, real blanks, phases, diagonal cuts and one schedule
+  ---
+  duration_ms: 61.1918
+  type: 'test'
+  ...
+# Subtest: all five roofs recalculate edited dimensions and independent stock lattice
+ok 434 - all five roofs recalculate edited dimensions and independent stock lattice
+  ---
+  duration_ms: 420.6008
+  type: 'test'
+  ...
+# Subtest: 720/740/800/810 boundaries select810, pitch350 is independent from order step10
+ok 435 - 720/740/800/810 boundaries select810, pitch350 is independent from order step10
+  ---
+  duration_ms: 53.1846
+  type: 'test'
+  ...
+# Subtest: explicit preserved end phase changes lengths; incompatibility/max preserve diagnosed geometric draft
+ok 436 - explicit preserved end phase changes lengths; incompatibility/max preserve diagnosed geometric draft
+  ---
+  duration_ms: 65.6897
+  type: 'test'
+  ...
+# Subtest: unknown constraints remain unknown; missing origin never silently means zero
+ok 437 - unknown constraints remain unknown; missing origin never silently means zero
+  ---
+  duration_ms: 26.2883
+  type: 'test'
+  ...
+# Subtest: explicit prohibition of upper trimming rejects geometric diagonal cuts
+ok 438 - explicit prohibition of upper trimming rejects geometric diagonal cuts
+  ---
+  duration_ms: 26.5122
+  type: 'test'
+  ...
+# Subtest: installation direction changes sequence only under explicit fixed left-datum model
+ok 439 - installation direction changes sequence only under explicit fixed left-datum model
+  ---
+  duration_ms: 62.8096
+  type: 'test'
+  ...
+# Subtest: DTO rejects extra authority, old-material rules, mismatched widths, accessors and invalid geometry
+ok 440 - DTO rejects extra authority, old-material rules, mismatched widths, accessors and invalid geometry
+  ---
+  duration_ms: 6.1411
+  type: 'test'
+  ...
+# Subtest: global module-line budget rejects a dense whole-roof rendering before building an excessive SVG
+ok 441 - global module-line budget rejects a dense whole-roof rendering before building an excessive SVG
+  ---
+  duration_ms: 139.6308
+  type: 'test'
+  ...
+# Subtest: synthetic defaults remain unknown and geometric, never an order or installation PASS
+ok 442 - synthetic defaults remain unknown and geometric, never an order or installation PASS
+  ---
+  duration_ms: 7.1234
+  type: 'test'
+  ...
+# Subtest: 350-mm module does not become a length lattice; explicit 10-mm lattice skips [720,800]
+ok 443 - 350-mm module does not become a length lattice; explicit 10-mm lattice skips [720,800]
+  ---
+  duration_ms: 7.7929
+  type: 'test'
+  ...
+# Subtest: origin is an independent lattice datum including negative k, with no default origin
+ok 444 - origin is an independent lattice datum including negative k, with no default origin
+  ---
+  duration_ms: 1.0923
+  type: 'test'
+  ...
+# Subtest: exact squared comparisons survive a radical rounded down to an integer by Number
+ok 445 - exact squared comparisons survive a radical rounded down to an integer by Number
+  ---
+  duration_ms: 0.7535
+  type: 'test'
+  ...
+# Subtest: all interval boundaries are exact; open upper boundary admits its endpoint
+ok 446 - all interval boundaries are exact; open upper boundary admits its endpoint
+  ---
+  duration_ms: 4.1194
+  type: 'test'
+  ...
+# Subtest: overlapping intervals form a union; holes consisting of one allowed endpoint remain available
+ok 447 - overlapping intervals form a union; holes consisting of one allowed endpoint remain available
+  ---
+  duration_ms: 1.7202
+  type: 'test'
+  ...
+# Subtest: min, max and no available length preserve geometric diagnostic on failure
+ok 448 - min, max and no available length preserve geometric diagnostic on failure
+  ---
+  duration_ms: 1.6094
+  type: 'test'
+  ...
+# Subtest: explicit uncut lower and upper phases use the same eave anchor
+ok 449 - explicit uncut lower and upper phases use the same eave anchor
+  ---
+  duration_ms: 2.8069
+  type: 'test'
+  ...
+# Subtest: independent module end and order length congruences combine or fail explicitly
+ok 450 - independent module end and order length congruences combine or fail explicitly
+  ---
+  duration_ms: 1.3418
+  type: 'test'
+  ...
+# Subtest: independent bounded enumeration matches minimal explicit lattice/end/interval lengths
+ok 451 - independent bounded enumeration matches minimal explicit lattice/end/interval lengths
+  ---
+  duration_ms: 38.5471
+  type: 'test'
+  ...
+# Subtest: unknown phase is not fabricated and module rendering rejects excessive resources
+ok 452 - unknown phase is not fabricated and module rendering rejects excessive resources
+  ---
+  duration_ms: 1.9489
+  type: 'test'
+  ...
+# Subtest: strict DTO validation rejects typo fields, coercions, sparse arrays, accessors and invalid bounds
+ok 453 - strict DTO validation rejects typo fields, coercions, sparse arrays, accessors and invalid bounds
+  ---
+  duration_ms: 3.0545
+  type: 'test'
+  ...
+# Subtest: S11: exact half millimetres reach the connected sheet schedule
+ok 454 - S11: exact half millimetres reach the connected sheet schedule
+  ---
+  duration_ms: 152.2911
+  type: 'test'
+  ...
+# Subtest: S13: exact half millimetres reach the connected sheet schedule
+ok 455 - S13: exact half millimetres reach the connected sheet schedule
+  ---
+  duration_ms: 163.3262
+  type: 'test'
+  ...
+# Subtest: internal half-mm coordinates never admit fractional user dimensions
+ok 456 - internal half-mm coordinates never admit fractional user dimensions
+  ---
+  duration_ms: 4.5339
+  type: 'test'
+  ...
+# Subtest: half-mm charts keep topology/planarity and grid refusals
+ok 457 - half-mm charts keep topology/planarity and grid refusals
+  ---
+  duration_ms: 50.2171
+  type: 'test'
+  ...
+# Subtest: S19 adapter calls POC06: independently fixed §43 schedule and metal ledger
+ok 458 - S19 adapter calls POC06: independently fixed §43 schedule and metal ledger
+  ---
+  duration_ms: 164.0376
+  type: 'test'
+  ...
+# Subtest: accepted width boundaries use the existing baseline and physical validator
+ok 459 - accepted width boundaries use the existing baseline and physical validator
+  ---
+  duration_ms: 567.4782
+  type: 'test'
+  ...
+# Subtest: corrupt, noninteger, excessive and expanded input fails closed before calculation
+ok 460 - corrupt, noninteger, excessive and expanded input fails closed before calculation
+  ---
+  duration_ms: 3.229
+  type: 'test'
+  ...
+# Subtest: edited or failed session never exposes a prior result and does not borrow mutable controls
+ok 461 - edited or failed session never exposes a prior result and does not borrow mutable controls
+  ---
+  duration_ms: 92.9349
+  type: 'test'
+  ...
+# Subtest: original negative controls and unconfirmed real profile never obtain order rights
+ok 462 - original negative controls and unconfirmed real profile never obtain order rights
+  ---
+  duration_ms: 269.5053
+  type: 'test'
+  ...
+# Subtest: local entry point is the physical UI; only allowlisted modules and read-only HTTP
+not ok 463 - local entry point is the physical UI; only allowlisted modules and read-only HTTP
+  ---
+  duration_ms: 91.8824
+  type: 'test'
+  location: 'C:\\Users\\ASUS\\Documents\\ChatGPT\\Калькулятор кровли\\prototype\\physical-sheet-adapter.test.mjs:71:1'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+# Subtest: Chrome desktop/mobile: real UI, stale/error safety, offline, zero external requests
+ok 464 - Chrome desktop/mobile: real UI, stale/error safety, offline, zero external requests # SKIP
+  ---
+  duration_ms: 29.2334
+  type: 'test'
+  ...
+# Subtest: archive round trip preserves original raw drafts, Unicode, individual boundaries and schema metadata
+ok 465 - archive round trip preserves original raw drafts, Unicode, individual boundaries and schema metadata
+  ---
+  duration_ms: 36.7387
+  type: 'test'
+  ...
+# Subtest: schema helpers copy inputs and contain exactly editable IDs
+ok 466 - schema helpers copy inputs and contain exactly editable IDs
+  ---
+  duration_ms: 1.1706
+  type: 'test'
+  ...
+# Subtest: blank and whitespace object names round trip as unfinished user drafts
+ok 467 - blank and whitespace object names round trip as unfinished user drafts
+  ---
+  duration_ms: 2.2052
+  type: 'test'
+  ...
+# Subtest: one archive carries the maximum legal library including near-limit escaped records
+ok 468 - one archive carries the maximum legal library including near-limit escaped records
+  ---
+  duration_ms: 1359.0521
+  type: 'test'
+  ...
+# Subtest: import rejects unknown versions and forbidden approval/runtime/credential fields
+ok 469 - import rejects unknown versions and forbidden approval/runtime/credential fields
+  ---
+  duration_ms: 26.3523
+  type: 'test'
+  ...
+# Subtest: v1 remains v1 without manufactured observations; mixed archive preserves all metadata and raw survey
+ok 470 - v1 remains v1 without manufactured observations; mixed archive preserves all metadata and raw survey
+  ---
+  duration_ms: 4.174
+  type: 'test'
+  ...
+# Subtest: survey DTO rejects unknown versions, extra execution fields, missing observations and malicious accessors
+ok 471 - survey DTO rejects unknown versions, extra execution fields, missing observations and malicious accessors
+  ---
+  duration_ms: 3.0362
+  type: 'test'
+  ...
+# Subtest: import rejects damaged JSON, duplicate IDs, non-strings, malformed metadata and unknown nested fields
+ok 472 - import rejects damaged JSON, duplicate IDs, non-strings, malformed metadata and unknown nested fields
+  ---
+  duration_ms: 2.3728
+  type: 'test'
+  ...
+# Subtest: size limits count UTF-8 bytes before JSON parsing and prevent oversized field/project/archive input
+ok 473 - size limits count UTF-8 bytes before JSON parsing and prevent oversized field/project/archive input
+  ---
+  duration_ms: 114.8605
+  type: 'test'
+  ...
+# Subtest: form restores legacy lengths without creating observations and preserves versioned raw survey drafts
+ok 474 - form restores legacy lengths without creating observations and preserves versioned raw survey drafts
+  ---
+  duration_ms: 18.5322
+  type: 'test'
+  ...
+# Subtest: IndexedDB unavailable produces a recoverable storage error
+ok 475 - IndexedDB unavailable produces a recoverable storage error
+  ---
+  duration_ms: 3.0436
+  type: 'test'
+  ...
+# Subtest: IndexedDB denied at open is classified as storage failure
+ok 476 - IndexedDB denied at open is classified as storage failure
+  ---
+  duration_ms: 1.0584
+  type: 'test'
+  ...
+# Subtest: quota failure never resolves a project write as saved
+ok 477 - quota failure never resolves a project write as saved
+  ---
+  duration_ms: 25.3648
+  type: 'test'
+  ...
+# Subtest: user-data write requests strict durability before issuing any requests
+ok 478 - user-data write requests strict durability before issuing any requests
+  ---
+  duration_ms: 7.157
+  type: 'test'
+  ...
+# Subtest: transactional project scenarios use a real browser IndexedDB
+ok 479 - transactional project scenarios use a real browser IndexedDB # SKIP
+  ---
+  duration_ms: 0.5578
+  type: 'test'
+  ...
+# Subtest: independent numeric example and material balance, with explicit offsets and grid
+ok 480 - independent numeric example and material balance, with explicit offsets and grid
+  ---
+  duration_ms: 13.648
+  type: 'test'
+  ...
+# Subtest: each of the three lengths and both widths changes the actual sheet DTO and metrics
+ok 481 - each of the three lengths and both widths changes the actual sheet DTO and metrics
+  ---
+  duration_ms: 12.9616
+  type: 'test'
+  ...
+# Subtest: first full width, exact working advances, last partial sheet and zero overlap
+ok 482 - first full width, exact working advances, last partial sheet and zero overlap
+  ---
+  duration_ms: 3.8302
+  type: 'test'
+  ...
+# Subtest: unknown grid never rounds; decimal grid rounds only upward, min is a bound, max failure preserves geometry
+ok 483 - unknown grid never rounds; decimal grid rounds only upward, min is a bound, max failure preserves geometry
+  ---
+  duration_ms: 7.9633
+  type: 'test'
+  ...
+# Subtest: damaged or missing inputs fail precisely before arithmetic, without invoking getters
+ok 484 - damaged or missing inputs fail precisely before arithmetic, without invoking getters
+  ---
+  duration_ms: 8.2685
+  type: 'test'
+  ...
+# Subtest: real nominal profile yields DRAFT sheets, without unearned factory defaults or authority
+ok 485 - real nominal profile yields DRAFT sheets, without unearned factory defaults or authority
+  ---
+  duration_ms: 2.6428
+  type: 'test'
+  ...
+# Subtest: every changed input clears snapshot; failed calculation cannot leave old results
+ok 486 - every changed input clears snapshot; failed calculation cannot leave old results
+  ---
+  duration_ms: 4.8794
+  type: 'test'
+  ...
+# Subtest: deterministic varied shapes, wide overlaps and decimal thresholds agree with independent sweep
+ok 487 - deterministic varied shapes, wide overlaps and decimal thresholds agree with independent sweep
+  ---
+  duration_ms: 325.5452
+  type: 'test'
+  ...
+# Subtest: browser: editable lengths/widths, real profile, SVG, stale/missing/max, responsive offline
+ok 488 - browser: editable lengths/widths, real profile, SVG, stale/missing/max, responsive offline # SKIP
+  ---
+  duration_ms: 0.7713
+  type: 'test'
+  ...
+# Subtest: S19: zero boundary identity preserves measured geometry, topology, immutable input
+ok 489 - S19: zero boundary identity preserves measured geometry, topology, immutable input
+  ---
+  duration_ms: 118.3714
+  type: 'test'
+  ...
+# Subtest: S19: nonzero surface releases retain true HIP intersections and independent frustum areas
+ok 490 - S19: nonzero surface releases retain true HIP intersections and independent frustum areas
+  ---
+  duration_ms: 59.7755
+  type: 'test'
+  ...
+# Subtest: S20: zero boundary identity preserves measured geometry, topology, immutable input
+ok 491 - S20: zero boundary identity preserves measured geometry, topology, immutable input
+  ---
+  duration_ms: 90.4318
+  type: 'test'
+  ...
+# Subtest: S20: nonzero surface releases retain true HIP intersections and independent frustum areas
+ok 492 - S20: nonzero surface releases retain true HIP intersections and independent frustum areas
+  ---
+  duration_ms: 80.1608
+  type: 'test'
+  ...
+# Subtest: S11: zero boundary identity preserves measured geometry, topology, immutable input
+ok 493 - S11: zero boundary identity preserves measured geometry, topology, immutable input
+  ---
+  duration_ms: 64.8869
+  type: 'test'
+  ...
+# Subtest: S11: nonzero surface releases retain true HIP intersections and independent frustum areas
+ok 494 - S11: nonzero surface releases retain true HIP intersections and independent frustum areas
+  ---
+  duration_ms: 67.0859
+  type: 'test'
+  ...
+# Subtest: S12: zero boundary identity preserves measured geometry, topology, immutable input
+ok 495 - S12: zero boundary identity preserves measured geometry, topology, immutable input
+  ---
+  duration_ms: 73.4418
+  type: 'test'
+  ...
+# Subtest: S12: nonzero surface releases retain true HIP intersections and independent frustum areas
+ok 496 - S12: nonzero surface releases retain true HIP intersections and independent frustum areas
+  ---
+  duration_ms: 63.3759
+  type: 'test'
+  ...
+# Subtest: S13: zero boundary identity preserves measured geometry, topology, immutable input
+ok 497 - S13: zero boundary identity preserves measured geometry, topology, immutable input
+  ---
+  duration_ms: 60.7332
+  type: 'test'
+  ...
+# Subtest: S13: nonzero surface releases retain true HIP intersections and independent frustum areas
+ok 498 - S13: nonzero surface releases retain true HIP intersections and independent frustum areas
+  ---
+  duration_ms: 48.7915
+  type: 'test'
+  ...
+# Subtest: S19 independent per-face boundaries are allowed and eave is measured on the surface
+ok 499 - S19 independent per-face boundaries are allowed and eave is measured on the surface
+  ---
+  duration_ms: 32.73
+  type: 'test'
+  ...
+# Subtest: S11 explicit independent numeric oracle: 100 mm lateral releases lower all corner heights by 60 mm
+ok 500 - S11 explicit independent numeric oracle: 100 mm lateral releases lower all corner heights by 60 mm
+  ---
+  duration_ms: 27.716
+  type: 'test'
+  ...
+# Subtest: S11 incompatible equal surface releases fail instead of inventing a common HIP corner
+ok 501 - S11 incompatible equal surface releases fail instead of inventing a common HIP corner
+  ---
+  duration_ms: 45.1259
+  type: 'test'
+  ...
+# Subtest: S12 changed asymmetric dimensions also obtain consistent shared 3D eave endpoints
+ok 502 - S12 changed asymmetric dimensions also obtain consistent shared 3D eave endpoints
+  ---
+  duration_ms: 34.8799
+  type: 'test'
+  ...
+# Subtest: independent 3D reconstruction of actual clipped polygons: eave corners lie on both original planes
+ok 503 - independent 3D reconstruction of actual clipped polygons: eave corners lie on both original planes
+  ---
+  duration_ms: 47.1427
+  type: 'test'
+  ...
+# Subtest: ridge setbacks never invent a ridge on tent/triangular end faces
+ok 504 - ridge setbacks never invent a ridge on tent/triangular end faces
+  ---
+  duration_ms: 84.0852
+  type: 'test'
+  ...
+# Subtest: different true ridge setbacks explicitly permit upper HIP truncation while preserving lower junctions
+ok 505 - different true ridge setbacks explicitly permit upper HIP truncation while preserving lower junctions
+  ---
+  duration_ms: 29.2236
+  type: 'test'
+  ...
+# Subtest: empty/reversed cover rejected, even when eave expansion would leave a disconnected strip
+ok 506 - empty/reversed cover rejected, even when eave expansion would leave a disconnected strip
+  ---
+  duration_ms: 26.2922
+  type: 'test'
+  ...
+# Subtest: strict boundary DTO rejects missing/extra faces, fields, malformed, negative and nonfinite values
+ok 507 - strict boundary DTO rejects missing/extra faces, fields, malformed, negative and nonfinite values
+  ---
+  duration_ms: 116.5932
+  type: 'test'
+  ...
+# Subtest: malicious accessors/cycles are rejected without executing getters
+ok 508 - malicious accessors/cycles are rejected without executing getters
+  ---
+  duration_ms: 21.7023
+  type: 'test'
+  ...
+# Subtest: decimal/scientific surface dimensions retain their roundtrip precision without an installation epsilon
+ok 509 - decimal/scientific surface dimensions retain their roundtrip precision without an installation epsilon
+  ---
+  duration_ms: 42.8281
+  type: 'test'
+  ...
+# Subtest: real numeric input errors name the field without exposing internal property names
+ok 510 - real numeric input errors name the field without exposing internal property names
+  ---
+  duration_ms: 11.88
+  type: 'test'
+  ...
+# Subtest: candidate length rejection reads naturally without changing its diagnostic source
+ok 511 - candidate length rejection reads naturally without changing its diagnostic source
+  ---
+  duration_ms: 2.3543
+  type: 'test'
+  ...
+# Subtest: unknown runtime failure gives recovery without JS details
+ok 512 - unknown runtime failure gives recovery without JS details
+  ---
+  duration_ms: 0.9421
+  type: 'test'
+  ...
+# Subtest: unsupported shared eaves explain recovery without internal identifiers
+ok 513 - unsupported shared eaves explain recovery without internal identifiers
+  ---
+  duration_ms: 0.4204
+  type: 'test'
+  ...
+# Subtest: diagnostic language preserves numbers, sheet IDs and frozen source
+ok 514 - diagnostic language preserves numbers, sheet IDs and frozen source
+  ---
+  duration_ms: 5.6711
+  type: 'test'
+  ...
+# Subtest: odd symmetric dimensions explain model limitation without rounding input
+ok 515 - odd symmetric dimensions explain model limitation without rounding input
+  ---
+  duration_ms: 1.8002
+  type: 'test'
+  ...
+# Subtest: face names explain surfaces while retaining unambiguous sheet and row identifiers
+ok 516 - face names explain surfaces while retaining unambiguous sheet and row identifiers
+  ---
+  duration_ms: 3.0325
+  type: 'test'
+  ...
+# Subtest: S19 sqrt geometry: stock is 22x6000; grid cut is 5840; 160 mm and finishing trim stay separate
+ok 517 - S19 sqrt geometry: stock is 22x6000; grid cut is 5840; 160 mm and finishing trim stay separate
+  ---
+  duration_ms: 139.1884
+  type: 'test'
+  ...
+# Subtest: decimal threshold and grid: no epsilon shortens stock, no offcut reuse reduces purchase count
+ok 518 - decimal threshold and grid: no epsilon shortens stock, no offcut reuse reduces purchase count
+  ---
+  duration_ms: 16.9953
+  type: 'test'
+  ...
+# Subtest: independent exact decimal arithmetic oracle across min/grid and width cuts
+ok 519 - independent exact decimal arithmetic oracle across min/grid and width cuts
+  ---
+  duration_ms: 16.634
+  type: 'test'
+  ...
+# Subtest: unsupported material/shape/joints and failed original rules reject without partial snapshot
+ok 520 - unsupported material/shape/joints and failed original rules reject without partial snapshot
+  ---
+  duration_ms: 195.5708
+  type: 'test'
+  ...
+# Subtest: survey allowance and source stock stay distinct; project v1/v2 JSON roundtrip preserves inputs
+ok 521 - survey allowance and source stock stay distinct; project v1/v2 JSON roundtrip preserves inputs
+  ---
+  duration_ms: 14.6706
+  type: 'test'
+  ...
+# Subtest: sheet count copy agrees in purchase, face and print labels, including teen exceptions
+ok 522 - sheet count copy agrees in purchase, face and print labels, including teen exceptions
+  ---
+  duration_ms: 2.773
+  type: 'test'
+  ...
+# Subtest: S19 full stock snapshot remains byte-equivalent to accepted Stage15
+ok 523 - S19 full stock snapshot remains byte-equivalent to accepted Stage15
+  ---
+  duration_ms: 171.5678
+  type: 'test'
+  ...
+# Subtest: fixed stock limit and stricter explicit maximum are distinguished without changing lengths
+ok 524 - fixed stock limit and stricter explicit maximum are distinguished without changing lengths
+  ---
+  duration_ms: 46.3321
+  type: 'test'
+  ...
+# Subtest: survey 5960 + explicit 35 + grid10 selects 6000; 5980 selects 6020 and is rejected
+ok 525 - survey 5960 + explicit 35 + grid10 selects 6000; 5980 selects 6020 and is rejected
+  ---
+  duration_ms: 14.6295
+  type: 'test'
+  ...
+# Subtest: connected rejected whole row exposes existing choice as error evidence; legacy message stays unchanged
+ok 526 - connected rejected whole row exposes existing choice as error evidence; legacy message stays unchanged
+  ---
+  duration_ms: 58.7143
+  type: 'test'
+  ...
+# Subtest: survey explicit maximum exposes exact chosen length without reducing allowance
+ok 527 - survey explicit maximum exposes exact chosen length without reducing allowance
+  ---
+  duration_ms: 4.9368
+  type: 'test'
+  ...
+# Subtest: edge coverage risk follows existing screen precision, preserving exact counts and physical data
+ok 528 - edge coverage risk follows existing screen precision, preserving exact counts and physical data
+  ---
+  duration_ms: 38.1635
+  type: 'test'
+  ...
+# Subtest: edge warning is about loss in 0.1mm display, not a factory width or floating-point epsilon
+ok 529 - edge warning is about loss in 0.1mm display, not a factory width or floating-point epsilon
+  ---
+  duration_ms: 4.8371
+  type: 'test'
+  ...
+# Subtest: Main P1: an unbound CUSTOM trim approval must not authorize MP20
+ok 530 - Main P1: an unbound CUSTOM trim approval must not authorize MP20
+  ---
+  duration_ms: 5.8799
+  type: 'test'
+  ...
+# Subtest: CUSTOM confirmation is not transferable; reconfirmation succeeds
+ok 531 - CUSTOM confirmation is not transferable; reconfirmation succeeds
+  ---
+  duration_ms: 14.8317
+  type: 'test'
+  ...
+# Subtest: MP20 confirmation is not transferable; reconfirmation succeeds
+ok 532 - MP20 confirmation is not transferable; reconfirmation succeeds
+  ---
+  duration_ms: 8.2074
+  type: 'test'
+  ...
+# Subtest: all applicable custom parameters, material, trim end and allowance invalidate old assertion
+ok 533 - all applicable custom parameters, material, trim end and allowance invalidate old assertion
+  ---
+  duration_ms: 14.0582
+  type: 'test'
+  ...
+# Subtest: v1/v2 project JSON preserves raw data and CAS metadata; stale binding remains rejected
+ok 534 - v1/v2 project JSON preserves raw data and CAS metadata; stale binding remains rejected
+  ---
+  duration_ms: 20.5444
+  type: 'test'
+  ...
+# Subtest: S04 fixture and independent analytic physical-sheet oracle
+ok 535 - S04 fixture and independent analytic physical-sheet oracle
+  ---
+  duration_ms: 38.6991
+  type: 'test'
+  ...
+# Subtest: center-line lengths leave a positive diagonal coverage gap
+ok 536 - center-line lengths leave a positive diagonal coverage gap
+  ---
+  duration_ms: 10.0079
+  type: 'test'
+  ...
+# Subtest: each geometry/width changes concrete lengths, polygons, coverage and waste
+ok 537 - each geometry/width changes concrete lengths, polygons, coverage and waste
+  ---
+  duration_ms: 56.9921
+  type: 'test'
+  ...
+# Subtest: vertical left/right sides, rectangular limit, one blank, no lap and multiple overlap
+ok 538 - vertical left/right sides, rectangular limit, one blank, no lap and multiple overlap
+  ---
+  duration_ms: 73.2013
+  type: 'test'
+  ...
+# Subtest: exact rational lengths; optional minimum/grid from zero; max diagnostic cannot authorize production
+ok 539 - exact rational lengths; optional minimum/grid from zero; max diagnostic cannot authorize production
+  ---
+  duration_ms: 34.5505
+  type: 'test'
+  ...
+# Subtest: unsupported geometry and damaged DTO fail closed, getters never execute
+ok 540 - unsupported geometry and damaged DTO fail closed, getters never execute
+  ---
+  duration_ms: 2.3862
+  type: 'test'
+  ...
+# Subtest: immutable snapshot/session and nominal MP20 never grant VERIFIED_LAYOUT or order/reuse rights
+ok 541 - immutable snapshot/session and nominal MP20 never grant VERIFIED_LAYOUT or order/reuse rights
+  ---
+  duration_ms: 70.0536
+  type: 'test'
+  ...
+# Subtest: 80 deterministic trapezoids agree with independent polygon sweep, including rational cuts
+ok 542 - 80 deterministic trapezoids agree with independent polygon sweep, including rational cuts
+  ---
+  duration_ms: 581.6329
+  type: 'test'
+  ...
+# Subtest: browser: trapezoid edits, same SVG/table IDs, diagonal cuts, stale/unsupported/max, desktop/mobile offline
+ok 543 - browser: trapezoid edits, same SVG/table IDs, diagonal cuts, stale/unsupported/max, desktop/mobile offline # SKIP
+  ---
+  duration_ms: 0.2201
+  type: 'test'
+  ...
+# Subtest: marking distinguishes exact millimetres from rounded rational coordinates
+ok 544 - marking distinguishes exact millimetres from rounded rational coordinates
+  ---
+  duration_ms: 38.7285
+  type: 'test'
+  ...
+# Subtest: a positive sub-resolution endpoint is never labelled zero millimetres
+ok 545 - a positive sub-resolution endpoint is never labelled zero millimetres
+  ---
+  duration_ms: 0.9603
+  type: 'test'
+  ...
+# Subtest: T17-01 independent six-source analytic oracle, CUT_TO_SIZE remains 22 m
+ok 546 - T17-01 independent six-source analytic oracle, CUT_TO_SIZE remains 22 m
+  ---
+  duration_ms: 50.7758
+  type: 'test'
+  ...
+# Subtest: 6000, 5995 grid10→6000, 6015 grid10→6020 and strict max never truncate
+ok 547 - 6000, 5995 grid10→6000, 6015 grid10→6020 and strict max never truncate
+  ---
+  duration_ms: 68.4838
+  type: 'test'
+  ...
+# Subtest: sheet-count edges G/G+1/G+W/G+W+1 retain every positive sliver
+ok 548 - sheet-count edges G/G+1/G+W/G+W+1 retain every positive sliver
+  ---
+  duration_ms: 35.3315
+  type: 'test'
+  ...
+# Subtest: asymmetric slopes, both zero offsets, rectangle and 3–5 vertex retained shapes
+ok 549 - asymmetric slopes, both zero offsets, rectangle and 3–5 vertex retained shapes
+  ---
+  duration_ms: 57.6431
+  type: 'test'
+  ...
+# Subtest: gross vs working width, no lap at G=W, reject G>2W and unsupported material/scope
+ok 550 - gross vs working width, no lap at G=W, reject G>2W and unsupported material/scope
+  ---
+  duration_ms: 60.5557
+  type: 'test'
+  ...
+# Subtest: fractional rational lengths stay exact; increased minimum redistributes SOURCE/FINISH only
+ok 551 - fractional rational lengths stay exact; increased minimum redistributes SOURCE/FINISH only
+  ---
+  duration_ms: 24.5459
+  type: 'test'
+  ...
+# Subtest: null pieces omitted; stable cut/offcut IDs under cyclic/reversed contour representation
+ok 552 - null pieces omitted; stable cut/offcut IDs under cyclic/reversed contour representation
+  ---
+  duration_ms: 15.121
+  type: 'test'
+  ...
+# Subtest: corrupted snapshots reject before emitting ledger: ids, contours, lengths, data trees
+ok 553 - corrupted snapshots reject before emitting ledger: ids, contours, lengths, data trees
+  ---
+  duration_ms: 50.0583
+  type: 'test'
+  ...
+# Subtest: S19 existing rectangular adapter and connected scope remain independent
+ok 554 - S19 existing rectangular adapter and connected scope remain independent
+  ---
+  duration_ms: 34.9243
+  type: 'test'
+  ...
+1..554
+# tests 554
+# suites 0
+# pass 543
+# fail 4
+# cancelled 0
+# skipped 7
+# todo 0
+# duration_ms 4182.7953

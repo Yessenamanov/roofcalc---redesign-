@@ -17,6 +17,8 @@ const files=new Map([
   ['/prototype/physical-sheet-sim.html',[new URL('./physical-sheet-sim.html',import.meta.url),'text/html; charset=utf-8']],
   ['/prototype/physical-sheet-adapter.mjs',[new URL('./physical-sheet-adapter.mjs',import.meta.url),'text/javascript; charset=utf-8']],
   ['/prototype/trapezoid-draft.mjs',[new URL('./trapezoid-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+  ...['standard-sheet-draft','standard-sheet-ui','trapezoid-stock-draft','trapezoid-stock-ui','connected-stock-draft','connected-stock-ui'].map(name=>['/prototype/'+name+'.mjs',[new URL('./'+name+'.mjs',import.meta.url),'text/javascript; charset=utf-8']]),
+  ...['source-allocation-draft','source-allocation-ui'].map(name=>['/prototype/'+name+'.mjs',[new URL('./'+name+'.mjs',import.meta.url),'text/javascript; charset=utf-8']]),
   ['/prototype/metal-tile-draft.mjs',[new URL('./metal-tile-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
   ['/prototype/metal-tile-rules.mjs',[new URL('./metal-tile-rules.mjs',import.meta.url),'text/javascript; charset=utf-8']],
   ['/prototype/metal-tile-ui.mjs',[new URL('./metal-tile-ui.mjs',import.meta.url),'text/javascript; charset=utf-8']],

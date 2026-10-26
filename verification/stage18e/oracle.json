@@ -1,0 +1,1348 @@
+{
+  "status": "PASS",
+  "independentXYZCases": {
+    "S20": {
+      "sources": 30,
+      "physicalIds": 172,
+      "coverAreaMm2": 121970562.74847713,
+      "retainedAreaMm2": 127266245.58027722,
+      "removedAreaMm2": 79733754.41972277,
+      "sourceRows": [
+        {
+          "sheetId": "F1-01",
+          "sourceId": "F1-01-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-02",
+          "sourceId": "F1-02-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-03",
+          "sourceId": "F1-03-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-04",
+          "sourceId": "F1-04-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-05",
+          "sourceId": "F1-05-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-06",
+          "sourceId": "F1-06-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-07",
+          "sourceId": "F1-07-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-08",
+          "sourceId": "F1-08-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-09",
+          "sourceId": "F1-09-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 4997916.666666667,
+          "removedAreaMm2": 1902083.333333333
+        },
+        {
+          "sheetId": "F1-10",
+          "sourceId": "F1-10-B6000",
+          "selectedLengthMm": 3500,
+          "retainedAreaMm2": 2922916.666666667,
+          "removedAreaMm2": 3977083.333333333
+        },
+        {
+          "sheetId": "F1-11",
+          "sourceId": "F1-11-B6000",
+          "selectedLengthMm": 1670,
+          "retainedAreaMm2": 833333.3333333333,
+          "removedAreaMm2": 6066666.666666667
+        },
+        {
+          "sheetId": "F2-01",
+          "sourceId": "F2-01-B6000",
+          "selectedLengthMm": 1220,
+          "retainedAreaMm2": 701361.538589407,
+          "removedAreaMm2": 6198638.461410593
+        },
+        {
+          "sheetId": "F2-02",
+          "sourceId": "F2-02-B6000",
+          "selectedLengthMm": 2390,
+          "retainedAreaMm2": 2043096.655890881,
+          "removedAreaMm2": 4856903.344109119
+        },
+        {
+          "sheetId": "F2-03",
+          "sourceId": "F2-03-B6000",
+          "selectedLengthMm": 3560,
+          "retainedAreaMm2": 3384831.773192355,
+          "removedAreaMm2": 3515168.226807645
+        },
+        {
+          "sheetId": "F2-04",
+          "sourceId": "F2-04-B6000",
+          "selectedLengthMm": 4250,
+          "retainedAreaMm2": 4511783.205708415,
+          "removedAreaMm2": 2388216.7942915848
+        },
+        {
+          "sheetId": "F2-05",
+          "sourceId": "F2-05-B6000",
+          "selectedLengthMm": 3820,
+          "retainedAreaMm2": 3689771.5725790537,
+          "removedAreaMm2": 3210228.427420947
+        },
+        {
+          "sheetId": "F2-06",
+          "sourceId": "F2-06-B6000",
+          "selectedLengthMm": 2660,
+          "retainedAreaMm2": 2348036.45527758,
+          "removedAreaMm2": 4551963.54472242
+        },
+        {
+          "sheetId": "F2-07",
+          "sourceId": "F2-07-B6000",
+          "selectedLengthMm": 1490,
+          "retainedAreaMm2": 1006301.3379761055,
+          "removedAreaMm2": 5893698.6620238945
+        },
+        {
+          "sheetId": "F2-08",
+          "sourceId": "F2-08-B6000",
+          "selectedLengthMm": 320,
+          "retainedAreaMm2": 47729.70773009196,
+          "removedAreaMm2": 6852270.292269908
+        },
+        {
+          "sheetId": "F3-01",
+          "sourceId": "F3-01-B6000",
+          "selectedLengthMm": 1920,
+          "retainedAreaMm2": 1102083.3333333333,
+          "removedAreaMm2": 5797916.666666667
+        },
+        {
+          "sheetId": "F3-02",
+          "sourceId": "F3-02-B6000",
+          "selectedLengthMm": 3750,
+          "retainedAreaMm2": 3210416.666666667,
+          "removedAreaMm2": 3689583.333333333
+        },
+        {
+          "sheetId": "F3-03",
+          "sourceId": "F3-03-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5216666.666666667,
+          "removedAreaMm2": 1683333.3333333333
+        },
+        {
+          "sheetId": "F3-04",
+          "sourceId": "F3-04-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-05",
+          "sourceId": "F3-05-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-06",
+          "sourceId": "F3-06-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-07",
+          "sourceId": "F3-07-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-08",
+          "sourceId": "F3-08-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-09",
+          "sourceId": "F3-09-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-10",
+          "sourceId": "F3-10-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-11",
+          "sourceId": "F3-11-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5000000.0,
+          "removedAreaMm2": 1900000.0
+        }
+      ]
+    },
+    "H4472": {
+      "sources": 30,
+      "physicalIds": 176,
+      "coverAreaMm2": 147538079.59477127,
+      "retainedAreaMm2": 153945614.2322935,
+      "removedAreaMm2": 53054385.76770654,
+      "sourceRows": [
+        {
+          "sheetId": "F1-01",
+          "sourceId": "F1-01-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F1-02",
+          "sourceId": "F1-02-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F1-03",
+          "sourceId": "F1-03-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F1-04",
+          "sourceId": "F1-04-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F1-05",
+          "sourceId": "F1-05-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F1-06",
+          "sourceId": "F1-06-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F1-07",
+          "sourceId": "F1-07-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F1-08",
+          "sourceId": "F1-08-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F1-09",
+          "sourceId": "F1-09-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 5997398.708033528,
+          "removedAreaMm2": 902601.2919664725
+        },
+        {
+          "sheetId": "F1-10",
+          "sourceId": "F1-10-B6000",
+          "selectedLengthMm": 4200,
+          "retainedAreaMm2": 3507440.761721984,
+          "removedAreaMm2": 3392559.238278016
+        },
+        {
+          "sheetId": "F1-11",
+          "sourceId": "F1-11-B6000",
+          "selectedLengthMm": 2000,
+          "retainedAreaMm2": 999983.1109684914,
+          "removedAreaMm2": 5900016.889031509
+        },
+        {
+          "sheetId": "F2-01",
+          "sourceId": "F2-01-B6000",
+          "selectedLengthMm": 1550,
+          "retainedAreaMm2": 890216.3927453257,
+          "removedAreaMm2": 6009783.607254675
+        },
+        {
+          "sheetId": "F2-02",
+          "sourceId": "F2-02-B6000",
+          "selectedLengthMm": 3030,
+          "retainedAreaMm2": 2593239.057127688,
+          "removedAreaMm2": 4306760.942872312
+        },
+        {
+          "sheetId": "F2-03",
+          "sourceId": "F2-03-B6000",
+          "selectedLengthMm": 4510,
+          "retainedAreaMm2": 4296261.721510051,
+          "removedAreaMm2": 2603738.2784899496
+        },
+        {
+          "sheetId": "F2-04",
+          "sourceId": "F2-04-B6000",
+          "selectedLengthMm": 5390,
+          "retainedAreaMm2": 5726666.133293655,
+          "removedAreaMm2": 1173333.8667063448
+        },
+        {
+          "sheetId": "F2-05",
+          "sourceId": "F2-05-B6000",
+          "selectedLengthMm": 4850,
+          "retainedAreaMm2": 4683312.327051496,
+          "removedAreaMm2": 2216687.672948504
+        },
+        {
+          "sheetId": "F2-06",
+          "sourceId": "F2-06-B6000",
+          "selectedLengthMm": 3370,
+          "retainedAreaMm2": 2980289.6626691343,
+          "removedAreaMm2": 3919710.3373308657
+        },
+        {
+          "sheetId": "F2-07",
+          "sourceId": "F2-07-B6000",
+          "selectedLengthMm": 1890,
+          "retainedAreaMm2": 1277266.9982867716,
+          "removedAreaMm2": 5622733.001713228
+        },
+        {
+          "sheetId": "F2-08",
+          "sourceId": "F2-08-B6000",
+          "selectedLengthMm": 410,
+          "retainedAreaMm2": 60581.83391083503,
+          "removedAreaMm2": 6839418.166089165
+        },
+        {
+          "sheetId": "F3-01",
+          "sourceId": "F3-01-B6000",
+          "selectedLengthMm": 2300,
+          "retainedAreaMm2": 1322477.6642558298,
+          "removedAreaMm2": 5577522.3357441705
+        },
+        {
+          "sheetId": "F3-02",
+          "sourceId": "F3-02-B6000",
+          "selectedLengthMm": 4500,
+          "retainedAreaMm2": 3852434.9350061137,
+          "removedAreaMm2": 3047565.0649938867
+        },
+        {
+          "sheetId": "F3-03",
+          "sourceId": "F3-03-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6259894.274662757,
+          "removedAreaMm2": 640105.7253372433
+        },
+        {
+          "sheetId": "F3-04",
+          "sourceId": "F3-04-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F3-05",
+          "sourceId": "F3-05-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F3-06",
+          "sourceId": "F3-06-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F3-07",
+          "sourceId": "F3-07-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F3-08",
+          "sourceId": "F3-08-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F3-09",
+          "sourceId": "F3-09-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F3-10",
+          "sourceId": "F3-10-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6899883.465682591,
+          "removedAreaMm2": 116.53431740883207
+        },
+        {
+          "sheetId": "F3-11",
+          "sourceId": "F3-11-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 5999898.665810949,
+          "removedAreaMm2": 900101.3341890512
+        }
+      ]
+    },
+    "C5196": {
+      "sources": 30,
+      "physicalIds": 190,
+      "coverAreaMm2": 118019471.99419187,
+      "retainedAreaMm2": 123136834.24515788,
+      "removedAreaMm2": 83863165.75484213,
+      "sourceRows": [
+        {
+          "sheetId": "F1-01",
+          "sourceId": "F1-01-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-02",
+          "sourceId": "F1-02-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-03",
+          "sourceId": "F1-03-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-04",
+          "sourceId": "F1-04-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-05",
+          "sourceId": "F1-05-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-06",
+          "sourceId": "F1-06-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-07",
+          "sourceId": "F1-07-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5319420.708237106,
+          "removedAreaMm2": 1580579.2917628945
+        },
+        {
+          "sheetId": "F1-08",
+          "sourceId": "F1-08-B6000",
+          "selectedLengthMm": 4140,
+          "retainedAreaMm2": 4122161.2779060816,
+          "removedAreaMm2": 2777838.7220939184
+        },
+        {
+          "sheetId": "F1-09",
+          "sourceId": "F1-09-B6000",
+          "selectedLengthMm": 3080,
+          "retainedAreaMm2": 2904878.752886836,
+          "removedAreaMm2": 3995121.247113164
+        },
+        {
+          "sheetId": "F1-10",
+          "sourceId": "F1-10-B6000",
+          "selectedLengthMm": 2030,
+          "retainedAreaMm2": 1687596.2278675905,
+          "removedAreaMm2": 5212403.77213241
+        },
+        {
+          "sheetId": "F1-11",
+          "sourceId": "F1-11-B6000",
+          "selectedLengthMm": 970,
+          "retainedAreaMm2": 481139.337952271,
+          "removedAreaMm2": 6418860.662047729
+        },
+        {
+          "sheetId": "F2-01",
+          "sourceId": "F2-01-B6000",
+          "selectedLengthMm": 1730,
+          "retainedAreaMm2": 991853.178509961,
+          "removedAreaMm2": 5908146.821490039
+        },
+        {
+          "sheetId": "F2-02",
+          "sourceId": "F2-02-B6000",
+          "selectedLengthMm": 3380,
+          "retainedAreaMm2": 2889311.4330507563,
+          "removedAreaMm2": 4010688.566949244
+        },
+        {
+          "sheetId": "F2-03",
+          "sourceId": "F2-03-B6000",
+          "selectedLengthMm": 5030,
+          "retainedAreaMm2": 4786769.687591551,
+          "removedAreaMm2": 2113230.312408449
+        },
+        {
+          "sheetId": "F2-04",
+          "sourceId": "F2-04-B6000",
+          "selectedLengthMm": 6000,
+          "retainedAreaMm2": 6380484.624705855,
+          "removedAreaMm2": 519515.37529414456
+        },
+        {
+          "sheetId": "F2-05",
+          "sourceId": "F2-05-B6000",
+          "selectedLengthMm": 5400,
+          "retainedAreaMm2": 5218010.199987186,
+          "removedAreaMm2": 1681989.8000128134
+        },
+        {
+          "sheetId": "F2-06",
+          "sourceId": "F2-06-B6000",
+          "selectedLengthMm": 3750,
+          "retainedAreaMm2": 3320551.9454463916,
+          "removedAreaMm2": 3579448.0545536084
+        },
+        {
+          "sheetId": "F2-07",
+          "sourceId": "F2-07-B6000",
+          "selectedLengthMm": 2100,
+          "retainedAreaMm2": 1423093.6909055964,
+          "removedAreaMm2": 5476906.309094404
+        },
+        {
+          "sheetId": "F2-08",
+          "sourceId": "F2-08-B6000",
+          "selectedLengthMm": 450,
+          "retainedAreaMm2": 67498.51498366465,
+          "removedAreaMm2": 6832501.485016336
+        },
+        {
+          "sheetId": "F3-01",
+          "sourceId": "F3-01-B6000",
+          "selectedLengthMm": 1110,
+          "retainedAreaMm2": 636306.7744418783,
+          "removedAreaMm2": 6263693.225558122
+        },
+        {
+          "sheetId": "F3-02",
+          "sourceId": "F3-02-B6000",
+          "selectedLengthMm": 2170,
+          "retainedAreaMm2": 1853589.299461124,
+          "removedAreaMm2": 5046410.7005388765
+        },
+        {
+          "sheetId": "F3-03",
+          "sourceId": "F3-03-B6000",
+          "selectedLengthMm": 3230,
+          "retainedAreaMm2": 3070871.8244803697,
+          "removedAreaMm2": 3829128.1755196303
+        },
+        {
+          "sheetId": "F3-04",
+          "sourceId": "F3-04-B6000",
+          "selectedLengthMm": 4290,
+          "retainedAreaMm2": 4288154.349499615,
+          "removedAreaMm2": 2611845.6505003846
+        },
+        {
+          "sheetId": "F3-05",
+          "sourceId": "F3-05-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5445142.417244034,
+          "removedAreaMm2": 1454857.582755966
+        },
+        {
+          "sheetId": "F3-06",
+          "sourceId": "F3-06-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-07",
+          "sourceId": "F3-07-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-08",
+          "sourceId": "F3-08-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-09",
+          "sourceId": "F3-09-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-10",
+          "sourceId": "F3-10-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-11",
+          "sourceId": "F3-11-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5000000.0,
+          "removedAreaMm2": 1900000.0
+        }
+      ]
+    },
+    "ASYMMETRIC": {
+      "sources": 30,
+      "physicalIds": 212,
+      "coverAreaMm2": 123315065.12661941,
+      "retainedAreaMm2": 128672345.46456046,
+      "removedAreaMm2": 78327654.53543952,
+      "sourceRows": [
+        {
+          "sheetId": "F1-01",
+          "sourceId": "F1-01-B6000",
+          "selectedLengthMm": 4610,
+          "retainedAreaMm2": 5301238.062943409,
+          "removedAreaMm2": 1598761.9370565903
+        },
+        {
+          "sheetId": "F1-02",
+          "sourceId": "F1-02-B6000",
+          "selectedLengthMm": 4610,
+          "retainedAreaMm2": 5301238.062943409,
+          "removedAreaMm2": 1598761.9370565903
+        },
+        {
+          "sheetId": "F1-03",
+          "sourceId": "F1-03-B6000",
+          "selectedLengthMm": 4610,
+          "retainedAreaMm2": 5301238.062943409,
+          "removedAreaMm2": 1598761.9370565903
+        },
+        {
+          "sheetId": "F1-04",
+          "sourceId": "F1-04-B6000",
+          "selectedLengthMm": 4610,
+          "retainedAreaMm2": 5301238.062943409,
+          "removedAreaMm2": 1598761.9370565903
+        },
+        {
+          "sheetId": "F1-05",
+          "sourceId": "F1-05-B6000",
+          "selectedLengthMm": 4610,
+          "retainedAreaMm2": 5301238.062943409,
+          "removedAreaMm2": 1598761.9370565903
+        },
+        {
+          "sheetId": "F1-06",
+          "sourceId": "F1-06-B6000",
+          "selectedLengthMm": 4610,
+          "retainedAreaMm2": 5301238.062943409,
+          "removedAreaMm2": 1598761.9370565903
+        },
+        {
+          "sheetId": "F1-07",
+          "sourceId": "F1-07-B6000",
+          "selectedLengthMm": 4610,
+          "retainedAreaMm2": 5301238.062943409,
+          "removedAreaMm2": 1598761.9370565903
+        },
+        {
+          "sheetId": "F1-08",
+          "sourceId": "F1-08-B6000",
+          "selectedLengthMm": 4610,
+          "retainedAreaMm2": 5301238.062943409,
+          "removedAreaMm2": 1598761.9370565903
+        },
+        {
+          "sheetId": "F1-09",
+          "sourceId": "F1-09-B6000",
+          "selectedLengthMm": 4610,
+          "retainedAreaMm2": 5114542.287683229,
+          "removedAreaMm2": 1785457.7123167713
+        },
+        {
+          "sheetId": "F1-10",
+          "sourceId": "F1-10-B6000",
+          "selectedLengthMm": 3880,
+          "retainedAreaMm2": 3233755.21839548,
+          "removedAreaMm2": 3666244.78160452
+        },
+        {
+          "sheetId": "F1-11",
+          "sourceId": "F1-11-B6000",
+          "selectedLengthMm": 1850,
+          "retainedAreaMm2": 921954.4457292886,
+          "removedAreaMm2": 5978045.554270712
+        },
+        {
+          "sheetId": "F2-01",
+          "sourceId": "F2-01-B6000",
+          "selectedLengthMm": 1290,
+          "retainedAreaMm2": 737789.6568847536,
+          "removedAreaMm2": 6162210.343115246
+        },
+        {
+          "sheetId": "F2-02",
+          "sourceId": "F2-02-B6000",
+          "selectedLengthMm": 2520,
+          "retainedAreaMm2": 2149213.348316456,
+          "removedAreaMm2": 4750786.651683544
+        },
+        {
+          "sheetId": "F2-03",
+          "sourceId": "F2-03-B6000",
+          "selectedLengthMm": 3740,
+          "retainedAreaMm2": 3560637.0397481583,
+          "removedAreaMm2": 3339362.9602518417
+        },
+        {
+          "sheetId": "F2-04",
+          "sourceId": "F2-04-B6000",
+          "selectedLengthMm": 3910,
+          "retainedAreaMm2": 4076981.3238775427,
+          "removedAreaMm2": 2823018.6761224573
+        },
+        {
+          "sheetId": "F2-05",
+          "sourceId": "F2-05-B6000",
+          "selectedLengthMm": 3130,
+          "retainedAreaMm2": 3018878.451117808,
+          "removedAreaMm2": 3881121.548882192
+        },
+        {
+          "sheetId": "F2-06",
+          "sourceId": "F2-06-B6000",
+          "selectedLengthMm": 2170,
+          "retainedAreaMm2": 1921104.4688931506,
+          "removedAreaMm2": 4978895.531106849
+        },
+        {
+          "sheetId": "F2-07",
+          "sourceId": "F2-07-B6000",
+          "selectedLengthMm": 1220,
+          "retainedAreaMm2": 823330.4866684931,
+          "removedAreaMm2": 6076669.513331506
+        },
+        {
+          "sheetId": "F2-08",
+          "sourceId": "F2-08-B6000",
+          "selectedLengthMm": 270,
+          "retainedAreaMm2": 39051.24837953327,
+          "removedAreaMm2": 6860948.751620467
+        },
+        {
+          "sheetId": "F3-01",
+          "sourceId": "F3-01-B6000",
+          "selectedLengthMm": 2490,
+          "retainedAreaMm2": 1430502.4685403379,
+          "removedAreaMm2": 5469497.531459662
+        },
+        {
+          "sheetId": "F3-02",
+          "sourceId": "F3-02-B6000",
+          "selectedLengthMm": 4870,
+          "retainedAreaMm2": 4167115.8866175055,
+          "removedAreaMm2": 2732884.1133824945
+        },
+        {
+          "sheetId": "F3-03",
+          "sourceId": "F3-03-B6000",
+          "selectedLengthMm": 5410,
+          "retainedAreaMm2": 6122226.065737855,
+          "removedAreaMm2": 777773.9342621459
+        },
+        {
+          "sheetId": "F3-04",
+          "sourceId": "F3-04-B6000",
+          "selectedLengthMm": 5410,
+          "retainedAreaMm2": 6219575.950175382,
+          "removedAreaMm2": 680424.0498246183
+        },
+        {
+          "sheetId": "F3-05",
+          "sourceId": "F3-05-B6000",
+          "selectedLengthMm": 5410,
+          "retainedAreaMm2": 6219575.950175382,
+          "removedAreaMm2": 680424.0498246183
+        },
+        {
+          "sheetId": "F3-06",
+          "sourceId": "F3-06-B6000",
+          "selectedLengthMm": 5410,
+          "retainedAreaMm2": 6219575.950175382,
+          "removedAreaMm2": 680424.0498246183
+        },
+        {
+          "sheetId": "F3-07",
+          "sourceId": "F3-07-B6000",
+          "selectedLengthMm": 5410,
+          "retainedAreaMm2": 6219575.950175382,
+          "removedAreaMm2": 680424.0498246183
+        },
+        {
+          "sheetId": "F3-08",
+          "sourceId": "F3-08-B6000",
+          "selectedLengthMm": 5410,
+          "retainedAreaMm2": 6219575.950175382,
+          "removedAreaMm2": 680424.0498246183
+        },
+        {
+          "sheetId": "F3-09",
+          "sourceId": "F3-09-B6000",
+          "selectedLengthMm": 5410,
+          "retainedAreaMm2": 6219575.950175382,
+          "removedAreaMm2": 680424.0498246183
+        },
+        {
+          "sheetId": "F3-10",
+          "sourceId": "F3-10-B6000",
+          "selectedLengthMm": 5410,
+          "retainedAreaMm2": 6219575.950175382,
+          "removedAreaMm2": 680424.0498246183
+        },
+        {
+          "sheetId": "F3-11",
+          "sourceId": "F3-11-B6000",
+          "selectedLengthMm": 5410,
+          "retainedAreaMm2": 5408326.913195984,
+          "removedAreaMm2": 1491673.0868040158
+        }
+      ]
+    },
+    "THIN": {
+      "sources": 32,
+      "physicalIds": 186,
+      "coverAreaMm2": 123480562.74847713,
+      "retainedAreaMm2": 129053578.91361056,
+      "removedAreaMm2": 91746421.08638944,
+      "sourceRows": [
+        {
+          "sheetId": "F1-01",
+          "sourceId": "F1-01-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-02",
+          "sourceId": "F1-02-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-03",
+          "sourceId": "F1-03-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-04",
+          "sourceId": "F1-04-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-05",
+          "sourceId": "F1-05-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-06",
+          "sourceId": "F1-06-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-07",
+          "sourceId": "F1-07-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-08",
+          "sourceId": "F1-08-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-09",
+          "sourceId": "F1-09-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5217999.166666666,
+          "removedAreaMm2": 1682000.8333333335
+        },
+        {
+          "sheetId": "F1-10",
+          "sourceId": "F1-10-B6000",
+          "selectedLengthMm": 3760,
+          "retainedAreaMm2": 3212333.3333333335,
+          "removedAreaMm2": 3687666.6666666665
+        },
+        {
+          "sheetId": "F1-11",
+          "sourceId": "F1-11-B6000",
+          "selectedLengthMm": 1920,
+          "retainedAreaMm2": 1104000.0,
+          "removedAreaMm2": 5796000.0
+        },
+        {
+          "sheetId": "F1-12",
+          "sourceId": "F1-12-B6000",
+          "selectedLengthMm": 90,
+          "retainedAreaMm2": 2167.5,
+          "removedAreaMm2": 6897832.5
+        },
+        {
+          "sheetId": "F2-01",
+          "sourceId": "F2-01-B6000",
+          "selectedLengthMm": 1220,
+          "retainedAreaMm2": 701361.538589407,
+          "removedAreaMm2": 6198638.461410593
+        },
+        {
+          "sheetId": "F2-02",
+          "sourceId": "F2-02-B6000",
+          "selectedLengthMm": 2390,
+          "retainedAreaMm2": 2043096.655890881,
+          "removedAreaMm2": 4856903.344109119
+        },
+        {
+          "sheetId": "F2-03",
+          "sourceId": "F2-03-B6000",
+          "selectedLengthMm": 3560,
+          "retainedAreaMm2": 3384831.773192355,
+          "removedAreaMm2": 3515168.226807645
+        },
+        {
+          "sheetId": "F2-04",
+          "sourceId": "F2-04-B6000",
+          "selectedLengthMm": 4250,
+          "retainedAreaMm2": 4511783.205708415,
+          "removedAreaMm2": 2388216.7942915848
+        },
+        {
+          "sheetId": "F2-05",
+          "sourceId": "F2-05-B6000",
+          "selectedLengthMm": 3820,
+          "retainedAreaMm2": 3689771.5725790537,
+          "removedAreaMm2": 3210228.427420947
+        },
+        {
+          "sheetId": "F2-06",
+          "sourceId": "F2-06-B6000",
+          "selectedLengthMm": 2660,
+          "retainedAreaMm2": 2348036.45527758,
+          "removedAreaMm2": 4551963.54472242
+        },
+        {
+          "sheetId": "F2-07",
+          "sourceId": "F2-07-B6000",
+          "selectedLengthMm": 1490,
+          "retainedAreaMm2": 1006301.3379761055,
+          "removedAreaMm2": 5893698.6620238945
+        },
+        {
+          "sheetId": "F2-08",
+          "sourceId": "F2-08-B6000",
+          "selectedLengthMm": 320,
+          "retainedAreaMm2": 47729.70773009196,
+          "removedAreaMm2": 6852270.292269908
+        },
+        {
+          "sheetId": "F3-01",
+          "sourceId": "F3-01-B6000",
+          "selectedLengthMm": 1920,
+          "retainedAreaMm2": 1102083.3333333333,
+          "removedAreaMm2": 5797916.666666667
+        },
+        {
+          "sheetId": "F3-02",
+          "sourceId": "F3-02-B6000",
+          "selectedLengthMm": 3750,
+          "retainedAreaMm2": 3210416.666666667,
+          "removedAreaMm2": 3689583.333333333
+        },
+        {
+          "sheetId": "F3-03",
+          "sourceId": "F3-03-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5216666.666666667,
+          "removedAreaMm2": 1683333.3333333333
+        },
+        {
+          "sheetId": "F3-04",
+          "sourceId": "F3-04-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-05",
+          "sourceId": "F3-05-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-06",
+          "sourceId": "F3-06-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-07",
+          "sourceId": "F3-07-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-08",
+          "sourceId": "F3-08-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-09",
+          "sourceId": "F3-09-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-10",
+          "sourceId": "F3-10-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-11",
+          "sourceId": "F3-11-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-12",
+          "sourceId": "F3-12-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 255000.0,
+          "removedAreaMm2": 6645000.0
+        }
+      ]
+    },
+    "WORK1150": {
+      "sources": 29,
+      "physicalIds": 170,
+      "coverAreaMm2": 121970562.74847713,
+      "retainedAreaMm2": 121970562.74847715,
+      "removedAreaMm2": 78129437.25152285,
+      "sourceRows": [
+        {
+          "sheetId": "F1-01",
+          "sourceId": "F1-01-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-02",
+          "sourceId": "F1-02-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-03",
+          "sourceId": "F1-03-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-04",
+          "sourceId": "F1-04-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-05",
+          "sourceId": "F1-05-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-06",
+          "sourceId": "F1-06-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-07",
+          "sourceId": "F1-07-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F1-08",
+          "sourceId": "F1-08-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5716666.666666667,
+          "removedAreaMm2": 1183333.3333333333
+        },
+        {
+          "sheetId": "F1-09",
+          "sourceId": "F1-09-B6000",
+          "selectedLengthMm": 4670,
+          "retainedAreaMm2": 4264583.333333334,
+          "removedAreaMm2": 2635416.6666666665
+        },
+        {
+          "sheetId": "F1-10",
+          "sourceId": "F1-10-B6000",
+          "selectedLengthMm": 2750,
+          "retainedAreaMm2": 2060416.6666666665,
+          "removedAreaMm2": 4839583.333333334
+        },
+        {
+          "sheetId": "F1-11",
+          "sourceId": "F1-11-B6000",
+          "selectedLengthMm": 840,
+          "retainedAreaMm2": 208333.3333333333,
+          "removedAreaMm2": 6691666.666666667
+        },
+        {
+          "sheetId": "F2-01",
+          "sourceId": "F2-01-B6000",
+          "selectedLengthMm": 1220,
+          "retainedAreaMm2": 701361.538589407,
+          "removedAreaMm2": 6198638.461410593
+        },
+        {
+          "sheetId": "F2-02",
+          "sourceId": "F2-02-B6000",
+          "selectedLengthMm": 2440,
+          "retainedAreaMm2": 2104084.615768221,
+          "removedAreaMm2": 4795915.384231779
+        },
+        {
+          "sheetId": "F2-03",
+          "sourceId": "F2-03-B6000",
+          "selectedLengthMm": 3660,
+          "retainedAreaMm2": 3506807.6929470347,
+          "removedAreaMm2": 3393192.3070529653
+        },
+        {
+          "sheetId": "F2-04",
+          "sourceId": "F2-04-B6000",
+          "selectedLengthMm": 4250,
+          "retainedAreaMm2": 4527693.108285112,
+          "removedAreaMm2": 2372306.891714887
+        },
+        {
+          "sheetId": "F2-05",
+          "sourceId": "F2-05-B6000",
+          "selectedLengthMm": 3610,
+          "retainedAreaMm2": 3445819.7330696946,
+          "removedAreaMm2": 3454180.2669303054
+        },
+        {
+          "sheetId": "F2-06",
+          "sourceId": "F2-06-B6000",
+          "selectedLengthMm": 2390,
+          "retainedAreaMm2": 2043096.655890881,
+          "removedAreaMm2": 4856903.344109119
+        },
+        {
+          "sheetId": "F2-07",
+          "sourceId": "F2-07-B6000",
+          "selectedLengthMm": 1170,
+          "retainedAreaMm2": 641699.403926792,
+          "removedAreaMm2": 6258300.596073208
+        },
+        {
+          "sheetId": "F3-01",
+          "sourceId": "F3-01-B6000",
+          "selectedLengthMm": 1920,
+          "retainedAreaMm2": 1102083.3333333333,
+          "removedAreaMm2": 5797916.666666667
+        },
+        {
+          "sheetId": "F3-02",
+          "sourceId": "F3-02-B6000",
+          "selectedLengthMm": 3840,
+          "retainedAreaMm2": 3306250.0,
+          "removedAreaMm2": 3593750.0000000005
+        },
+        {
+          "sheetId": "F3-03",
+          "sourceId": "F3-03-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5341666.666666667,
+          "removedAreaMm2": 1558333.3333333335
+        },
+        {
+          "sheetId": "F3-04",
+          "sourceId": "F3-04-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-05",
+          "sourceId": "F3-05-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-06",
+          "sourceId": "F3-06-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-07",
+          "sourceId": "F3-07-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-08",
+          "sourceId": "F3-08-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-09",
+          "sourceId": "F3-09-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-10",
+          "sourceId": "F3-10-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 5750000.0,
+          "removedAreaMm2": 1150000.0
+        },
+        {
+          "sheetId": "F3-11",
+          "sourceId": "F3-11-B6000",
+          "selectedLengthMm": 5000,
+          "retainedAreaMm2": 2500000.0,
+          "removedAreaMm2": 4400000.0
+        }
+      ]
+    }
+  },
+  "providedMainChecker": {
+    "sheets": 30,
+    "uniqueIds": 172,
+    "grossMm2": 207000000.0,
+    "retainedMm2": 127266245.58027722,
+    "removedMm2": 79733754.41972277
+  },
+  "negativeRuntimeSnapshotsRejected": [
+    "missing sheet",
+    "fake F4",
+    "duplicate source",
+    "altered contour",
+    "missing removal",
+    "extra removal",
+    "wrong width",
+    "wrong source length",
+    "stale selected length",
+    "wrong ridge",
+    "reusable",
+    "order enabled"
+  ],
+  "productionVerified": false
+}

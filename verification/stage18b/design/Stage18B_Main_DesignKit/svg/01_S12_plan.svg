@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="800" version="1.1" viewBox="0 0 1280 800" width="1280">
+  <defs/>
+  <rect fill="#FFFFFF" height="800" rx="0" stroke="none" stroke-width="1" width="1280" x="0" y="0"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="44" y="54">КРОВЕЛЬНЫЙ ИНЖЕНЕР  /  MAIN DESIGN</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="bold" opacity="1" text-anchor="start" x="44" y="100">01 · S12: асимметричная вальма / вид сверху</text>
+  <line stroke="#BDCFD9" stroke-dasharray="none" stroke-width="1.5" x1="44" x2="1236" y1="119" y2="119"/>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="44" y="769">S12 · ДРАФТ · НЕ ДЛЯ ЗАКАЗА  |  2D: карнизы и стороны заданы по схеме</text>
+  <polygon fill="#C7E6F1" opacity="1" points="93.75,690.0 866.25,690.0 711.75,464.6875 222.5,464.6875" stroke="#14384A" stroke-width="2"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="bold" opacity="1" text-anchor="middle" x="473.5625" y="577.34375">F1</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" opacity="1" text-anchor="middle" x="473.5625" y="601.34375">передний</text>
+  <polygon fill="#F9D8B0" opacity="1" points="866.25,690.0 866.25,175.0 711.75,464.6875" stroke="#14384A" stroke-width="2"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="bold" opacity="1" text-anchor="middle" x="814.75" y="443.2291666666667">F2</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" opacity="1" text-anchor="middle" x="814.75" y="467.2291666666667">правый</text>
+  <polygon fill="#E4DCF7" opacity="1" points="866.25,175.0 93.75,175.0 222.5,464.6875 711.75,464.6875" stroke="#14384A" stroke-width="2"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="bold" opacity="1" text-anchor="middle" x="473.5625" y="319.84375">F3</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" opacity="1" text-anchor="middle" x="473.5625" y="343.84375">задний</text>
+  <polygon fill="#BEE7D7" opacity="1" points="93.75,175.0 93.75,690.0 222.5,464.6875" stroke="#14384A" stroke-width="2"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="bold" opacity="1" text-anchor="middle" x="136.66666666666666" y="443.2291666666667">F4</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" opacity="1" text-anchor="middle" x="136.66666666666666" y="467.2291666666667">левый</text>
+  <polygon fill="#F5B36C" opacity="0.94" points="866.25,477.5625 720.5785714285727,477.5625 711.7499999999982,464.6875 744.3666666666667,403.53125 866.25,403.53125" stroke="#91542C" stroke-width="3"/>
+  <line stroke="#23516A" stroke-dasharray="none" stroke-width="5" x1="222.5" x2="711.75" y1="464.6875" y2="464.6875"/>
+  <line stroke="#2B8178" stroke-dasharray="none" stroke-width="3" x1="93.75" x2="866.25" y1="690.0" y2="690.0"/>
+  <line stroke="#2B8178" stroke-dasharray="none" stroke-width="3" x1="866.25" x2="866.25" y1="690.0" y2="175.0"/>
+  <line stroke="#2B8178" stroke-dasharray="none" stroke-width="3" x1="866.25" x2="93.75" y1="175.0" y2="175.0"/>
+  <line stroke="#2B8178" stroke-dasharray="none" stroke-width="3" x1="93.75" x2="93.75" y1="175.0" y2="690.0"/>
+  <circle cx="93.75" cy="690.0" fill="#14384A" r="5"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" opacity="1" text-anchor="start" x="103.75" y="712.0">E0</text>
+  <circle cx="866.25" cy="690.0" fill="#14384A" r="5"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" opacity="1" text-anchor="end" x="856.25" y="712.0">E1</text>
+  <circle cx="866.25" cy="175.0" fill="#14384A" r="5"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" opacity="1" text-anchor="end" x="856.25" y="197.0">E2</text>
+  <circle cx="93.75" cy="175.0" fill="#14384A" r="5"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" opacity="1" text-anchor="start" x="103.75" y="197.0">E3</text>
+  <circle cx="222.5" cy="464.6875" fill="#14384A" r="5"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" opacity="1" text-anchor="start" x="232.5" y="451.6875">R0</text>
+  <circle cx="711.75" cy="464.6875" fill="#14384A" r="5"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" opacity="1" text-anchor="end" x="701.75" y="451.6875">R1</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="bold" opacity="1" text-anchor="start" x="914" y="190">СХЕМА КРЫШИ</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" opacity="1" text-anchor="start" x="914" y="228">4 связанных ската</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="normal" opacity="1" text-anchor="start" x="914" y="259">F1, F3 — трапеции</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="normal" opacity="1" text-anchor="start" x="914" y="289">F2, F4 — треугольники</text>
+  <line stroke="#BDCFD9" stroke-dasharray="none" stroke-width="2" x1="914" x2="1236" y1="310" y2="310"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="bold" opacity="1" text-anchor="start" x="914" y="354">Конёк R0–R1</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="914" y="390">Слева отступ a = 2000 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="914" y="420">Справа c = 2400 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="914" y="450">От переднего карниза</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="914" y="480">до конька r = 3500 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="914" y="522">От заднего карниза</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="914" y="552">4500 мм (8000−3500)</text>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" opacity="1" text-anchor="start" x="914" y="618">Оранжевый: F2-04</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="normal" opacity="1" text-anchor="start" x="914" y="652">Стороны условны:</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="normal" opacity="1" text-anchor="start" x="914" y="679">НЕ компас и не 3D</text>
+</svg>

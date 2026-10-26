@@ -9,7 +9,9 @@ export const runtimeFiles = [
   ...['geometry','gable-preview','multi-slope-preview','physical-sheet-sim','physical-sheet-validator'].map(n=>'poc/'+n+'.mjs'),
   ...['physical-sheet-adapter','rectangular-draft','trapezoid-draft','connected-roof-draft','metal-tile-draft','metal-tile-rules','metal-tile-ui','required-cover','cover-layout','cover-ui','cover-print','workspace-ui','roofing-language'].map(n=>'prototype/'+n+'.mjs'),
   ...['project-data','project-store','project-form','project-library','survey-draft','survey-ui'].map(n=>'prototype/'+n+'.mjs'),
-  ...['standard-sheet-draft','standard-sheet-ui'].map(n=>'prototype/'+n+'.mjs'),
+  ...['standard-sheet-draft','standard-sheet-ui','trapezoid-stock-draft','trapezoid-stock-ui'].map(n=>'prototype/'+n+'.mjs'),
+  ...['connected-stock-draft','connected-stock-ui'].map(n=>'prototype/'+n+'.mjs'),
+  ...['source-allocation-draft','source-allocation-ui'].map(n=>'prototype/'+n+'.mjs'),
   'delivery/pwa-client.mjs'
 ];
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');

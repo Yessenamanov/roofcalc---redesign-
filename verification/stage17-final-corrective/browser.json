@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "cases": [],
+  "responsive": [],
+  "errors": [],
+  "external": [],
+  "failure": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4377/candidate/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4377/candidate/\", waiting until \"load\"\u001b[22m\n\n    at ready (C:\\Users\\ASUS\\Documents\\ChatGPT\\Калькулятор кровли\\scripts\\check-stage17-final-browser.mjs:21:42)\n    at beforeEvidence (C:\\Users\\ASUS\\Documents\\ChatGPT\\Калькулятор кровли\\scripts\\check-stage17-final-browser.mjs:27:43)\n    at async file:///C:/Users/ASUS/Documents/ChatGPT/%D0%9A%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%20%D0%BA%D1%80%D0%BE%D0%B2%D0%BB%D0%B8/scripts/check-stage17-final-browser.mjs:79:2"
+}

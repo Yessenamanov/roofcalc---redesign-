@@ -1,0 +1,85 @@
+{
+  "status": "STAGE17_FINAL_CORRECTIVE_VERIFIED_LOCALLY / MAIN_ACCEPTANCE_PENDING",
+  "version": "518a31d9e274c993ddf59997",
+  "zip": "roofcalc-static-518a31d9e274c993ddf59997.zip",
+  "sha256": "54e3dccb0228e44f7a8b3225292b36c4dade78a96df034342b0a4df37585f60a",
+  "baselineArchives": [
+    {
+      "name": "candidate",
+      "path": "verification/stage17/roofcalc-static-7d84efc2b85d91f71bb670b8.zip",
+      "sha256": "4a34d78a72137004e669ac76bb8fe0762550f474f668bfe294279a8a0882246c"
+    },
+    {
+      "name": "accepted",
+      "path": "verification/compatibility-d2-corrective-2026-10-25/roofcalc-static-4cc3bb749f253a1c313f4cc1.zip",
+      "sha256": "fa8867606332dfa678f327dfaf8ed8d40c50c05b82615a0dd222a88f267724bc"
+    }
+  ],
+  "runtimeFiles": 34,
+  "runtimeChanged": [
+    "index.html",
+    "prototype/trapezoid-stock-ui.mjs",
+    "sw.js"
+  ],
+  "sourceChanges": [
+    {
+      "path": "prototype/trapezoid-stock-ui.mjs",
+      "before": "13b11fdafe5b7db8a79fd3d0799483506bc2a236f32df9100f84f25741fa1745",
+      "after": "b01b2d29cc469fdeb5ef59ae31a0ff51c1db620dfb4623ea3bc5e7dfed50489d"
+    },
+    {
+      "path": "scripts/check-stage17-browser.mjs",
+      "before": "5336c830394c1e7aae3296686b6a8e714069b72d970479157c10a2264ddacfd4",
+      "after": "b541cf6a6d28d9eec2e92e506ee28053cdc8ad1d5c62a89bea7b9adb44e2e629"
+    },
+    {
+      "path": "prototype/trapezoid-stock-ui.test.mjs",
+      "before": null,
+      "after": "bc33c6423feb0d69602294f32e2797835e6344007ae4971907227bbc8a5098a0"
+    },
+    {
+      "path": "scripts/check-stage17-final-artifacts.py",
+      "before": null,
+      "after": "9b072e6990f8fc6806ba3df8718a9802b429537eb7c49d88a57f924e35024327"
+    },
+    {
+      "path": "scripts/check-stage17-final-browser.mjs",
+      "before": null,
+      "after": "f97b673075481c1014fca6dca7cdbb859c8533bb1893b783a270464f16da4de6"
+    },
+    {
+      "path": "scripts/check-stage17-final-preflight.py",
+      "before": null,
+      "after": "2f15a6b116347c2cca11d459f8cc8fbc2feeeab6eeaca990527302ab92780b49"
+    },
+    {
+      "path": "scripts/package-stage17-final.py",
+      "before": null,
+      "after": "408f22420c027dbc84d3aa4ebf64a3a7222bc65aea5213832458934fbae8938b"
+    }
+  ],
+  "protectedSourceFiles": 135,
+  "protectedRuntimeFiles": 31,
+  "exactDiffReplayAndBuild": true,
+  "head": "7f6248d45c1528f7bbc3b99b543d37aed7449daf",
+  "branch": "main",
+  "nodeTests": 24,
+  "d2Tests": 17,
+  "browserCases": 16,
+  "staleInputs": 7,
+  "svgXMLFiles": 9,
+  "pdfPages": [
+    9,
+    9
+  ],
+  "additionalPDFPages": [
+    9,
+    4
+  ],
+  "engineering": "VERIFIED_LOCALLY / NOMINAL_DRAFT_ONLY",
+  "humanUX": "INTERNAL_COMPREHENSION_PASS / MAIN_AND_INSTALLER_ACCEPTANCE_NOT_VERIFIED",
+  "evidence": "run-11",
+  "orderExportAllowed": false,
+  "commitPushDeployInstall": false,
+  "realUserDataAccess": false
+}

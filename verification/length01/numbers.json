@@ -1,0 +1,309 @@
+{
+  "status": "PASS",
+  "table": [
+    {
+      "case": "h519",
+      "input": {
+        "id": "h519",
+        "h": 519,
+        "want": 1730
+      },
+      "before": {
+        "status": "DRAFT",
+        "required": 1729.6996849164307,
+        "length": 1730,
+        "count": 22,
+        "runningMm": 38060,
+        "grossMm2": 43769000
+      },
+      "after": {
+        "status": "DRAFT",
+        "required": 1729.699684916431,
+        "length": 1730,
+        "count": 22,
+        "runningMm": 38060,
+        "grossMm2": 43769000
+      }
+    },
+    {
+      "case": "h520",
+      "input": {
+        "id": "h520",
+        "want": 1730
+      },
+      "before": {
+        "status": "DRAFT",
+        "required": 1730.0000000000002,
+        "length": 1740,
+        "count": 22,
+        "runningMm": 38280,
+        "grossMm2": 44022000
+      },
+      "after": {
+        "status": "DRAFT",
+        "required": 1730,
+        "length": 1730,
+        "count": 22,
+        "runningMm": 38060,
+        "grossMm2": 43769000
+      }
+    },
+    {
+      "case": "h521",
+      "input": {
+        "id": "h521",
+        "h": 521,
+        "want": 1740
+      },
+      "before": {
+        "status": "DRAFT",
+        "required": 1730.3008408944384,
+        "length": 1740,
+        "count": 22,
+        "runningMm": 38280,
+        "grossMm2": 44022000
+      },
+      "after": {
+        "status": "DRAFT",
+        "required": 1730.3008408944381,
+        "length": 1740,
+        "count": 22,
+        "runningMm": 38280,
+        "grossMm2": 44022000
+      }
+    },
+    {
+      "case": "exact-max-step",
+      "input": {
+        "id": "exact-max-step",
+        "max": "1730",
+        "want": 1730
+      },
+      "before": {
+        "status": "INVALID",
+        "code": null,
+        "message": "F1-R01: среди проверенных кандидатов нет полного покрытия при заданных правилах. Выбранная длина после min и шага превышает max."
+      },
+      "after": {
+        "status": "DRAFT",
+        "required": 1730,
+        "length": 1730,
+        "count": 22,
+        "runningMm": 38060,
+        "grossMm2": 43769000
+      }
+    },
+    {
+      "case": "exact-max-no-step",
+      "input": {
+        "id": "exact-max-no-step",
+        "max": "1730",
+        "step": "",
+        "want": 1730
+      },
+      "before": {
+        "status": "INVALID",
+        "code": null,
+        "message": "F1-R01: среди проверенных кандидатов нет полного покрытия при заданных правилах. Выбранная длина после min и шага превышает max."
+      },
+      "after": {
+        "status": "DRAFT",
+        "required": 1730,
+        "length": 1730,
+        "count": 22,
+        "runningMm": 38060,
+        "grossMm2": 43769000
+      }
+    },
+    {
+      "case": "above-max-step",
+      "input": {
+        "id": "above-max-step",
+        "h": 521,
+        "max": "1730",
+        "want": "INVALID"
+      },
+      "before": {
+        "status": "INVALID",
+        "code": null,
+        "message": "F1-R01: среди проверенных кандидатов нет полного покрытия при заданных правилах. Выбранная длина после min и шага превышает max."
+      },
+      "after": {
+        "status": "INVALID",
+        "code": null,
+        "message": "F1-R01: среди проверенных кандидатов нет полного покрытия при заданных правилах. Выбранная длина после min и шага превышает max."
+      }
+    },
+    {
+      "case": "above-max-no-step",
+      "input": {
+        "id": "above-max-no-step",
+        "h": 521,
+        "max": "1730",
+        "step": "",
+        "want": "INVALID"
+      },
+      "before": {
+        "status": "INVALID",
+        "code": null,
+        "message": "F1-R01: среди проверенных кандидатов нет полного покрытия при заданных правилах. Выбранная длина после min и шага превышает max."
+      },
+      "after": {
+        "status": "INVALID",
+        "code": null,
+        "message": "F1-R01: среди проверенных кандидатов нет полного покрытия при заданных правилах. Выбранная длина после min и шага превышает max."
+      }
+    },
+    {
+      "case": "changed-below",
+      "input": {
+        "id": "changed-below",
+        "eave": "0.125",
+        "ridge": "0.125001",
+        "want": 1730
+      },
+      "before": {
+        "status": "DRAFT",
+        "required": 1729.9999990000003,
+        "length": 1730,
+        "count": 22,
+        "runningMm": 38060,
+        "grossMm2": 43769000
+      },
+      "after": {
+        "status": "DRAFT",
+        "required": 1729.9999990000001,
+        "length": 1730,
+        "count": 22,
+        "runningMm": 38060,
+        "grossMm2": 43769000
+      }
+    },
+    {
+      "case": "changed-on",
+      "input": {
+        "id": "changed-on",
+        "eave": "0.125",
+        "ridge": "0.125",
+        "want": 1730
+      },
+      "before": {
+        "status": "DRAFT",
+        "required": 1730,
+        "length": 1730,
+        "count": 22,
+        "runningMm": 38060,
+        "grossMm2": 43769000
+      },
+      "after": {
+        "status": "DRAFT",
+        "required": 1730,
+        "length": 1730,
+        "count": 22,
+        "runningMm": 38060,
+        "grossMm2": 43769000
+      }
+    },
+    {
+      "case": "changed-above",
+      "input": {
+        "id": "changed-above",
+        "eave": "0.125",
+        "ridge": "0.124999",
+        "want": 1740
+      },
+      "before": {
+        "status": "DRAFT",
+        "required": 1730.000001,
+        "length": 1740,
+        "count": 22,
+        "runningMm": 38280,
+        "grossMm2": 44022000
+      },
+      "after": {
+        "status": "DRAFT",
+        "required": 1730.000001,
+        "length": 1740,
+        "count": 22,
+        "runningMm": 38280,
+        "grossMm2": 44022000
+      }
+    },
+    {
+      "case": "positive-sub-ulp",
+      "input": {
+        "id": "positive-sub-ulp",
+        "eave": "1e-14",
+        "want": 1740
+      },
+      "before": {
+        "status": "DRAFT",
+        "required": 1730.0000000000002,
+        "length": 1740,
+        "count": 22,
+        "runningMm": 38280,
+        "grossMm2": 44022000
+      },
+      "after": {
+        "status": "DRAFT",
+        "required": 1730.0000000000002,
+        "length": 1740,
+        "count": 22,
+        "runningMm": 38280,
+        "grossMm2": 44022000
+      }
+    },
+    {
+      "case": "positive-sub-ulp-max",
+      "input": {
+        "id": "positive-sub-ulp-max",
+        "eave": "1e-14",
+        "max": "1730",
+        "want": "INVALID"
+      },
+      "before": {
+        "status": "INVALID",
+        "code": null,
+        "message": "F1-R01: среди проверенных кандидатов нет полного покрытия при заданных правилах. Выбранная длина после min и шага превышает max."
+      },
+      "after": {
+        "status": "INVALID",
+        "code": null,
+        "message": "F1-R01: среди проверенных кандидатов нет полного покрытия при заданных правилах. Выбранная длина после min и шага превышает max."
+      }
+    },
+    {
+      "case": "positive-sub-ulp-max-no-step",
+      "input": {
+        "id": "positive-sub-ulp-max-no-step",
+        "eave": "1e-14",
+        "max": "1730",
+        "step": "",
+        "want": "INVALID"
+      },
+      "before": {
+        "status": "INVALID",
+        "code": null,
+        "message": "F1-R01: среди проверенных кандидатов нет полного покрытия при заданных правилах. Выбранная длина после min и шага превышает max."
+      },
+      "after": {
+        "status": "INVALID",
+        "code": null,
+        "message": "F1-R01: среди проверенных кандидатов нет полного покрытия при заданных правилах. Выбранная длина после min и шага превышает max."
+      }
+    }
+  ],
+  "protected": {
+    "s11": "38 / 228m / 262.2m², full snapshot unchanged",
+    "s19": "22 / 132m / 151.8m², IDs/source/selected lengths and stock metrics unchanged",
+    "t17": "6 / 36m / 41.4m², full snapshot unchanged",
+    "s12": "38 base strips, full snapshot unchanged; stock remains UNSUPPORTED"
+  },
+  "protectedSourceHashes": {
+    "total": 182,
+    "changed": [
+      "prototype/cover-layout.mjs"
+    ]
+  },
+  "browser": "NOT_VERIFIED: localhost EACCES from architecture preflight; no bypass"
+}

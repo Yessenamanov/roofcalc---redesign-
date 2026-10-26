@@ -1,0 +1,35 @@
+✔ S12: all 38 immutable physical blanks match independent Main oracle by ID, polygon and every accounting class (101.5912ms)
+✔ S12 true length boundary 3968 PASS / 3969 selects 6010 and refuses whole roof, including no-grid (89.5492ms)
+✔ LENGTH-01 preserved: zero boundaries use same exact chosen lengths on S12, including reflections and no grid (419.7166ms)
+✔ S12 opposite apex marks and tiny terminal triangles remain physical blanks; no-lap uses 36 (40.1986ms)
+✔ S12 reject corrupt geometry, changed contour, directions, IDs, max, reuse, joints and snapshots already processed (116.6841ms)
+✔ S12 input settings reject any changed edge/end lap/compound policy, without auto-zero (8.8835ms)
+✔ S11 snapshot equals exact accepted baseline; S12 UI predicate requires matching template and adapter (80.6808ms)
+✔ all 38 sources match immutable independent Main oracle, every contour/quantity/ID (120.4705ms)
+✔ F2-04 apex, true length, symbolic projected coordinates and classified disjoint removals (43.1149ms)
+✔ whole-roof h4492 fails selected 6020, exact boundary 6000 passes, next grid fails (88.5711ms)
+✔ apex on strip boundary, last positive sliver, G=W and G=2W; >2W unsupported (83.7931ms)
+✔ only S11/S12 gain a connected stock branch; S13 has no ridge, S20 no F4 (108.7196ms)
+✔ reject stale/tampered model, orientation, lengths, IDs, missing face, duplicate edge and compound input (94.9112ms)
+✔ UI settings explicitly reject shifted cover, end-lap and non-profiled material (5.5313ms)
+✔ no-grid integrity rejects even sub-nanometre edits to selected length (35.2482ms)
+✔ S19 and T17 protected numeric regressions remain 22/132m/151.8 and 6/36m/41.4 (48.5861ms)
+✔ LENGTH-01: exact 1730 boundary and both neighbouring geometries, including no-step max (199.496ms)
+✔ LENGTH-01: zero-boundary whole rows retain exact base length decisions across every template (539.2321ms)
+✔ LENGTH-01: genuinely changed fractional cover below/on/above a step and max (72.9747ms)
+✔ LENGTH-01: a real sub-ULP extension cannot be rounded away at step or max (64.5129ms)
+✔ LENGTH-01: new nonzero cover is used instead of a previously selected base length (18.4704ms)
+✔ LENGTH-01: compound demand, end-lap, min/max/grid and module rules remain distinct (37.4838ms)
+✔ LENGTH-01: metal caller preserves the exact requirement before applying its own lattice (50.6565ms)
+✔ LENGTH-01: a sub-ULP length surplus cannot bypass forbidden metal upper trim (13.5349ms)
+✔ LENGTH-01: sloped fractional bands use their own changed eave origin (27.0595ms)
+✔ LENGTH-01: an irrational changed requirement retains metal forbidden-interval decisions (12.2216ms)
+✔ LENGTH-01: refuse when numeric strip count cannot represent the exact changed cover (7.9366ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1195.9072

@@ -1,5 +1,7 @@
 // All representations consume the same stock snapshot. No dimension is calculated from labels.
 import {faceLabel,PRELIMINARY_WARNING} from './roofing-language.mjs';
+import {isConnectedStock,mountConnectedStockUI,renderConnectedPrint,connectedStockStyles} from './connected-stock-ui.mjs';
+import {isTrapezoidStock,trapezoidFaceSVG,trapezoidCutPanel,trapezoidSheetSummary,trapezoidStockCells,trapezoidStockHeaders,trapezoidStockStyles,trapezoidOrientation,trapezoidLegend,renderTrapezoidPrint} from './trapezoid-stock-ui.mjs';
 export const stockFormat=v=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:6}).format(v);
 export function sheetNoun(count,source=false){
   const last=count%10,tail=count%100,index=tail>=11&&tail<=14?2:last===1?0:last>=2&&last<=4?1:2;
@@ -12,6 +14,7 @@ const practicalDims=(l,w)=>practical(l)+' × '+practical(w)+' мм';
 export const STOCK_PRECISION='На экране размеры округлены до 0,1 мм, площади до 0,01 м²; знак ≈ означает округление. Это не точность обмера и не допуск резки. Точные значения приведены в подробностях.';
 export function stockEdgeWarnings(s){
   if(s?.supply?.mode!=='STANDARD_6000')return [];
+  if(isTrapezoidStock(s))return [];// Polygon adapter owns its shape-specific risk diagnostics.
   // A presentation/geometric risk, not a minimum installation width:
   // positive additional coverage disappears at the existing 0.1 mm screen precision.
   return s.schedule.filter(r=>['LAST','FIRST_AND_LAST'].includes(r.edgePosition)&&r.requiredCover.additionalCoverageWidthMm>0&&screenDimension(r.requiredCover.additionalCoverageWidthMm)===0).map(r=>({
@@ -41,7 +44,7 @@ export const STOCK_NOTE='Предварительный раскрой. Резы
 const opName={SOURCE_LENGTH:'Поперечный рез до выбранной длины',FINISH_LENGTH:'Доводка верхнего торца до контура',WIDTH:'Подрезка справа по ширине'};
 const dims=(l,w)=>f(l)+' × '+f(w)+' мм';
 const label=r=>faceLabel(r.faceId)+' · лист №'+r.sequence;
-export function stockCells(r){return [r.id,faceLabel(r.faceId)+' / '+r.sequence,
+export function stockCells(r){if(r.globalPolygon)return trapezoidStockCells(r);return [r.id,faceLabel(r.faceId)+' / '+r.sequence,
   f(r.requiredCover.lengthMm),f(r.sourceBlank.lengthMm),f(r.cutTarget.lengthMm),
   f(r.installedFootprint.lengthMm)+' / '+f(r.widthMm)+' → '+f(r.installedFootprint.widthMm),
   r.offcuts.map(o=>o.id+': '+dims(o.lengthMm,o.widthMm)).join('; ')||'Нет в номинальной модели',
@@ -51,7 +54,7 @@ export function stockMetrics(s){const m=s.metrics;return [
   ['Исходные листы 6 м',m.blankCount,'шт.'],['Закупленный метраж',m.runningLengthMm/1000,'м'],['Закупленный металл',m.grossAreaMm2/1e6,'м²'],
   ['Металл после всех подрезок',m.retainedAreaMm2/1e6,'м²'],['Требуемое покрытие',m.coverAreaMm2/1e6,'м²'],
   ['Основные отрезки по длине',m.sourceLengthOffcutAreaMm2/1e6,'м²'],['Доводка длины до контура',m.finishingLengthOffcutAreaMm2/1e6,'м²'],
-  ['Подрезки по ширине',m.sideCutAreaMm2/1e6,'м²'],['Боковые нахлёсты',m.sideLapAreaMm2/1e6,'м²'],['Торцевые нахлёсты',0,'м²'],['Потенциальные отходы',m.removedAreaMm2/1e6,'м²']];}
+  [isTrapezoidStock(s)?'Подрезки по контуру':'Подрезки по ширине',(isTrapezoidStock(s)?m.geometricCutAreaMm2:m.sideCutAreaMm2)/1e6,'м²'],['Боковые нахлёсты',m.sideLapAreaMm2/1e6,'м²'],['Торцевые нахлёсты',0,'м²'],['Потенциальные отходы',m.removedAreaMm2/1e6,'м²']];}
 function sheetGroup(r,points,onSelect){
   const g=svg('g',{'data-sheet-id':r.id,class:'stock-sheet',...(onSelect?{role:'button',tabindex:0,'aria-pressed':'false','aria-label':label(r)+', контур '+dims(r.installedFootprint.lengthMm,r.installedFootprint.widthMm)}:{})});
   g.append(svg('title',{},r.id+' · '+label(r)+' · контур '+dims(r.installedFootprint.lengthMm,r.installedFootprint.widthMm)),svg('polygon',{points:points.map(p=>p.join(',')).join(' '),class:'stock-metal'}));
@@ -59,6 +62,7 @@ function sheetGroup(r,points,onSelect){
   return g;
 }
 export function stockFaceSVG(s,face,onSelect){
+  if(isTrapezoidStock(s))return trapezoidFaceSVG(s,face,onSelect);
   const display=onSelect?practical:f,b=face.cover,W=b.width,H=b.height,pad=700;
   const measured=face.measuredPolygon??(()=>{const height=s.faces.find(f=>f.faceId===face.faceId).surfaceLengthMm,eave=Number(s.input.eaveMm);return [[0,eave],[W,eave],[W,eave+height],[0,eave+height]];})();
   const measuredYs=measured.map(p=>b.y+H-p[1]),lo=Math.min(0,...measuredYs),hi=Math.max(H,...measuredYs);
@@ -123,6 +127,7 @@ function sheetDetails(r,open=false){
   const list=n('ol');for(const op of r.cutOperations){const o=r.offcuts.find(o=>o.id===op.offcutID);list.append(n('li',op.id+' · '+opName[op.kind]+': '+f(op.atMm)+' мм. '+o.id+' = '+dims(o.lengthMm,o.widthMm)+'. Допустимость не подтверждена.'));}details.append(list);return details;
 }
 export function stockCutPanel(r,{print=false}={}){
+  if(r.globalPolygon)return trapezoidCutPanel(r,{print});
   const panel=n('section',undefined,'stock-cut-panel');panel.dataset.cutSheetId=r.id;
   panel.append(n('h3',label(r)+' · '+r.id),print?n('p','Исходный лист '+dims(r.sourceBlank.lengthMm,r.widthMm)):cutSummary(r));
   const G=r.widthMm,root=svg('svg',{viewBox:`-100 -400 6300 ${G+1000}`,role:'img','aria-label':r.id+' раскрой исходного листа 6000 мм, длина по горизонтали',class:'stock-cut-svg'});
@@ -202,6 +207,8 @@ const stockPrintStyles=`
  #cover-print-root .stock-cut-panel svg{margin-top:2mm}
  }`;
 export function renderStandardPrint(root,s){
+  if(isConnectedStock(s))return renderConnectedPrint(root,s);
+  if(isTrapezoidStock(s))return renderTrapezoidPrint(root,s);
   root.classList.add('stock-print');root.dataset.stockSnapshot='STANDARD_6000';
   const intro=n('section',undefined,'stock-print-intro');
   intro.append(n('h1','Предварительная закупочная ведомость'),n('p',PRELIMINARY_WARNING,'print-warning'),n('p',s.metrics.blankCount+' '+sheetNoun(s.metrics.blankCount,true)+' по 6000 мм','stock-print-total'));
@@ -229,9 +236,12 @@ function styles(){if($('stock-style'))return;const e=n('style');e.id='stock-styl
  .stock-strip{display:flex;height:32px;gap:2px;margin:14px 0 6px;overflow:hidden}.stock-strip>span{flex-basis:0;min-width:2px}.stock-strip-kept{background:#c9e6f3;border:1px solid #185775}.stock-strip-offcut{background:#f6ebdf;border:1px solid #ae9476}.stock-retained{font-weight:600}.stock-steps{padding-left:22px}.stock-steps li{margin:12px 0}.stock-steps span{display:block;margin-top:4px}.stock-cut-panel details,.stock-card details{margin-top:14px}.stock-face-summary{margin:12px 0}.stock-face-summary p{margin:8px 0}.stock-sheet-picker{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.stock-sheet-picker button{min-height:44px}.stock-sheet-picker button[aria-pressed=true]{background:#185775;color:#fff}.stock-face-label{fill:#183c50;paint-order:stroke;stroke:#fff;stroke-width:5px;pointer-events:none}.results[data-view=cut] #stock-card{display:none}.stock-card,.stock-cut-panel{overflow-wrap:anywhere}.stock-card button{min-height:44px;margin:6px 8px 0 0}
  @media(max-width:520px){.stock-face-svg{min-width:0}.stock-face-summary p,.stock-steps li{font-size:14px}.stock-view .stock-face-svg text{font-size:180px}.stock-view .stock-face-svg{min-height:0}.stock-cut-panel .stock-cut-svg{min-height:0}.stock-cut-summary p{font-size:14px}.stock-cut-summary .hint{font-size:12px}.stock-card .stock-retained{font-size:15px}}
  ${stockPrintStyles}
+ ${trapezoidStockStyles}
+ ${connectedStockStyles}
  `;document.head.append(e);}
 export function mountStandardSheetUI({getSnapshot,onSelect,onFace}){
   styles();let selected=null,legacyHeader=null,legacyLabels=null;
+  const connectedUI=mountConnectedStockUI({getSnapshot,onSelect});
   const originalFields=new Map(['min-length','max-length','step-length'].map(id=>[id,{label:document.querySelector('label[for="'+id+'"]').textContent,help:$(id+'-help').textContent}]));
   function syncFields(){const active=$('supply-mode').value==='STANDARD_6000',copy={
     'min-length':['Минимум после первого реза, мм','Нижняя граница выбранной длины: покрытие с запасом сначала доводится до этого минимума, затем округляется вверх по шагу. Пусто: без дополнительного минимума.'],
@@ -241,39 +251,47 @@ export function mountStandardSheetUI({getSnapshot,onSelect,onFace}){
   }
   const cutButton=n('button','Раскрой 6 м');cutButton.type='button';cutButton.dataset.view='cut';cutButton.hidden=true;document.querySelector('.view-nav').insertBefore(cutButton,document.querySelector('button[data-view=schedule]'));
   function clear(){
+    connectedUI.clear();
     selected=null;$('stock-card')?.remove();$('stock-schedule-summary')?.remove();$('stock-purchase-summary')?.remove();const details=$('stock-table-details');if(details){details.before(details.querySelector('.tablewrap'));details.remove();}cutButton.hidden=true;
     if(legacyHeader){$('schedule').closest('table').tHead.replaceWith(legacyHeader);legacyHeader=null;$('schedule').closest('table').classList.remove('stock-schedule');}
     if(legacyLabels){for(const [v,t]of Object.entries(legacyLabels))document.querySelector('button[data-view='+v+']').textContent=t;legacyLabels=null;}
   }
   function select(id){const s=getSnapshot();if(!s?.supply)return;const r=s.schedule.find(r=>r.id===id);if(!r)return;selected=id;
+    if(isConnectedStock(s))return connectedUI.select(id);
     document.querySelectorAll('#drawing [data-sheet-id]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.sheetId===id)));
     document.querySelectorAll('.stock-sheet-picker [data-sheet-id]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.sheetId===id)));
-    const card=$('stock-card');if(card){card.dataset.sheetId=id;card.replaceChildren(n('h3',label(r)+' · '+id),cutSummary(r),sheetDetails(r));const actions=n('div',undefined,'sheet-actions');for(const [view,text]of [['cut','Показать резы'],['schedule','В ведомости']]){const button=n('button',text);button.type='button';button.addEventListener('click',()=>view==='schedule'?$('show-selected-row').click():document.querySelector('button[data-view=cut]').click());actions.append(button);}card.append(actions);}
+    const card=$('stock-card');if(card){card.dataset.sheetId=id;card.replaceChildren(n('h3',label(r)+' · '+id),...(isTrapezoidStock(s)?[trapezoidSheetSummary(r)]:[cutSummary(r),sheetDetails(r)]));const actions=n('div',undefined,'sheet-actions');for(const [view,text]of [['cut','Показать резы'],['schedule','В ведомости']]){const button=n('button',text);button.type='button';button.addEventListener('click',()=>view==='schedule'?$('show-selected-row').click():document.querySelector('button[data-view=cut]').click());actions.append(button);}card.append(actions);}
     const cut=$('stock-cut-view');if(cut)cut.replaceChildren(stockCutPanel(r));
-    $('selection').textContent=label(r)+' · '+id+' · останется '+practicalDims(r.installedFootprint.lengthMm,r.installedFootprint.widthMm);
+    $('selection').textContent=label(r)+' · '+id+' · останется '+(isTrapezoidStock(s)?f(r.retainedAreaMm2/1e6)+' м² по контуру':practicalDims(r.installedFootprint.lengthMm,r.installedFootprint.widthMm));
+    document.querySelectorAll('.trap-picker [data-sheet-id]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.sheetId===id)));
   }
   function setView(view,faceId){const s=getSnapshot();if(!s?.supply)return false;
+    if(isConnectedStock(s)){connectedUI.setView(view,faceId);return true;}
     for(const el of $('drawing').querySelectorAll('.stock-view'))el.hidden=el.dataset.stockView!==view||(view==='layout'&&faceId&&el.dataset.faceId!==faceId);
     $('drawing-title').textContent={overview:'На крыше',layout:'Скат подробно',cut:'Раскрой листа 6 м',schedule:'Ведомость'}[view];
     $('drawing-legend').hidden=true;$('drawing-help').textContent=(view==='overview'?(s.geometryInput?'Скат 1 и скат 2 показаны по расчётным координатам, без натурного обмера. Выберите лист; голубым отмечен выбранный.':'Развёртки по заданным длинам. Уклон и пространственное положение неизвестны. Выберите лист.'):'Все размеры в миллиметрах. Первый рез задаёт выбранную длину; после доводки остаётся требуемый контур. Выбранный лист связан с ведомостью.')+(view==='overview'||view==='layout'?' Схему можно прокручивать внутри её рамки.':'');
+    if(isTrapezoidStock(s))$('drawing-help').textContent='Один скат, вид по поверхности. Нажмите номер листа на схеме или кнопку с его ID, затем «Показать резы». Размеры и смещение продублированы над схемой; на телефоне схему можно прокрутить.';
     return true;
   }
   function render(s){
     legacyHeader=$('schedule').closest('table').tHead.cloneNode(true);legacyLabels={overview:document.querySelector('button[data-view=overview]').textContent,layout:document.querySelector('button[data-view=layout]').textContent};
+    if(isConnectedStock(s))return connectedUI.render(s);
     document.querySelector('button[data-view=overview]').textContent='На крыше';document.querySelector('button[data-view=layout]').textContent='Скат подробно';cutButton.hidden=false;
     $('status').textContent='Предварительно · не для заказа';$('explanation').textContent='Резы и монтаж требуют проверки. Обрезки не уменьшают закупку.';
     $('proof').replaceChildren(n('span','Одна заготовка 6000 мм на каждый ID'),n('span','Заказный экспорт запрещён'));
     const primary=[['Закупочный метраж',s.metrics.runningLengthMm/1000,'м'],['Площадь брутто',s.metrics.grossAreaMm2/1e6,'м²'],...stockMetrics(s).slice(3)];
     for(const [k,v,u]of primary){const e=n('div'),rounded=Number(v.toFixed(2));e.append(n('dt',k),n('dd',(rounded!==v?'≈':'')+new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(rounded)+' '+u));$('metrics').append(e);}
     $('diagnostics').replaceChildren(...[...new Set([...s.diagnostics,...stockEdgeWarnings(s)].map(d=>d.message))].map(message=>n('li',message)));$('profile').replaceChildren(n('p',STOCK_NOTE,'hint'),n('p',STOCK_PRECISION,'hint'),n('p','Минимум, максимум и шаг ограничивают выбранную длину после первого реза. Исходник всегда 6000 мм.','hint'));
-    const purchase=n('section');purchase.id='stock-purchase-summary';purchase.append(n('h2','Нужно купить'));const count=n('p',undefined,'purchase-count');count.append(n('strong',String(s.metrics.blankCount)),n('span',sheetNoun(s.metrics.blankCount,true)+' по 6000 мм'));purchase.append(count);
+    const purchase=n('section');purchase.id='stock-purchase-summary';purchase.append(n('h2',isTrapezoidStock(s)?'Для одного трапециевидного ската: купить':'Нужно купить'));const count=n('p',undefined,'purchase-count');count.append(n('strong',String(s.metrics.blankCount)),n('span',sheetNoun(s.metrics.blankCount,true)+' по 6000 мм'));purchase.append(count);
+    if(isTrapezoidStock(s))purchase.append(n('p','Предварительно · наличие и диагональные резы не подтверждены.','hint'));
     const faces=n('div',undefined,'purchase-faces');for(const face of s.drawings){const rows=s.schedule.filter(r=>r.faceId===face.faceId);faces.append(n('p',faceLabel(face.faceId)+': '+rows.length+' шт.'));}purchase.append(faces);$('metrics').before(purchase);$('draft-summary').replaceChildren();
     $('drawing').replaceChildren();const overview=n('div',undefined,'stock-view');overview.dataset.stockView='overview';const roof=stockRoofSVG(s,onSelect);
-    if(roof)overview.append(roof);else for(const face of s.drawings){overview.append(n('h3',faceLabel(face.faceId)),stockFaceSVG(s,face,onSelect));} $('drawing').append(overview);
-    for(const face of s.drawings){const div=n('div',undefined,'stock-view');div.dataset.stockView='layout';div.dataset.faceId=face.faceId;div.append(n('h3',faceLabel(face.faceId)+' · '+face.sheets.length+' '+sheetNoun(face.sheets.length)),stockFaceSVG(s,face,onSelect));$('drawing').append(div);}
+    if(isTrapezoidStock(s)){const orientation=n('p',trapezoidOrientation(s),'trap-orientation');$('drawing').append(orientation);const picker=n('div',undefined,'trap-picker');picker.setAttribute('aria-label','Выбрать лист по номеру');for(const row of s.schedule){const b=n('button',row.id);b.type='button';b.dataset.sheetId=row.id;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>onSelect(row.id));picker.append(b);}$('drawing').append(picker);}
+    if(roof)overview.append(roof);else for(const face of s.drawings){overview.append(n('h3',faceLabel(face.faceId)),stockFaceSVG(s,face,onSelect));}if(isTrapezoidStock(s)){overview.append(trapezoidLegend());if(s.schedule.length>12)overview.append(n('p','Плотная раскладка: подпись есть у выбранного листа. Выберите его ID выше; положение вдоль карниза указано в карточке.','hint'));} $('drawing').append(overview);
+    for(const face of s.drawings){const div=n('div',undefined,'stock-view');div.dataset.stockView='layout';div.dataset.faceId=face.faceId;div.append(n('h3',faceLabel(face.faceId)+' · '+face.sheets.length+' '+sheetNoun(face.sheets.length)),stockFaceSVG(s,face,onSelect));if(isTrapezoidStock(s))div.append(trapezoidLegend());$('drawing').append(div);}
     const cut=n('div',undefined,'stock-view');cut.id='stock-cut-view';cut.dataset.stockView='cut';$('drawing').append(cut);
     const card=n('section',undefined,'stock-card');card.id='stock-card';card.setAttribute('aria-live','polite');$('drawing').after(card);
-    const table=$('schedule').closest('table');table.classList.add('stock-schedule');const head=n('thead'),hr=n('tr');for(const h of stockHeaders){const th=n('th',h);th.scope='col';hr.append(th);}head.append(hr);table.tHead.replaceWith(head);$('schedule').replaceChildren();
+    const table=$('schedule').closest('table');table.classList.add('stock-schedule');const head=n('thead'),hr=n('tr');for(const h of isTrapezoidStock(s)?trapezoidStockHeaders:stockHeaders){const th=n('th',h);th.scope='col';hr.append(th);}head.append(hr);table.tHead.replaceWith(head);$('schedule').replaceChildren();
     for(const r of s.schedule){const tr=n('tr');tr.dataset.sheetId=r.id;tr.dataset.faceId=r.faceId;tr.dataset.ordered='true';tr.setAttribute('aria-selected','false');stockCells(r).forEach((value,i)=>{const td=n('td');if(i===0){const b=n('button',value);b.addEventListener('click',()=>onSelect(r.id));td.append(b);}else td.textContent=value;tr.append(td);});$('schedule').append(tr);}
     const summary=n('section');summary.id='stock-schedule-summary';summary.append(n('h3','Листы одинаковой длины'));
     for(const face of s.drawings){const group=n('div',undefined,'schedule-length-group');group.dataset.faceId=face.faceId;group.append(n('h3',faceLabel(face.faceId)));const lengths=new Map();for(const r of s.schedule.filter(r=>r.faceId===face.faceId)){const length=r.cutTarget.lengthMm;lengths.set(length,(lengths.get(length)??0)+1);}for(const [length,count]of lengths)group.append(n('p',count+' шт. × '+f(length)+' мм после первого реза'));summary.append(group);}

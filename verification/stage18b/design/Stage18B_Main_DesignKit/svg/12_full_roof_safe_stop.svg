@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="800" version="1.1" viewBox="0 0 1280 800" width="1280">
+  <defs/>
+  <rect fill="#FFFFFF" height="800" rx="0" stroke="none" stroke-width="1" width="1280" x="0" y="0"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="44" y="54">КРОВЕЛЬНЫЙ ИНЖЕНЕР  /  MAIN DESIGN</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="bold" opacity="1" text-anchor="start" x="44" y="100">12 · отказ всей закупки при превышении 6000 мм</text>
+  <line stroke="#BDCFD9" stroke-dasharray="none" stroke-width="1.5" x1="44" x2="1236" y1="119" y2="119"/>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="44" y="769">S12 · ДРАФТ · НЕ ДЛЯ ЗАКАЗА  |  2D: карнизы и стороны заданы по схеме</text>
+  <rect fill="#FFF4EE" height="370" rx="12" stroke="#DDAC90" stroke-width="2" width="1124" x="78" y="177"/>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="26" font-weight="bold" opacity="1" text-anchor="start" x="116" y="234">РАСЧЁТ ИСХОДНИКОВ НЕВОЗМОЖЕН</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="bold" opacity="1" text-anchor="start" x="116" y="291">S12: h = 3969 мм · F3-03</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="normal" opacity="1" text-anchor="start" x="116" y="337">Нужно ≈6000,247 мм по скату.</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="bold" opacity="1" text-anchor="start" x="116" y="385">При шаге 10 мм выбирается 6010 мм.</text>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="bold" opacity="1" text-anchor="start" x="116" y="440">Но складской исходник: 6000 мм.</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="bold" opacity="1" text-anchor="start" x="116" y="489">Не показывать частичную закупку остальных скатов.</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="normal" opacity="1" text-anchor="start" x="83" y="610">Безопасное действие: изменить входные данные / способ снабжения</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="normal" opacity="1" text-anchor="start" x="83" y="650">или признать этот режим неподдержанным. Не добавлять стык автоматически.</text>
+</svg>

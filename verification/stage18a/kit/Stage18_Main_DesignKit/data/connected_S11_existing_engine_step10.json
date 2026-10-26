@@ -1,0 +1,96 @@
+{
+  "kind": "CONNECTED_ROOF_DRAFT",
+  "status": "DRAFT",
+  "metrics": {
+    "blankCount": 38,
+    "runningLengthMm": 131100,
+    "roofAreaMm2": 123941125.49695429,
+    "coverAreaMm2": 123941125.49695429,
+    "grossAreaMm2": 150765000,
+    "retainedAreaMm2": 129532491.16055444,
+    "lapAreaMm2": 5591365.66360016,
+    "geometricCutAreaMm2": 21137241.735098302,
+    "roundingAreaMm2": 95267.10434725879,
+    "removedAreaMm2": 21232508.83944556
+  },
+  "faces": [
+    {
+      "id": "F1",
+      "count": 11
+    },
+    {
+      "id": "F2",
+      "count": 8
+    },
+    {
+      "id": "F3",
+      "count": 11
+    },
+    {
+      "id": "F4",
+      "count": 8
+    }
+  ],
+  "length": 131100,
+  "sheet": {
+    "id": "F2-04",
+    "faceId": "F2",
+    "sequence": 4,
+    "origin": {
+      "u": 3300,
+      "v": 0
+    },
+    "widthMm": 1150,
+    "requiredLengthMm": 4242.640687119285,
+    "lengthMm": 4250,
+    "requiredLengthSquaredMm2": {
+      "n": "18000000",
+      "d": "1"
+    },
+    "conditionalLength": true,
+    "exceedsMax": false,
+    "cuts": [
+      {
+        "edge": "DIAGONAL",
+        "x1": 3300,
+        "y1": 3500.1785668734105,
+        "x2": 4000,
+        "y2": 4242.640687119286
+      },
+      {
+        "edge": "DIAGONAL",
+        "x1": 4000,
+        "y1": 4242.640687119286,
+        "x2": 4450,
+        "y2": 3765.3436098183656
+      }
+    ],
+    "cut_contour": [
+      [
+        3300,
+        0
+      ],
+      [
+        4450,
+        0
+      ],
+      [
+        4450,
+        3765.3436098183656
+      ],
+      [
+        4000,
+        4242.640687119286
+      ],
+      [
+        3300,
+        3500.1785668734105
+      ]
+    ],
+    "retainedAreaMm2": 4511783.205708415,
+    "lapAreaMm2": 176334.7535583953,
+    "cutAreaMm2": 367253.58447876316,
+    "roundingAreaMm2": 8463.209812822424
+  },
+  "diagnostics": []
+}

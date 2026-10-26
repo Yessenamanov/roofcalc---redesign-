@@ -1,0 +1,37 @@
+// Dedicated synthetic persistent Chrome profile, full process shutdown, no server.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {createServer} from 'node:http';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {performance} from 'node:perf_hooks';
+import {emptySurvey} from '../prototype/survey-draft.mjs';
+import {makeProject,serializeProjectArchive} from '../prototype/project-data.mjs';
+const {chromium}=createRequire(import.meta.url)('C:/Users/ASUS/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const out=resolve('verification/stage13'),app=resolve(out,'app'),profile=resolve(out,'cold-profile'),origin='http://127.0.0.1:4314',t=performance.now();
+await mkdir(out,{recursive:true});
+const survey=emptySurvey();survey.mode='SURVEY';survey.trimAllowanceMm='35';survey.trimEnd='UPPER';survey.trimConfirmed=true;
+for(const id of ['F1','F2']){const f=survey.faces[id];f.commonDatum={start:'EAVE_LINE',end:'RIDGE_AXIS',includedEaveMm:'',includedRidgeMm:''};f.observations.left.lengthMm=id==='F1'?'5000':'6200';f.observations.right.lengthMm=id==='F1'?'5200':'6200';}
+survey.faces.F1.observations.interior.lengthMm='5300';survey.faces.F1.observations.interior.positionMm='5000';
+const fixture=makeProject({id:'cold-survey-test',name:'Проверка холодного запуска',data:{fields:{shape:'RECTANGLE',mode:'CUSTOM',material:'PROFILED_SHEET',family:'S19',width:'10000',eave:'70',ridge:'50','gross-width':'1150','working-width':'1100','min-length':'500','max-length':'8000','step-length':'10'},cover:{expanded:false,values:{}},sheetState:null,survey}});
+const server=createServer(async(req,res)=>{let path=req.url;if(path==='/app/')path='/app/index.html';if(!/^\/app\/[a-zA-Z0-9_./-]+$/.test(path)||path.includes('..'))return res.writeHead(404).end();try{const b=await readFile(resolve(app,path.slice(5)));res.setHeader('Content-Type',path.endsWith('.html')?'text/html':/\.(mjs|js)$/.test(path)?'text/javascript':path.endsWith('.png')?'image/png':'application/json');res.end(b);}catch{res.writeHead(404).end();}});
+await new Promise(r=>server.listen(4314,'127.0.0.1',r));let serverClosed=false,ctx;
+const launch=()=>chromium.launchPersistentContext(profile,{headless:true,viewport:{width:1440,height:1000},executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const report={status:'RUNNING',errors:[]};
+async function record(p){return p.evaluate(async()=>{const s=await(await import('./prototype/project-store.mjs')).openProjectStore();try{return await s.get(await s.getLastId());}finally{s.close();}});}
+try{
+ ctx=await launch();let p=ctx.pages()[0];p.on('pageerror',e=>report.errors.push(e.message));await p.goto(origin+'/app/');await p.waitForFunction(()=>document.querySelector('#project-current')&&!document.querySelector('.controls').inert);
+ await p.locator('#project-library-open').click();await p.locator('#project-file').setInputFiles({name:'cold-survey.json',mimeType:'application/json',buffer:Buffer.from(serializeProjectArchive([fixture]))});await p.waitForFunction(()=>document.querySelector('#project-current').textContent.includes('холодного'));await p.waitForFunction(()=>!document.querySelector('.controls').inert);await p.locator('#project-library-close').click();await p.locator('button[data-stage="material"]').click();await p.locator('#calculate').click();await p.waitForFunction(()=>document.querySelector('#project-save-state').textContent==='Изменения сохранены');
+ const before=await record(p),snapshot=await p.evaluate(()=>window.physicalSnapshot);assert.ok(snapshot?.survey);assert.equal(snapshot.survey.faces[0].coverageLengthMm,5320);assert.equal(snapshot.survey.faces[0].blankLengthMm,5360);await p.evaluate(()=>navigator.serviceWorker.ready);await p.reload();await p.waitForFunction(()=>navigator.serviceWorker.controller);
+ const expectedVersion=JSON.parse(await readFile(resolve(out,'build.json'),'utf8')).version;
+ await p.evaluate(async expected=>{const r=await navigator.serviceWorker.ready;await r.update();let sw=r.waiting??r.installing??r.active;if(sw.state==='installing')await new Promise((ok,no)=>{sw.addEventListener('statechange',()=>{if(['installed','activated'].includes(sw.state))ok();if(sw.state==='redundant')no(Error('Worker install failed'));});});sw=r.waiting??r.active;const status=await new Promise(ok=>{const channel=new MessageChannel();channel.port1.onmessage=e=>ok(e.data);sw.postMessage({type:'ROOF_OFFLINE_STATUS'},[channel.port2]);});if(status.version!==expected||!status.ready)throw Error('Final worker cache is not ready: '+JSON.stringify(status));},expectedVersion);
+
+ await ctx.close();ctx=null;await new Promise(r=>server.close(r));serverClosed=true;
+ ctx=await launch();p=ctx.pages()[0];p.on('pageerror',e=>report.errors.push(e.message));await ctx.setOffline(true);await p.goto(origin+'/app/');await p.waitForFunction(()=>document.querySelector('#project-current')&&!document.querySelector('.controls').inert);assert.deepEqual(await record(p),before);assert.deepEqual(await p.evaluate(()=>window.physicalSnapshot),snapshot);
+ await p.locator('button[data-stage="material"]').click();await p.locator('#calculate').click();assert.deepEqual(await p.evaluate(()=>window.physicalSnapshot),snapshot);await p.screenshot({path:resolve(out,'cold-offline.png'),fullPage:true});report.buildVersion=await p.locator('meta[name="roof-build"]').getAttribute('content');assert.equal(report.buildVersion,JSON.parse(await readFile(resolve(out,'build.json'),'utf8')).version);report.fullBrowserProcessRestart=true;report.httpServerStopped=true;report.networkOffline=true;report.rawRecordByteEqual=true;report.fullSnapshotEqual=true;
+ // Inspect the browser's own zoom control, not an emulated CSS transform.
+ await ctx.setOffline(false);const settings=await ctx.newPage();await settings.goto('chrome://settings/appearance');const zoom=settings.locator('#zoomLevel');await zoom.waitFor();assert.ok((await zoom.locator('option').evaluateAll(ns=>ns.map(n=>n.value))).includes('2'));await zoom.selectOption('2');await p.bringToFront();await p.reload();await p.waitForFunction(()=>document.querySelector('#project-current')&&!document.querySelector('.controls').inert);report.browserZoom=await p.evaluate(()=>({innerWidth,devicePixelRatio,scrollWidth:document.documentElement.scrollWidth,mediaMobile:matchMedia('(max-width:860px)').matches,bodyWidth:document.body.getBoundingClientRect().width,controlsRight:document.querySelector('.controls').getBoundingClientRect().right}));assert.equal(report.browserZoom.innerWidth,720);assert.equal(report.browserZoom.scrollWidth,720);assert.deepEqual(await p.evaluate(()=>window.physicalSnapshot),snapshot);await p.screenshot({path:resolve(out,'browser-zoom-200.png'),fullPage:false});report.realBrowserZoom200=true;await zoom.selectOption('1');await settings.close();
+ assert.deepEqual(report.errors,[]);report.status='PASS';
+}catch(e){report.status='FAIL';report.failure=e.stack;throw e;}
+finally{report.durationMs=performance.now()-t;await writeFile(resolve(out,'cold.json'),JSON.stringify(report,null,2)+'\n');if(ctx)await ctx.close();if(!serverClosed)await new Promise(r=>server.close(r));}
+console.log(JSON.stringify({status:report.status,durationMs:report.durationMs,cold:report.fullSnapshotEqual,zoom:report.browserZoom}));

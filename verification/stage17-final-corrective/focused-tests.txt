@@ -1,0 +1,32 @@
+✔ S19 sqrt geometry: stock is 22x6000; grid cut is 5840; 160 mm and finishing trim stay separate (87.2084ms)
+✔ decimal threshold and grid: no epsilon shortens stock, no offcut reuse reduces purchase count (11.6363ms)
+✔ independent exact decimal arithmetic oracle across min/grid and width cuts (15.2537ms)
+✔ unsupported material/shape/joints and failed original rules reject without partial snapshot (140.9183ms)
+✔ survey allowance and source stock stay distinct; project v1/v2 JSON roundtrip preserves inputs (14.7427ms)
+✔ sheet count copy agrees in purchase, face and print labels, including teen exceptions (1.7968ms)
+✔ S19 full stock snapshot remains byte-equivalent to accepted Stage15 (114.1408ms)
+✔ fixed stock limit and stricter explicit maximum are distinguished without changing lengths (52.5738ms)
+✔ survey 5960 + explicit 35 + grid10 selects 6000; 5980 selects 6020 and is rejected (11.586ms)
+✔ connected rejected whole row exposes existing choice as error evidence; legacy message stays unchanged (43.3546ms)
+✔ survey explicit maximum exposes exact chosen length without reducing allowance (4.3589ms)
+✔ edge coverage risk follows existing screen precision, preserving exact counts and physical data (14.357ms)
+✔ edge warning is about loss in 0.1mm display, not a factory width or floating-point epsilon (4.3282ms)
+✔ marking distinguishes exact millimetres from rounded rational coordinates (39.3218ms)
+✔ a positive sub-resolution endpoint is never labelled zero millimetres (0.6218ms)
+✔ T17-01 independent six-source analytic oracle, CUT_TO_SIZE remains 22 m (60.8212ms)
+✔ 6000, 5995 grid10→6000, 6015 grid10→6020 and strict max never truncate (85.7026ms)
+✔ sheet-count edges G/G+1/G+W/G+W+1 retain every positive sliver (48.4371ms)
+✔ asymmetric slopes, both zero offsets, rectangle and 3–5 vertex retained shapes (88.7094ms)
+✔ gross vs working width, no lap at G=W, reject G>2W and unsupported material/scope (58.5177ms)
+✔ fractional rational lengths stay exact; increased minimum redistributes SOURCE/FINISH only (25.1915ms)
+✔ null pieces omitted; stable cut/offcut IDs under cyclic/reversed contour representation (15.2938ms)
+✔ corrupted snapshots reject before emitting ledger: ids, contours, lengths, data trees (81.0214ms)
+✔ S19 existing rectangular adapter and connected scope remain independent (71.2736ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 855.0085

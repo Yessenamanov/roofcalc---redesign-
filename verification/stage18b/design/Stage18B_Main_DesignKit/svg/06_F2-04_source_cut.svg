@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="800" version="1.1" viewBox="0 0 1280 800" width="1280">
+  <defs/>
+  <rect fill="#FFFFFF" height="800" rx="0" stroke="none" stroke-width="1" width="1280" x="0" y="0"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="44" y="54">КРОВЕЛЬНЫЙ ИНЖЕНЕР  /  MAIN DESIGN</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="bold" opacity="1" text-anchor="start" x="44" y="100">06 · F2-04: физический исходник 6000 × 1150 мм</text>
+  <line stroke="#BDCFD9" stroke-dasharray="none" stroke-width="1.5" x1="44" x2="1236" y1="119" y2="119"/>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="44" y="769">S12 · ДРАФТ · НЕ ДЛЯ ЗАКАЗА  |  2D: карнизы и стороны заданы по схеме</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="80" y="158">F2 · карниз E1 → E2 · левая кромка x=0 · вверх по скату ↑</text>
+  <rect fill="#E6E5E2" height="462.0" rx="0" stroke="#14384A" stroke-width="2" width="88.55" x="130" y="215"/>
+  <polygon fill="#BCE5E8" opacity="1" points="130.0,677.0 130.0,409.264428960217 145.4,393.0380307153756 218.55,452.9855575643546 218.55,677.0" stroke="#14384A" stroke-width="2"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="normal" opacity="1" text-anchor="middle" x="175" y="203">1150 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="normal" opacity="1" text-anchor="end" x="113" y="505">6000 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="bold" opacity="1" text-anchor="middle" x="174" y="699.0">КАРНИЗ</text>
+  <rect fill="#E6E5E2" height="375.0" rx="0" stroke="#BDCFD9" stroke-width="1" width="337.29897604171646" x="405" y="235"/>
+  <polygon fill="#BCE5E8" opacity="1" points="405.0,349.60317697084474 463.6606914855159,287.7946223369643 742.2989760417165,516.1428936231746 742.2989760417165,610.0 405.0,610.0" stroke="#14384A" stroke-width="3"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="bold" opacity="1" text-anchor="start" x="405" y="194">КОНТУР · УВЕЛИЧЕНИЕ XY</text>
+  <circle cx="405.0" cy="349.60317697084474" fill="#91542C" r="7"/>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="bold" opacity="1" text-anchor="start" x="418.0" y="341.60317697084474">A</text>
+  <circle cx="463.6606914855159" cy="287.7946223369643" fill="#91542C" r="7"/>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="bold" opacity="1" text-anchor="start" x="476.6606914855159" y="279.7946223369643">B</text>
+  <circle cx="742.2989760417165" cy="516.1428936231746" fill="#91542C" r="7"/>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="bold" opacity="1" text-anchor="start" x="755.2989760417165" y="508.1428936231746">C</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="bold" opacity="1" text-anchor="start" x="864" y="190">ТОЧКИ РАЗМЕТКИ</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="bold" opacity="1" text-anchor="start" x="864" y="237">A · от левого края</text>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" opacity="1" text-anchor="start" x="864" y="263">0 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="864" y="290">от карнизного торца ↑</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="normal" opacity="1" text-anchor="start" x="864" y="316">≈3 477,085 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="bold" opacity="1" text-anchor="start" x="864" y="350">B · от левого края</text>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" opacity="1" text-anchor="start" x="864" y="376">200 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="864" y="403">от карнизного торца ↑</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="normal" opacity="1" text-anchor="start" x="864" y="429">≈3 687,818 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="bold" opacity="1" text-anchor="start" x="864" y="463">C · от левого края</text>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" opacity="1" text-anchor="start" x="864" y="489">1 150 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="864" y="516">от карнизного торца ↑</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="normal" opacity="1" text-anchor="start" x="864" y="542">≈2 909,278 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="864" y="662">Голубое — оставить</text>
+  <text fill="#537083" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="864" y="688">Серое — удалить</text>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" opacity="1" text-anchor="start" x="864" y="722">Обрезки не использовать повторно</text>
+</svg>

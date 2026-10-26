@@ -1,0 +1,288 @@
+--- a/prototype/connected-stock-ui.mjs
++++ b/prototype/connected-stock-ui.mjs
+@@ -1,4 +1,5 @@
+ // S11/S12/S13 presentation: every polygon, coordinate, ID and quantity comes from one stock snapshot.
++import {mountSourceAllocationComparison} from './source-allocation-ui.mjs';
+ const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+ const n=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+ const v=(tag,attrs={},text)=>{const e=document.createElementNS(NS,tag);for(const [k,x]of Object.entries(attrs))e.setAttribute(k,String(x));if(text!==undefined)e.textContent=text;return e;};
+@@ -158,11 +159,13 @@
+ 
+ export function mountConnectedStockUI({getSnapshot,onSelect}){
+   const remembered=new Map();
++  let comparison=null;
+   // Face navigation recalls the last selected sheet of that face. The owning
+   // workspace still owns view, focus and selected-row state through onSelect.
+   document.querySelector('.results').addEventListener('click',e=>{const s=getSnapshot(),b=e.target.closest('[data-face-choice],[data-s11-face]');if(!isConnectedStock(s)||!b)return;const face=b.dataset.faceChoice??b.dataset.s11Face,id=remembered.get(face)??s.schedule.find(r=>r.faceId===face)?.id;if(id){e.stopImmediatePropagation();onSelect(id);document.querySelector('button[data-view=layout]').click();}},true);
+-  function clear(){remembered.clear();document.querySelector('.results').classList.remove('s11-stock');document.querySelectorAll('.s11-face-picker,.s11-picker').forEach(e=>e.remove());}
++  function clear(){comparison?.element.remove();comparison=null;remembered.clear();document.querySelector('.results').classList.remove('s11-stock');document.querySelectorAll('.s11-face-picker,.s11-picker').forEach(e=>e.remove());}
+   function select(id){const s=getSnapshot(),r=s.schedule.find(r=>r.id===id);if(!r)return;const d=s.drawings.find(d=>d.faceId===r.faceId);
++    comparison?.select(id);
+     document.querySelectorAll('#drawing [data-sheet-id],.s11-picker [data-sheet-id]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.sheetId===id)));
+     document.querySelectorAll('.s11-face-picker [data-s11-face]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.s11Face===r.faceId)));
+     remembered.set(r.faceId,id);document.querySelectorAll('.s11-selected-label').forEach(e=>e.textContent='Выбран '+id+' · '+names[r.faceId]+' скат');
+@@ -183,6 +186,7 @@
+     $('proof').replaceChildren(n('span','Один ID = один исходник 6000 мм'),n('span','Заказный экспорт запрещён'));
+     const purchase=n('section');purchase.id='stock-purchase-summary';purchase.append(n('h2','Для всей крыши · предварительная закупка'),n('p',s.metrics.blankCount+' исходных листов по 6000 мм','purchase-count'));const note=connectedContourNote(s);if(note)purchase.append(n('p',note,'s11-contour-note'));if(tent(s))purchase.append(n('p',dedicatedNote(s),'s13-dedicated-note'),n('p',topologyNote(s),'s13-topology-note'));purchase.append(n('p',f(s.metrics.runningLengthMm/1000)+' м · '+areaSummary(s.metrics.grossAreaMm2)+' брутто'));
+     for(const face of s.faces)purchase.append(n('p',face.faceId+' · '+names[face.faceId]+': '+face.count+' шт.'));$('metrics').before(purchase);
++    if(tent(s)){comparison=mountSourceAllocationComparison(s,{getSnapshot,onSelect});purchase.after(comparison.element);}
+     for(const [title,value]of metricRows(s)){const el=n('div');el.append(n('dt',title),n('dd',value));$('metrics').append(el);} $('draft-summary').replaceChildren();
+     $('diagnostics').replaceChildren(...s.diagnostics.map(d=>n('li',d.message)));$('profile').replaceChildren(n('p',CONNECTED_STOCK_NOTE),n('p',precision));
+     $('drawing').replaceChildren();const facePicker=n('div',undefined,'s11-face-picker');facePicker.setAttribute('aria-label','Скаты на плане');
+--- a/prototype/serve-preview.mjs
++++ b/prototype/serve-preview.mjs
+@@ -18,6 +18,7 @@
+   ['/prototype/physical-sheet-adapter.mjs',[new URL('./physical-sheet-adapter.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/prototype/trapezoid-draft.mjs',[new URL('./trapezoid-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ...['standard-sheet-draft','standard-sheet-ui','trapezoid-stock-draft','trapezoid-stock-ui','connected-stock-draft','connected-stock-ui'].map(name=>['/prototype/'+name+'.mjs',[new URL('./'+name+'.mjs',import.meta.url),'text/javascript; charset=utf-8']]),
++  ...['source-allocation-draft','source-allocation-ui'].map(name=>['/prototype/'+name+'.mjs',[new URL('./'+name+'.mjs',import.meta.url),'text/javascript; charset=utf-8']]),
+   ['/prototype/metal-tile-draft.mjs',[new URL('./metal-tile-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/prototype/metal-tile-rules.mjs',[new URL('./metal-tile-rules.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+   ['/prototype/metal-tile-ui.mjs',[new URL('./metal-tile-ui.mjs',import.meta.url),'text/javascript; charset=utf-8']],
+--- a/scripts/prepare-static.mjs
++++ b/scripts/prepare-static.mjs
+@@ -11,6 +11,7 @@
+   ...['project-data','project-store','project-form','project-library','survey-draft','survey-ui'].map(n=>'prototype/'+n+'.mjs'),
+   ...['standard-sheet-draft','standard-sheet-ui','trapezoid-stock-draft','trapezoid-stock-ui'].map(n=>'prototype/'+n+'.mjs'),
+   ...['connected-stock-draft','connected-stock-ui'].map(n=>'prototype/'+n+'.mjs'),
++  ...['source-allocation-draft','source-allocation-ui'].map(n=>'prototype/'+n+'.mjs'),
+   'delivery/pwa-client.mjs'
+ ];
+ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+--- /dev/null
++++ b/prototype/source-allocation-draft.mjs
+@@ -0,0 +1,127 @@
++// Stage18D: fixed P13 existence witness, never an active purchasing ledger.
++import {calculateConnectedRoofDraft,connectedDefaults} from './connected-roof-draft.mjs';
++import {withConnectedStandardSheets} from './connected-stock-draft.mjs';
++import {freezeSnapshot} from '../poc/physical-sheet-validator.mjs';
++
++const EPS=1e-5; // numerical area comparison in mm², NOT a production tolerance
++const require=(ok,why)=>{if(!ok)throw new Error('COCUT_UNAVAILABLE: '+why);};
++const near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=EPS;
++const rect=(a,b)=>[[0,a],[1150,a],[1150,b],[0,b]];
++const shift=(p,y)=>p.map(([x,v])=>[x,v+y]);
++const signed=p=>p.reduce((a,v,i)=>{const q=p[(i+1)%p.length];return a+v[0]*q[1]-q[0]*v[1];},0)/2;
++const area=p=>Math.abs(signed(p));
++const cross=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
++// All regions are convex: inherited Stage18C half-plane trims, kept parts, tail.
++function intersection(a,b){
++  let p=a;const sign=Math.sign(signed(b));
++  for(let j=0;j<b.length&&p.length;j++){
++    const out=[],v=b[j],w=b[(j+1)%b.length];
++    for(let i=0;i<p.length;i++){
++      const x=p[i],y=p[(i+1)%p.length],dx=sign*cross(v,w,x),dy=sign*cross(v,w,y);
++      if(dx>=0)out.push(x);
++      if((dx>=0)!==(dy>=0)){const t=dx/(dx-dy);out.push(x.map((n,k)=>n+t*(y[k]-n)));}
++    }p=out;
++  }return p;
++}
++function polygon(p,start=0,end=6000){
++  require(Array.isArray(p)&&p.length>=3&&p.length<=16,'invalid polygon');
++  require(p.every(v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)&&v[0]>=0&&v[0]<=1150&&v[1]>=start&&v[1]<=end),'polygon outside full-width slot');
++  const sign=Math.sign(signed(p));require(sign&&area(p)>0,'empty polygon');
++  require(p.every((v,i)=>sign*cross(v,p[(i+1)%p.length],p[(i+2)%p.length])>=-1e-7),'non-convex or damaged polygon');
++  return area(p);
++}
++// Order is the supplied Main witness, not a general optimizer or a count override.
++const witness=[
++  ['F1-05','F1-10'],['F1-04','F1-09'],['F1-03','F1-08'],['F1-06','F1-01'],['F1-07','F1-02'],
++  ['F2-03','F2-08'],['F2-06','F2-01'],['F2-02','F2-07'],['F2-04'],['F2-05'],
++  ['F3-05','F3-10'],['F3-04','F3-09'],['F3-03','F3-08'],['F3-06','F3-01'],['F3-07','F3-02'],
++  ['F4-03','F4-08'],['F4-06','F4-01'],['F4-02','F4-07'],['F4-04'],['F4-05']
++];
++const raw={...connectedDefaults,template:'S13',params:{L:'10000',W:'8000',h:'3000'},stepMm:'10'};
++// Strict complete identity: reject stale/corrupt redundant drawings, IDs, ledgers,
++// topology and safety flags too. No second geometry algorithm and no persisted state.
++function canonical(x){
++  if(x===null||typeof x==='boolean'||typeof x==='string')return JSON.stringify(x);
++  if(typeof x==='number'){require(Number.isFinite(x),'nonfinite data');return JSON.stringify(x);}
++  if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';
++  require(x&&typeof x==='object'&&[Object.prototype,null].includes(Object.getPrototypeOf(x)),'invalid data');
++  return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
++}
++let fixedIdentity;
++function validateBase(base){
++  require(base?.input?.template==='S13'&&base?.material==='PROFILED_SHEET','only fixed P13 profiled sheet supported');
++  fixedIdentity??=canonical(withConnectedStandardSheets(calculateConnectedRoofDraft(raw)));
++  require(canonical(base)===fixedIdentity,'requires unchanged P13 10000×8000×3000, CUSTOM 1150/1100, step 10, no added offsets or joints');
++}
++function build(base){
++  const byId=new Map(base.schedule.map(r=>[r.id,r]));
++  const sources=witness.map((ids,i)=>{
++    const plannedSourceId='P13-SRC-'+String(i+1).padStart(2,'0');let at=0;
++    const pieces=ids.map((sheetId,j)=>{
++      const r=byId.get(sheetId),sourceStartMm=at;at+=r.lengthMm;
++      return {sheetId,baseSourceBlankId:r.sourceBlank.id,faceId:r.faceId,selectedLengthMm:r.lengthMm,
++        sourceStartMm,sourceEndMm:at,localToSource:{xOffsetMm:0,yOffsetMm:sourceStartMm,rotateDeg:0,mirrorX:false,mirrorY:false},
++        retainedPolygon:shift(r.installedFootprint.polygon,sourceStartMm),
++        slotRemovedRegions:r.offcuts.filter(o=>o.kind!=='SOURCE_LENGTH').map((o,k)=>({regionId:plannedSourceId+'-SLOT'+(j+1)+'-R'+String(k+1).padStart(2,'0'),polygon:shift(o.polygon,sourceStartMm),areaMm2:o.areaMm2,reusable:false})),
++        newCutEndStatus:j?'UNVERIFIED_NEW_EAVE_EDGE':'SOURCE_END_ASSUMPTION_UNVERIFIED'};
++    });
++    const retainedAreaMm2=pieces.reduce((v,p)=>v+area(p.retainedPolygon),0);
++    return {plannedSourceId,faceId:pieces[0].faceId,nominalSourceLengthMm:6000,grossWidthMm:1150,pieces,
++      cutLengthSumMm:at,fullWidthTailLengthMm:6000-at,fullWidthTailPolygon:rect(at,6000),
++      tailRegionId:plannedSourceId+'-TAIL',nominalGrossAreaMm2:6900000,retainedAreaMm2,
++      removedAreaMm2:6900000-retainedAreaMm2,factoryVerified:false};
++  });
++  const retainedAreaMm2=sources.reduce((v,s)=>v+s.retainedAreaMm2,0);
++  return {schema:'P13_SOURCE_ALLOCATION_TEST_ONLY_V1',status:'MATH_ONLY_UNVERIFIED_OPERATIONS',
++    fixture:'P13_10000_8000_3000_G1150_W1100_STEP10',coCutEnabled:false,offcutReuseAllowed:false,
++    orderExportAllowed:false,factoryVerified:false,kerfMm:null,edgePermission:'UNKNOWN',materialSku:'UNVERIFIED',
++    sameFaceOnly:true,newEndLapsOnRoof:false,reuseOfDiagonalOffcuts:false,sources,
++    summary:{installedSheetCount:base.schedule.length,dedicatedSourceBlankCount:base.metrics.blankCount,
++      dedicatedRunningLengthMm:base.metrics.runningLengthMm,dedicatedGrossAreaMm2:base.metrics.grossAreaMm2,
++      plannedSourceBlankCount:sources.length,plannedRunningLengthMm:sources.length*6000,
++      plannedGrossAreaMm2:sources.length*6900000,retainedAreaMm2,removedAreaMm2:sources.length*6900000-retainedAreaMm2,
++      roofCoverAreaMm2:base.metrics.coverAreaMm2,lapAreaMm2:base.metrics.lapAreaMm2,
++      pairedSources:sources.filter(s=>s.pieces.length===2).length,singleSources:sources.filter(s=>s.pieces.length===1).length,
++      selectedLengthSumMm:sources.reduce((v,s)=>v+s.cutLengthSumMm,0),
++      unallocatedFullWidthEquivalentLengthMm:sources.reduce((v,s)=>v+s.fullWidthTailLengthMm,0),
++      minPairedTailMm:Math.min(...sources.filter(s=>s.pieces.length===2).map(s=>s.fullWidthTailLengthMm)),
++      fixedSequentialLowerBound:base.schedule.filter(r=>r.lengthMm>3000).length}};
++}
++
++export function validateSourceAllocation(base,candidate){
++  validateBase(base);require(candidate?.sources?.length===20,'whole candidate requires 20 sources');
++  const sheets=new Map(base.schedule.map(r=>[r.id,r])),seen=new Set(),sourceIds=new Set(),regionIds=new Set();let kept=0,removed=0;
++  for(const src of candidate.sources){
++    require(!sourceIds.has(src.plannedSourceId),'duplicate source ID');sourceIds.add(src.plannedSourceId);
++    require(src.nominalSourceLengthMm===6000&&src.grossWidthMm===1150,'gross width/length changed');
++    require(src.pieces.length>=1&&src.pieces.length<=2,'invalid source piece count');
++    let at=0;const regions=[];
++    for(const p of src.pieces){
++      const r=sheets.get(p.sheetId);require(r&&!seen.has(p.sheetId),'unknown or duplicate sheet');seen.add(p.sheetId);
++      require(r.faceId===src.faceId&&p.faceId===r.faceId,'cross-face piece');
++      require(p.selectedLengthMm===r.lengthMm&&p.sourceStartMm===at&&p.sourceEndMm===at+r.lengthMm,'stale length or overlapping slots');
++      require(canonical(p.localToSource)===canonical({xOffsetMm:0,yOffsetMm:at,rotateDeg:0,mirrorX:false,mirrorY:false}),'orientation changed');
++      require(canonical(p.retainedPolygon)===canonical(shift(r.installedFootprint.polygon,at)),'retained shape changed');
++      kept+=polygon(p.retainedPolygon,at,at+r.lengthMm);regions.push(p.retainedPolygon);
++      for(const o of p.slotRemovedRegions){
++        require(!regionIds.has(o.regionId),'duplicate region ID');regionIds.add(o.regionId);
++        const a=polygon(o.polygon,at,at+r.lengthMm);require(near(a,o.areaMm2)&&o.reusable===false,'invalid removal region');removed+=a;regions.push(o.polygon);
++      }at+=r.lengthMm;
++    }
++    require(at<=6000&&at===src.cutLengthSumMm&&6000-at===src.fullWidthTailLengthMm,'source overflow or stale tail');
++    require(!regionIds.has(src.tailRegionId),'duplicate tail ID');regionIds.add(src.tailRegionId);
++    const tail=polygon(src.fullWidthTailPolygon,at,6000);removed+=tail;regions.push(src.fullWidthTailPolygon);
++    for(let i=0;i<regions.length;i++)for(let j=i+1;j<regions.length;j++)require(area(intersection(regions[i],regions[j]))<=EPS,'source regions overlap');
++    require(near(regions.reduce((v,p)=>v+area(p),0),6900000),'source has hole or wrong balance');
++  }
++  require(seen.size===36&&sourceIds.size===20,'incomplete allocation');
++  require(near(kept,base.metrics.retainedAreaMm2)&&near(kept+removed,138000000),'whole-roof balance changed');
++  // Also reject false approvals, unknown/extra metadata and tampered summaries.
++  require(canonical(candidate)===canonical(build(base)),'witness or authority metadata changed');
++  return true;
++}
++
++export function tryPlanSourceAllocation(base){
++  try{validateBase(base);const candidate=build(base);validateSourceAllocation(base,candidate);return freezeSnapshot({status:'AVAILABLE_TEST_ONLY',candidate});}
++  catch(error){return Object.freeze({status:'UNAVAILABLE',reason:error.message,candidate:null});}
++}
+--- /dev/null
++++ b/prototype/source-allocation-ui.mjs
+@@ -0,0 +1,104 @@
++import {tryPlanSourceAllocation} from './source-allocation-draft.mjs';
++
++const NS='http://www.w3.org/2000/svg';
++const n=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
++const v=(tag,attrs={},text)=>{const e=document.createElementNS(NS,tag);for(const [k,x]of Object.entries(attrs))e.setAttribute(k,String(x));if(text!==undefined)e.textContent=text;return e;};
++const fmt=x=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(x);
++const styles=`
++#cocut-comparison{margin:20px 0;padding:16px;border:1px solid #cbd5df;border-radius:12px;background:#f7f9fb;color:#132638;min-width:0;font-size:14px;line-height:1.5}
++#cocut-comparison summary{cursor:pointer;line-height:1.5;overflow-wrap:anywhere}
++#cocut-comparison>summary{font-weight:700;font-size:16px}
++#cocut-comparison p{margin:10px 0;max-width:72ch}
++#cocut-comparison h3{margin:24px 0 10px;font-size:18px}
++#cocut-comparison .cocut-warning{background:#f8e2bd;color:#71352b;padding:12px;border-radius:8px}
++#cocut-comparison .cocut-ledgers{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0}
++#cocut-comparison .cocut-ledgers p{margin:0;padding:12px;background:#fff;border:1px solid #cbd5df;border-radius:8px}
++#cocut-comparison strong{display:block;font-size:18px}
++#cocut-comparison label{display:block;margin:16px 0 6px;font-weight:700}
++#cocut-comparison select{width:100%;max-width:100%;min-height:44px;padding:8px;font:inherit;color:inherit;background:#fff;border:1px solid #7b8d9b;border-radius:6px}
++#cocut-comparison button{min-height:44px;padding:8px 12px;margin:4px 8px 4px 0;font:inherit;background:#fff;border:1px solid #7b8d9b;border-radius:6px;color:#134c60}
++#cocut-comparison button:hover{background:#e9f1f5}
++#cocut-comparison :focus-visible{outline:3px solid #176e85;outline-offset:3px}
++#cocut-comparison [aria-pressed=true]{background:#e1f1f1;border-color:#176e85;font-weight:700}
++#cocut-comparison .cocut-map{display:block;width:100%;height:auto;max-width:840px;margin:12px 0}
++#cocut-comparison .cocut-source-row{padding:16px 0;border-top:1px solid #cbd5df}
++#cocut-comparison .cocut-source-row p{margin:6px 0}
++#cocut-comparison .cocut-tiny{color:#71352b;font-weight:700}
++#cocut-comparison .cocut-detail{padding-top:8px}
++#cocut-comparison .cocut-key{color:#394e5e}
++@media(max-width:600px){#cocut-comparison{padding:12px}#cocut-comparison .cocut-ledgers{grid-template-columns:1fr;gap:10px}}
++@media print{#cocut-comparison{display:none!important}}
++`;
++
++export function sourceAllocationSVG(src,{instance='selected'}={}){
++  // Local source coordinates (u across G, v along length) -> horizontal paper.
++  const k=.12,ox=20,oy=182,xy=([u,w])=>[ox+w*k,oy-u*k];
++  const svg=v('svg',{xmlns:NS,viewBox:'0 0 760 222',class:'cocut-map',role:'img','aria-label':src.plannedSourceId+' · реальные контуры '+src.pieces.map(p=>p.sheetId).join(' и '),'data-planned-source-id':src.plannedSourceId,'data-scale':k,'data-origin-x':ox,'data-origin-y':oy});
++  svg.append(v('title',{},src.plannedSourceId+' · 6000 × 1150 мм; '+src.pieces.map(p=>p.sheetId+' '+p.selectedLengthMm+' мм').join('; ')),v('desc',{},'Только номинальная геометрия. Цвет: сохраняемые детали. Штриховка: удаление по контуру. Серый: полный хвост. Направление профиля вдоль длины, без поворота и зеркала.'));
++  const hatch='hatch-'+instance+'-'+src.plannedSourceId,defs=v('defs'),pattern=v('pattern',{id:hatch,patternUnits:'userSpaceOnUse',width:8,height:8});pattern.append(v('rect',{width:8,height:8,fill:'#f8e2bd'}),v('path',{d:'M0 8L8 0',stroke:'#b58b4b','stroke-width':.7}));defs.append(pattern);svg.append(defs);
++  const poly=(points,attrs)=>v('polygon',{points:points.map(xy).map(p=>p.join(',')).join(' '),...attrs});
++  for(const p of src.pieces)for(const o of p.slotRemovedRegions)svg.append(poly(o.polygon,{fill:'url(#'+hatch+')','data-region-id':o.regionId}));
++  svg.append(poly(src.fullWidthTailPolygon,{fill:'#d9e1e8','data-region-id':src.tailRegionId}));
++  src.pieces.forEach((p,i)=>{
++    svg.append(poly(p.retainedPolygon,{fill:i?'#65b6be':'#176e85',stroke:'#12394a','stroke-width':.7,'data-retained-sheet':p.sheetId}));
++    const x=ox+p.sourceStartMm*k;svg.append(v('line',{x1:x,x2:x,y1:oy-1150*k,y2:oy,stroke:i?'#a44136':'#132638','stroke-width':1.5,'stroke-dasharray':i?'5 3':'none','data-eave-sheet':p.sheetId}));
++  });
++  svg.append(v('rect',{x:ox,y:oy-1150*k,width:6000*k,height:1150*k,fill:'none',stroke:'#132638'}),
++    v('text',{x:ox,y:20,'font-size':15,fill:'#132638'},'6000 мм · направление профиля →'),
++    v('text',{x:ox,y:212,'font-size':15,fill:'#132638'},'Полная ширина 1150 мм · рабочая 1100 мм'));
++  return svg;
++}
++
++export function mountSourceAllocationComparison(base,{getSnapshot,onSelect}){
++  const result=tryPlanSourceAllocation(base),root=n('details');root.id='cocut-comparison';root.dataset.status=result.status;
++  const live=()=>getSnapshot()===base;
++  if(!document.getElementById('cocut-style')){const style=n('style',styles);style.id='cocut-style';document.head.append(style);}
++  if(result.status!=='AVAILABLE_TEST_ONLY'){
++    root.append(n('summary','Совместный раскрой: сравнение недоступно'),n('p','Проверен только эталон S13: 10 × 8 м, высота 3 м, профлист 1150/1100 мм, шаг 10 мм, без дополнительных отступов. Действующая закупка не меняется.'));
++    return {element:root,select:()=>{}};
++  }
++  const c=result.candidate;
++  root.append(n('summary','Возможный совместный раскрой: 20 исходников (предварительно, не проверено для производства)'));
++  root.append(n('p','TEST_ONLY · НЕ ДЛЯ ЗАКАЗА. Новые торцы и резы не подтверждены. Это математическое сравнение конкретного S13, а не выбранный способ покупки.','cocut-warning'));
++  const ledgers=n('div',undefined,'cocut-ledgers'),baseRow=n('p','Действующая закупка'),planned=n('p','Возможный совместный раскрой');
++  baseRow.append(n('strong','36 исходников · 216 м / 248,4 м²'),n('span','На крышу: 36 цельных деталей.'));
++  planned.append(n('strong','20 исходников · 120 м / 138 м²'),n('span','Те же 36 деталей: 16 пар + 4 одиночных.'));
++  ledgers.append(baseRow,planned);root.append(ledgers,n('p','Положение, контуры и ID всех 36 деталей на крыше сохраняются. Новых монтажных стыков нет. Повторное применение произвольных диагональных обрезков выключено.'));
++  const label=n('label','Посмотреть исходник'),select=n('select');label.htmlFor='cocut-source';select.id='cocut-source';
++  for(const src of c.sources){const o=n('option',src.plannedSourceId+' → '+src.pieces.map(p=>p.sheetId).join(' + '));o.value=src.plannedSourceId;select.append(o);}
++  const detail=n('section',undefined,'cocut-detail');detail.id='cocut-selected-source';detail.setAttribute('aria-live','polite');root.append(label,select,detail);
++  const pieceButton=(p)=>{const b=n('button',p.sheetId+' · '+fmt(p.selectedLengthMm)+' мм');b.type='button';b.dataset.cocutSheet=p.sheetId;b.addEventListener('click',()=>{if(live())onSelect(p.sheetId);});return b;};
++  function sourceContent(src,full){
++    const block=n('div');block.dataset.cocutSource=src.plannedSourceId;
++    block.append(n('h3',src.plannedSourceId+' · '+src.faceId+' · '+src.pieces.length+' '+(src.pieces.length===1?'деталь':'детали')),n('p','Источник 6000 × 1150 мм. Полная ширина 1150 мм, рабочая 1100 мм. Профиль вдоль длины →; детали без поворота и зеркала.'),sourceAllocationSVG(src,{instance:full?'selected':'all'}));
++    if(full)block.append(n('p','Тёмный и светлый бирюзовый: сохраняемые детали. Штриховка: удаление по контуру. Серый: полный хвост. Чёрный торец: начало первой детали; красный пунктир: новый карнизный торец второй.','cocut-key'));
++    for(const p of src.pieces){
++      const row=n('div'),points=p.retainedPolygon,x=points.map(v=>v[0]),y=points.map(v=>v[1]);row.append(pieceButton(p));
++      if(full)row.append(n('p','Слот '+p.sourceStartMm+'–'+p.sourceEndMm+' мм, полная полоса 1150 мм. Габарит контура: '+fmt(Math.max(...x)-Math.min(...x))+' × '+fmt(Math.max(...y)-Math.min(...y))+' мм.'));
++      if(full&&p.selectedLengthMm<=200){
++        const minX=Math.min(...x),minY=Math.min(...y),k=120/Math.max(Math.max(...x)-minX,Math.max(...y)-minY),svg=v('svg',{xmlns:NS,viewBox:'0 0 180 150',role:'img','aria-label':'Увеличенный настоящий контур '+p.sheetId,'data-enlarged-sheet':p.sheetId});
++        svg.style.width='180px';svg.style.maxWidth='100%';svg.append(v('polygon',{points:points.map(([u,w])=>[20+(u-minX)*k,135-(w-minY)*k].join(',')).join(' '),fill:'#65b6be',stroke:'#12394a'}));row.append(n('p','Увеличенный контур '+p.sheetId+'. Карниз снизу, профиль направлен вверх.'),svg);
++      }
++      if(p.sourceStartMm>0)row.append(n('p',p.sheetId+': новый поперечный карнизный торец; пригодность не подтверждена.','cocut-tiny'));
++      if(['F1-10','F3-10','F2-08','F4-08'].includes(p.sheetId))row.append(n('p',p.sheetId+': крайняя деталь; возможность крепления не подтверждена.','cocut-tiny'));
++      block.append(row);
++    }
++    block.append(n('p','Полный хвост: '+src.fullWidthTailLengthMm+' мм. Это не подтверждённый припуск на пропил.'));
++    if(full)block.append(n('p','Брутто 6,9 м² = оставлено '+fmt(src.retainedAreaMm2/1e6)+' + удаляется '+fmt(src.removedAreaMm2/1e6)+' м². ≈ Округлено только для чтения.','cocut-key'));
++    return block;
++  }
++  const all=n('details');all.id='cocut-all-sources';all.append(n('summary','Показать все 20 исходников'));
++  for(const src of c.sources){const row=sourceContent(src,false);row.className='cocut-source-row';all.append(row);}root.append(all);
++  const technical=n('details');technical.append(n('summary','Техническое сравнение и границы доказательства'),n('p','138 м² = ≈100,990613496 м² сохраняемого металла + ≈37,009386504 м² удаления. Покрытие ≈96,647615159 м²; боковой нахлёст ≈4,342998337 м². Сумма выбранных длин 109 560 мм; полный нераспределённый хвост 10 440 мм.'),n('p','20 деталей длиннее 3000 мм дают нижнюю границу 20 только для фиксированных полнополосных последовательных слотов. Глобальная оптимальность двумерного раскроя не заявлена. Минимальный хвост пары 350 мм не доказывает производственный допуск.'));
++  const pre=n('pre');pre.style.whiteSpace='pre-wrap';pre.style.overflowWrap='anywhere';pre.textContent=JSON.stringify(c,null,2);technical.append(pre);root.append(technical);
++  root.append(n('h3','Что не проверено для производства'),n('p','Конкретный SKU и наличие исходника; способ реза и ширина пропила; припуски, обработка и защита кромок; допустимость нового карнизного торца и новых поперечных торцов; верх/низ профиля, замки и направление монтажа; крепление коротких деталей, опирание и нагрузки. Стоимость и время изготовления не подтверждены.','cocut-warning'));
++  const show=src=>{if(!live())return;select.value=src.plannedSourceId;detail.replaceChildren(sourceContent(src,true));};
++  select.addEventListener('change',()=>{if(!live())return;const src=c.sources.find(s=>s.plannedSourceId===select.value);onSelect(src.pieces[0].sheetId);});
++  function selected(id){
++    if(!live())return;const src=c.sources.find(s=>s.pieces.some(p=>p.sheetId===id));if(!src)return;
++    const active=document.activeElement?.dataset.cocutSheet,refocus=active&&detail.contains(document.activeElement);
++    show(src);root.dataset.selectedSheet=id;for(const b of root.querySelectorAll('[data-cocut-sheet]'))b.setAttribute('aria-pressed',String(b.dataset.cocutSheet===id));
++    if(refocus)detail.querySelector('[data-cocut-sheet="'+active+'"]')?.focus({preventScroll:true});
++  }
++  show(c.sources[0]);return {element:root,select:selected};
++}

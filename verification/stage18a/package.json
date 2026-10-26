@@ -1,0 +1,12 @@
+{
+  "build": "12c64e4d81e5a4f2850a82c1",
+  "runtimeZip": "roofcalc-static-12c64e4d81e5a4f2850a82c1.zip",
+  "runtimeSha256": "6ab57d8e49d530c51036fcf2f80247cb8b7687108ff8f78b7f2cc92444a2773b",
+  "runtimeFiles": 36,
+  "status": "STAGE18A_VERIFIED_LOCALLY / MAIN_ACCEPTANCE_PENDING",
+  "evidenceZip": "stage18a-evidence.zip",
+  "evidenceSha256": "ea0f1017c658f6277dfc55e93b02d24d1c03b5a2d24ec2793e8556bd0c640818",
+  "evidenceFiles": 569,
+  "evidenceBytes": 84965245,
+  "diffReplay": "PASS"
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="1160" version="1.1" viewBox="0 0 780 1160" width="780">
+  <defs/>
+  <rect fill="#FFFFFF" height="1160" rx="0" stroke="none" stroke-width="1" width="780" x="0" y="0"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="44" y="54">КРОВЕЛЬНЫЙ ИНЖЕНЕР  /  MAIN DESIGN</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="bold" opacity="1" text-anchor="start" x="44" y="100">10 · мобильный: размеры вне рисунка</text>
+  <line stroke="#BDCFD9" stroke-dasharray="none" stroke-width="1.5" x1="44" x2="736" y1="119" y2="119"/>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="44" y="1129">S12 · ДРАФТ · НЕ ДЛЯ ЗАКАЗА  |  2D: карнизы и стороны заданы по схеме</text>
+  <rect fill="#F3F8FA" height="942" rx="24" stroke="#B9D0DC" stroke-width="1.5" width="660" x="60" y="148"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" font-weight="bold" opacity="1" text-anchor="start" x="92" y="212">S12 · 4 связанных ската</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="34" font-weight="bold" opacity="1" text-anchor="start" x="92" y="259">38 листов × 6000 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="normal" opacity="1" text-anchor="start" x="92" y="294">228 пог. м · 262,2 м² брутто</text>
+  <rect fill="#FFF6EB" height="65" rx="10" stroke="#E8C6A6" stroke-width="1" width="596" x="92" y="318"/>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" opacity="1" text-anchor="start" x="107" y="345">Без добавленных свесов и отступов</text>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" opacity="1" text-anchor="start" x="107" y="372">Предварительно · не для заказа</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" opacity="1" text-anchor="start" x="92" y="428">Вся крыша  |  Скат  |  Лист  |  Ведомость</text>
+  <polygon fill="#C7E6F1" opacity="1" points="164.0,724.0 560.0,724.0 480.8,608.5 230.0,608.5" stroke="#14384A" stroke-width="1.5"/>
+  <polygon fill="#F9D8B0" opacity="1" points="560.0,724.0 560.0,460.0 480.8,608.5" stroke="#14384A" stroke-width="1.5"/>
+  <polygon fill="#E4DCF7" opacity="1" points="560.0,460.0 164.0,460.0 230.0,608.5 480.8,608.5" stroke="#14384A" stroke-width="1.5"/>
+  <polygon fill="#BEE7D7" opacity="1" points="164.0,460.0 164.0,724.0 230.0,608.5" stroke="#14384A" stroke-width="1.5"/>
+  <circle cx="164.0" cy="724.0" fill="#14384A" r="3"/>
+  <circle cx="560.0" cy="724.0" fill="#14384A" r="3"/>
+  <circle cx="560.0" cy="460.0" fill="#14384A" r="3"/>
+  <circle cx="164.0" cy="460.0" fill="#14384A" r="3"/>
+  <circle cx="230.0" cy="608.5" fill="#14384A" r="3"/>
+  <circle cx="480.8" cy="608.5" fill="#14384A" r="3"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" font-weight="bold" opacity="1" text-anchor="start" x="92" y="765">Лист F2-04 · правый скат</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="normal" opacity="1" text-anchor="start" x="92" y="805">Исходник 6000 × 1150 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="normal" opacity="1" text-anchor="start" x="92" y="843">Карниз E1→E2; слева E1</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="normal" opacity="1" text-anchor="start" x="92" y="895">A: 0 мм от левого; ≈3 477,085 мм ↑</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="normal" opacity="1" text-anchor="start" x="92" y="934">B: 200 мм от левого; ≈3 687,818 мм ↑</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="normal" opacity="1" text-anchor="start" x="92" y="973">C: 1 150 мм от левого; ≈2 909,278 мм ↑</text>
+  <text fill="#23516A" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" opacity="1" text-anchor="start" x="92" y="1045">Всё читается без увеличения схемы</text>
+</svg>

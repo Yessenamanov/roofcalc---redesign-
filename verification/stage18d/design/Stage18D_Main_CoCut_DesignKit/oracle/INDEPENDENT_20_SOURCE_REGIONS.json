@@ -1,0 +1,2585 @@
+{
+  "status": "MATH_GEOMETRY_ONLY_NOT_MANUFACTURE_READY",
+  "blankCount": 20,
+  "sheetCount": 36,
+  "longSheetCount": 20,
+  "longSheetThresholdMm": 3000,
+  "pairedCount": 16,
+  "singleCount": 4,
+  "minimumPairedSlackMm": 350,
+  "purchasingRunningLengthMm": 120000,
+  "grossOrderAreaMm2": 138000000,
+  "retainedAreaMm2": 100990613.49597242,
+  "slotContourRemovalAreaMm2": 25003386.504027568,
+  "tailAreaMm2": 12006000.0,
+  "totalRemovedAreaMm2": 37009386.50402757,
+  "unallocatedFullWidthEquivalentLengthMm": 10440,
+  "roofCoverAreaMm2": 96647615.1587624,
+  "sideLapAreaMm2": 4342998.33721003,
+  "offcutReuseAllowed": false,
+  "cutKerfVerified": false,
+  "factoryApproval": "UNKNOWN",
+  "orderExportAllowed": false,
+  "sources": [
+    {
+      "plannedSourceId": "P13-SRC-01",
+      "faceId": "F1",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F1-05",
+        "F1-10"
+      ],
+      "cutLengthSumMm": 5100,
+      "fullWidthTailLengthMm": 900,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 5423750.0,
+      "slotContourRemovalMm2": 441250.0,
+      "tailAreaMm2": 1035000.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5100.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5100.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F1-05",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 5000,
+          "retainedAreaMm2": 5418750.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              4400.0
+            ],
+            [
+              600.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              4450.0
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-01-SLOT1-R01",
+              "areaMm2": 151250.0,
+              "polygon": [
+                [
+                  1150.0,
+                  5000.0
+                ],
+                [
+                  1150.0,
+                  4450.0
+                ],
+                [
+                  600.0,
+                  5000.0
+                ]
+              ]
+            },
+            {
+              "regionId": "P13-SRC-01-SLOT1-R02",
+              "areaMm2": 180000.0,
+              "polygon": [
+                [
+                  0.0,
+                  5000.0
+                ],
+                [
+                  600.0,
+                  5000.0
+                ],
+                [
+                  0.0,
+                  4400.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F1-10",
+          "slotIndex": 2,
+          "sourceStartMm": 5000,
+          "sourceEndMm": 5100,
+          "retainedAreaMm2": 5000.0,
+          "retainedPolygon": [
+            [
+              100.0,
+              5000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ],
+            [
+              0.0,
+              5100.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-01-SLOT2-R01",
+              "areaMm2": 110000.0,
+              "polygon": [
+                [
+                  1150.0,
+                  5100.0
+                ],
+                [
+                  1150.0,
+                  5000.0
+                ],
+                [
+                  100.0,
+                  5000.0
+                ],
+                [
+                  0.0,
+                  5100.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-02",
+      "faceId": "F1",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F1-04",
+        "F1-09"
+      ],
+      "cutLengthSumMm": 5650,
+      "fullWidthTailLengthMm": 350,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 5175000.0,
+      "slotContourRemovalMm2": 1322500.0,
+      "tailAreaMm2": 402500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5650.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5650.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F1-04",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 4450,
+          "retainedAreaMm2": 4456250.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              3300.0
+            ],
+            [
+              1150.0,
+              4450.0
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-02-SLOT1-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  0.0,
+                  4450.0
+                ],
+                [
+                  1150.0,
+                  4450.0
+                ],
+                [
+                  0.0,
+                  3300.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F1-09",
+          "slotIndex": 2,
+          "sourceStartMm": 4450,
+          "sourceEndMm": 5650,
+          "retainedAreaMm2": 718750.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              4450.0
+            ],
+            [
+              0.0,
+              5650.0
+            ],
+            [
+              1150.0,
+              4500.0
+            ],
+            [
+              1150.0,
+              4450.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-02-SLOT2-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  1150.0,
+                  5650.0
+                ],
+                [
+                  1150.0,
+                  4500.0
+                ],
+                [
+                  0.0,
+                  5650.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-03",
+      "faceId": "F1",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F1-03",
+        "F1-08"
+      ],
+      "cutLengthSumMm": 5650,
+      "fullWidthTailLengthMm": 350,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 5175000.0,
+      "slotContourRemovalMm2": 1322500.0,
+      "tailAreaMm2": 402500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5650.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5650.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F1-03",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3350,
+          "retainedAreaMm2": 3191250.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              2200.0
+            ],
+            [
+              1150.0,
+              3350.0
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-03-SLOT1-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  0.0,
+                  3350.0
+                ],
+                [
+                  1150.0,
+                  3350.0
+                ],
+                [
+                  0.0,
+                  2200.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F1-08",
+          "slotIndex": 2,
+          "sourceStartMm": 3350,
+          "sourceEndMm": 5650,
+          "retainedAreaMm2": 1983750.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              3350.0
+            ],
+            [
+              0.0,
+              5650.0
+            ],
+            [
+              1150.0,
+              4500.0
+            ],
+            [
+              1150.0,
+              3350.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-03-SLOT2-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  1150.0,
+                  5650.0
+                ],
+                [
+                  1150.0,
+                  4500.0
+                ],
+                [
+                  0.0,
+                  5650.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-04",
+      "faceId": "F1",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F1-06",
+        "F1-01"
+      ],
+      "cutLengthSumMm": 5650,
+      "fullWidthTailLengthMm": 350,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 5175000.0,
+      "slotContourRemovalMm2": 1322500.0,
+      "tailAreaMm2": 402500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5650.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5650.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F1-06",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 4500,
+          "retainedAreaMm2": 4513750.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              4500.0
+            ],
+            [
+              1150.0,
+              3350.0
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-04-SLOT1-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  1150.0,
+                  4500.0
+                ],
+                [
+                  1150.0,
+                  3350.0
+                ],
+                [
+                  0.0,
+                  4500.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F1-01",
+          "slotIndex": 2,
+          "sourceStartMm": 4500,
+          "sourceEndMm": 5650,
+          "retainedAreaMm2": 661250.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              4500.0
+            ],
+            [
+              1150.0,
+              5650.0
+            ],
+            [
+              1150.0,
+              4500.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-04-SLOT2-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  0.0,
+                  5650.0
+                ],
+                [
+                  1150.0,
+                  5650.0
+                ],
+                [
+                  0.0,
+                  4500.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-05",
+      "faceId": "F1",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F1-07",
+        "F1-02"
+      ],
+      "cutLengthSumMm": 5650,
+      "fullWidthTailLengthMm": 350,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 5175000.0,
+      "slotContourRemovalMm2": 1322500.0,
+      "tailAreaMm2": 402500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5650.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5650.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F1-07",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3400,
+          "retainedAreaMm2": 3248750.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              3400.0
+            ],
+            [
+              1150.0,
+              2250.0
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-05-SLOT1-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  1150.0,
+                  3400.0
+                ],
+                [
+                  1150.0,
+                  2250.0
+                ],
+                [
+                  0.0,
+                  3400.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F1-02",
+          "slotIndex": 2,
+          "sourceStartMm": 3400,
+          "sourceEndMm": 5650,
+          "retainedAreaMm2": 1926250.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              3400.0
+            ],
+            [
+              0.0,
+              4500.0
+            ],
+            [
+              1150.0,
+              5650.0
+            ],
+            [
+              1150.0,
+              3400.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-05-SLOT2-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  0.0,
+                  5650.0
+                ],
+                [
+                  1150.0,
+                  5650.0
+                ],
+                [
+                  0.0,
+                  4500.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-06",
+      "faceId": "F2",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F2-03",
+        "F2-08"
+      ],
+      "cutLengthSumMm": 5330,
+      "fullWidthTailLengthMm": 670,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 4717604.517423276,
+      "slotContourRemovalMm2": 1411895.4825767241,
+      "tailAreaMm2": 770500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5330.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5330.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F2-03",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 4890,
+          "retainedAreaMm2": 4652006.308606266,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              3207.0235421649154
+            ],
+            [
+              1150.0,
+              4883.422211932939
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-06-SLOT1-R01",
+              "areaMm2": 971493.6913937338,
+              "polygon": [
+                [
+                  0.0,
+                  4890.0
+                ],
+                [
+                  1150.0,
+                  4890.0
+                ],
+                [
+                  1150.0,
+                  4883.422211932939
+                ],
+                [
+                  0.0,
+                  3207.0235421649154
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F2-08",
+          "slotIndex": 2,
+          "sourceStartMm": 4890,
+          "sourceEndMm": 5330,
+          "retainedAreaMm2": 65598.20881700961,
+          "retainedPolygon": [
+            [
+              300.0,
+              4890.0
+            ],
+            [
+              0.0,
+              4890.0
+            ],
+            [
+              0.0,
+              5327.321392113397
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-06-SLOT2-R01",
+              "areaMm2": 440401.7911829904,
+              "polygon": [
+                [
+                  0.0,
+                  5330.0
+                ],
+                [
+                  1150.0,
+                  5330.0
+                ],
+                [
+                  1150.0,
+                  4890.0
+                ],
+                [
+                  300.0,
+                  4890.0
+                ],
+                [
+                  0.0,
+                  5327.321392113397
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-07",
+      "faceId": "F2",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F2-06",
+        "F2-01"
+      ],
+      "cutLengthSumMm": 5330,
+      "fullWidthTailLengthMm": 670,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 4190996.6744200597,
+      "slotContourRemovalMm2": 1938503.3255799403,
+      "tailAreaMm2": 770500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5330.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5330.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F2-06",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3650,
+          "retainedAreaMm2": 3227067.439303446,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              3644.344934278313
+            ],
+            [
+              1150.0,
+              1967.946264510289
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-07-SLOT1-R01",
+              "areaMm2": 970432.5606965539,
+              "polygon": [
+                [
+                  0.0,
+                  3650.0
+                ],
+                [
+                  1150.0,
+                  3650.0
+                ],
+                [
+                  1150.0,
+                  1967.946264510289
+                ],
+                [
+                  0.0,
+                  3644.344934278313
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F2-01",
+          "slotIndex": 2,
+          "sourceStartMm": 3650,
+          "sourceEndMm": 5330,
+          "retainedAreaMm2": 963929.2351166137,
+          "retainedPolygon": [
+            [
+              0.0,
+              3650.0
+            ],
+            [
+              1150.0,
+              5326.398669768024
+            ],
+            [
+              1150.0,
+              3650.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-07-SLOT2-R01",
+              "areaMm2": 968070.7648833863,
+              "polygon": [
+                [
+                  0.0,
+                  5330.0
+                ],
+                [
+                  1150.0,
+                  5330.0
+                ],
+                [
+                  1150.0,
+                  5326.398669768024
+                ],
+                [
+                  0.0,
+                  3650.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-08",
+      "faceId": "F2",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F2-02",
+        "F2-07"
+      ],
+      "cutLengthSumMm": 5330,
+      "fullWidthTailLengthMm": 670,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 4190996.6744200597,
+      "slotContourRemovalMm2": 1938503.32557994,
+      "tailAreaMm2": 770500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5330.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5330.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F2-02",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3280,
+          "retainedAreaMm2": 2807967.77186144,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1603.5117710824577
+            ],
+            [
+              1150.0,
+              3279.9104408504813
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-08-SLOT1-R01",
+              "areaMm2": 964032.2281385601,
+              "polygon": [
+                [
+                  0.0,
+                  3280.0
+                ],
+                [
+                  1150.0,
+                  3280.0
+                ],
+                [
+                  1150.0,
+                  3279.9104408504813
+                ],
+                [
+                  0.0,
+                  1603.5117710824577
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F2-07",
+          "slotIndex": 2,
+          "sourceStartMm": 3280,
+          "sourceEndMm": 5330,
+          "retainedAreaMm2": 1383028.9025586199,
+          "retainedPolygon": [
+            [
+              0.0,
+              3280.0
+            ],
+            [
+              0.0,
+              5320.833163195855
+            ],
+            [
+              1150.0,
+              3644.4344934278315
+            ],
+            [
+              1150.0,
+              3280.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-08-SLOT2-R01",
+              "areaMm2": 974471.09744138,
+              "polygon": [
+                [
+                  0.0,
+                  5330.0
+                ],
+                [
+                  1150.0,
+                  5330.0
+                ],
+                [
+                  1150.0,
+                  3644.4344934278315
+                ],
+                [
+                  0.0,
+                  5320.833163195855
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-09",
+      "faceId": "F2",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F2-04"
+      ],
+      "cutLengthSumMm": 5840,
+      "fullWidthTailLengthMm": 160,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 6200852.90567455,
+      "slotContourRemovalMm2": 515147.0943254507,
+      "tailAreaMm2": 184000.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5840.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5840.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F2-04",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 5840,
+          "retainedAreaMm2": 6200852.90567455,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              4810.535313247373
+            ],
+            [
+              700.0,
+              5830.951894845301
+            ],
+            [
+              1150.0,
+              5174.969806675204
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-09-SLOT1-R01",
+              "areaMm2": 515147.0943254507,
+              "polygon": [
+                [
+                  0.0,
+                  5840.0
+                ],
+                [
+                  1150.0,
+                  5840.0
+                ],
+                [
+                  1150.0,
+                  5174.969806675204
+                ],
+                [
+                  700.0,
+                  5830.951894845301
+                ],
+                [
+                  0.0,
+                  4810.535313247373
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-10",
+      "faceId": "F2",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F2-05"
+      ],
+      "cutLengthSumMm": 5250,
+      "fullWidthTailLengthMm": 750,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 5071105.976048272,
+      "slotContourRemovalMm2": 966394.0239517278,
+      "tailAreaMm2": 862500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5250.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5250.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F2-05",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 5250,
+          "retainedAreaMm2": 5071105.976048272,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5247.85670536077
+            ],
+            [
+              1150.0,
+              3571.4580355927465
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-10-SLOT1-R01",
+              "areaMm2": 966394.0239517278,
+              "polygon": [
+                [
+                  0.0,
+                  5250.0
+                ],
+                [
+                  1150.0,
+                  5250.0
+                ],
+                [
+                  1150.0,
+                  3571.4580355927465
+                ],
+                [
+                  0.0,
+                  5247.85670536077
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-11",
+      "faceId": "F3",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F3-05",
+        "F3-10"
+      ],
+      "cutLengthSumMm": 5100,
+      "fullWidthTailLengthMm": 900,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 5423750.0,
+      "slotContourRemovalMm2": 441250.0,
+      "tailAreaMm2": 1035000.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5100.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5100.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F3-05",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 5000,
+          "retainedAreaMm2": 5418750.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              4400.0
+            ],
+            [
+              600.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              4450.0
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-11-SLOT1-R01",
+              "areaMm2": 151250.0,
+              "polygon": [
+                [
+                  1150.0,
+                  5000.0
+                ],
+                [
+                  1150.0,
+                  4450.0
+                ],
+                [
+                  600.0,
+                  5000.0
+                ]
+              ]
+            },
+            {
+              "regionId": "P13-SRC-11-SLOT1-R02",
+              "areaMm2": 180000.0,
+              "polygon": [
+                [
+                  0.0,
+                  5000.0
+                ],
+                [
+                  600.0,
+                  5000.0
+                ],
+                [
+                  0.0,
+                  4400.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F3-10",
+          "slotIndex": 2,
+          "sourceStartMm": 5000,
+          "sourceEndMm": 5100,
+          "retainedAreaMm2": 5000.0,
+          "retainedPolygon": [
+            [
+              100.0,
+              5000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ],
+            [
+              0.0,
+              5100.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-11-SLOT2-R01",
+              "areaMm2": 110000.0,
+              "polygon": [
+                [
+                  1150.0,
+                  5100.0
+                ],
+                [
+                  1150.0,
+                  5000.0
+                ],
+                [
+                  100.0,
+                  5000.0
+                ],
+                [
+                  0.0,
+                  5100.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-12",
+      "faceId": "F3",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F3-04",
+        "F3-09"
+      ],
+      "cutLengthSumMm": 5650,
+      "fullWidthTailLengthMm": 350,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 5175000.0,
+      "slotContourRemovalMm2": 1322500.0,
+      "tailAreaMm2": 402500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5650.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5650.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F3-04",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 4450,
+          "retainedAreaMm2": 4456250.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              3300.0
+            ],
+            [
+              1150.0,
+              4450.0
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-12-SLOT1-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  0.0,
+                  4450.0
+                ],
+                [
+                  1150.0,
+                  4450.0
+                ],
+                [
+                  0.0,
+                  3300.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F3-09",
+          "slotIndex": 2,
+          "sourceStartMm": 4450,
+          "sourceEndMm": 5650,
+          "retainedAreaMm2": 718750.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              4450.0
+            ],
+            [
+              0.0,
+              5650.0
+            ],
+            [
+              1150.0,
+              4500.0
+            ],
+            [
+              1150.0,
+              4450.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-12-SLOT2-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  1150.0,
+                  5650.0
+                ],
+                [
+                  1150.0,
+                  4500.0
+                ],
+                [
+                  0.0,
+                  5650.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-13",
+      "faceId": "F3",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F3-03",
+        "F3-08"
+      ],
+      "cutLengthSumMm": 5650,
+      "fullWidthTailLengthMm": 350,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 5175000.0,
+      "slotContourRemovalMm2": 1322500.0,
+      "tailAreaMm2": 402500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5650.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5650.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F3-03",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3350,
+          "retainedAreaMm2": 3191250.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              2200.0
+            ],
+            [
+              1150.0,
+              3350.0
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-13-SLOT1-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  0.0,
+                  3350.0
+                ],
+                [
+                  1150.0,
+                  3350.0
+                ],
+                [
+                  0.0,
+                  2200.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F3-08",
+          "slotIndex": 2,
+          "sourceStartMm": 3350,
+          "sourceEndMm": 5650,
+          "retainedAreaMm2": 1983750.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              3350.0
+            ],
+            [
+              0.0,
+              5650.0
+            ],
+            [
+              1150.0,
+              4500.0
+            ],
+            [
+              1150.0,
+              3350.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-13-SLOT2-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  1150.0,
+                  5650.0
+                ],
+                [
+                  1150.0,
+                  4500.0
+                ],
+                [
+                  0.0,
+                  5650.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-14",
+      "faceId": "F3",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F3-06",
+        "F3-01"
+      ],
+      "cutLengthSumMm": 5650,
+      "fullWidthTailLengthMm": 350,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 5175000.0,
+      "slotContourRemovalMm2": 1322500.0,
+      "tailAreaMm2": 402500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5650.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5650.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F3-06",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 4500,
+          "retainedAreaMm2": 4513750.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              4500.0
+            ],
+            [
+              1150.0,
+              3350.0
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-14-SLOT1-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  1150.0,
+                  4500.0
+                ],
+                [
+                  1150.0,
+                  3350.0
+                ],
+                [
+                  0.0,
+                  4500.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F3-01",
+          "slotIndex": 2,
+          "sourceStartMm": 4500,
+          "sourceEndMm": 5650,
+          "retainedAreaMm2": 661250.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              4500.0
+            ],
+            [
+              1150.0,
+              5650.0
+            ],
+            [
+              1150.0,
+              4500.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-14-SLOT2-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  0.0,
+                  5650.0
+                ],
+                [
+                  1150.0,
+                  5650.0
+                ],
+                [
+                  0.0,
+                  4500.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-15",
+      "faceId": "F3",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F3-07",
+        "F3-02"
+      ],
+      "cutLengthSumMm": 5650,
+      "fullWidthTailLengthMm": 350,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 5175000.0,
+      "slotContourRemovalMm2": 1322500.0,
+      "tailAreaMm2": 402500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5650.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5650.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F3-07",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3400,
+          "retainedAreaMm2": 3248750.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              3400.0
+            ],
+            [
+              1150.0,
+              2250.0
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-15-SLOT1-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  1150.0,
+                  3400.0
+                ],
+                [
+                  1150.0,
+                  2250.0
+                ],
+                [
+                  0.0,
+                  3400.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F3-02",
+          "slotIndex": 2,
+          "sourceStartMm": 3400,
+          "sourceEndMm": 5650,
+          "retainedAreaMm2": 1926250.0,
+          "retainedPolygon": [
+            [
+              0.0,
+              3400.0
+            ],
+            [
+              0.0,
+              4500.0
+            ],
+            [
+              1150.0,
+              5650.0
+            ],
+            [
+              1150.0,
+              3400.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-15-SLOT2-R01",
+              "areaMm2": 661250.0,
+              "polygon": [
+                [
+                  0.0,
+                  5650.0
+                ],
+                [
+                  1150.0,
+                  5650.0
+                ],
+                [
+                  0.0,
+                  4500.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-16",
+      "faceId": "F4",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F4-03",
+        "F4-08"
+      ],
+      "cutLengthSumMm": 5330,
+      "fullWidthTailLengthMm": 670,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 4717604.517423276,
+      "slotContourRemovalMm2": 1411895.4825767241,
+      "tailAreaMm2": 770500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5330.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5330.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F4-03",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 4890,
+          "retainedAreaMm2": 4652006.308606266,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              3207.0235421649154
+            ],
+            [
+              1150.0,
+              4883.422211932939
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-16-SLOT1-R01",
+              "areaMm2": 971493.6913937338,
+              "polygon": [
+                [
+                  0.0,
+                  4890.0
+                ],
+                [
+                  1150.0,
+                  4890.0
+                ],
+                [
+                  1150.0,
+                  4883.422211932939
+                ],
+                [
+                  0.0,
+                  3207.0235421649154
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F4-08",
+          "slotIndex": 2,
+          "sourceStartMm": 4890,
+          "sourceEndMm": 5330,
+          "retainedAreaMm2": 65598.20881700961,
+          "retainedPolygon": [
+            [
+              300.0,
+              4890.0
+            ],
+            [
+              0.0,
+              4890.0
+            ],
+            [
+              0.0,
+              5327.321392113397
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-16-SLOT2-R01",
+              "areaMm2": 440401.7911829904,
+              "polygon": [
+                [
+                  0.0,
+                  5330.0
+                ],
+                [
+                  1150.0,
+                  5330.0
+                ],
+                [
+                  1150.0,
+                  4890.0
+                ],
+                [
+                  300.0,
+                  4890.0
+                ],
+                [
+                  0.0,
+                  5327.321392113397
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-17",
+      "faceId": "F4",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F4-06",
+        "F4-01"
+      ],
+      "cutLengthSumMm": 5330,
+      "fullWidthTailLengthMm": 670,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 4190996.6744200597,
+      "slotContourRemovalMm2": 1938503.3255799403,
+      "tailAreaMm2": 770500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5330.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5330.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F4-06",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3650,
+          "retainedAreaMm2": 3227067.439303446,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              3644.344934278313
+            ],
+            [
+              1150.0,
+              1967.946264510289
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-17-SLOT1-R01",
+              "areaMm2": 970432.5606965539,
+              "polygon": [
+                [
+                  0.0,
+                  3650.0
+                ],
+                [
+                  1150.0,
+                  3650.0
+                ],
+                [
+                  1150.0,
+                  1967.946264510289
+                ],
+                [
+                  0.0,
+                  3644.344934278313
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F4-01",
+          "slotIndex": 2,
+          "sourceStartMm": 3650,
+          "sourceEndMm": 5330,
+          "retainedAreaMm2": 963929.2351166137,
+          "retainedPolygon": [
+            [
+              0.0,
+              3650.0
+            ],
+            [
+              1150.0,
+              5326.398669768024
+            ],
+            [
+              1150.0,
+              3650.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-17-SLOT2-R01",
+              "areaMm2": 968070.7648833863,
+              "polygon": [
+                [
+                  0.0,
+                  5330.0
+                ],
+                [
+                  1150.0,
+                  5330.0
+                ],
+                [
+                  1150.0,
+                  5326.398669768024
+                ],
+                [
+                  0.0,
+                  3650.0
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-18",
+      "faceId": "F4",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F4-02",
+        "F4-07"
+      ],
+      "cutLengthSumMm": 5330,
+      "fullWidthTailLengthMm": 670,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 4190996.6744200597,
+      "slotContourRemovalMm2": 1938503.32557994,
+      "tailAreaMm2": 770500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5330.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5330.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F4-02",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3280,
+          "retainedAreaMm2": 2807967.77186144,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1603.5117710824577
+            ],
+            [
+              1150.0,
+              3279.9104408504813
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-18-SLOT1-R01",
+              "areaMm2": 964032.2281385601,
+              "polygon": [
+                [
+                  0.0,
+                  3280.0
+                ],
+                [
+                  1150.0,
+                  3280.0
+                ],
+                [
+                  1150.0,
+                  3279.9104408504813
+                ],
+                [
+                  0.0,
+                  1603.5117710824577
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        },
+        {
+          "sheetId": "F4-07",
+          "slotIndex": 2,
+          "sourceStartMm": 3280,
+          "sourceEndMm": 5330,
+          "retainedAreaMm2": 1383028.9025586199,
+          "retainedPolygon": [
+            [
+              0.0,
+              3280.0
+            ],
+            [
+              0.0,
+              5320.833163195855
+            ],
+            [
+              1150.0,
+              3644.4344934278315
+            ],
+            [
+              1150.0,
+              3280.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-18-SLOT2-R01",
+              "areaMm2": 974471.09744138,
+              "polygon": [
+                [
+                  0.0,
+                  5330.0
+                ],
+                [
+                  1150.0,
+                  5330.0
+                ],
+                [
+                  1150.0,
+                  3644.4344934278315
+                ],
+                [
+                  0.0,
+                  5320.833163195855
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "UNVERIFIED_NEW_EAVE_EDGE"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-19",
+      "faceId": "F4",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F4-04"
+      ],
+      "cutLengthSumMm": 5840,
+      "fullWidthTailLengthMm": 160,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 6200852.90567455,
+      "slotContourRemovalMm2": 515147.0943254507,
+      "tailAreaMm2": 184000.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5840.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5840.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F4-04",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 5840,
+          "retainedAreaMm2": 6200852.90567455,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              4810.535313247373
+            ],
+            [
+              700.0,
+              5830.951894845301
+            ],
+            [
+              1150.0,
+              5174.969806675204
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-19-SLOT1-R01",
+              "areaMm2": 515147.0943254507,
+              "polygon": [
+                [
+                  0.0,
+                  5840.0
+                ],
+                [
+                  1150.0,
+                  5840.0
+                ],
+                [
+                  1150.0,
+                  5174.969806675204
+                ],
+                [
+                  700.0,
+                  5830.951894845301
+                ],
+                [
+                  0.0,
+                  4810.535313247373
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-20",
+      "faceId": "F4",
+      "sourceRectMm": {
+        "length": 6000,
+        "grossWidth": 1150
+      },
+      "sheetIds": [
+        "F4-05"
+      ],
+      "cutLengthSumMm": 5250,
+      "fullWidthTailLengthMm": 750,
+      "nominalGrossAreaMm2": 6900000.0,
+      "retainedAreaMm2": 5071105.976048272,
+      "slotContourRemovalMm2": 966394.0239517278,
+      "tailAreaMm2": 862500.0,
+      "fullWidthTailPolygon": [
+        [
+          1150.0,
+          5250.0
+        ],
+        [
+          1150.0,
+          6000.0
+        ],
+        [
+          0.0,
+          6000.0
+        ],
+        [
+          0.0,
+          5250.0
+        ]
+      ],
+      "pieces": [
+        {
+          "sheetId": "F4-05",
+          "slotIndex": 1,
+          "sourceStartMm": 0,
+          "sourceEndMm": 5250,
+          "retainedAreaMm2": 5071105.976048272,
+          "retainedPolygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5247.85670536077
+            ],
+            [
+              1150.0,
+              3571.4580355927465
+            ],
+            [
+              1150.0,
+              0.0
+            ]
+          ],
+          "slotRemovedRegions": [
+            {
+              "regionId": "P13-SRC-20-SLOT1-R01",
+              "areaMm2": 966394.0239517278,
+              "polygon": [
+                [
+                  0.0,
+                  5250.0
+                ],
+                [
+                  1150.0,
+                  5250.0
+                ],
+                [
+                  1150.0,
+                  3571.4580355927465
+                ],
+                [
+                  0.0,
+                  5247.85670536077
+                ]
+              ]
+            }
+          ],
+          "newCutEndStatus": "SOURCE_END_ASSUMPTION_UNVERIFIED"
+        }
+      ],
+      "factoryApproval": "UNKNOWN",
+      "orderExportAllowed": false
+    }
+  ]
+}

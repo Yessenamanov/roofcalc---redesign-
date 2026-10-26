@@ -1,0 +1,862 @@
+{
+  "schema": "STAGE18C_S13_PLANNED_CO_CUT_DESIGN_ORACLE_V2",
+  "classification": "PROPOSED / TEST_ONLY / NOT_IMPLEMENTED / NOT_ORDER_READY",
+  "inputBaseline": "HAPPY_S13_10000_8000_3000.json",
+  "profile": {
+    "grossWidthMm": 1150,
+    "effectiveWidthMm": 1100,
+    "nominalSourceLengthMm": 6000,
+    "lengthStepMm": 10
+  },
+  "capability": {
+    "mode": "PLANNED_MULTI_PIECE_FULL_WIDTH",
+    "baselineMode": "DEDICATED_ONE_SOURCE_PER_SHEET",
+    "offcutReuseAllowedInCurrentRuntime": false,
+    "reuseOfDiagonalOffcuts": false,
+    "piecesAreWholeInstalledSheets": true,
+    "changeToRoofLayout": false,
+    "newEndLapsOnRoof": false,
+    "flipOrRotate": false,
+    "sameFaceOnly": true,
+    "kerfMm": null,
+    "trimAndNewEavePermission": "UNKNOWN",
+    "manufacturerApproval": "UNKNOWN",
+    "orderExportAllowed": false
+  },
+  "summary": {
+    "installedSheetCount": 36,
+    "dedicatedSourceBlankCount": 36,
+    "dedicatedSourceRunningLengthMm": 216000,
+    "dedicatedGrossAreaMm2": 248400000,
+    "plannedSourceBlankCount": 20,
+    "plannedSourceRunningLengthMm": 120000,
+    "plannedGrossAreaMm2": 138000000,
+    "plannedPairedSources": 16,
+    "plannedSinglePieceSources": 4,
+    "selectedLengthSumMm": 109560,
+    "unallocatedFullWidthEquivalentLengthMm": 10440,
+    "minSlackPairedSourceMm": 350,
+    "lowerBoundLongPartsCount": 20,
+    "lowerBoundThresholdMm": 3000,
+    "possibleSavingBlanks": 16,
+    "possibleSavingRunningLengthMm": 96000,
+    "possibleSavingGrossAreaMm2": 110400000,
+    "roofCoverAreaMm2": 96647615.1587624,
+    "retainedAreaMm2": 100990613.49597242,
+    "lapAreaMm2": 4342998.33721003,
+    "plannedRemovedAreaMm2": 37009386.504027575
+  },
+  "proofBoundary": [
+    "20 is a lower bound only for one-dimensional whole-width segments with fixed nominal selected lengths and no nesting of diagonal shapes.",
+    "Each existing installed sheet polygon is translated along one original 6000×1150 full-width source without mirroring or rotation.",
+    "Segments share a nominal cut boundary; kerf and allowable source end trims are unknown and not included.",
+    "This is an existence witness under nominal geometry, NOT a factory-proven cut program or a safe purchasing alternative.",
+    "The existing 36-source runtime and all original sheet IDs remain unchanged until a separate explicitly approved implementation."
+  ],
+  "sources": [
+    {
+      "plannedSourceId": "P13-SRC-01",
+      "faceId": "F1",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F1-05",
+          "selectedLengthMm": 5000,
+          "sourceStartMm": 0,
+          "sourceEndMm": 5000,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F1-05"
+        },
+        {
+          "sheetId": "F1-10",
+          "selectedLengthMm": 100,
+          "sourceStartMm": 5000,
+          "sourceEndMm": 5100,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 5000,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F1-10"
+        }
+      ],
+      "cutLengthSumMm": 5100,
+      "unusedFullWidthEquivalentLengthMm": 900,
+      "unallocatedAreaMm2": 1476250.0,
+      "retainedAreaMm2": 5423750.0,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 900,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-02",
+      "faceId": "F1",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F1-04",
+          "selectedLengthMm": 4450,
+          "sourceStartMm": 0,
+          "sourceEndMm": 4450,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F1-04"
+        },
+        {
+          "sheetId": "F1-09",
+          "selectedLengthMm": 1200,
+          "sourceStartMm": 4450,
+          "sourceEndMm": 5650,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 4450,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F1-09"
+        }
+      ],
+      "cutLengthSumMm": 5650,
+      "unusedFullWidthEquivalentLengthMm": 350,
+      "unallocatedAreaMm2": 1725000.0,
+      "retainedAreaMm2": 5175000.0,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 350,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-03",
+      "faceId": "F1",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F1-03",
+          "selectedLengthMm": 3350,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3350,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F1-03"
+        },
+        {
+          "sheetId": "F1-08",
+          "selectedLengthMm": 2300,
+          "sourceStartMm": 3350,
+          "sourceEndMm": 5650,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 3350,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F1-08"
+        }
+      ],
+      "cutLengthSumMm": 5650,
+      "unusedFullWidthEquivalentLengthMm": 350,
+      "unallocatedAreaMm2": 1725000.0,
+      "retainedAreaMm2": 5175000.0,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 350,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-04",
+      "faceId": "F1",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F1-06",
+          "selectedLengthMm": 4500,
+          "sourceStartMm": 0,
+          "sourceEndMm": 4500,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F1-06"
+        },
+        {
+          "sheetId": "F1-01",
+          "selectedLengthMm": 1150,
+          "sourceStartMm": 4500,
+          "sourceEndMm": 5650,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 4500,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F1-01"
+        }
+      ],
+      "cutLengthSumMm": 5650,
+      "unusedFullWidthEquivalentLengthMm": 350,
+      "unallocatedAreaMm2": 1725000.0,
+      "retainedAreaMm2": 5175000.0,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 350,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-05",
+      "faceId": "F1",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F1-07",
+          "selectedLengthMm": 3400,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3400,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F1-07"
+        },
+        {
+          "sheetId": "F1-02",
+          "selectedLengthMm": 2250,
+          "sourceStartMm": 3400,
+          "sourceEndMm": 5650,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 3400,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F1-02"
+        }
+      ],
+      "cutLengthSumMm": 5650,
+      "unusedFullWidthEquivalentLengthMm": 350,
+      "unallocatedAreaMm2": 1725000.0,
+      "retainedAreaMm2": 5175000.0,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 350,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-06",
+      "faceId": "F2",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F2-03",
+          "selectedLengthMm": 4890,
+          "sourceStartMm": 0,
+          "sourceEndMm": 4890,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F2-03"
+        },
+        {
+          "sheetId": "F2-08",
+          "selectedLengthMm": 440,
+          "sourceStartMm": 4890,
+          "sourceEndMm": 5330,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 4890,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F2-08"
+        }
+      ],
+      "cutLengthSumMm": 5330,
+      "unusedFullWidthEquivalentLengthMm": 670,
+      "unallocatedAreaMm2": 2182395.482576724,
+      "retainedAreaMm2": 4717604.517423276,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 670,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-07",
+      "faceId": "F2",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F2-06",
+          "selectedLengthMm": 3650,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3650,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F2-06"
+        },
+        {
+          "sheetId": "F2-01",
+          "selectedLengthMm": 1680,
+          "sourceStartMm": 3650,
+          "sourceEndMm": 5330,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 3650,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F2-01"
+        }
+      ],
+      "cutLengthSumMm": 5330,
+      "unusedFullWidthEquivalentLengthMm": 670,
+      "unallocatedAreaMm2": 2709003.3255799403,
+      "retainedAreaMm2": 4190996.6744200597,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 670,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-08",
+      "faceId": "F2",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F2-02",
+          "selectedLengthMm": 3280,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3280,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F2-02"
+        },
+        {
+          "sheetId": "F2-07",
+          "selectedLengthMm": 2050,
+          "sourceStartMm": 3280,
+          "sourceEndMm": 5330,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 3280,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F2-07"
+        }
+      ],
+      "cutLengthSumMm": 5330,
+      "unusedFullWidthEquivalentLengthMm": 670,
+      "unallocatedAreaMm2": 2709003.3255799403,
+      "retainedAreaMm2": 4190996.6744200597,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 670,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-09",
+      "faceId": "F2",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F2-04",
+          "selectedLengthMm": 5840,
+          "sourceStartMm": 0,
+          "sourceEndMm": 5840,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F2-04"
+        }
+      ],
+      "cutLengthSumMm": 5840,
+      "unusedFullWidthEquivalentLengthMm": 160,
+      "unallocatedAreaMm2": 699147.0943254507,
+      "retainedAreaMm2": 6200852.90567455,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": null,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-10",
+      "faceId": "F2",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F2-05",
+          "selectedLengthMm": 5250,
+          "sourceStartMm": 0,
+          "sourceEndMm": 5250,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F2-05"
+        }
+      ],
+      "cutLengthSumMm": 5250,
+      "unusedFullWidthEquivalentLengthMm": 750,
+      "unallocatedAreaMm2": 1828894.023951728,
+      "retainedAreaMm2": 5071105.976048272,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": null,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-11",
+      "faceId": "F3",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F3-05",
+          "selectedLengthMm": 5000,
+          "sourceStartMm": 0,
+          "sourceEndMm": 5000,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F3-05"
+        },
+        {
+          "sheetId": "F3-10",
+          "selectedLengthMm": 100,
+          "sourceStartMm": 5000,
+          "sourceEndMm": 5100,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 5000,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F3-10"
+        }
+      ],
+      "cutLengthSumMm": 5100,
+      "unusedFullWidthEquivalentLengthMm": 900,
+      "unallocatedAreaMm2": 1476250.0,
+      "retainedAreaMm2": 5423750.0,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 900,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-12",
+      "faceId": "F3",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F3-04",
+          "selectedLengthMm": 4450,
+          "sourceStartMm": 0,
+          "sourceEndMm": 4450,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F3-04"
+        },
+        {
+          "sheetId": "F3-09",
+          "selectedLengthMm": 1200,
+          "sourceStartMm": 4450,
+          "sourceEndMm": 5650,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 4450,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F3-09"
+        }
+      ],
+      "cutLengthSumMm": 5650,
+      "unusedFullWidthEquivalentLengthMm": 350,
+      "unallocatedAreaMm2": 1725000.0,
+      "retainedAreaMm2": 5175000.0,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 350,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-13",
+      "faceId": "F3",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F3-03",
+          "selectedLengthMm": 3350,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3350,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F3-03"
+        },
+        {
+          "sheetId": "F3-08",
+          "selectedLengthMm": 2300,
+          "sourceStartMm": 3350,
+          "sourceEndMm": 5650,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 3350,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F3-08"
+        }
+      ],
+      "cutLengthSumMm": 5650,
+      "unusedFullWidthEquivalentLengthMm": 350,
+      "unallocatedAreaMm2": 1725000.0,
+      "retainedAreaMm2": 5175000.0,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 350,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-14",
+      "faceId": "F3",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F3-06",
+          "selectedLengthMm": 4500,
+          "sourceStartMm": 0,
+          "sourceEndMm": 4500,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F3-06"
+        },
+        {
+          "sheetId": "F3-01",
+          "selectedLengthMm": 1150,
+          "sourceStartMm": 4500,
+          "sourceEndMm": 5650,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 4500,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F3-01"
+        }
+      ],
+      "cutLengthSumMm": 5650,
+      "unusedFullWidthEquivalentLengthMm": 350,
+      "unallocatedAreaMm2": 1725000.0,
+      "retainedAreaMm2": 5175000.0,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 350,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-15",
+      "faceId": "F3",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F3-07",
+          "selectedLengthMm": 3400,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3400,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F3-07"
+        },
+        {
+          "sheetId": "F3-02",
+          "selectedLengthMm": 2250,
+          "sourceStartMm": 3400,
+          "sourceEndMm": 5650,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 3400,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F3-02"
+        }
+      ],
+      "cutLengthSumMm": 5650,
+      "unusedFullWidthEquivalentLengthMm": 350,
+      "unallocatedAreaMm2": 1725000.0,
+      "retainedAreaMm2": 5175000.0,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 350,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-16",
+      "faceId": "F4",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F4-03",
+          "selectedLengthMm": 4890,
+          "sourceStartMm": 0,
+          "sourceEndMm": 4890,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F4-03"
+        },
+        {
+          "sheetId": "F4-08",
+          "selectedLengthMm": 440,
+          "sourceStartMm": 4890,
+          "sourceEndMm": 5330,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 4890,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F4-08"
+        }
+      ],
+      "cutLengthSumMm": 5330,
+      "unusedFullWidthEquivalentLengthMm": 670,
+      "unallocatedAreaMm2": 2182395.482576724,
+      "retainedAreaMm2": 4717604.517423276,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 670,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-17",
+      "faceId": "F4",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F4-06",
+          "selectedLengthMm": 3650,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3650,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F4-06"
+        },
+        {
+          "sheetId": "F4-01",
+          "selectedLengthMm": 1680,
+          "sourceStartMm": 3650,
+          "sourceEndMm": 5330,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 3650,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F4-01"
+        }
+      ],
+      "cutLengthSumMm": 5330,
+      "unusedFullWidthEquivalentLengthMm": 670,
+      "unallocatedAreaMm2": 2709003.3255799403,
+      "retainedAreaMm2": 4190996.6744200597,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 670,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-18",
+      "faceId": "F4",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F4-02",
+          "selectedLengthMm": 3280,
+          "sourceStartMm": 0,
+          "sourceEndMm": 3280,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F4-02"
+        },
+        {
+          "sheetId": "F4-07",
+          "selectedLengthMm": 2050,
+          "sourceStartMm": 3280,
+          "sourceEndMm": 5330,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 3280,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F4-07"
+        }
+      ],
+      "cutLengthSumMm": 5330,
+      "unusedFullWidthEquivalentLengthMm": 670,
+      "unallocatedAreaMm2": 2709003.3255799403,
+      "retainedAreaMm2": 4190996.6744200597,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": 670,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-19",
+      "faceId": "F4",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F4-04",
+          "selectedLengthMm": 5840,
+          "sourceStartMm": 0,
+          "sourceEndMm": 5840,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F4-04"
+        }
+      ],
+      "cutLengthSumMm": 5840,
+      "unusedFullWidthEquivalentLengthMm": 160,
+      "unallocatedAreaMm2": 699147.0943254507,
+      "retainedAreaMm2": 6200852.90567455,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": null,
+      "kerfAndFactoryRulesVerified": false
+    },
+    {
+      "plannedSourceId": "P13-SRC-20",
+      "faceId": "F4",
+      "nominalSourceLengthMm": 6000,
+      "grossWidthMm": 1150,
+      "pieces": [
+        {
+          "sheetId": "F4-05",
+          "selectedLengthMm": 5250,
+          "sourceStartMm": 0,
+          "sourceEndMm": 5250,
+          "localToSource": {
+            "xOffsetMm": 0,
+            "yOffsetMm": 0,
+            "rotateDeg": 0,
+            "mirrorX": false,
+            "mirrorY": false
+          },
+          "retainedPolygonFromBaseOracle": "HAPPY_S13_10000_8000_3000.json#sheets/F4-05"
+        }
+      ],
+      "cutLengthSumMm": 5250,
+      "unusedFullWidthEquivalentLengthMm": 750,
+      "unallocatedAreaMm2": 1828894.023951728,
+      "retainedAreaMm2": 5071105.976048272,
+      "grossBlankAreaMm2": 6900000,
+      "nominalMinimumJointKerfSlackMm": null,
+      "kerfAndFactoryRulesVerified": false
+    }
+  ]
+}

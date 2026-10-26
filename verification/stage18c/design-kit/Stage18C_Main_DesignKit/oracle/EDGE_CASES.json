@@ -1,0 +1,58 @@
+{
+  "cases": {
+    "HAPPY_S13_10000_8000_3000": {
+      "L": 10000,
+      "W": 8000,
+      "h": 3000,
+      "blankCount": 36,
+      "wholeRoofStockValid": true,
+      "maxSelectedMm": 5840,
+      "grossOrderAreaM2": 248.4
+    },
+    "ORIGINAL_S13_12000_8000_3000_MUST_REJECT": {
+      "L": 12000,
+      "W": 8000,
+      "h": 3000,
+      "blankCount": 38,
+      "wholeRoofStockValid": false,
+      "maxSelectedMm": 6710,
+      "grossOrderAreaM2": 262.2
+    },
+    "EDGE_9950": {
+      "L": 9950,
+      "W": 8000,
+      "h": 3000,
+      "blankCount": 34,
+      "wholeRoofStockValid": true,
+      "maxSelectedMm": 5810,
+      "grossOrderAreaM2": 234.6
+    },
+    "EDGE_9951": {
+      "L": 9951,
+      "W": 8000,
+      "h": 3000,
+      "blankCount": 36,
+      "wholeRoofStockValid": true,
+      "maxSelectedMm": 5810,
+      "grossOrderAreaM2": 248.4
+    },
+    "HEIGHT_3316": {
+      "L": 10000,
+      "W": 8000,
+      "h": 3316,
+      "blankCount": 36,
+      "wholeRoofStockValid": true,
+      "maxSelectedMm": 6000,
+      "grossOrderAreaM2": 248.4
+    },
+    "HEIGHT_3317": {
+      "L": 10000,
+      "W": 8000,
+      "h": 3317,
+      "blankCount": 36,
+      "wholeRoofStockValid": false,
+      "maxSelectedMm": 6010,
+      "grossOrderAreaM2": 248.4
+    }
+  }
+}

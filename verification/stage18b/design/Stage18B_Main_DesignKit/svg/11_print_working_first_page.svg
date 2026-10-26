@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="800" version="1.1" viewBox="0 0 1250 800" width="1250">
+  <defs/>
+  <rect fill="#FFFFFF" height="800" rx="0" stroke="none" stroke-width="1" width="1250" x="0" y="0"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="44" y="54">КРОВЕЛЬНЫЙ ИНЖЕНЕР  /  MAIN DESIGN</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="bold" opacity="1" text-anchor="start" x="44" y="100">11 · рабочая ведомость: первая страница, A4 landscape</text>
+  <line stroke="#BDCFD9" stroke-dasharray="none" stroke-width="1.5" x1="44" x2="1206" y1="119" y2="119"/>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="44" y="769">S12 · ДРАФТ · НЕ ДЛЯ ЗАКАЗА  |  2D: карнизы и стороны заданы по схеме</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="bold" opacity="1" text-anchor="start" x="62" y="163">S12  ·  ЧЕТЫРЕ СКАТА / ПРЕДВАРИТЕЛЬНО</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" font-weight="bold" opacity="1" text-anchor="start" x="62" y="207">Нужно купить: 38 исходников × 6000 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="normal" opacity="1" text-anchor="start" x="62" y="243">228 пог. м · 262,2 м² брутто · PROFIL DRAFT</text>
+  <rect fill="#FFF1E3" height="64" rx="8" stroke="#CB9A6A" stroke-width="1" width="1120" x="62" y="271"/>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" opacity="1" text-anchor="start" x="78" y="297">ВАЖНО: нет добавленных свесов/отступов · реальные резы и замки НЕ проверены</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" opacity="1" text-anchor="start" x="78" y="321">Обрезки НЕ уменьшают закупку: повторное использование выключено.</text>
+  <polygon fill="#C7E6F1" opacity="1" points="100.0,650.0 520.0,650.0 436.00000000000006,527.5 170.0,527.5" stroke="#14384A" stroke-width="1.6"/>
+  <polygon fill="#F9D8B0" opacity="1" points="520.0,650.0 520.0,370.0 436.00000000000006,527.5" stroke="#14384A" stroke-width="1.6"/>
+  <polygon fill="#E4DCF7" opacity="1" points="520.0,370.0 100.0,370.0 170.0,527.5 436.00000000000006,527.5" stroke="#14384A" stroke-width="1.6"/>
+  <polygon fill="#BEE7D7" opacity="1" points="100.0,370.0 100.0,650.0 170.0,527.5" stroke="#14384A" stroke-width="1.6"/>
+  <line stroke="#14384A" stroke-dasharray="none" stroke-width="4" x1="170.0" x2="436.00000000000006" y1="527.5" y2="527.5"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="620" y="396">F1  ·  передний</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="normal" opacity="1" text-anchor="start" x="925" y="396">11 шт. × 6000</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="620" y="460">F2  ·  правый</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="normal" opacity="1" text-anchor="start" x="925" y="460">8 шт. × 6000</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="620" y="524">F3  ·  задний</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="normal" opacity="1" text-anchor="start" x="925" y="524">11 шт. × 6000</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="620" y="588">F4  ·  левый</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="normal" opacity="1" text-anchor="start" x="925" y="588">8 шт. × 6000</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="bold" opacity="1" text-anchor="start" x="620" y="685">Полный список IDs и резов — в приложении.</text>
+</svg>

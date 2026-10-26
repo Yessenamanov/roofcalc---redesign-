@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="800" version="1.1" viewBox="0 0 1280 800" width="1280">
+  <defs/>
+  <rect fill="#FFFFFF" height="800" rx="0" stroke="none" stroke-width="1" width="1280" x="0" y="0"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="44" y="54">КРОВЕЛЬНЫЙ ИНЖЕНЕР  /  MAIN DESIGN</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="bold" opacity="1" text-anchor="start" x="44" y="100">02 · F1: развёртка по истинному скату</text>
+  <line stroke="#BDCFD9" stroke-dasharray="none" stroke-width="1.5" x1="44" x2="1236" y1="119" y2="119"/>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="44" y="769">S12 · ДРАФТ · НЕ ДЛЯ ЗАКАЗА  |  2D: карнизы и стороны заданы по схеме</text>
+  <polygon fill="#C7E6F1" opacity="1" points="96.0,567.3694898807321 185.125,367.63203319931284 185.125,567.3694898807321" stroke="#14384A" stroke-width="1.1"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="middle" x="140.5625" y="592.3694898807321">01</text>
+  <polygon fill="#C7E6F1" opacity="1" points="181.25,567.3694898807321 181.25,376.3162704463331 251.0,219.99999999999955 270.375,219.99999999999955 270.375,567.3694898807321" stroke="#14384A" stroke-width="1.1"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="middle" x="225.8125" y="592.3694898807321">02</text>
+  <polygon fill="#C7E6F1" opacity="1" points="266.5,567.3694898807321 266.5,219.99999999999955 355.625,219.99999999999955 355.625,567.3694898807321" stroke="#14384A" stroke-width="1.1"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="middle" x="311.0625" y="592.3694898807321">03</text>
+  <polygon fill="#C7E6F1" opacity="1" points="351.75,567.3694898807321 351.75,219.99999999999955 440.875,219.99999999999955 440.875,567.3694898807321" stroke="#14384A" stroke-width="1.1"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="middle" x="396.3125" y="592.3694898807321">04</text>
+  <polygon fill="#C7E6F1" opacity="1" points="437.0,567.3694898807321 437.0,219.99999999999955 526.125,219.99999999999955 526.125,567.3694898807321" stroke="#14384A" stroke-width="1.1"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="middle" x="481.5625" y="592.3694898807321">05</text>
+  <polygon fill="#C7E6F1" opacity="1" points="522.25,567.3694898807321 522.25,219.99999999999955 611.375,219.99999999999955 611.375,567.3694898807321" stroke="#14384A" stroke-width="1.1"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="middle" x="566.8125" y="592.3694898807321">06</text>
+  <polygon fill="#C7E6F1" opacity="1" points="607.5,567.3694898807321 607.5,219.99999999999955 696.625,219.99999999999955 696.625,567.3694898807321" stroke="#14384A" stroke-width="1.1"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="middle" x="652.0625" y="592.3694898807321">07</text>
+  <polygon fill="#C7E6F1" opacity="1" points="692.75,567.3694898807321 692.75,219.99999999999955 781.875,219.99999999999955 781.875,567.3694898807321" stroke="#14384A" stroke-width="1.1"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="middle" x="737.3125" y="592.3694898807321">08</text>
+  <polygon fill="#C7E6F1" opacity="1" points="778.0,567.3694898807321 778.0,219.99999999999955 840.0,219.99999999999955 867.125,270.65805060760607 867.125,567.3694898807321" stroke="#14384A" stroke-width="1.1"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="middle" x="822.5625" y="592.3694898807321">09</text>
+  <polygon fill="#C7E6F1" opacity="1" points="863.25,567.3694898807321 863.25,263.4211862350931 952.375,429.8690668029386 952.375,567.3694898807321" stroke="#14384A" stroke-width="1.1"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="middle" x="907.8125" y="592.3694898807321">10</text>
+  <polygon fill="#F5B36C" opacity="1" points="1026.0,567.3694898807321 948.5,567.3694898807321 948.5,422.6322024304256" stroke="#91542C" stroke-width="2.8"/>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="bold" opacity="1" text-anchor="middle" x="993.0625" y="592.3694898807321">11</text>
+  <polygon fill="none" opacity="1" points="96.0,567.3694898807321 1026.0,567.3694898807321 840.0,220.00000000000006 251.0,220.00000000000006" stroke="#14384A" stroke-width="3"/>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" opacity="1" text-anchor="start" x="96" y="151">Карниз E0 → E1 · отсчёт от E0</text>
+  <text fill="#537083" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="normal" opacity="1" text-anchor="start" x="96" y="185">Вверх по скату ↑ · развёртка НЕ план</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="bold" opacity="1" text-anchor="start" x="1050" y="245">F1</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="normal" opacity="1" text-anchor="start" x="1050" y="285">11 листов</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="bold" opacity="1" text-anchor="start" x="1050" y="328">43,925 м²</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="1050" y="357">истинное покрытие</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="1050" y="416">6000 × 1150 мм</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" opacity="1" text-anchor="start" x="1050" y="443">каждый исходник</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" opacity="1" text-anchor="start" x="1050" y="500">Последний лист:</text>
+  <text fill="#14384A" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="bold" opacity="1" text-anchor="start" x="1050" y="530">F1-11</text>
+  <text fill="#91542C" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" opacity="1" text-anchor="start" x="1050" y="580">Обрезки не используем повторно</text>
+</svg>

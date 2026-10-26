@@ -1,0 +1,11 @@
+01_S11_plan.svg 134 KiB
+02_S11_unfolded.svg 145 KiB
+03_F2-04_source_cut.svg 170 KiB
+04_T17_trapezoid_orientation.svg 137 KiB
+05_desktop_connected.svg 173 KiB
+06_mobile_sheet_navigation.svg 118 KiB
+07_print_sheet.svg 154 KiB
+08_no_partial_purchase.svg 145 KiB
+09_roof_types.svg 96 KiB
+10_data_integrity.svg 141 KiB
+DATA: 38 sheets 262.2 129.53249116055443 123.94112549695429 5.591365663600159 132.66750883944556

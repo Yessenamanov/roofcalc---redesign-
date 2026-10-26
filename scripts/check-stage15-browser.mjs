@@ -1,0 +1,60 @@
+// Synthetic isolated Chrome session; never opens the user's browser profile.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {createServer} from 'node:http';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {performance} from 'node:perf_hooks';
+const {chromium}=createRequire(import.meta.url)('C:/Users/ASUS/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const out=resolve('verification/stage15'),app=resolve(out,'app'),origin='http://127.0.0.1:4320',start=performance.now();
+const report={status:'RUNNING',cases:[],errors:[],external:[],actions:0};await mkdir(out,{recursive:true});
+const server=createServer(async(req,res)=>{let path=req.url.split('?')[0];if(path==='/app/')path='/app/index.html';if(!/^\/app\/[a-zA-Z0-9_./-]+$/.test(path)||path.includes('..'))return res.writeHead(404).end();try{const body=await readFile(resolve(app,path.slice(5)));res.setHeader('Content-Type',path.endsWith('.html')?'text/html':/\.(mjs|js)$/.test(path)?'text/javascript':path.endsWith('.png')?'image/png':'application/json');res.end(body);}catch{res.writeHead(404).end();}});
+await new Promise(r=>server.listen(4320,'127.0.0.1',r));let serverClosed=false;
+const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}),ctx=await browser.newContext({viewport:{width:1440,height:1100}}),p=await ctx.newPage();p.setDefaultTimeout(10000);
+p.on('pageerror',e=>report.errors.push(e.message));ctx.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin))report.external.push(r.url());});
+const snap=()=>p.evaluate(()=>window.physicalSnapshot),click=async selector=>{report.actions++;await p.locator(selector).click();};
+async function stage(s){await click('button[data-stage="'+s+'"]');}
+async function set(id,value){const e=p.locator('#'+id);await e.evaluate(e=>{for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});report.actions++;if(await e.evaluate(e=>e.tagName==='SELECT'))await e.selectOption(value);else await e.fill(value);}
+async function ready(){await p.waitForFunction(()=>document.querySelector('#project-save-state')&&!document.querySelector('.controls').inert);}
+async function calc(){await click('#calculate');await p.waitForFunction(()=>window.physicalSnapshot||document.querySelector('#status').classList.contains('invalid'));}
+async function saved(){await p.waitForFunction(()=>document.querySelector('#project-save-state').textContent==='Изменения сохранены');}
+async function noStale(){assert.equal(await snap(),null);assert.equal(await p.locator('#schedule tr').count(),0);assert.equal(await p.locator('#cover-print-root').count(),0);assert.equal(await p.locator('#print-calculation').isDisabled(),true);assert.equal(await p.locator('#stock-card').count(),0);}
+async function print(name){
+ const before=await snap();await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+ const actual=await p.locator('#cover-print-root .stock-print-schedule tbody tr').evaluateAll(rows=>rows.map(r=>[r.dataset.sheetId,[...r.cells].map(c=>c.textContent)]));
+ const live=await p.locator('#schedule tr').evaluateAll(rows=>rows.map(r=>[r.dataset.sheetId,[...r.cells].map(c=>c.textContent)]));assert.deepEqual(actual,live);assert.equal(actual.length,before.schedule.length);
+ const f=v=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:6}).format(v);
+ for(const r of before.schedule){const row=actual.find(a=>a[0]===r.id)[1];assert.equal(row[2],f(r.requiredCover.lengthMm));assert.equal(row[3],'6 000');assert.equal(row[4],f(r.cutTarget.lengthMm));}
+ assert.match(await p.locator('#cover-print-root').textContent(),/Заказный экспорт запрещён/);await p.pdf({path:resolve(out,name+'.pdf'),preferCSSPageSize:true,printBackground:true});
+ await writeFile(resolve(out,name+'-expected.json'),JSON.stringify({snapshot:before,rows:actual,printAndScreenEqual:true},null,2));
+ report.cases.push({name,printRows:actual.length,printAndScreenEqual:true,pass:true});
+}
+async function screenshot(name,width,view){await p.setViewportSize({width,height:1000});await stage('result');await click('button[data-view="'+view+'"]');await p.locator(view==='schedule'?'.schedule-panel':'.drawing-panel').scrollIntoViewIfNeeded();assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:resolve(out,name+'.png'),fullPage:true});}
+try{
+ await p.goto(origin+'/app/');await ready();report.browser=browser.version();await stage('roof');await set('shape','CONNECTED');await set('family','S19');await stage('material');await set('cover-eave','0');await set('cover-ridge','0');await set('cover-mode','WHOLE');await set('step-length','10');await calc();const legacy=await snap();assert.equal(legacy.schedule.length,22);
+ await stage('material');await set('supply-mode','STANDARD_6000');await noStale();await calc();const stock=await snap();assert.equal(stock.metrics.runningLengthMm,132000);assert.equal(stock.schedule.at(-1).cutTarget.lengthMm,5840);assert.equal(stock.orderExportAllowed,false);
+ const svgIds=await p.locator('[data-stock-view=overview] [data-sheet-id]').evaluateAll(es=>es.map(e=>e.dataset.sheetId));assert.deepEqual(svgIds,stock.schedule.map(r=>r.id));
+ await stage('result');await click('button[data-view=overview]');await click('[data-stock-view=overview] [data-sheet-id="F2-11"]');assert.match(await p.locator('#stock-card').textContent(),/F2-11/);assert.match(await p.locator('#stock-card').textContent(),/1 000/);
+ await click('button[data-view=layout]');assert.equal(await p.locator('[data-stock-view=layout][data-face-id=F2]').isVisible(),true);await click('button[data-view=cut]');assert.equal(await p.locator('#stock-cut-view [data-cut-sheet-id]').getAttribute('data-cut-sheet-id'),'F2-11');assert.match(await p.locator('#stock-cut-view').textContent(),/160 × 1 150/);await print('s19-grid10');
+ for(const width of [1440,390,320])for(const view of ['overview','layout','cut','schedule'])await screenshot(view+'-'+width,width,view);
+ await p.setViewportSize({width:1440,height:1100});await stage('material');await set('supply-mode','CUT_TO_SIZE');await noStale();await calc();assert.deepEqual(await snap(),legacy);// legacy byte-equivalent snapshot, including all metrics
+ report.cases.push({name:'Stock → custom restores byte-equivalent Stage14 snapshot and invalidates print',pass:true});
+ await stage('material');await set('supply-mode','STANDARD_6000');await set('step-length','');await calc();assert.equal((await snap()).schedule.at(-1).cutTarget.lengthMm,(await snap()).schedule.at(-1).requiredLengthMm);await print('s19-no-grid');
+ await stage('material');await set('cover-eave','70');await set('cover-ridge','50');await calc();const boundary=await snap();assert.ok(boundary.drawings[0].cover.y<0);assert.equal(await p.locator('[data-stock-view=layout] [data-measured-outline]').count(),2);assert.match(await p.locator('[data-stock-view=layout][data-face-id=F1]').textContent(),/Выпуск 70 мм/);report.cases.push({name:'Measured outline stays distinct from eave release and ridge gap',pass:true});await set('cover-eave','0');await set('cover-ridge','0');
+ await stage('roof');await set('connected-h','6000');await noStale();await calc();assert.equal(await snap(),null);assert.match(await p.locator('#explanation').textContent(),/6000/);await set('connected-h','3000');
+ await set('family','S20');await calc();assert.equal(await snap(),null);assert.match(await p.locator('#explanation').textContent(),/два|двух/);await set('family','S19');
+ await stage('material');await set('material','METAL_TILE');await calc();assert.equal(await snap(),null);assert.equal(await p.locator('#supply-mode').inputValue(),'STANDARD_6000');await set('material','PROFILED_SHEET');
+ report.cases.push({name:'Oversize, unsupported family and metal reject; no silent material/supply changes',pass:true});
+ await stage('roof');await set('shape','RECTANGLE');await set('survey-mode','MANUAL');await set('slope1','6000.000001');await calc();assert.equal(await snap(),null);await set('slope1','5000');await set('width','1150.000001');await stage('material');await set('step-length','10');await calc();const narrow=await snap();assert.equal(narrow.schedule.length,4);assert.equal(narrow.schedule[1].installationStatus,'UNVERIFIED_PROFILE');assert.match(await p.locator('#explanation').textContent(),/крепление не подтверждены/);report.cases.push({name:'Decimal overrun and millionth-width edge remain unapproved',pass:true});
+ await stage('roof');await set('width','12000');await set('survey-mode','SURVEY');for(const face of ['F1','F2']){for(const side of ['left','right'])await set('survey-'+face+'-'+side+'-length',face==='F1'?'5000':'5830.952');await set('survey-'+face+'-common-start','EAVE_LINE');await set('survey-'+face+'-common-end','RIDGE_AXIS');}await set('survey-trim','35');await set('survey-trim-end','UPPER');await p.locator('#survey-trim-confirmed').check();await calc();const survey=await snap();assert.equal(survey.schedule[0].cutTarget.lengthMm,5040);assert.equal(survey.schedule.at(-1).cutTarget.lengthMm,5870);await print('survey-allowance35');
+ await stage('roof');await set('width','12001');assert.equal(await p.locator('#survey-trim-confirmed').isChecked(),false);await set('width','12000');await p.locator('#survey-trim-confirmed').check();await stage('material');await set('supply-mode','CUT_TO_SIZE');await stage('roof');assert.equal(await p.locator('#survey-trim-confirmed').isChecked(),false);await stage('material');await set('supply-mode','STANDARD_6000');await stage('roof');await p.locator('#survey-trim-confirmed').check();await calc();assert.deepEqual(await snap(),survey);
+ report.cases.push({name:'Survey → allowance → geometry/supply invalidate cutting assertion while preserving observations',pass:true});
+ await saved();const beforeRecord=await p.evaluate(async()=>{const store=await(await import('./prototype/project-store.mjs')).openProjectStore();try{return await store.get(await store.getLastId());}finally{store.close();}});assert.equal(beforeRecord.data.fields['supply-mode'],'STANDARD_6000');
+ await click('#project-library-open');const downloadEvent=p.waitForEvent('download');await click('#project-export');const download=await downloadEvent;await download.saveAs(resolve(out,'stock-project.json'));await click('#project-library-close');
+ await p.reload();await ready();assert.deepEqual(await snap(),survey);await click('#project-library-open');await p.locator('#project-file').setInputFiles(resolve(out,'stock-project.json'));await ready();await click('#project-library-close');assert.deepEqual(await snap(),survey);
+ await p.evaluate(()=>navigator.serviceWorker.ready);await p.reload();await ready();await p.waitForFunction(()=>navigator.serviceWorker.controller);await ctx.setOffline(true);await new Promise(r=>server.close(r));serverClosed=true;await p.reload();await ready();assert.deepEqual(await snap(),survey);await stage('material');await calc();assert.deepEqual(await snap(),survey);await screenshot('offline-mobile',390,'cut');
+ report.cases.push({name:'IndexedDB/JSON/reload and offline recalculation preserve same stock snapshot; HTTP process stopped',pass:true});
+ assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);report.buildVersion=await p.locator('meta[name="roof-build"]').getAttribute('content');report.status='PASS';
+}catch(e){report.status='FAIL';report.failure=e.stack;await p.screenshot({path:resolve(out,'failure.png'),fullPage:true}).catch(()=>{});throw e;}
+finally{report.durationMs=performance.now()-start;await writeFile(resolve(out,'browser.json'),JSON.stringify(report,null,2));await ctx.close();await browser.close();if(!serverClosed)await new Promise(r=>server.close(r));}
+console.log(JSON.stringify({status:report.status,cases:report.cases.length,durationMs:report.durationMs,actions:report.actions}));

@@ -1,0 +1,6903 @@
+{
+  "kind": "CONNECTED_ROOF_DRAFT",
+  "status": "DRAFT",
+  "factoryStatus": "UNVERIFIED_PROFILE",
+  "geometryStatus": "CONNECTED_NOMINAL_COVERAGE_CHECKED",
+  "orderExportAllowed": false,
+  "offcutReuseAllowed": false,
+  "compoundRowsAllowed": false,
+  "input": {
+    "template": "S13",
+    "params": {
+      "L": "10000",
+      "W": "8000",
+      "h": "3000"
+    },
+    "profile": "CUSTOM",
+    "grossWidthMm": "1150",
+    "workingWidthMm": "1100",
+    "minMm": "",
+    "maxMm": "",
+    "stepMm": "10"
+  },
+  "geometryInput": {
+    "model": {
+      "vertices": {
+        "E0": [
+          0,
+          0,
+          0
+        ],
+        "E1": [
+          10000,
+          0,
+          0
+        ],
+        "E2": [
+          10000,
+          8000,
+          0
+        ],
+        "E3": [
+          0,
+          8000,
+          0
+        ],
+        "A": [
+          5000,
+          4000,
+          3000
+        ]
+      },
+      "faces": [
+        [
+          "E0",
+          "E1",
+          "A"
+        ],
+        [
+          "E1",
+          "E2",
+          "A"
+        ],
+        [
+          "E2",
+          "E3",
+          "A"
+        ],
+        [
+          "E3",
+          "E0",
+          "A"
+        ]
+      ]
+    },
+    "eaves": [
+      [
+        "E0",
+        "E1"
+      ],
+      [
+        "E1",
+        "E2"
+      ],
+      [
+        "E2",
+        "E3"
+      ],
+      [
+        "E3",
+        "E0"
+      ]
+    ]
+  },
+  "edges": [
+    {
+      "id": "EDGE-1",
+      "vertexIds": [
+        "E0",
+        "E1"
+      ],
+      "kind": "EXTERIOR",
+      "faceIds": [
+        "F1"
+      ],
+      "lengthMm": 10000
+    },
+    {
+      "id": "EDGE-2",
+      "vertexIds": [
+        "E1",
+        "A"
+      ],
+      "kind": "HIP",
+      "faceIds": [
+        "F1",
+        "F2"
+      ],
+      "lengthMm": 7071.067811865476
+    },
+    {
+      "id": "EDGE-3",
+      "vertexIds": [
+        "A",
+        "E0"
+      ],
+      "kind": "HIP",
+      "faceIds": [
+        "F1",
+        "F4"
+      ],
+      "lengthMm": 7071.067811865476
+    },
+    {
+      "id": "EDGE-4",
+      "vertexIds": [
+        "E1",
+        "E2"
+      ],
+      "kind": "EXTERIOR",
+      "faceIds": [
+        "F2"
+      ],
+      "lengthMm": 8000
+    },
+    {
+      "id": "EDGE-5",
+      "vertexIds": [
+        "E2",
+        "A"
+      ],
+      "kind": "HIP",
+      "faceIds": [
+        "F2",
+        "F3"
+      ],
+      "lengthMm": 7071.067811865476
+    },
+    {
+      "id": "EDGE-6",
+      "vertexIds": [
+        "E2",
+        "E3"
+      ],
+      "kind": "EXTERIOR",
+      "faceIds": [
+        "F3"
+      ],
+      "lengthMm": 10000
+    },
+    {
+      "id": "EDGE-7",
+      "vertexIds": [
+        "E3",
+        "A"
+      ],
+      "kind": "HIP",
+      "faceIds": [
+        "F3",
+        "F4"
+      ],
+      "lengthMm": 7071.067811865476
+    },
+    {
+      "id": "EDGE-8",
+      "vertexIds": [
+        "E3",
+        "E0"
+      ],
+      "kind": "EXTERIOR",
+      "faceIds": [
+        "F4"
+      ],
+      "lengthMm": 8000
+    }
+  ],
+  "faces": [
+    {
+      "faceId": "F1",
+      "count": 10,
+      "requiredLengthMm": 5000,
+      "lengthMm": 5000,
+      "exceedsMax": false,
+      "metrics": {
+        "blankCount": 10,
+        "runningLengthMm": 27700,
+        "roofAreaMm2": 25000000,
+        "coverAreaMm2": 25000000,
+        "grossAreaMm2": 31855000,
+        "retainedAreaMm2": 26123750,
+        "lapAreaMm2": 1123750,
+        "geometricCutAreaMm2": 5731250,
+        "roundingAreaMm2": 0,
+        "removedAreaMm2": 5731250
+      }
+    },
+    {
+      "faceId": "F2",
+      "count": 8,
+      "requiredLengthMm": 5830.951894845301,
+      "lengthMm": 5840,
+      "exceedsMax": false,
+      "metrics": {
+        "blankCount": 8,
+        "runningLengthMm": 27080,
+        "roofAreaMm2": 23323807.579381205,
+        "coverAreaMm2": 23323807.579381205,
+        "grossAreaMm2": 31142000,
+        "retainedAreaMm2": 24371556.74798622,
+        "lapAreaMm2": 1047749.168605015,
+        "geometricCutAreaMm2": 6725638.576210627,
+        "roundingAreaMm2": 44804.675803157545,
+        "removedAreaMm2": 6770443.252013785
+      }
+    },
+    {
+      "faceId": "F3",
+      "count": 10,
+      "requiredLengthMm": 5000,
+      "lengthMm": 5000,
+      "exceedsMax": false,
+      "metrics": {
+        "blankCount": 10,
+        "runningLengthMm": 27700,
+        "roofAreaMm2": 25000000,
+        "coverAreaMm2": 25000000,
+        "grossAreaMm2": 31855000,
+        "retainedAreaMm2": 26123750,
+        "lapAreaMm2": 1123750,
+        "geometricCutAreaMm2": 5731250,
+        "roundingAreaMm2": 0,
+        "removedAreaMm2": 5731250
+      }
+    },
+    {
+      "faceId": "F4",
+      "count": 8,
+      "requiredLengthMm": 5830.951894845301,
+      "lengthMm": 5840,
+      "exceedsMax": false,
+      "metrics": {
+        "blankCount": 8,
+        "runningLengthMm": 27080,
+        "roofAreaMm2": 23323807.579381205,
+        "coverAreaMm2": 23323807.579381205,
+        "grossAreaMm2": 31142000,
+        "retainedAreaMm2": 24371556.74798622,
+        "lapAreaMm2": 1047749.168605015,
+        "geometricCutAreaMm2": 6725638.576210627,
+        "roundingAreaMm2": 44804.675803157545,
+        "removedAreaMm2": 6770443.252013785
+      }
+    }
+  ],
+  "drawings": [
+    {
+      "faceId": "F1",
+      "cover": {
+        "x": 0,
+        "y": 0,
+        "width": 10000,
+        "height": 5000
+      },
+      "coverPolygon": [
+        [
+          0,
+          0
+        ],
+        [
+          10000,
+          0
+        ],
+        [
+          5000,
+          5000
+        ]
+      ],
+      "polygonUw": [
+        [
+          {
+            "n": "0",
+            "d": "1"
+          },
+          {
+            "n": "0",
+            "d": "1"
+          }
+        ],
+        [
+          {
+            "n": "10000",
+            "d": "1"
+          },
+          {
+            "n": "0",
+            "d": "1"
+          }
+        ],
+        [
+          {
+            "n": "5000",
+            "d": "1"
+          },
+          {
+            "n": "4000",
+            "d": "1"
+          }
+        ]
+      ],
+      "vScaleSquared": {
+        "n": "25",
+        "d": "16"
+      },
+      "vertexIds": [
+        "E0",
+        "E1",
+        "A"
+      ],
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "sheets": [
+        {
+          "id": "F1-01",
+          "faceId": "F1",
+          "sequence": 1,
+          "origin": {
+            "u": 0,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 1150,
+          "lengthMm": 1150,
+          "requiredLengthSquaredMm2": {
+            "n": "1322500",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1150,
+              "y2": 1150
+            }
+          ],
+          "cut_contour": [
+            [
+              0,
+              0
+            ],
+            [
+              1150,
+              0
+            ],
+            [
+              1150,
+              1150
+            ]
+          ],
+          "retainedAreaMm2": 661250,
+          "lapAreaMm2": 0,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 0,
+            "y": 0,
+            "width": 1150,
+            "height": 1150
+          },
+          "keptPolygon": [
+            [
+              0,
+              0
+            ],
+            [
+              1150,
+              0
+            ],
+            [
+              1150,
+              1150
+            ]
+          ],
+          "overlapPolygons": [],
+          "removedPolygons": [
+            [
+              [
+                0,
+                1150
+              ],
+              [
+                1150,
+                1150
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "label": {
+            "x": 575,
+            "y": 345
+          }
+        },
+        {
+          "id": "F1-02",
+          "faceId": "F1",
+          "sequence": 2,
+          "origin": {
+            "u": 1100,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 2250,
+          "lengthMm": 2250,
+          "requiredLengthSquaredMm2": {
+            "n": "5062500",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 1100,
+              "y1": 1100,
+              "x2": 2250,
+              "y2": 2250
+            }
+          ],
+          "cut_contour": [
+            [
+              1100,
+              0
+            ],
+            [
+              2250,
+              0
+            ],
+            [
+              2250,
+              2250
+            ],
+            [
+              1100,
+              1100
+            ]
+          ],
+          "retainedAreaMm2": 1926250,
+          "lapAreaMm2": 56250,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 1100,
+            "y": 0,
+            "width": 1150,
+            "height": 2250
+          },
+          "keptPolygon": [
+            [
+              1100,
+              0
+            ],
+            [
+              2250,
+              0
+            ],
+            [
+              2250,
+              2250
+            ],
+            [
+              1100,
+              1100
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                1100,
+                0
+              ],
+              [
+                1150,
+                0
+              ],
+              [
+                1150,
+                1150
+              ],
+              [
+                1100,
+                1100
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                1100,
+                2250
+              ],
+              [
+                2250,
+                2250
+              ],
+              [
+                1100,
+                1100
+              ]
+            ]
+          ],
+          "label": {
+            "x": 1675,
+            "y": 675
+          }
+        },
+        {
+          "id": "F1-03",
+          "faceId": "F1",
+          "sequence": 3,
+          "origin": {
+            "u": 2200,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 3350,
+          "lengthMm": 3350,
+          "requiredLengthSquaredMm2": {
+            "n": "11222500",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 2200,
+              "y1": 2200,
+              "x2": 3350,
+              "y2": 3350
+            }
+          ],
+          "cut_contour": [
+            [
+              2200,
+              0
+            ],
+            [
+              3350,
+              0
+            ],
+            [
+              3350,
+              3350
+            ],
+            [
+              2200,
+              2200
+            ]
+          ],
+          "retainedAreaMm2": 3191250,
+          "lapAreaMm2": 111250,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 2200,
+            "y": 0,
+            "width": 1150,
+            "height": 3350
+          },
+          "keptPolygon": [
+            [
+              2200,
+              0
+            ],
+            [
+              3350,
+              0
+            ],
+            [
+              3350,
+              3350
+            ],
+            [
+              2200,
+              2200
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                2200,
+                0
+              ],
+              [
+                2250,
+                0
+              ],
+              [
+                2250,
+                2250
+              ],
+              [
+                2200,
+                2200
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                2200,
+                3350
+              ],
+              [
+                3350,
+                3350
+              ],
+              [
+                2200,
+                2200
+              ]
+            ]
+          ],
+          "label": {
+            "x": 2775,
+            "y": 1005
+          }
+        },
+        {
+          "id": "F1-04",
+          "faceId": "F1",
+          "sequence": 4,
+          "origin": {
+            "u": 3300,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 4450,
+          "lengthMm": 4450,
+          "requiredLengthSquaredMm2": {
+            "n": "19802500",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 3300,
+              "y1": 3300,
+              "x2": 4450,
+              "y2": 4450
+            }
+          ],
+          "cut_contour": [
+            [
+              3300,
+              0
+            ],
+            [
+              4450,
+              0
+            ],
+            [
+              4450,
+              4450
+            ],
+            [
+              3300,
+              3300
+            ]
+          ],
+          "retainedAreaMm2": 4456250,
+          "lapAreaMm2": 166250,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 3300,
+            "y": 0,
+            "width": 1150,
+            "height": 4450
+          },
+          "keptPolygon": [
+            [
+              3300,
+              0
+            ],
+            [
+              4450,
+              0
+            ],
+            [
+              4450,
+              4450
+            ],
+            [
+              3300,
+              3300
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                3300,
+                0
+              ],
+              [
+                3350,
+                0
+              ],
+              [
+                3350,
+                3350
+              ],
+              [
+                3300,
+                3300
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                3300,
+                4450
+              ],
+              [
+                4450,
+                4450
+              ],
+              [
+                3300,
+                3300
+              ]
+            ]
+          ],
+          "label": {
+            "x": 3875,
+            "y": 1335
+          }
+        },
+        {
+          "id": "F1-05",
+          "faceId": "F1",
+          "sequence": 5,
+          "origin": {
+            "u": 4400,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 5000,
+          "lengthMm": 5000,
+          "requiredLengthSquaredMm2": {
+            "n": "25000000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 4400,
+              "y1": 4400,
+              "x2": 5000,
+              "y2": 5000
+            },
+            {
+              "edge": "DIAGONAL",
+              "x1": 5000,
+              "y1": 5000,
+              "x2": 5550,
+              "y2": 4450
+            }
+          ],
+          "cut_contour": [
+            [
+              4400,
+              0
+            ],
+            [
+              5550,
+              0
+            ],
+            [
+              5550,
+              4450
+            ],
+            [
+              5000,
+              5000
+            ],
+            [
+              4400,
+              4400
+            ]
+          ],
+          "retainedAreaMm2": 5418750,
+          "lapAreaMm2": 221250,
+          "cutAreaMm2": 331250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 4400,
+            "y": 0,
+            "width": 1150,
+            "height": 5000
+          },
+          "keptPolygon": [
+            [
+              4400,
+              0
+            ],
+            [
+              5550,
+              0
+            ],
+            [
+              5550,
+              4450
+            ],
+            [
+              5000,
+              5000
+            ],
+            [
+              4400,
+              4400
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                4400,
+                0
+              ],
+              [
+                4450,
+                0
+              ],
+              [
+                4450,
+                4450
+              ],
+              [
+                4400,
+                4400
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                4400,
+                5000
+              ],
+              [
+                5550,
+                5000
+              ],
+              [
+                5550,
+                4450
+              ],
+              [
+                5000,
+                5000
+              ],
+              [
+                4400,
+                4400
+              ]
+            ]
+          ],
+          "label": {
+            "x": 4975,
+            "y": 1500
+          }
+        },
+        {
+          "id": "F1-06",
+          "faceId": "F1",
+          "sequence": 6,
+          "origin": {
+            "u": 5500,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 4500,
+          "lengthMm": 4500,
+          "requiredLengthSquaredMm2": {
+            "n": "20250000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 5500,
+              "y1": 4500,
+              "x2": 6650,
+              "y2": 3350
+            }
+          ],
+          "cut_contour": [
+            [
+              5500,
+              0
+            ],
+            [
+              6650,
+              0
+            ],
+            [
+              6650,
+              3350
+            ],
+            [
+              5500,
+              4500
+            ]
+          ],
+          "retainedAreaMm2": 4513750,
+          "lapAreaMm2": 223750,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 5500,
+            "y": 0,
+            "width": 1150,
+            "height": 4500
+          },
+          "keptPolygon": [
+            [
+              5500,
+              0
+            ],
+            [
+              6650,
+              0
+            ],
+            [
+              6650,
+              3350
+            ],
+            [
+              5500,
+              4500
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                5500,
+                0
+              ],
+              [
+                5550,
+                0
+              ],
+              [
+                5550,
+                4450
+              ],
+              [
+                5500,
+                4500
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                5500,
+                4500
+              ],
+              [
+                6650,
+                4500
+              ],
+              [
+                6650,
+                3350
+              ]
+            ]
+          ],
+          "label": {
+            "x": 6075,
+            "y": 1350
+          }
+        },
+        {
+          "id": "F1-07",
+          "faceId": "F1",
+          "sequence": 7,
+          "origin": {
+            "u": 6600,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 3400,
+          "lengthMm": 3400,
+          "requiredLengthSquaredMm2": {
+            "n": "11560000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 6600,
+              "y1": 3400,
+              "x2": 7750,
+              "y2": 2250
+            }
+          ],
+          "cut_contour": [
+            [
+              6600,
+              0
+            ],
+            [
+              7750,
+              0
+            ],
+            [
+              7750,
+              2250
+            ],
+            [
+              6600,
+              3400
+            ]
+          ],
+          "retainedAreaMm2": 3248750,
+          "lapAreaMm2": 168750,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 6600,
+            "y": 0,
+            "width": 1150,
+            "height": 3400
+          },
+          "keptPolygon": [
+            [
+              6600,
+              0
+            ],
+            [
+              7750,
+              0
+            ],
+            [
+              7750,
+              2250
+            ],
+            [
+              6600,
+              3400
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                6600,
+                0
+              ],
+              [
+                6650,
+                0
+              ],
+              [
+                6650,
+                3350
+              ],
+              [
+                6600,
+                3400
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                6600,
+                3400
+              ],
+              [
+                7750,
+                3400
+              ],
+              [
+                7750,
+                2250
+              ]
+            ]
+          ],
+          "label": {
+            "x": 7175,
+            "y": 1020
+          }
+        },
+        {
+          "id": "F1-08",
+          "faceId": "F1",
+          "sequence": 8,
+          "origin": {
+            "u": 7700,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 2300,
+          "lengthMm": 2300,
+          "requiredLengthSquaredMm2": {
+            "n": "5290000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 7700,
+              "y1": 2300,
+              "x2": 8850,
+              "y2": 1150
+            }
+          ],
+          "cut_contour": [
+            [
+              7700,
+              0
+            ],
+            [
+              8850,
+              0
+            ],
+            [
+              8850,
+              1150
+            ],
+            [
+              7700,
+              2300
+            ]
+          ],
+          "retainedAreaMm2": 1983750,
+          "lapAreaMm2": 113750,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 7700,
+            "y": 0,
+            "width": 1150,
+            "height": 2300
+          },
+          "keptPolygon": [
+            [
+              7700,
+              0
+            ],
+            [
+              8850,
+              0
+            ],
+            [
+              8850,
+              1150
+            ],
+            [
+              7700,
+              2300
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                7700,
+                0
+              ],
+              [
+                7750,
+                0
+              ],
+              [
+                7750,
+                2250
+              ],
+              [
+                7700,
+                2300
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                7700,
+                2300
+              ],
+              [
+                8850,
+                2300
+              ],
+              [
+                8850,
+                1150
+              ]
+            ]
+          ],
+          "label": {
+            "x": 8275,
+            "y": 690
+          }
+        },
+        {
+          "id": "F1-09",
+          "faceId": "F1",
+          "sequence": 9,
+          "origin": {
+            "u": 8800,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 1200,
+          "lengthMm": 1200,
+          "requiredLengthSquaredMm2": {
+            "n": "1440000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 8800,
+              "y1": 1200,
+              "x2": 9950,
+              "y2": 50
+            }
+          ],
+          "cut_contour": [
+            [
+              8800,
+              0
+            ],
+            [
+              9950,
+              0
+            ],
+            [
+              9950,
+              50
+            ],
+            [
+              8800,
+              1200
+            ]
+          ],
+          "retainedAreaMm2": 718750,
+          "lapAreaMm2": 58750,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 8800,
+            "y": 0,
+            "width": 1150,
+            "height": 1200
+          },
+          "keptPolygon": [
+            [
+              8800,
+              0
+            ],
+            [
+              9950,
+              0
+            ],
+            [
+              9950,
+              50
+            ],
+            [
+              8800,
+              1200
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                8800,
+                0
+              ],
+              [
+                8850,
+                0
+              ],
+              [
+                8850,
+                1150
+              ],
+              [
+                8800,
+                1200
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                8800,
+                1200
+              ],
+              [
+                9950,
+                1200
+              ],
+              [
+                9950,
+                50
+              ]
+            ]
+          ],
+          "label": {
+            "x": 9375,
+            "y": 360
+          }
+        },
+        {
+          "id": "F1-10",
+          "faceId": "F1",
+          "sequence": 10,
+          "origin": {
+            "u": 9900,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 100,
+          "lengthMm": 100,
+          "requiredLengthSquaredMm2": {
+            "n": "10000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 9900,
+              "y1": 100,
+              "x2": 10000,
+              "y2": 0
+            }
+          ],
+          "cut_contour": [
+            [
+              9900,
+              0
+            ],
+            [
+              10000,
+              0
+            ],
+            [
+              9900,
+              100
+            ]
+          ],
+          "retainedAreaMm2": 5000,
+          "lapAreaMm2": 3750,
+          "cutAreaMm2": 110000,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 9900,
+            "y": 0,
+            "width": 1150,
+            "height": 100
+          },
+          "keptPolygon": [
+            [
+              9900,
+              0
+            ],
+            [
+              10000,
+              0
+            ],
+            [
+              9900,
+              100
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                9900,
+                0
+              ],
+              [
+                9950,
+                0
+              ],
+              [
+                9950,
+                50
+              ],
+              [
+                9900,
+                100
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                9900,
+                100
+              ],
+              [
+                11050,
+                100
+              ],
+              [
+                11050,
+                0
+              ],
+              [
+                10000,
+                0
+              ]
+            ]
+          ],
+          "label": {
+            "x": 9950,
+            "y": 30
+          }
+        }
+      ],
+      "validation": {
+        "exactProjectedCoverAreaMm2": {
+          "n": "20000000",
+          "d": "1"
+        },
+        "exactProjectedLapAreaMm2": {
+          "n": "899000",
+          "d": "1"
+        },
+        "exactProjectedRetainedAreaMm2": {
+          "n": "20899000",
+          "d": "1"
+        }
+      }
+    },
+    {
+      "faceId": "F2",
+      "cover": {
+        "x": 0,
+        "y": 0,
+        "width": 8000,
+        "height": 5830.951894845301
+      },
+      "coverPolygon": [
+        [
+          0,
+          0
+        ],
+        [
+          8000,
+          0
+        ],
+        [
+          4000,
+          5830.951894845301
+        ]
+      ],
+      "polygonUw": [
+        [
+          {
+            "n": "0",
+            "d": "1"
+          },
+          {
+            "n": "0",
+            "d": "1"
+          }
+        ],
+        [
+          {
+            "n": "8000",
+            "d": "1"
+          },
+          {
+            "n": "0",
+            "d": "1"
+          }
+        ],
+        [
+          {
+            "n": "4000",
+            "d": "1"
+          },
+          {
+            "n": "5000",
+            "d": "1"
+          }
+        ]
+      ],
+      "vScaleSquared": {
+        "n": "34",
+        "d": "25"
+      },
+      "vertexIds": [
+        "E1",
+        "E2",
+        "A"
+      ],
+      "eave": [
+        "E1",
+        "E2"
+      ],
+      "sheets": [
+        {
+          "id": "F2-01",
+          "faceId": "F2",
+          "sequence": 1,
+          "origin": {
+            "u": 0,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 1676.3986697680239,
+          "lengthMm": 1680,
+          "requiredLengthSquaredMm2": {
+            "n": "5620625",
+            "d": "2"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1150,
+              "y2": 1676.398669768024
+            }
+          ],
+          "cut_contour": [
+            [
+              0,
+              0
+            ],
+            [
+              1150,
+              0
+            ],
+            [
+              1150,
+              1676.398669768024
+            ]
+          ],
+          "retainedAreaMm2": 963929.2351166138,
+          "lapAreaMm2": 0,
+          "cutAreaMm2": 963929.2351166138,
+          "roundingAreaMm2": 4141.529766772555,
+          "blank": {
+            "x": 0,
+            "y": 0,
+            "width": 1150,
+            "height": 1680
+          },
+          "keptPolygon": [
+            [
+              0,
+              0
+            ],
+            [
+              1150,
+              0
+            ],
+            [
+              1150,
+              1676.398669768024
+            ]
+          ],
+          "overlapPolygons": [],
+          "removedPolygons": [
+            [
+              [
+                0,
+                1676.398669768024
+              ],
+              [
+                1150,
+                1676.398669768024
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1676.3986697680239
+              ],
+              [
+                1150,
+                1676.3986697680239
+              ],
+              [
+                1150,
+                1680
+              ],
+              [
+                0,
+                1680
+              ]
+            ]
+          ],
+          "label": {
+            "x": 575,
+            "y": 502.9196009304071
+          }
+        },
+        {
+          "id": "F2-02",
+          "faceId": "F2",
+          "sequence": 2,
+          "origin": {
+            "u": 1100,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 3279.9104408504813,
+          "lengthMm": 3280,
+          "requiredLengthSquaredMm2": {
+            "n": "21515625",
+            "d": "2"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 1100,
+              "y1": 1603.5117710824577,
+              "x2": 2250,
+              "y2": 3279.910440850482
+            }
+          ],
+          "cut_contour": [
+            [
+              1100,
+              0
+            ],
+            [
+              2250,
+              0
+            ],
+            [
+              2250,
+              3279.910440850482
+            ],
+            [
+              1100,
+              1603.5117710824577
+            ]
+          ],
+          "retainedAreaMm2": 2807967.77186144,
+          "lapAreaMm2": 81997.76102126205,
+          "cutAreaMm2": 963929.2351166138,
+          "roundingAreaMm2": 102.99302194646316,
+          "blank": {
+            "x": 1100,
+            "y": 0,
+            "width": 1150,
+            "height": 3280
+          },
+          "keptPolygon": [
+            [
+              1100,
+              0
+            ],
+            [
+              2250,
+              0
+            ],
+            [
+              2250,
+              3279.910440850482
+            ],
+            [
+              1100,
+              1603.5117710824577
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                1100,
+                0
+              ],
+              [
+                1150,
+                0
+              ],
+              [
+                1150,
+                1676.398669768024
+              ],
+              [
+                1100,
+                1603.5117710824577
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                1100,
+                3279.910440850482
+              ],
+              [
+                2250,
+                3279.910440850482
+              ],
+              [
+                1100,
+                1603.5117710824577
+              ]
+            ],
+            [
+              [
+                1100,
+                3279.9104408504813
+              ],
+              [
+                2250,
+                3279.9104408504813
+              ],
+              [
+                2250,
+                3280
+              ],
+              [
+                1100,
+                3280
+              ]
+            ]
+          ],
+          "label": {
+            "x": 1675,
+            "y": 983.9731322551444
+          }
+        },
+        {
+          "id": "F2-03",
+          "faceId": "F2",
+          "sequence": 3,
+          "origin": {
+            "u": 2200,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 4883.422211932939,
+          "lengthMm": 4890,
+          "requiredLengthSquaredMm2": {
+            "n": "47695625",
+            "d": "2"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 2200,
+              "y1": 3207.0235421649154,
+              "x2": 3350,
+              "y2": 4883.42221193294
+            }
+          ],
+          "cut_contour": [
+            [
+              2200,
+              0
+            ],
+            [
+              3350,
+              0
+            ],
+            [
+              3350,
+              4883.42221193294
+            ],
+            [
+              2200,
+              3207.0235421649154
+            ]
+          ],
+          "retainedAreaMm2": 4652006.308606267,
+          "lapAreaMm2": 162173.34957538493,
+          "cutAreaMm2": 963929.2351166138,
+          "roundingAreaMm2": 7564.456277120371,
+          "blank": {
+            "x": 2200,
+            "y": 0,
+            "width": 1150,
+            "height": 4890
+          },
+          "keptPolygon": [
+            [
+              2200,
+              0
+            ],
+            [
+              3350,
+              0
+            ],
+            [
+              3350,
+              4883.42221193294
+            ],
+            [
+              2200,
+              3207.0235421649154
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                2200,
+                0
+              ],
+              [
+                2250,
+                0
+              ],
+              [
+                2250,
+                3279.910440850482
+              ],
+              [
+                2200,
+                3207.0235421649154
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                2200,
+                4883.42221193294
+              ],
+              [
+                3350,
+                4883.42221193294
+              ],
+              [
+                2200,
+                3207.0235421649154
+              ]
+            ],
+            [
+              [
+                2200,
+                4883.422211932939
+              ],
+              [
+                3350,
+                4883.422211932939
+              ],
+              [
+                3350,
+                4890
+              ],
+              [
+                2200,
+                4890
+              ]
+            ]
+          ],
+          "label": {
+            "x": 2775,
+            "y": 1465.0266635798816
+          }
+        },
+        {
+          "id": "F2-04",
+          "faceId": "F2",
+          "sequence": 4,
+          "origin": {
+            "u": 3300,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 5830.951894845301,
+          "lengthMm": 5840,
+          "requiredLengthSquaredMm2": {
+            "n": "34000000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 3300,
+              "y1": 4810.535313247373,
+              "x2": 4000,
+              "y2": 5830.951894845301
+            },
+            {
+              "edge": "DIAGONAL",
+              "x1": 4000,
+              "y1": 5830.951894845301,
+              "x2": 4450,
+              "y2": 5174.969806675204
+            }
+          ],
+          "cut_contour": [
+            [
+              3300,
+              0
+            ],
+            [
+              4450,
+              0
+            ],
+            [
+              4450,
+              5174.969806675204
+            ],
+            [
+              4000,
+              5830.951894845301
+            ],
+            [
+              3300,
+              4810.535313247373
+            ]
+          ],
+          "retainedAreaMm2": 6200852.90567455,
+          "lapAreaMm2": 242348.93812950782,
+          "cutAreaMm2": 504741.7733975464,
+          "roundingAreaMm2": 10405.320927904359,
+          "blank": {
+            "x": 3300,
+            "y": 0,
+            "width": 1150,
+            "height": 5840
+          },
+          "keptPolygon": [
+            [
+              3300,
+              0
+            ],
+            [
+              4450,
+              0
+            ],
+            [
+              4450,
+              5174.969806675204
+            ],
+            [
+              4000,
+              5830.951894845301
+            ],
+            [
+              3300,
+              4810.535313247373
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                3300,
+                0
+              ],
+              [
+                3350,
+                0
+              ],
+              [
+                3350,
+                4883.42221193294
+              ],
+              [
+                3300,
+                4810.535313247373
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                3300,
+                5830.951894845301
+              ],
+              [
+                4450,
+                5830.951894845301
+              ],
+              [
+                4450,
+                5174.969806675204
+              ],
+              [
+                4000,
+                5830.951894845301
+              ],
+              [
+                3300,
+                4810.535313247373
+              ]
+            ],
+            [
+              [
+                3300,
+                5830.951894845301
+              ],
+              [
+                4450,
+                5830.951894845301
+              ],
+              [
+                4450,
+                5840
+              ],
+              [
+                3300,
+                5840
+              ]
+            ]
+          ],
+          "label": {
+            "x": 3875,
+            "y": 1749.28556845359
+          }
+        },
+        {
+          "id": "F2-05",
+          "faceId": "F2",
+          "sequence": 5,
+          "origin": {
+            "u": 4400,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 5247.85670536077,
+          "lengthMm": 5250,
+          "requiredLengthSquaredMm2": {
+            "n": "27540000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 4400,
+              "y1": 5247.856705360771,
+              "x2": 5550,
+              "y2": 3571.458035592747
+            }
+          ],
+          "cut_contour": [
+            [
+              4400,
+              0
+            ],
+            [
+              5550,
+              0
+            ],
+            [
+              5550,
+              3571.458035592747
+            ],
+            [
+              4400,
+              5247.856705360771
+            ]
+          ],
+          "retainedAreaMm2": 5071105.976048273,
+          "lapAreaMm2": 260570.6628008994,
+          "cutAreaMm2": 963929.2351166138,
+          "roundingAreaMm2": 2464.788835114132,
+          "blank": {
+            "x": 4400,
+            "y": 0,
+            "width": 1150,
+            "height": 5250
+          },
+          "keptPolygon": [
+            [
+              4400,
+              0
+            ],
+            [
+              5550,
+              0
+            ],
+            [
+              5550,
+              3571.458035592747
+            ],
+            [
+              4400,
+              5247.856705360771
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                4400,
+                0
+              ],
+              [
+                4450,
+                0
+              ],
+              [
+                4450,
+                5174.969806675204
+              ],
+              [
+                4400,
+                5247.856705360771
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                4400,
+                5247.856705360771
+              ],
+              [
+                5550,
+                5247.856705360771
+              ],
+              [
+                5550,
+                3571.458035592747
+              ]
+            ],
+            [
+              [
+                4400,
+                5247.85670536077
+              ],
+              [
+                5550,
+                5247.85670536077
+              ],
+              [
+                5550,
+                5250
+              ],
+              [
+                4400,
+                5250
+              ]
+            ]
+          ],
+          "label": {
+            "x": 4975,
+            "y": 1574.357011608231
+          }
+        },
+        {
+          "id": "F2-06",
+          "faceId": "F2",
+          "sequence": 6,
+          "origin": {
+            "u": 5500,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 3644.344934278313,
+          "lengthMm": 3650,
+          "requiredLengthSquaredMm2": {
+            "n": "13281250",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 5500,
+              "y1": 3644.3449342783133,
+              "x2": 6650,
+              "y2": 1967.946264510289
+            }
+          ],
+          "cut_contour": [
+            [
+              5500,
+              0
+            ],
+            [
+              6650,
+              0
+            ],
+            [
+              6650,
+              1967.946264510289
+            ],
+            [
+              5500,
+              3644.3449342783133
+            ]
+          ],
+          "retainedAreaMm2": 3227067.439303446,
+          "lapAreaMm2": 180395.0742467765,
+          "cutAreaMm2": 963929.2351166138,
+          "roundingAreaMm2": 6503.325579940224,
+          "blank": {
+            "x": 5500,
+            "y": 0,
+            "width": 1150,
+            "height": 3650
+          },
+          "keptPolygon": [
+            [
+              5500,
+              0
+            ],
+            [
+              6650,
+              0
+            ],
+            [
+              6650,
+              1967.946264510289
+            ],
+            [
+              5500,
+              3644.3449342783133
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                5500,
+                0
+              ],
+              [
+                5550,
+                0
+              ],
+              [
+                5550,
+                3571.458035592747
+              ],
+              [
+                5500,
+                3644.3449342783133
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                5500,
+                3644.3449342783133
+              ],
+              [
+                6650,
+                3644.3449342783133
+              ],
+              [
+                6650,
+                1967.946264510289
+              ]
+            ],
+            [
+              [
+                5500,
+                3644.344934278313
+              ],
+              [
+                6650,
+                3644.344934278313
+              ],
+              [
+                6650,
+                3650
+              ],
+              [
+                5500,
+                3650
+              ]
+            ]
+          ],
+          "label": {
+            "x": 6075,
+            "y": 1093.3034802834939
+          }
+        },
+        {
+          "id": "F2-07",
+          "faceId": "F2",
+          "sequence": 7,
+          "origin": {
+            "u": 6600,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 2040.8331631958551,
+          "lengthMm": 2050,
+          "requiredLengthSquaredMm2": {
+            "n": "4165000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 6600,
+              "y1": 2040.8331631958554,
+              "x2": 7750,
+              "y2": 364.4344934278313
+            }
+          ],
+          "cut_contour": [
+            [
+              6600,
+              0
+            ],
+            [
+              7750,
+              0
+            ],
+            [
+              7750,
+              364.4344934278313
+            ],
+            [
+              6600,
+              2040.8331631958554
+            ]
+          ],
+          "retainedAreaMm2": 1383028.9025586199,
+          "lapAreaMm2": 100219.48569265362,
+          "cutAreaMm2": 963929.2351166138,
+          "roundingAreaMm2": 10541.862324766578,
+          "blank": {
+            "x": 6600,
+            "y": 0,
+            "width": 1150,
+            "height": 2050
+          },
+          "keptPolygon": [
+            [
+              6600,
+              0
+            ],
+            [
+              7750,
+              0
+            ],
+            [
+              7750,
+              364.4344934278313
+            ],
+            [
+              6600,
+              2040.8331631958554
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                6600,
+                0
+              ],
+              [
+                6650,
+                0
+              ],
+              [
+                6650,
+                1967.946264510289
+              ],
+              [
+                6600,
+                2040.8331631958554
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                6600,
+                2040.8331631958554
+              ],
+              [
+                7750,
+                2040.8331631958554
+              ],
+              [
+                7750,
+                364.4344934278313
+              ]
+            ],
+            [
+              [
+                6600,
+                2040.8331631958551
+              ],
+              [
+                7750,
+                2040.8331631958551
+              ],
+              [
+                7750,
+                2050
+              ],
+              [
+                6600,
+                2050
+              ]
+            ]
+          ],
+          "label": {
+            "x": 7175,
+            "y": 612.2499489587565
+          }
+        },
+        {
+          "id": "F2-08",
+          "faceId": "F2",
+          "sequence": 8,
+          "origin": {
+            "u": 7700,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 437.3213921133975,
+          "lengthMm": 440,
+          "requiredLengthSquaredMm2": {
+            "n": "191250",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 7700,
+              "y1": 437.32139211339756,
+              "x2": 8000,
+              "y2": 0
+            }
+          ],
+          "cut_contour": [
+            [
+              7700,
+              0
+            ],
+            [
+              8000,
+              0
+            ],
+            [
+              7700,
+              437.32139211339756
+            ]
+          ],
+          "retainedAreaMm2": 65598.20881700964,
+          "lapAreaMm2": 20043.897138530723,
+          "cutAreaMm2": 437321.3921133976,
+          "roundingAreaMm2": 3080.399069592866,
+          "blank": {
+            "x": 7700,
+            "y": 0,
+            "width": 1150,
+            "height": 440
+          },
+          "keptPolygon": [
+            [
+              7700,
+              0
+            ],
+            [
+              8000,
+              0
+            ],
+            [
+              7700,
+              437.32139211339756
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                7700,
+                0
+              ],
+              [
+                7750,
+                0
+              ],
+              [
+                7750,
+                364.4344934278313
+              ],
+              [
+                7700,
+                437.32139211339756
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                7700,
+                437.32139211339756
+              ],
+              [
+                8850,
+                437.32139211339756
+              ],
+              [
+                8850,
+                0
+              ],
+              [
+                8000,
+                0
+              ]
+            ],
+            [
+              [
+                7700,
+                437.3213921133975
+              ],
+              [
+                8850,
+                437.3213921133975
+              ],
+              [
+                8850,
+                440
+              ],
+              [
+                7700,
+                440
+              ]
+            ]
+          ],
+          "label": {
+            "x": 7850,
+            "y": 131.19641763401924
+          }
+        }
+      ],
+      "validation": {
+        "exactProjectedCoverAreaMm2": {
+          "n": "20000000",
+          "d": "1"
+        },
+        "exactProjectedLapAreaMm2": {
+          "n": "1796875",
+          "d": "2"
+        },
+        "exactProjectedRetainedAreaMm2": {
+          "n": "41796875",
+          "d": "2"
+        }
+      }
+    },
+    {
+      "faceId": "F3",
+      "cover": {
+        "x": 0,
+        "y": 0,
+        "width": 10000,
+        "height": 5000
+      },
+      "coverPolygon": [
+        [
+          0,
+          0
+        ],
+        [
+          10000,
+          0
+        ],
+        [
+          5000,
+          5000
+        ]
+      ],
+      "polygonUw": [
+        [
+          {
+            "n": "0",
+            "d": "1"
+          },
+          {
+            "n": "0",
+            "d": "1"
+          }
+        ],
+        [
+          {
+            "n": "10000",
+            "d": "1"
+          },
+          {
+            "n": "0",
+            "d": "1"
+          }
+        ],
+        [
+          {
+            "n": "5000",
+            "d": "1"
+          },
+          {
+            "n": "4000",
+            "d": "1"
+          }
+        ]
+      ],
+      "vScaleSquared": {
+        "n": "25",
+        "d": "16"
+      },
+      "vertexIds": [
+        "E2",
+        "E3",
+        "A"
+      ],
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "sheets": [
+        {
+          "id": "F3-01",
+          "faceId": "F3",
+          "sequence": 1,
+          "origin": {
+            "u": 0,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 1150,
+          "lengthMm": 1150,
+          "requiredLengthSquaredMm2": {
+            "n": "1322500",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1150,
+              "y2": 1150
+            }
+          ],
+          "cut_contour": [
+            [
+              0,
+              0
+            ],
+            [
+              1150,
+              0
+            ],
+            [
+              1150,
+              1150
+            ]
+          ],
+          "retainedAreaMm2": 661250,
+          "lapAreaMm2": 0,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 0,
+            "y": 0,
+            "width": 1150,
+            "height": 1150
+          },
+          "keptPolygon": [
+            [
+              0,
+              0
+            ],
+            [
+              1150,
+              0
+            ],
+            [
+              1150,
+              1150
+            ]
+          ],
+          "overlapPolygons": [],
+          "removedPolygons": [
+            [
+              [
+                0,
+                1150
+              ],
+              [
+                1150,
+                1150
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "label": {
+            "x": 575,
+            "y": 345
+          }
+        },
+        {
+          "id": "F3-02",
+          "faceId": "F3",
+          "sequence": 2,
+          "origin": {
+            "u": 1100,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 2250,
+          "lengthMm": 2250,
+          "requiredLengthSquaredMm2": {
+            "n": "5062500",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 1100,
+              "y1": 1100,
+              "x2": 2250,
+              "y2": 2250
+            }
+          ],
+          "cut_contour": [
+            [
+              1100,
+              0
+            ],
+            [
+              2250,
+              0
+            ],
+            [
+              2250,
+              2250
+            ],
+            [
+              1100,
+              1100
+            ]
+          ],
+          "retainedAreaMm2": 1926250,
+          "lapAreaMm2": 56250,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 1100,
+            "y": 0,
+            "width": 1150,
+            "height": 2250
+          },
+          "keptPolygon": [
+            [
+              1100,
+              0
+            ],
+            [
+              2250,
+              0
+            ],
+            [
+              2250,
+              2250
+            ],
+            [
+              1100,
+              1100
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                1100,
+                0
+              ],
+              [
+                1150,
+                0
+              ],
+              [
+                1150,
+                1150
+              ],
+              [
+                1100,
+                1100
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                1100,
+                2250
+              ],
+              [
+                2250,
+                2250
+              ],
+              [
+                1100,
+                1100
+              ]
+            ]
+          ],
+          "label": {
+            "x": 1675,
+            "y": 675
+          }
+        },
+        {
+          "id": "F3-03",
+          "faceId": "F3",
+          "sequence": 3,
+          "origin": {
+            "u": 2200,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 3350,
+          "lengthMm": 3350,
+          "requiredLengthSquaredMm2": {
+            "n": "11222500",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 2200,
+              "y1": 2200,
+              "x2": 3350,
+              "y2": 3350
+            }
+          ],
+          "cut_contour": [
+            [
+              2200,
+              0
+            ],
+            [
+              3350,
+              0
+            ],
+            [
+              3350,
+              3350
+            ],
+            [
+              2200,
+              2200
+            ]
+          ],
+          "retainedAreaMm2": 3191250,
+          "lapAreaMm2": 111250,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 2200,
+            "y": 0,
+            "width": 1150,
+            "height": 3350
+          },
+          "keptPolygon": [
+            [
+              2200,
+              0
+            ],
+            [
+              3350,
+              0
+            ],
+            [
+              3350,
+              3350
+            ],
+            [
+              2200,
+              2200
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                2200,
+                0
+              ],
+              [
+                2250,
+                0
+              ],
+              [
+                2250,
+                2250
+              ],
+              [
+                2200,
+                2200
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                2200,
+                3350
+              ],
+              [
+                3350,
+                3350
+              ],
+              [
+                2200,
+                2200
+              ]
+            ]
+          ],
+          "label": {
+            "x": 2775,
+            "y": 1005
+          }
+        },
+        {
+          "id": "F3-04",
+          "faceId": "F3",
+          "sequence": 4,
+          "origin": {
+            "u": 3300,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 4450,
+          "lengthMm": 4450,
+          "requiredLengthSquaredMm2": {
+            "n": "19802500",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 3300,
+              "y1": 3300,
+              "x2": 4450,
+              "y2": 4450
+            }
+          ],
+          "cut_contour": [
+            [
+              3300,
+              0
+            ],
+            [
+              4450,
+              0
+            ],
+            [
+              4450,
+              4450
+            ],
+            [
+              3300,
+              3300
+            ]
+          ],
+          "retainedAreaMm2": 4456250,
+          "lapAreaMm2": 166250,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 3300,
+            "y": 0,
+            "width": 1150,
+            "height": 4450
+          },
+          "keptPolygon": [
+            [
+              3300,
+              0
+            ],
+            [
+              4450,
+              0
+            ],
+            [
+              4450,
+              4450
+            ],
+            [
+              3300,
+              3300
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                3300,
+                0
+              ],
+              [
+                3350,
+                0
+              ],
+              [
+                3350,
+                3350
+              ],
+              [
+                3300,
+                3300
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                3300,
+                4450
+              ],
+              [
+                4450,
+                4450
+              ],
+              [
+                3300,
+                3300
+              ]
+            ]
+          ],
+          "label": {
+            "x": 3875,
+            "y": 1335
+          }
+        },
+        {
+          "id": "F3-05",
+          "faceId": "F3",
+          "sequence": 5,
+          "origin": {
+            "u": 4400,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 5000,
+          "lengthMm": 5000,
+          "requiredLengthSquaredMm2": {
+            "n": "25000000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 4400,
+              "y1": 4400,
+              "x2": 5000,
+              "y2": 5000
+            },
+            {
+              "edge": "DIAGONAL",
+              "x1": 5000,
+              "y1": 5000,
+              "x2": 5550,
+              "y2": 4450
+            }
+          ],
+          "cut_contour": [
+            [
+              4400,
+              0
+            ],
+            [
+              5550,
+              0
+            ],
+            [
+              5550,
+              4450
+            ],
+            [
+              5000,
+              5000
+            ],
+            [
+              4400,
+              4400
+            ]
+          ],
+          "retainedAreaMm2": 5418750,
+          "lapAreaMm2": 221250,
+          "cutAreaMm2": 331250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 4400,
+            "y": 0,
+            "width": 1150,
+            "height": 5000
+          },
+          "keptPolygon": [
+            [
+              4400,
+              0
+            ],
+            [
+              5550,
+              0
+            ],
+            [
+              5550,
+              4450
+            ],
+            [
+              5000,
+              5000
+            ],
+            [
+              4400,
+              4400
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                4400,
+                0
+              ],
+              [
+                4450,
+                0
+              ],
+              [
+                4450,
+                4450
+              ],
+              [
+                4400,
+                4400
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                4400,
+                5000
+              ],
+              [
+                5550,
+                5000
+              ],
+              [
+                5550,
+                4450
+              ],
+              [
+                5000,
+                5000
+              ],
+              [
+                4400,
+                4400
+              ]
+            ]
+          ],
+          "label": {
+            "x": 4975,
+            "y": 1500
+          }
+        },
+        {
+          "id": "F3-06",
+          "faceId": "F3",
+          "sequence": 6,
+          "origin": {
+            "u": 5500,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 4500,
+          "lengthMm": 4500,
+          "requiredLengthSquaredMm2": {
+            "n": "20250000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 5500,
+              "y1": 4500,
+              "x2": 6650,
+              "y2": 3350
+            }
+          ],
+          "cut_contour": [
+            [
+              5500,
+              0
+            ],
+            [
+              6650,
+              0
+            ],
+            [
+              6650,
+              3350
+            ],
+            [
+              5500,
+              4500
+            ]
+          ],
+          "retainedAreaMm2": 4513750,
+          "lapAreaMm2": 223750,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 5500,
+            "y": 0,
+            "width": 1150,
+            "height": 4500
+          },
+          "keptPolygon": [
+            [
+              5500,
+              0
+            ],
+            [
+              6650,
+              0
+            ],
+            [
+              6650,
+              3350
+            ],
+            [
+              5500,
+              4500
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                5500,
+                0
+              ],
+              [
+                5550,
+                0
+              ],
+              [
+                5550,
+                4450
+              ],
+              [
+                5500,
+                4500
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                5500,
+                4500
+              ],
+              [
+                6650,
+                4500
+              ],
+              [
+                6650,
+                3350
+              ]
+            ]
+          ],
+          "label": {
+            "x": 6075,
+            "y": 1350
+          }
+        },
+        {
+          "id": "F3-07",
+          "faceId": "F3",
+          "sequence": 7,
+          "origin": {
+            "u": 6600,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 3400,
+          "lengthMm": 3400,
+          "requiredLengthSquaredMm2": {
+            "n": "11560000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 6600,
+              "y1": 3400,
+              "x2": 7750,
+              "y2": 2250
+            }
+          ],
+          "cut_contour": [
+            [
+              6600,
+              0
+            ],
+            [
+              7750,
+              0
+            ],
+            [
+              7750,
+              2250
+            ],
+            [
+              6600,
+              3400
+            ]
+          ],
+          "retainedAreaMm2": 3248750,
+          "lapAreaMm2": 168750,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 6600,
+            "y": 0,
+            "width": 1150,
+            "height": 3400
+          },
+          "keptPolygon": [
+            [
+              6600,
+              0
+            ],
+            [
+              7750,
+              0
+            ],
+            [
+              7750,
+              2250
+            ],
+            [
+              6600,
+              3400
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                6600,
+                0
+              ],
+              [
+                6650,
+                0
+              ],
+              [
+                6650,
+                3350
+              ],
+              [
+                6600,
+                3400
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                6600,
+                3400
+              ],
+              [
+                7750,
+                3400
+              ],
+              [
+                7750,
+                2250
+              ]
+            ]
+          ],
+          "label": {
+            "x": 7175,
+            "y": 1020
+          }
+        },
+        {
+          "id": "F3-08",
+          "faceId": "F3",
+          "sequence": 8,
+          "origin": {
+            "u": 7700,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 2300,
+          "lengthMm": 2300,
+          "requiredLengthSquaredMm2": {
+            "n": "5290000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 7700,
+              "y1": 2300,
+              "x2": 8850,
+              "y2": 1150
+            }
+          ],
+          "cut_contour": [
+            [
+              7700,
+              0
+            ],
+            [
+              8850,
+              0
+            ],
+            [
+              8850,
+              1150
+            ],
+            [
+              7700,
+              2300
+            ]
+          ],
+          "retainedAreaMm2": 1983750,
+          "lapAreaMm2": 113750,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 7700,
+            "y": 0,
+            "width": 1150,
+            "height": 2300
+          },
+          "keptPolygon": [
+            [
+              7700,
+              0
+            ],
+            [
+              8850,
+              0
+            ],
+            [
+              8850,
+              1150
+            ],
+            [
+              7700,
+              2300
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                7700,
+                0
+              ],
+              [
+                7750,
+                0
+              ],
+              [
+                7750,
+                2250
+              ],
+              [
+                7700,
+                2300
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                7700,
+                2300
+              ],
+              [
+                8850,
+                2300
+              ],
+              [
+                8850,
+                1150
+              ]
+            ]
+          ],
+          "label": {
+            "x": 8275,
+            "y": 690
+          }
+        },
+        {
+          "id": "F3-09",
+          "faceId": "F3",
+          "sequence": 9,
+          "origin": {
+            "u": 8800,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 1200,
+          "lengthMm": 1200,
+          "requiredLengthSquaredMm2": {
+            "n": "1440000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 8800,
+              "y1": 1200,
+              "x2": 9950,
+              "y2": 50
+            }
+          ],
+          "cut_contour": [
+            [
+              8800,
+              0
+            ],
+            [
+              9950,
+              0
+            ],
+            [
+              9950,
+              50
+            ],
+            [
+              8800,
+              1200
+            ]
+          ],
+          "retainedAreaMm2": 718750,
+          "lapAreaMm2": 58750,
+          "cutAreaMm2": 661250,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 8800,
+            "y": 0,
+            "width": 1150,
+            "height": 1200
+          },
+          "keptPolygon": [
+            [
+              8800,
+              0
+            ],
+            [
+              9950,
+              0
+            ],
+            [
+              9950,
+              50
+            ],
+            [
+              8800,
+              1200
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                8800,
+                0
+              ],
+              [
+                8850,
+                0
+              ],
+              [
+                8850,
+                1150
+              ],
+              [
+                8800,
+                1200
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                8800,
+                1200
+              ],
+              [
+                9950,
+                1200
+              ],
+              [
+                9950,
+                50
+              ]
+            ]
+          ],
+          "label": {
+            "x": 9375,
+            "y": 360
+          }
+        },
+        {
+          "id": "F3-10",
+          "faceId": "F3",
+          "sequence": 10,
+          "origin": {
+            "u": 9900,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 100,
+          "lengthMm": 100,
+          "requiredLengthSquaredMm2": {
+            "n": "10000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 9900,
+              "y1": 100,
+              "x2": 10000,
+              "y2": 0
+            }
+          ],
+          "cut_contour": [
+            [
+              9900,
+              0
+            ],
+            [
+              10000,
+              0
+            ],
+            [
+              9900,
+              100
+            ]
+          ],
+          "retainedAreaMm2": 5000,
+          "lapAreaMm2": 3750,
+          "cutAreaMm2": 110000,
+          "roundingAreaMm2": 0,
+          "blank": {
+            "x": 9900,
+            "y": 0,
+            "width": 1150,
+            "height": 100
+          },
+          "keptPolygon": [
+            [
+              9900,
+              0
+            ],
+            [
+              10000,
+              0
+            ],
+            [
+              9900,
+              100
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                9900,
+                0
+              ],
+              [
+                9950,
+                0
+              ],
+              [
+                9950,
+                50
+              ],
+              [
+                9900,
+                100
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                9900,
+                100
+              ],
+              [
+                11050,
+                100
+              ],
+              [
+                11050,
+                0
+              ],
+              [
+                10000,
+                0
+              ]
+            ]
+          ],
+          "label": {
+            "x": 9950,
+            "y": 30
+          }
+        }
+      ],
+      "validation": {
+        "exactProjectedCoverAreaMm2": {
+          "n": "20000000",
+          "d": "1"
+        },
+        "exactProjectedLapAreaMm2": {
+          "n": "899000",
+          "d": "1"
+        },
+        "exactProjectedRetainedAreaMm2": {
+          "n": "20899000",
+          "d": "1"
+        }
+      }
+    },
+    {
+      "faceId": "F4",
+      "cover": {
+        "x": 0,
+        "y": 0,
+        "width": 8000,
+        "height": 5830.951894845301
+      },
+      "coverPolygon": [
+        [
+          0,
+          0
+        ],
+        [
+          8000,
+          0
+        ],
+        [
+          4000,
+          5830.951894845301
+        ]
+      ],
+      "polygonUw": [
+        [
+          {
+            "n": "0",
+            "d": "1"
+          },
+          {
+            "n": "0",
+            "d": "1"
+          }
+        ],
+        [
+          {
+            "n": "8000",
+            "d": "1"
+          },
+          {
+            "n": "0",
+            "d": "1"
+          }
+        ],
+        [
+          {
+            "n": "4000",
+            "d": "1"
+          },
+          {
+            "n": "5000",
+            "d": "1"
+          }
+        ]
+      ],
+      "vScaleSquared": {
+        "n": "34",
+        "d": "25"
+      },
+      "vertexIds": [
+        "E3",
+        "E0",
+        "A"
+      ],
+      "eave": [
+        "E3",
+        "E0"
+      ],
+      "sheets": [
+        {
+          "id": "F4-01",
+          "faceId": "F4",
+          "sequence": 1,
+          "origin": {
+            "u": 0,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 1676.3986697680239,
+          "lengthMm": 1680,
+          "requiredLengthSquaredMm2": {
+            "n": "5620625",
+            "d": "2"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1150,
+              "y2": 1676.398669768024
+            }
+          ],
+          "cut_contour": [
+            [
+              0,
+              0
+            ],
+            [
+              1150,
+              0
+            ],
+            [
+              1150,
+              1676.398669768024
+            ]
+          ],
+          "retainedAreaMm2": 963929.2351166138,
+          "lapAreaMm2": 0,
+          "cutAreaMm2": 963929.2351166138,
+          "roundingAreaMm2": 4141.529766772555,
+          "blank": {
+            "x": 0,
+            "y": 0,
+            "width": 1150,
+            "height": 1680
+          },
+          "keptPolygon": [
+            [
+              0,
+              0
+            ],
+            [
+              1150,
+              0
+            ],
+            [
+              1150,
+              1676.398669768024
+            ]
+          ],
+          "overlapPolygons": [],
+          "removedPolygons": [
+            [
+              [
+                0,
+                1676.398669768024
+              ],
+              [
+                1150,
+                1676.398669768024
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1676.3986697680239
+              ],
+              [
+                1150,
+                1676.3986697680239
+              ],
+              [
+                1150,
+                1680
+              ],
+              [
+                0,
+                1680
+              ]
+            ]
+          ],
+          "label": {
+            "x": 575,
+            "y": 502.9196009304071
+          }
+        },
+        {
+          "id": "F4-02",
+          "faceId": "F4",
+          "sequence": 2,
+          "origin": {
+            "u": 1100,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 3279.9104408504813,
+          "lengthMm": 3280,
+          "requiredLengthSquaredMm2": {
+            "n": "21515625",
+            "d": "2"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 1100,
+              "y1": 1603.5117710824577,
+              "x2": 2250,
+              "y2": 3279.910440850482
+            }
+          ],
+          "cut_contour": [
+            [
+              1100,
+              0
+            ],
+            [
+              2250,
+              0
+            ],
+            [
+              2250,
+              3279.910440850482
+            ],
+            [
+              1100,
+              1603.5117710824577
+            ]
+          ],
+          "retainedAreaMm2": 2807967.77186144,
+          "lapAreaMm2": 81997.76102126205,
+          "cutAreaMm2": 963929.2351166138,
+          "roundingAreaMm2": 102.99302194646316,
+          "blank": {
+            "x": 1100,
+            "y": 0,
+            "width": 1150,
+            "height": 3280
+          },
+          "keptPolygon": [
+            [
+              1100,
+              0
+            ],
+            [
+              2250,
+              0
+            ],
+            [
+              2250,
+              3279.910440850482
+            ],
+            [
+              1100,
+              1603.5117710824577
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                1100,
+                0
+              ],
+              [
+                1150,
+                0
+              ],
+              [
+                1150,
+                1676.398669768024
+              ],
+              [
+                1100,
+                1603.5117710824577
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                1100,
+                3279.910440850482
+              ],
+              [
+                2250,
+                3279.910440850482
+              ],
+              [
+                1100,
+                1603.5117710824577
+              ]
+            ],
+            [
+              [
+                1100,
+                3279.9104408504813
+              ],
+              [
+                2250,
+                3279.9104408504813
+              ],
+              [
+                2250,
+                3280
+              ],
+              [
+                1100,
+                3280
+              ]
+            ]
+          ],
+          "label": {
+            "x": 1675,
+            "y": 983.9731322551444
+          }
+        },
+        {
+          "id": "F4-03",
+          "faceId": "F4",
+          "sequence": 3,
+          "origin": {
+            "u": 2200,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 4883.422211932939,
+          "lengthMm": 4890,
+          "requiredLengthSquaredMm2": {
+            "n": "47695625",
+            "d": "2"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 2200,
+              "y1": 3207.0235421649154,
+              "x2": 3350,
+              "y2": 4883.42221193294
+            }
+          ],
+          "cut_contour": [
+            [
+              2200,
+              0
+            ],
+            [
+              3350,
+              0
+            ],
+            [
+              3350,
+              4883.42221193294
+            ],
+            [
+              2200,
+              3207.0235421649154
+            ]
+          ],
+          "retainedAreaMm2": 4652006.308606267,
+          "lapAreaMm2": 162173.34957538493,
+          "cutAreaMm2": 963929.2351166138,
+          "roundingAreaMm2": 7564.456277120371,
+          "blank": {
+            "x": 2200,
+            "y": 0,
+            "width": 1150,
+            "height": 4890
+          },
+          "keptPolygon": [
+            [
+              2200,
+              0
+            ],
+            [
+              3350,
+              0
+            ],
+            [
+              3350,
+              4883.42221193294
+            ],
+            [
+              2200,
+              3207.0235421649154
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                2200,
+                0
+              ],
+              [
+                2250,
+                0
+              ],
+              [
+                2250,
+                3279.910440850482
+              ],
+              [
+                2200,
+                3207.0235421649154
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                2200,
+                4883.42221193294
+              ],
+              [
+                3350,
+                4883.42221193294
+              ],
+              [
+                2200,
+                3207.0235421649154
+              ]
+            ],
+            [
+              [
+                2200,
+                4883.422211932939
+              ],
+              [
+                3350,
+                4883.422211932939
+              ],
+              [
+                3350,
+                4890
+              ],
+              [
+                2200,
+                4890
+              ]
+            ]
+          ],
+          "label": {
+            "x": 2775,
+            "y": 1465.0266635798816
+          }
+        },
+        {
+          "id": "F4-04",
+          "faceId": "F4",
+          "sequence": 4,
+          "origin": {
+            "u": 3300,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 5830.951894845301,
+          "lengthMm": 5840,
+          "requiredLengthSquaredMm2": {
+            "n": "34000000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 3300,
+              "y1": 4810.535313247373,
+              "x2": 4000,
+              "y2": 5830.951894845301
+            },
+            {
+              "edge": "DIAGONAL",
+              "x1": 4000,
+              "y1": 5830.951894845301,
+              "x2": 4450,
+              "y2": 5174.969806675204
+            }
+          ],
+          "cut_contour": [
+            [
+              3300,
+              0
+            ],
+            [
+              4450,
+              0
+            ],
+            [
+              4450,
+              5174.969806675204
+            ],
+            [
+              4000,
+              5830.951894845301
+            ],
+            [
+              3300,
+              4810.535313247373
+            ]
+          ],
+          "retainedAreaMm2": 6200852.90567455,
+          "lapAreaMm2": 242348.93812950782,
+          "cutAreaMm2": 504741.7733975464,
+          "roundingAreaMm2": 10405.320927904359,
+          "blank": {
+            "x": 3300,
+            "y": 0,
+            "width": 1150,
+            "height": 5840
+          },
+          "keptPolygon": [
+            [
+              3300,
+              0
+            ],
+            [
+              4450,
+              0
+            ],
+            [
+              4450,
+              5174.969806675204
+            ],
+            [
+              4000,
+              5830.951894845301
+            ],
+            [
+              3300,
+              4810.535313247373
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                3300,
+                0
+              ],
+              [
+                3350,
+                0
+              ],
+              [
+                3350,
+                4883.42221193294
+              ],
+              [
+                3300,
+                4810.535313247373
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                3300,
+                5830.951894845301
+              ],
+              [
+                4450,
+                5830.951894845301
+              ],
+              [
+                4450,
+                5174.969806675204
+              ],
+              [
+                4000,
+                5830.951894845301
+              ],
+              [
+                3300,
+                4810.535313247373
+              ]
+            ],
+            [
+              [
+                3300,
+                5830.951894845301
+              ],
+              [
+                4450,
+                5830.951894845301
+              ],
+              [
+                4450,
+                5840
+              ],
+              [
+                3300,
+                5840
+              ]
+            ]
+          ],
+          "label": {
+            "x": 3875,
+            "y": 1749.28556845359
+          }
+        },
+        {
+          "id": "F4-05",
+          "faceId": "F4",
+          "sequence": 5,
+          "origin": {
+            "u": 4400,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 5247.85670536077,
+          "lengthMm": 5250,
+          "requiredLengthSquaredMm2": {
+            "n": "27540000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 4400,
+              "y1": 5247.856705360771,
+              "x2": 5550,
+              "y2": 3571.458035592747
+            }
+          ],
+          "cut_contour": [
+            [
+              4400,
+              0
+            ],
+            [
+              5550,
+              0
+            ],
+            [
+              5550,
+              3571.458035592747
+            ],
+            [
+              4400,
+              5247.856705360771
+            ]
+          ],
+          "retainedAreaMm2": 5071105.976048273,
+          "lapAreaMm2": 260570.6628008994,
+          "cutAreaMm2": 963929.2351166138,
+          "roundingAreaMm2": 2464.788835114132,
+          "blank": {
+            "x": 4400,
+            "y": 0,
+            "width": 1150,
+            "height": 5250
+          },
+          "keptPolygon": [
+            [
+              4400,
+              0
+            ],
+            [
+              5550,
+              0
+            ],
+            [
+              5550,
+              3571.458035592747
+            ],
+            [
+              4400,
+              5247.856705360771
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                4400,
+                0
+              ],
+              [
+                4450,
+                0
+              ],
+              [
+                4450,
+                5174.969806675204
+              ],
+              [
+                4400,
+                5247.856705360771
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                4400,
+                5247.856705360771
+              ],
+              [
+                5550,
+                5247.856705360771
+              ],
+              [
+                5550,
+                3571.458035592747
+              ]
+            ],
+            [
+              [
+                4400,
+                5247.85670536077
+              ],
+              [
+                5550,
+                5247.85670536077
+              ],
+              [
+                5550,
+                5250
+              ],
+              [
+                4400,
+                5250
+              ]
+            ]
+          ],
+          "label": {
+            "x": 4975,
+            "y": 1574.357011608231
+          }
+        },
+        {
+          "id": "F4-06",
+          "faceId": "F4",
+          "sequence": 6,
+          "origin": {
+            "u": 5500,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 3644.344934278313,
+          "lengthMm": 3650,
+          "requiredLengthSquaredMm2": {
+            "n": "13281250",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 5500,
+              "y1": 3644.3449342783133,
+              "x2": 6650,
+              "y2": 1967.946264510289
+            }
+          ],
+          "cut_contour": [
+            [
+              5500,
+              0
+            ],
+            [
+              6650,
+              0
+            ],
+            [
+              6650,
+              1967.946264510289
+            ],
+            [
+              5500,
+              3644.3449342783133
+            ]
+          ],
+          "retainedAreaMm2": 3227067.439303446,
+          "lapAreaMm2": 180395.0742467765,
+          "cutAreaMm2": 963929.2351166138,
+          "roundingAreaMm2": 6503.325579940224,
+          "blank": {
+            "x": 5500,
+            "y": 0,
+            "width": 1150,
+            "height": 3650
+          },
+          "keptPolygon": [
+            [
+              5500,
+              0
+            ],
+            [
+              6650,
+              0
+            ],
+            [
+              6650,
+              1967.946264510289
+            ],
+            [
+              5500,
+              3644.3449342783133
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                5500,
+                0
+              ],
+              [
+                5550,
+                0
+              ],
+              [
+                5550,
+                3571.458035592747
+              ],
+              [
+                5500,
+                3644.3449342783133
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                5500,
+                3644.3449342783133
+              ],
+              [
+                6650,
+                3644.3449342783133
+              ],
+              [
+                6650,
+                1967.946264510289
+              ]
+            ],
+            [
+              [
+                5500,
+                3644.344934278313
+              ],
+              [
+                6650,
+                3644.344934278313
+              ],
+              [
+                6650,
+                3650
+              ],
+              [
+                5500,
+                3650
+              ]
+            ]
+          ],
+          "label": {
+            "x": 6075,
+            "y": 1093.3034802834939
+          }
+        },
+        {
+          "id": "F4-07",
+          "faceId": "F4",
+          "sequence": 7,
+          "origin": {
+            "u": 6600,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 2040.8331631958551,
+          "lengthMm": 2050,
+          "requiredLengthSquaredMm2": {
+            "n": "4165000",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 6600,
+              "y1": 2040.8331631958554,
+              "x2": 7750,
+              "y2": 364.4344934278313
+            }
+          ],
+          "cut_contour": [
+            [
+              6600,
+              0
+            ],
+            [
+              7750,
+              0
+            ],
+            [
+              7750,
+              364.4344934278313
+            ],
+            [
+              6600,
+              2040.8331631958554
+            ]
+          ],
+          "retainedAreaMm2": 1383028.9025586199,
+          "lapAreaMm2": 100219.48569265362,
+          "cutAreaMm2": 963929.2351166138,
+          "roundingAreaMm2": 10541.862324766578,
+          "blank": {
+            "x": 6600,
+            "y": 0,
+            "width": 1150,
+            "height": 2050
+          },
+          "keptPolygon": [
+            [
+              6600,
+              0
+            ],
+            [
+              7750,
+              0
+            ],
+            [
+              7750,
+              364.4344934278313
+            ],
+            [
+              6600,
+              2040.8331631958554
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                6600,
+                0
+              ],
+              [
+                6650,
+                0
+              ],
+              [
+                6650,
+                1967.946264510289
+              ],
+              [
+                6600,
+                2040.8331631958554
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                6600,
+                2040.8331631958554
+              ],
+              [
+                7750,
+                2040.8331631958554
+              ],
+              [
+                7750,
+                364.4344934278313
+              ]
+            ],
+            [
+              [
+                6600,
+                2040.8331631958551
+              ],
+              [
+                7750,
+                2040.8331631958551
+              ],
+              [
+                7750,
+                2050
+              ],
+              [
+                6600,
+                2050
+              ]
+            ]
+          ],
+          "label": {
+            "x": 7175,
+            "y": 612.2499489587565
+          }
+        },
+        {
+          "id": "F4-08",
+          "faceId": "F4",
+          "sequence": 8,
+          "origin": {
+            "u": 7700,
+            "v": 0
+          },
+          "widthMm": 1150,
+          "requiredLengthMm": 437.3213921133975,
+          "lengthMm": 440,
+          "requiredLengthSquaredMm2": {
+            "n": "191250",
+            "d": "1"
+          },
+          "conditionalLength": true,
+          "exceedsMax": false,
+          "cuts": [
+            {
+              "edge": "DIAGONAL",
+              "x1": 7700,
+              "y1": 437.32139211339756,
+              "x2": 8000,
+              "y2": 0
+            }
+          ],
+          "cut_contour": [
+            [
+              7700,
+              0
+            ],
+            [
+              8000,
+              0
+            ],
+            [
+              7700,
+              437.32139211339756
+            ]
+          ],
+          "retainedAreaMm2": 65598.20881700964,
+          "lapAreaMm2": 20043.897138530723,
+          "cutAreaMm2": 437321.3921133976,
+          "roundingAreaMm2": 3080.399069592866,
+          "blank": {
+            "x": 7700,
+            "y": 0,
+            "width": 1150,
+            "height": 440
+          },
+          "keptPolygon": [
+            [
+              7700,
+              0
+            ],
+            [
+              8000,
+              0
+            ],
+            [
+              7700,
+              437.32139211339756
+            ]
+          ],
+          "overlapPolygons": [
+            [
+              [
+                7700,
+                0
+              ],
+              [
+                7750,
+                0
+              ],
+              [
+                7750,
+                364.4344934278313
+              ],
+              [
+                7700,
+                437.32139211339756
+              ]
+            ]
+          ],
+          "removedPolygons": [
+            [
+              [
+                7700,
+                437.32139211339756
+              ],
+              [
+                8850,
+                437.32139211339756
+              ],
+              [
+                8850,
+                0
+              ],
+              [
+                8000,
+                0
+              ]
+            ],
+            [
+              [
+                7700,
+                437.3213921133975
+              ],
+              [
+                8850,
+                437.3213921133975
+              ],
+              [
+                8850,
+                440
+              ],
+              [
+                7700,
+                440
+              ]
+            ]
+          ],
+          "label": {
+            "x": 7850,
+            "y": 131.19641763401924
+          }
+        }
+      ],
+      "validation": {
+        "exactProjectedCoverAreaMm2": {
+          "n": "20000000",
+          "d": "1"
+        },
+        "exactProjectedLapAreaMm2": {
+          "n": "1796875",
+          "d": "2"
+        },
+        "exactProjectedRetainedAreaMm2": {
+          "n": "41796875",
+          "d": "2"
+        }
+      }
+    }
+  ],
+  "schedule": [
+    {
+      "id": "F1-01",
+      "faceId": "F1",
+      "sequence": 1,
+      "origin": {
+        "u": 0,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 1150,
+      "lengthMm": 1150,
+      "requiredLengthSquaredMm2": {
+        "n": "1322500",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 0,
+          "y1": 0,
+          "x2": 1150,
+          "y2": 1150
+        }
+      ],
+      "cut_contour": [
+        [
+          0,
+          0
+        ],
+        [
+          1150,
+          0
+        ],
+        [
+          1150,
+          1150
+        ]
+      ],
+      "retainedAreaMm2": 661250,
+      "lapAreaMm2": 0,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F1-02",
+      "faceId": "F1",
+      "sequence": 2,
+      "origin": {
+        "u": 1100,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 2250,
+      "lengthMm": 2250,
+      "requiredLengthSquaredMm2": {
+        "n": "5062500",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 1100,
+          "y1": 1100,
+          "x2": 2250,
+          "y2": 2250
+        }
+      ],
+      "cut_contour": [
+        [
+          1100,
+          0
+        ],
+        [
+          2250,
+          0
+        ],
+        [
+          2250,
+          2250
+        ],
+        [
+          1100,
+          1100
+        ]
+      ],
+      "retainedAreaMm2": 1926250,
+      "lapAreaMm2": 56250,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F1-03",
+      "faceId": "F1",
+      "sequence": 3,
+      "origin": {
+        "u": 2200,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 3350,
+      "lengthMm": 3350,
+      "requiredLengthSquaredMm2": {
+        "n": "11222500",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 2200,
+          "y1": 2200,
+          "x2": 3350,
+          "y2": 3350
+        }
+      ],
+      "cut_contour": [
+        [
+          2200,
+          0
+        ],
+        [
+          3350,
+          0
+        ],
+        [
+          3350,
+          3350
+        ],
+        [
+          2200,
+          2200
+        ]
+      ],
+      "retainedAreaMm2": 3191250,
+      "lapAreaMm2": 111250,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F1-04",
+      "faceId": "F1",
+      "sequence": 4,
+      "origin": {
+        "u": 3300,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 4450,
+      "lengthMm": 4450,
+      "requiredLengthSquaredMm2": {
+        "n": "19802500",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 3300,
+          "y1": 3300,
+          "x2": 4450,
+          "y2": 4450
+        }
+      ],
+      "cut_contour": [
+        [
+          3300,
+          0
+        ],
+        [
+          4450,
+          0
+        ],
+        [
+          4450,
+          4450
+        ],
+        [
+          3300,
+          3300
+        ]
+      ],
+      "retainedAreaMm2": 4456250,
+      "lapAreaMm2": 166250,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F1-05",
+      "faceId": "F1",
+      "sequence": 5,
+      "origin": {
+        "u": 4400,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 5000,
+      "lengthMm": 5000,
+      "requiredLengthSquaredMm2": {
+        "n": "25000000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 4400,
+          "y1": 4400,
+          "x2": 5000,
+          "y2": 5000
+        },
+        {
+          "edge": "DIAGONAL",
+          "x1": 5000,
+          "y1": 5000,
+          "x2": 5550,
+          "y2": 4450
+        }
+      ],
+      "cut_contour": [
+        [
+          4400,
+          0
+        ],
+        [
+          5550,
+          0
+        ],
+        [
+          5550,
+          4450
+        ],
+        [
+          5000,
+          5000
+        ],
+        [
+          4400,
+          4400
+        ]
+      ],
+      "retainedAreaMm2": 5418750,
+      "lapAreaMm2": 221250,
+      "cutAreaMm2": 331250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F1-06",
+      "faceId": "F1",
+      "sequence": 6,
+      "origin": {
+        "u": 5500,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 4500,
+      "lengthMm": 4500,
+      "requiredLengthSquaredMm2": {
+        "n": "20250000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 5500,
+          "y1": 4500,
+          "x2": 6650,
+          "y2": 3350
+        }
+      ],
+      "cut_contour": [
+        [
+          5500,
+          0
+        ],
+        [
+          6650,
+          0
+        ],
+        [
+          6650,
+          3350
+        ],
+        [
+          5500,
+          4500
+        ]
+      ],
+      "retainedAreaMm2": 4513750,
+      "lapAreaMm2": 223750,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F1-07",
+      "faceId": "F1",
+      "sequence": 7,
+      "origin": {
+        "u": 6600,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 3400,
+      "lengthMm": 3400,
+      "requiredLengthSquaredMm2": {
+        "n": "11560000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 6600,
+          "y1": 3400,
+          "x2": 7750,
+          "y2": 2250
+        }
+      ],
+      "cut_contour": [
+        [
+          6600,
+          0
+        ],
+        [
+          7750,
+          0
+        ],
+        [
+          7750,
+          2250
+        ],
+        [
+          6600,
+          3400
+        ]
+      ],
+      "retainedAreaMm2": 3248750,
+      "lapAreaMm2": 168750,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F1-08",
+      "faceId": "F1",
+      "sequence": 8,
+      "origin": {
+        "u": 7700,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 2300,
+      "lengthMm": 2300,
+      "requiredLengthSquaredMm2": {
+        "n": "5290000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 7700,
+          "y1": 2300,
+          "x2": 8850,
+          "y2": 1150
+        }
+      ],
+      "cut_contour": [
+        [
+          7700,
+          0
+        ],
+        [
+          8850,
+          0
+        ],
+        [
+          8850,
+          1150
+        ],
+        [
+          7700,
+          2300
+        ]
+      ],
+      "retainedAreaMm2": 1983750,
+      "lapAreaMm2": 113750,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F1-09",
+      "faceId": "F1",
+      "sequence": 9,
+      "origin": {
+        "u": 8800,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 1200,
+      "lengthMm": 1200,
+      "requiredLengthSquaredMm2": {
+        "n": "1440000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 8800,
+          "y1": 1200,
+          "x2": 9950,
+          "y2": 50
+        }
+      ],
+      "cut_contour": [
+        [
+          8800,
+          0
+        ],
+        [
+          9950,
+          0
+        ],
+        [
+          9950,
+          50
+        ],
+        [
+          8800,
+          1200
+        ]
+      ],
+      "retainedAreaMm2": 718750,
+      "lapAreaMm2": 58750,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F1-10",
+      "faceId": "F1",
+      "sequence": 10,
+      "origin": {
+        "u": 9900,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 100,
+      "lengthMm": 100,
+      "requiredLengthSquaredMm2": {
+        "n": "10000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 9900,
+          "y1": 100,
+          "x2": 10000,
+          "y2": 0
+        }
+      ],
+      "cut_contour": [
+        [
+          9900,
+          0
+        ],
+        [
+          10000,
+          0
+        ],
+        [
+          9900,
+          100
+        ]
+      ],
+      "retainedAreaMm2": 5000,
+      "lapAreaMm2": 3750,
+      "cutAreaMm2": 110000,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F2-01",
+      "faceId": "F2",
+      "sequence": 1,
+      "origin": {
+        "u": 0,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 1676.3986697680239,
+      "lengthMm": 1680,
+      "requiredLengthSquaredMm2": {
+        "n": "5620625",
+        "d": "2"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 0,
+          "y1": 0,
+          "x2": 1150,
+          "y2": 1676.398669768024
+        }
+      ],
+      "cut_contour": [
+        [
+          0,
+          0
+        ],
+        [
+          1150,
+          0
+        ],
+        [
+          1150,
+          1676.398669768024
+        ]
+      ],
+      "retainedAreaMm2": 963929.2351166138,
+      "lapAreaMm2": 0,
+      "cutAreaMm2": 963929.2351166138,
+      "roundingAreaMm2": 4141.529766772555
+    },
+    {
+      "id": "F2-02",
+      "faceId": "F2",
+      "sequence": 2,
+      "origin": {
+        "u": 1100,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 3279.9104408504813,
+      "lengthMm": 3280,
+      "requiredLengthSquaredMm2": {
+        "n": "21515625",
+        "d": "2"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 1100,
+          "y1": 1603.5117710824577,
+          "x2": 2250,
+          "y2": 3279.910440850482
+        }
+      ],
+      "cut_contour": [
+        [
+          1100,
+          0
+        ],
+        [
+          2250,
+          0
+        ],
+        [
+          2250,
+          3279.910440850482
+        ],
+        [
+          1100,
+          1603.5117710824577
+        ]
+      ],
+      "retainedAreaMm2": 2807967.77186144,
+      "lapAreaMm2": 81997.76102126205,
+      "cutAreaMm2": 963929.2351166138,
+      "roundingAreaMm2": 102.99302194646316
+    },
+    {
+      "id": "F2-03",
+      "faceId": "F2",
+      "sequence": 3,
+      "origin": {
+        "u": 2200,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 4883.422211932939,
+      "lengthMm": 4890,
+      "requiredLengthSquaredMm2": {
+        "n": "47695625",
+        "d": "2"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 2200,
+          "y1": 3207.0235421649154,
+          "x2": 3350,
+          "y2": 4883.42221193294
+        }
+      ],
+      "cut_contour": [
+        [
+          2200,
+          0
+        ],
+        [
+          3350,
+          0
+        ],
+        [
+          3350,
+          4883.42221193294
+        ],
+        [
+          2200,
+          3207.0235421649154
+        ]
+      ],
+      "retainedAreaMm2": 4652006.308606267,
+      "lapAreaMm2": 162173.34957538493,
+      "cutAreaMm2": 963929.2351166138,
+      "roundingAreaMm2": 7564.456277120371
+    },
+    {
+      "id": "F2-04",
+      "faceId": "F2",
+      "sequence": 4,
+      "origin": {
+        "u": 3300,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 5830.951894845301,
+      "lengthMm": 5840,
+      "requiredLengthSquaredMm2": {
+        "n": "34000000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 3300,
+          "y1": 4810.535313247373,
+          "x2": 4000,
+          "y2": 5830.951894845301
+        },
+        {
+          "edge": "DIAGONAL",
+          "x1": 4000,
+          "y1": 5830.951894845301,
+          "x2": 4450,
+          "y2": 5174.969806675204
+        }
+      ],
+      "cut_contour": [
+        [
+          3300,
+          0
+        ],
+        [
+          4450,
+          0
+        ],
+        [
+          4450,
+          5174.969806675204
+        ],
+        [
+          4000,
+          5830.951894845301
+        ],
+        [
+          3300,
+          4810.535313247373
+        ]
+      ],
+      "retainedAreaMm2": 6200852.90567455,
+      "lapAreaMm2": 242348.93812950782,
+      "cutAreaMm2": 504741.7733975464,
+      "roundingAreaMm2": 10405.320927904359
+    },
+    {
+      "id": "F2-05",
+      "faceId": "F2",
+      "sequence": 5,
+      "origin": {
+        "u": 4400,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 5247.85670536077,
+      "lengthMm": 5250,
+      "requiredLengthSquaredMm2": {
+        "n": "27540000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 4400,
+          "y1": 5247.856705360771,
+          "x2": 5550,
+          "y2": 3571.458035592747
+        }
+      ],
+      "cut_contour": [
+        [
+          4400,
+          0
+        ],
+        [
+          5550,
+          0
+        ],
+        [
+          5550,
+          3571.458035592747
+        ],
+        [
+          4400,
+          5247.856705360771
+        ]
+      ],
+      "retainedAreaMm2": 5071105.976048273,
+      "lapAreaMm2": 260570.6628008994,
+      "cutAreaMm2": 963929.2351166138,
+      "roundingAreaMm2": 2464.788835114132
+    },
+    {
+      "id": "F2-06",
+      "faceId": "F2",
+      "sequence": 6,
+      "origin": {
+        "u": 5500,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 3644.344934278313,
+      "lengthMm": 3650,
+      "requiredLengthSquaredMm2": {
+        "n": "13281250",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 5500,
+          "y1": 3644.3449342783133,
+          "x2": 6650,
+          "y2": 1967.946264510289
+        }
+      ],
+      "cut_contour": [
+        [
+          5500,
+          0
+        ],
+        [
+          6650,
+          0
+        ],
+        [
+          6650,
+          1967.946264510289
+        ],
+        [
+          5500,
+          3644.3449342783133
+        ]
+      ],
+      "retainedAreaMm2": 3227067.439303446,
+      "lapAreaMm2": 180395.0742467765,
+      "cutAreaMm2": 963929.2351166138,
+      "roundingAreaMm2": 6503.325579940224
+    },
+    {
+      "id": "F2-07",
+      "faceId": "F2",
+      "sequence": 7,
+      "origin": {
+        "u": 6600,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 2040.8331631958551,
+      "lengthMm": 2050,
+      "requiredLengthSquaredMm2": {
+        "n": "4165000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 6600,
+          "y1": 2040.8331631958554,
+          "x2": 7750,
+          "y2": 364.4344934278313
+        }
+      ],
+      "cut_contour": [
+        [
+          6600,
+          0
+        ],
+        [
+          7750,
+          0
+        ],
+        [
+          7750,
+          364.4344934278313
+        ],
+        [
+          6600,
+          2040.8331631958554
+        ]
+      ],
+      "retainedAreaMm2": 1383028.9025586199,
+      "lapAreaMm2": 100219.48569265362,
+      "cutAreaMm2": 963929.2351166138,
+      "roundingAreaMm2": 10541.862324766578
+    },
+    {
+      "id": "F2-08",
+      "faceId": "F2",
+      "sequence": 8,
+      "origin": {
+        "u": 7700,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 437.3213921133975,
+      "lengthMm": 440,
+      "requiredLengthSquaredMm2": {
+        "n": "191250",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 7700,
+          "y1": 437.32139211339756,
+          "x2": 8000,
+          "y2": 0
+        }
+      ],
+      "cut_contour": [
+        [
+          7700,
+          0
+        ],
+        [
+          8000,
+          0
+        ],
+        [
+          7700,
+          437.32139211339756
+        ]
+      ],
+      "retainedAreaMm2": 65598.20881700964,
+      "lapAreaMm2": 20043.897138530723,
+      "cutAreaMm2": 437321.3921133976,
+      "roundingAreaMm2": 3080.399069592866
+    },
+    {
+      "id": "F3-01",
+      "faceId": "F3",
+      "sequence": 1,
+      "origin": {
+        "u": 0,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 1150,
+      "lengthMm": 1150,
+      "requiredLengthSquaredMm2": {
+        "n": "1322500",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 0,
+          "y1": 0,
+          "x2": 1150,
+          "y2": 1150
+        }
+      ],
+      "cut_contour": [
+        [
+          0,
+          0
+        ],
+        [
+          1150,
+          0
+        ],
+        [
+          1150,
+          1150
+        ]
+      ],
+      "retainedAreaMm2": 661250,
+      "lapAreaMm2": 0,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F3-02",
+      "faceId": "F3",
+      "sequence": 2,
+      "origin": {
+        "u": 1100,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 2250,
+      "lengthMm": 2250,
+      "requiredLengthSquaredMm2": {
+        "n": "5062500",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 1100,
+          "y1": 1100,
+          "x2": 2250,
+          "y2": 2250
+        }
+      ],
+      "cut_contour": [
+        [
+          1100,
+          0
+        ],
+        [
+          2250,
+          0
+        ],
+        [
+          2250,
+          2250
+        ],
+        [
+          1100,
+          1100
+        ]
+      ],
+      "retainedAreaMm2": 1926250,
+      "lapAreaMm2": 56250,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F3-03",
+      "faceId": "F3",
+      "sequence": 3,
+      "origin": {
+        "u": 2200,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 3350,
+      "lengthMm": 3350,
+      "requiredLengthSquaredMm2": {
+        "n": "11222500",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 2200,
+          "y1": 2200,
+          "x2": 3350,
+          "y2": 3350
+        }
+      ],
+      "cut_contour": [
+        [
+          2200,
+          0
+        ],
+        [
+          3350,
+          0
+        ],
+        [
+          3350,
+          3350
+        ],
+        [
+          2200,
+          2200
+        ]
+      ],
+      "retainedAreaMm2": 3191250,
+      "lapAreaMm2": 111250,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F3-04",
+      "faceId": "F3",
+      "sequence": 4,
+      "origin": {
+        "u": 3300,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 4450,
+      "lengthMm": 4450,
+      "requiredLengthSquaredMm2": {
+        "n": "19802500",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 3300,
+          "y1": 3300,
+          "x2": 4450,
+          "y2": 4450
+        }
+      ],
+      "cut_contour": [
+        [
+          3300,
+          0
+        ],
+        [
+          4450,
+          0
+        ],
+        [
+          4450,
+          4450
+        ],
+        [
+          3300,
+          3300
+        ]
+      ],
+      "retainedAreaMm2": 4456250,
+      "lapAreaMm2": 166250,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F3-05",
+      "faceId": "F3",
+      "sequence": 5,
+      "origin": {
+        "u": 4400,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 5000,
+      "lengthMm": 5000,
+      "requiredLengthSquaredMm2": {
+        "n": "25000000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 4400,
+          "y1": 4400,
+          "x2": 5000,
+          "y2": 5000
+        },
+        {
+          "edge": "DIAGONAL",
+          "x1": 5000,
+          "y1": 5000,
+          "x2": 5550,
+          "y2": 4450
+        }
+      ],
+      "cut_contour": [
+        [
+          4400,
+          0
+        ],
+        [
+          5550,
+          0
+        ],
+        [
+          5550,
+          4450
+        ],
+        [
+          5000,
+          5000
+        ],
+        [
+          4400,
+          4400
+        ]
+      ],
+      "retainedAreaMm2": 5418750,
+      "lapAreaMm2": 221250,
+      "cutAreaMm2": 331250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F3-06",
+      "faceId": "F3",
+      "sequence": 6,
+      "origin": {
+        "u": 5500,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 4500,
+      "lengthMm": 4500,
+      "requiredLengthSquaredMm2": {
+        "n": "20250000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 5500,
+          "y1": 4500,
+          "x2": 6650,
+          "y2": 3350
+        }
+      ],
+      "cut_contour": [
+        [
+          5500,
+          0
+        ],
+        [
+          6650,
+          0
+        ],
+        [
+          6650,
+          3350
+        ],
+        [
+          5500,
+          4500
+        ]
+      ],
+      "retainedAreaMm2": 4513750,
+      "lapAreaMm2": 223750,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F3-07",
+      "faceId": "F3",
+      "sequence": 7,
+      "origin": {
+        "u": 6600,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 3400,
+      "lengthMm": 3400,
+      "requiredLengthSquaredMm2": {
+        "n": "11560000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 6600,
+          "y1": 3400,
+          "x2": 7750,
+          "y2": 2250
+        }
+      ],
+      "cut_contour": [
+        [
+          6600,
+          0
+        ],
+        [
+          7750,
+          0
+        ],
+        [
+          7750,
+          2250
+        ],
+        [
+          6600,
+          3400
+        ]
+      ],
+      "retainedAreaMm2": 3248750,
+      "lapAreaMm2": 168750,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F3-08",
+      "faceId": "F3",
+      "sequence": 8,
+      "origin": {
+        "u": 7700,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 2300,
+      "lengthMm": 2300,
+      "requiredLengthSquaredMm2": {
+        "n": "5290000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 7700,
+          "y1": 2300,
+          "x2": 8850,
+          "y2": 1150
+        }
+      ],
+      "cut_contour": [
+        [
+          7700,
+          0
+        ],
+        [
+          8850,
+          0
+        ],
+        [
+          8850,
+          1150
+        ],
+        [
+          7700,
+          2300
+        ]
+      ],
+      "retainedAreaMm2": 1983750,
+      "lapAreaMm2": 113750,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F3-09",
+      "faceId": "F3",
+      "sequence": 9,
+      "origin": {
+        "u": 8800,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 1200,
+      "lengthMm": 1200,
+      "requiredLengthSquaredMm2": {
+        "n": "1440000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 8800,
+          "y1": 1200,
+          "x2": 9950,
+          "y2": 50
+        }
+      ],
+      "cut_contour": [
+        [
+          8800,
+          0
+        ],
+        [
+          9950,
+          0
+        ],
+        [
+          9950,
+          50
+        ],
+        [
+          8800,
+          1200
+        ]
+      ],
+      "retainedAreaMm2": 718750,
+      "lapAreaMm2": 58750,
+      "cutAreaMm2": 661250,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F3-10",
+      "faceId": "F3",
+      "sequence": 10,
+      "origin": {
+        "u": 9900,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 100,
+      "lengthMm": 100,
+      "requiredLengthSquaredMm2": {
+        "n": "10000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 9900,
+          "y1": 100,
+          "x2": 10000,
+          "y2": 0
+        }
+      ],
+      "cut_contour": [
+        [
+          9900,
+          0
+        ],
+        [
+          10000,
+          0
+        ],
+        [
+          9900,
+          100
+        ]
+      ],
+      "retainedAreaMm2": 5000,
+      "lapAreaMm2": 3750,
+      "cutAreaMm2": 110000,
+      "roundingAreaMm2": 0
+    },
+    {
+      "id": "F4-01",
+      "faceId": "F4",
+      "sequence": 1,
+      "origin": {
+        "u": 0,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 1676.3986697680239,
+      "lengthMm": 1680,
+      "requiredLengthSquaredMm2": {
+        "n": "5620625",
+        "d": "2"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 0,
+          "y1": 0,
+          "x2": 1150,
+          "y2": 1676.398669768024
+        }
+      ],
+      "cut_contour": [
+        [
+          0,
+          0
+        ],
+        [
+          1150,
+          0
+        ],
+        [
+          1150,
+          1676.398669768024
+        ]
+      ],
+      "retainedAreaMm2": 963929.2351166138,
+      "lapAreaMm2": 0,
+      "cutAreaMm2": 963929.2351166138,
+      "roundingAreaMm2": 4141.529766772555
+    },
+    {
+      "id": "F4-02",
+      "faceId": "F4",
+      "sequence": 2,
+      "origin": {
+        "u": 1100,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 3279.9104408504813,
+      "lengthMm": 3280,
+      "requiredLengthSquaredMm2": {
+        "n": "21515625",
+        "d": "2"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 1100,
+          "y1": 1603.5117710824577,
+          "x2": 2250,
+          "y2": 3279.910440850482
+        }
+      ],
+      "cut_contour": [
+        [
+          1100,
+          0
+        ],
+        [
+          2250,
+          0
+        ],
+        [
+          2250,
+          3279.910440850482
+        ],
+        [
+          1100,
+          1603.5117710824577
+        ]
+      ],
+      "retainedAreaMm2": 2807967.77186144,
+      "lapAreaMm2": 81997.76102126205,
+      "cutAreaMm2": 963929.2351166138,
+      "roundingAreaMm2": 102.99302194646316
+    },
+    {
+      "id": "F4-03",
+      "faceId": "F4",
+      "sequence": 3,
+      "origin": {
+        "u": 2200,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 4883.422211932939,
+      "lengthMm": 4890,
+      "requiredLengthSquaredMm2": {
+        "n": "47695625",
+        "d": "2"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 2200,
+          "y1": 3207.0235421649154,
+          "x2": 3350,
+          "y2": 4883.42221193294
+        }
+      ],
+      "cut_contour": [
+        [
+          2200,
+          0
+        ],
+        [
+          3350,
+          0
+        ],
+        [
+          3350,
+          4883.42221193294
+        ],
+        [
+          2200,
+          3207.0235421649154
+        ]
+      ],
+      "retainedAreaMm2": 4652006.308606267,
+      "lapAreaMm2": 162173.34957538493,
+      "cutAreaMm2": 963929.2351166138,
+      "roundingAreaMm2": 7564.456277120371
+    },
+    {
+      "id": "F4-04",
+      "faceId": "F4",
+      "sequence": 4,
+      "origin": {
+        "u": 3300,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 5830.951894845301,
+      "lengthMm": 5840,
+      "requiredLengthSquaredMm2": {
+        "n": "34000000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 3300,
+          "y1": 4810.535313247373,
+          "x2": 4000,
+          "y2": 5830.951894845301
+        },
+        {
+          "edge": "DIAGONAL",
+          "x1": 4000,
+          "y1": 5830.951894845301,
+          "x2": 4450,
+          "y2": 5174.969806675204
+        }
+      ],
+      "cut_contour": [
+        [
+          3300,
+          0
+        ],
+        [
+          4450,
+          0
+        ],
+        [
+          4450,
+          5174.969806675204
+        ],
+        [
+          4000,
+          5830.951894845301
+        ],
+        [
+          3300,
+          4810.535313247373
+        ]
+      ],
+      "retainedAreaMm2": 6200852.90567455,
+      "lapAreaMm2": 242348.93812950782,
+      "cutAreaMm2": 504741.7733975464,
+      "roundingAreaMm2": 10405.320927904359
+    },
+    {
+      "id": "F4-05",
+      "faceId": "F4",
+      "sequence": 5,
+      "origin": {
+        "u": 4400,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 5247.85670536077,
+      "lengthMm": 5250,
+      "requiredLengthSquaredMm2": {
+        "n": "27540000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 4400,
+          "y1": 5247.856705360771,
+          "x2": 5550,
+          "y2": 3571.458035592747
+        }
+      ],
+      "cut_contour": [
+        [
+          4400,
+          0
+        ],
+        [
+          5550,
+          0
+        ],
+        [
+          5550,
+          3571.458035592747
+        ],
+        [
+          4400,
+          5247.856705360771
+        ]
+      ],
+      "retainedAreaMm2": 5071105.976048273,
+      "lapAreaMm2": 260570.6628008994,
+      "cutAreaMm2": 963929.2351166138,
+      "roundingAreaMm2": 2464.788835114132
+    },
+    {
+      "id": "F4-06",
+      "faceId": "F4",
+      "sequence": 6,
+      "origin": {
+        "u": 5500,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 3644.344934278313,
+      "lengthMm": 3650,
+      "requiredLengthSquaredMm2": {
+        "n": "13281250",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 5500,
+          "y1": 3644.3449342783133,
+          "x2": 6650,
+          "y2": 1967.946264510289
+        }
+      ],
+      "cut_contour": [
+        [
+          5500,
+          0
+        ],
+        [
+          6650,
+          0
+        ],
+        [
+          6650,
+          1967.946264510289
+        ],
+        [
+          5500,
+          3644.3449342783133
+        ]
+      ],
+      "retainedAreaMm2": 3227067.439303446,
+      "lapAreaMm2": 180395.0742467765,
+      "cutAreaMm2": 963929.2351166138,
+      "roundingAreaMm2": 6503.325579940224
+    },
+    {
+      "id": "F4-07",
+      "faceId": "F4",
+      "sequence": 7,
+      "origin": {
+        "u": 6600,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 2040.8331631958551,
+      "lengthMm": 2050,
+      "requiredLengthSquaredMm2": {
+        "n": "4165000",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 6600,
+          "y1": 2040.8331631958554,
+          "x2": 7750,
+          "y2": 364.4344934278313
+        }
+      ],
+      "cut_contour": [
+        [
+          6600,
+          0
+        ],
+        [
+          7750,
+          0
+        ],
+        [
+          7750,
+          364.4344934278313
+        ],
+        [
+          6600,
+          2040.8331631958554
+        ]
+      ],
+      "retainedAreaMm2": 1383028.9025586199,
+      "lapAreaMm2": 100219.48569265362,
+      "cutAreaMm2": 963929.2351166138,
+      "roundingAreaMm2": 10541.862324766578
+    },
+    {
+      "id": "F4-08",
+      "faceId": "F4",
+      "sequence": 8,
+      "origin": {
+        "u": 7700,
+        "v": 0
+      },
+      "widthMm": 1150,
+      "requiredLengthMm": 437.3213921133975,
+      "lengthMm": 440,
+      "requiredLengthSquaredMm2": {
+        "n": "191250",
+        "d": "1"
+      },
+      "conditionalLength": true,
+      "exceedsMax": false,
+      "cuts": [
+        {
+          "edge": "DIAGONAL",
+          "x1": 7700,
+          "y1": 437.32139211339756,
+          "x2": 8000,
+          "y2": 0
+        }
+      ],
+      "cut_contour": [
+        [
+          7700,
+          0
+        ],
+        [
+          8000,
+          0
+        ],
+        [
+          7700,
+          437.32139211339756
+        ]
+      ],
+      "retainedAreaMm2": 65598.20881700964,
+      "lapAreaMm2": 20043.897138530723,
+      "cutAreaMm2": 437321.3921133976,
+      "roundingAreaMm2": 3080.399069592866
+    }
+  ],
+  "groups": [
+    {
+      "key": "MM:1150",
+      "lengthMm": 1150,
+      "count": 2,
+      "ids": [
+        "F1-01",
+        "F3-01"
+      ]
+    },
+    {
+      "key": "MM:2250",
+      "lengthMm": 2250,
+      "count": 2,
+      "ids": [
+        "F1-02",
+        "F3-02"
+      ]
+    },
+    {
+      "key": "MM:3350",
+      "lengthMm": 3350,
+      "count": 2,
+      "ids": [
+        "F1-03",
+        "F3-03"
+      ]
+    },
+    {
+      "key": "MM:4450",
+      "lengthMm": 4450,
+      "count": 2,
+      "ids": [
+        "F1-04",
+        "F3-04"
+      ]
+    },
+    {
+      "key": "MM:5000",
+      "lengthMm": 5000,
+      "count": 2,
+      "ids": [
+        "F1-05",
+        "F3-05"
+      ]
+    },
+    {
+      "key": "MM:4500",
+      "lengthMm": 4500,
+      "count": 2,
+      "ids": [
+        "F1-06",
+        "F3-06"
+      ]
+    },
+    {
+      "key": "MM:3400",
+      "lengthMm": 3400,
+      "count": 2,
+      "ids": [
+        "F1-07",
+        "F3-07"
+      ]
+    },
+    {
+      "key": "MM:2300",
+      "lengthMm": 2300,
+      "count": 2,
+      "ids": [
+        "F1-08",
+        "F3-08"
+      ]
+    },
+    {
+      "key": "MM:1200",
+      "lengthMm": 1200,
+      "count": 2,
+      "ids": [
+        "F1-09",
+        "F3-09"
+      ]
+    },
+    {
+      "key": "MM:100",
+      "lengthMm": 100,
+      "count": 2,
+      "ids": [
+        "F1-10",
+        "F3-10"
+      ]
+    },
+    {
+      "key": "MM:1680",
+      "lengthMm": 1680,
+      "count": 2,
+      "ids": [
+        "F2-01",
+        "F4-01"
+      ]
+    },
+    {
+      "key": "MM:3280",
+      "lengthMm": 3280,
+      "count": 2,
+      "ids": [
+        "F2-02",
+        "F4-02"
+      ]
+    },
+    {
+      "key": "MM:4890",
+      "lengthMm": 4890,
+      "count": 2,
+      "ids": [
+        "F2-03",
+        "F4-03"
+      ]
+    },
+    {
+      "key": "MM:5840",
+      "lengthMm": 5840,
+      "count": 2,
+      "ids": [
+        "F2-04",
+        "F4-04"
+      ]
+    },
+    {
+      "key": "MM:5250",
+      "lengthMm": 5250,
+      "count": 2,
+      "ids": [
+        "F2-05",
+        "F4-05"
+      ]
+    },
+    {
+      "key": "MM:3650",
+      "lengthMm": 3650,
+      "count": 2,
+      "ids": [
+        "F2-06",
+        "F4-06"
+      ]
+    },
+    {
+      "key": "MM:2050",
+      "lengthMm": 2050,
+      "count": 2,
+      "ids": [
+        "F2-07",
+        "F4-07"
+      ]
+    },
+    {
+      "key": "MM:440",
+      "lengthMm": 440,
+      "count": 2,
+      "ids": [
+        "F2-08",
+        "F4-08"
+      ]
+    }
+  ],
+  "metrics": {
+    "blankCount": 36,
+    "runningLengthMm": 109560,
+    "roofAreaMm2": 96647615.1587624,
+    "coverAreaMm2": 96647615.1587624,
+    "grossAreaMm2": 125994000,
+    "retainedAreaMm2": 100990613.49597245,
+    "lapAreaMm2": 4342998.33721003,
+    "geometricCutAreaMm2": 24913777.15242125,
+    "roundingAreaMm2": 89609.35160631509,
+    "removedAreaMm2": 25003386.504027568
+  },
+  "diagnostics": [],
+  "validation": {
+    "coverageProven": true,
+    "materialBalanceProven": true,
+    "sharedTopologyProven": true,
+    "numericAreaErrorBoundMm2": 0.0005156589395483024,
+    "coreAreaBoundsM2": [
+      96.64761515876239,
+      96.64761515876242
+    ]
+  },
+  "source": "Пользовательские ширины. Связная номинальная геометрия по плану, обмер и монтаж не подтверждены.",
+  "lengthRules": "Явная сетка k × 10 мм от 0; min/max заданы пользователем."
+}

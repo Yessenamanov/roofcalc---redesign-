@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "version": "8fb4c162c0146563117345ef",
+  "candidate": "roofcalc-static-8fb4c162c0146563117345ef.zip",
+  "sha256": "db16309c3197e6766bcaba7c6b49f54a175b36455ee9f195997c08b64f67f11d",
+  "bytes": 225446,
+  "baselineSHA256": "becadaac9a3bcc57fff8485254510351205ff46726ec6ea14c4eaff34d08c99c",
+  "runtimeFiles": 36,
+  "runtimeDelta": [
+    "index.html",
+    "prototype/connected-stock-draft.mjs",
+    "prototype/connected-stock-ui.mjs",
+    "sw.js"
+  ],
+  "unchangedRuntimeFiles": 32,
+  "LENGTH01SHA256": "4e3545fef2955bb9fabf2284e1ed43937bd2f3dd3d821cf5759a066f2a5888c5",
+  "serviceWorkerResourceHashes": 35,
+  "twoBuildsByteIdentical": true,
+  "zipBytesReproducible": true,
+  "runtimeDiffReplayFiles": 36,
+  "sourceDiffReplay": true,
+  "taskDiffReplay": true,
+  "sourceDelta": [
+    "PROJECT_CONTEXT.md",
+    "prototype/connected-stock-draft.mjs",
+    "prototype/connected-stock-ui.mjs",
+    "prototype/connected-stock.test.mjs",
+    "prototype/physical-sheet-sim.html"
+  ],
+  "preflightFilesChecked": 154,
+  "omittedHistoricalEvidenceFiles": [],
+  "newProductionDependencies": 0
+}

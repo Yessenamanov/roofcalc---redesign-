@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "svg": [
+    {
+      "file": "01-S11-plan.svg",
+      "status": "PASS",
+      "sha256": "54e7847a5b8142033eed57c950e4b9b1588335f49c76ff732e37c2b069ec0dc8"
+    },
+    {
+      "file": "02-F1-unfolded.svg",
+      "status": "PASS",
+      "sha256": "de86007a0848c480c2fc21320a245a68406a6c0067c0e622af3e48db96ca5fed"
+    },
+    {
+      "file": "02-F2-unfolded.svg",
+      "status": "PASS",
+      "sha256": "edd8f795410da727a25cfc63af2921a89fb5570fe4df331b3aba42028ef62949"
+    },
+    {
+      "file": "02-F3-unfolded.svg",
+      "status": "PASS",
+      "sha256": "e499f3a36a18fff1ffef83b822e7f57d2cbe0abd3733258475a7fcb56abf02cf"
+    },
+    {
+      "file": "02-F4-unfolded.svg",
+      "status": "PASS",
+      "sha256": "058845bb798ef4dab3518e9846865692bc23159fa4ac9a94d78ce096e668a0b7"
+    },
+    {
+      "file": "03-F2-04-source.svg",
+      "status": "PASS",
+      "sha256": "6b678976cd6fc65f4f0753c8b4080326e99fae932a7bd14e598df260934fd705"
+    }
+  ],
+  "pdf": [
+    {
+      "file": "S11-color.pdf",
+      "status": "PASS",
+      "pages": 44,
+      "allPhysicalIDs": 252,
+      "minimumFontPt": 7.9949995168750085,
+      "noOrphanSourcePages": true,
+      "paper": "A4 landscape",
+      "allTextInsidePaper": true,
+      "maxPixelChroma": null,
+      "sha256": "c884114b2e27830044a876c70a173bba6cd7b109a2a177c9992b06faedfc9ece"
+    },
+    {
+      "file": "S11-grayscale.pdf",
+      "status": "PASS",
+      "pages": 44,
+      "allPhysicalIDs": 252,
+      "minimumFontPt": 7.9949995168750085,
+      "noOrphanSourcePages": true,
+      "paper": "A4 landscape",
+      "allTextInsidePaper": true,
+      "maxPixelChroma": 0,
+      "sha256": "cf5daf4132475fbc4254f5be2877e74d18a1ff46ad9540a78a78d40c2e56fcfb"
+    }
+  ]
+}

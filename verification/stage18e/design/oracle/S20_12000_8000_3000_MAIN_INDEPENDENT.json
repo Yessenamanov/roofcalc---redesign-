@@ -1,0 +1,4044 @@
+{
+  "meta": {
+    "name": "S20",
+    "L": 12000,
+    "W": 8000,
+    "r": 4000,
+    "c": 3000,
+    "h": 3000,
+    "fullWidth": 1150,
+    "workingWidth": 1100,
+    "lengthStep": 10,
+    "stockLength": 6000,
+    "rulesOrigin": "GEOMETRY_ONLY_CONDITIONAL",
+    "stage": "18E_DESIGN_ONLY",
+    "orderExportAllowed": false,
+    "offcutReuseAllowed": false,
+    "coCutEnabled": false,
+    "noFactoryPermission": true,
+    "kerfMm": null
+  },
+  "vertices": {
+    "E0": [
+      0,
+      0,
+      0
+    ],
+    "E1": [
+      12000,
+      0,
+      0
+    ],
+    "E2": [
+      12000,
+      8000,
+      0
+    ],
+    "E3": [
+      0,
+      8000,
+      0
+    ],
+    "R0": [
+      0,
+      4000,
+      3000
+    ],
+    "R1": [
+      9000,
+      4000,
+      3000
+    ]
+  },
+  "faces": [
+    {
+      "faceId": "F1",
+      "vertexIds": [
+        "E0",
+        "E1",
+        "R1",
+        "R0"
+      ],
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "slopeRunMm": 4000,
+      "riseMm": 3000,
+      "trueSlopePerpendicularMm": 5000.0,
+      "sourceCount": 11,
+      "roofAreaMm2": 52500000.0,
+      "retainedAreaMm2": 54754166.666666664,
+      "sideLapMm2": 2254166.6666666665,
+      "newCoverAreaMm2": 52500000.0,
+      "localProjectedPolygonUw": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "12000",
+          "0"
+        ],
+        [
+          "9000",
+          "4000"
+        ],
+        [
+          "0",
+          "4000"
+        ]
+      ],
+      "localTruePolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          12000.0,
+          0.0
+        ],
+        [
+          9000.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "faceId": "F2",
+      "vertexIds": [
+        "E1",
+        "E2",
+        "R1"
+      ],
+      "eave": [
+        "E1",
+        "E2"
+      ],
+      "slopeRunMm": 3000,
+      "riseMm": 3000,
+      "trueSlopePerpendicularMm": 4242.640687119285,
+      "sourceCount": 8,
+      "roofAreaMm2": 16970562.74847714,
+      "retainedAreaMm2": 17732912.246943884,
+      "sideLapMm2": 762349.4984667465,
+      "newCoverAreaMm2": 16970562.74847714,
+      "localProjectedPolygonUw": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "8000",
+          "0"
+        ],
+        [
+          "4000",
+          "3000"
+        ]
+      ],
+      "localTruePolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          8000.0,
+          0.0
+        ],
+        [
+          4000.0,
+          4242.64068711928
+        ]
+      ]
+    },
+    {
+      "faceId": "F3",
+      "vertexIds": [
+        "E2",
+        "E3",
+        "R0",
+        "R1"
+      ],
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "slopeRunMm": 4000,
+      "riseMm": 3000,
+      "trueSlopePerpendicularMm": 5000.0,
+      "sourceCount": 11,
+      "roofAreaMm2": 52500000.0,
+      "retainedAreaMm2": 54779166.666666664,
+      "sideLapMm2": 2279166.6666666665,
+      "newCoverAreaMm2": 52500000.0,
+      "localProjectedPolygonUw": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "12000",
+          "0"
+        ],
+        [
+          "12000",
+          "4000"
+        ],
+        [
+          "3000",
+          "4000"
+        ]
+      ],
+      "localTruePolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          12000.0,
+          0.0
+        ],
+        [
+          12000.0,
+          5000.0
+        ],
+        [
+          3000.0,
+          5000.0
+        ]
+      ]
+    }
+  ],
+  "edges": {
+    "EXTERIOR": 5,
+    "RIDGE": 1,
+    "HIP": 2,
+    "TOTAL": 8,
+    "INTERIOR": 3
+  },
+  "sheets": [
+    {
+      "sheetId": "F1-01",
+      "faceId": "F1",
+      "sequence": 1,
+      "stripUMm": [
+        0,
+        1150
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 0.0,
+      "newCoverAreaMm2": 5750000.0,
+      "projectedPolygonUw": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1150",
+          "0"
+        ],
+        [
+          "1150",
+          "4000"
+        ],
+        [
+          "0",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F1-02",
+      "faceId": "F1",
+      "sequence": 2,
+      "stripUMm": [
+        1100,
+        2250
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "1100",
+          "0"
+        ],
+        [
+          "2250",
+          "0"
+        ],
+        [
+          "2250",
+          "4000"
+        ],
+        [
+          "1100",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          1100.0,
+          0.0
+        ],
+        [
+          2250.0,
+          0.0
+        ],
+        [
+          2250.0,
+          5000.0
+        ],
+        [
+          1100.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F1-03",
+      "faceId": "F1",
+      "sequence": 3,
+      "stripUMm": [
+        2200,
+        3350
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "2200",
+          "0"
+        ],
+        [
+          "3350",
+          "0"
+        ],
+        [
+          "3350",
+          "4000"
+        ],
+        [
+          "2200",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          2200.0,
+          0.0
+        ],
+        [
+          3350.0,
+          0.0
+        ],
+        [
+          3350.0,
+          5000.0
+        ],
+        [
+          2200.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F1-04",
+      "faceId": "F1",
+      "sequence": 4,
+      "stripUMm": [
+        3300,
+        4450
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "3300",
+          "0"
+        ],
+        [
+          "4450",
+          "0"
+        ],
+        [
+          "4450",
+          "4000"
+        ],
+        [
+          "3300",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          3300.0,
+          0.0
+        ],
+        [
+          4450.0,
+          0.0
+        ],
+        [
+          4450.0,
+          5000.0
+        ],
+        [
+          3300.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F1-05",
+      "faceId": "F1",
+      "sequence": 5,
+      "stripUMm": [
+        4400,
+        5550
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "4400",
+          "0"
+        ],
+        [
+          "5550",
+          "0"
+        ],
+        [
+          "5550",
+          "4000"
+        ],
+        [
+          "4400",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          4400.0,
+          0.0
+        ],
+        [
+          5550.0,
+          0.0
+        ],
+        [
+          5550.0,
+          5000.0
+        ],
+        [
+          4400.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F1-06",
+      "faceId": "F1",
+      "sequence": 6,
+      "stripUMm": [
+        5500,
+        6650
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "5500",
+          "0"
+        ],
+        [
+          "6650",
+          "0"
+        ],
+        [
+          "6650",
+          "4000"
+        ],
+        [
+          "5500",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          5500.0,
+          0.0
+        ],
+        [
+          6650.0,
+          0.0
+        ],
+        [
+          6650.0,
+          5000.0
+        ],
+        [
+          5500.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F1-07",
+      "faceId": "F1",
+      "sequence": 7,
+      "stripUMm": [
+        6600,
+        7750
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "6600",
+          "0"
+        ],
+        [
+          "7750",
+          "0"
+        ],
+        [
+          "7750",
+          "4000"
+        ],
+        [
+          "6600",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          6600.0,
+          0.0
+        ],
+        [
+          7750.0,
+          0.0
+        ],
+        [
+          7750.0,
+          5000.0
+        ],
+        [
+          6600.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F1-08",
+      "faceId": "F1",
+      "sequence": 8,
+      "stripUMm": [
+        7700,
+        8850
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "7700",
+          "0"
+        ],
+        [
+          "8850",
+          "0"
+        ],
+        [
+          "8850",
+          "4000"
+        ],
+        [
+          "7700",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          7700.0,
+          0.0
+        ],
+        [
+          8850.0,
+          0.0
+        ],
+        [
+          8850.0,
+          5000.0
+        ],
+        [
+          7700.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F1-09",
+      "faceId": "F1",
+      "sequence": 9,
+      "stripUMm": [
+        8800,
+        9950
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 4997916.666666667,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 4747916.666666667,
+      "projectedPolygonUw": [
+        [
+          "8800",
+          "0"
+        ],
+        [
+          "9950",
+          "0"
+        ],
+        [
+          "9950",
+          "8200/3"
+        ],
+        [
+          "9000",
+          "4000"
+        ],
+        [
+          "8800",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          8800.0,
+          0.0
+        ],
+        [
+          9950.0,
+          0.0
+        ],
+        [
+          9950.0,
+          3416.66666666667
+        ],
+        [
+          9000.0,
+          5000.0
+        ],
+        [
+          8800.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F1-10",
+      "faceId": "F1",
+      "sequence": 10,
+      "stripUMm": [
+        9900,
+        11050
+      ],
+      "requiredLengthMm": 3500.0,
+      "requiredLengthSquaredProjectedFactor": "12250000",
+      "selectedLengthMm": 3500,
+      "retainedAreaMm2": 2922916.666666667,
+      "sideLapAreaMm2": 172916.66666666666,
+      "newCoverAreaMm2": 2750000.0000000005,
+      "projectedPolygonUw": [
+        [
+          "9900",
+          "0"
+        ],
+        [
+          "11050",
+          "0"
+        ],
+        [
+          "11050",
+          "3800/3"
+        ],
+        [
+          "9900",
+          "2800"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          9900.0,
+          0.0
+        ],
+        [
+          11050.0,
+          0.0
+        ],
+        [
+          11050.0,
+          1583.33333333333
+        ],
+        [
+          9900.0,
+          3500.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F1-11",
+      "faceId": "F1",
+      "sequence": 11,
+      "stripUMm": [
+        11000,
+        12150
+      ],
+      "requiredLengthMm": 1666.6666666666667,
+      "requiredLengthSquaredProjectedFactor": "25000000/9",
+      "selectedLengthMm": 1670,
+      "retainedAreaMm2": 833333.3333333333,
+      "sideLapAreaMm2": 81250.0,
+      "newCoverAreaMm2": 752083.3333333333,
+      "projectedPolygonUw": [
+        [
+          "11000",
+          "0"
+        ],
+        [
+          "12000",
+          "0"
+        ],
+        [
+          "11000",
+          "4000/3"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          11000.0,
+          0.0
+        ],
+        [
+          12000.0,
+          0.0
+        ],
+        [
+          11000.0,
+          1666.66666666667
+        ]
+      ]
+    },
+    {
+      "sheetId": "F2-01",
+      "faceId": "F2",
+      "sequence": 1,
+      "stripUMm": [
+        0,
+        1150
+      ],
+      "requiredLengthMm": 1219.7591975467944,
+      "requiredLengthSquaredProjectedFactor": "2975625/2",
+      "selectedLengthMm": 1220,
+      "retainedAreaMm2": 701361.5385894068,
+      "sideLapAreaMm2": 0.0,
+      "newCoverAreaMm2": 701361.5385894068,
+      "projectedPolygonUw": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1150",
+          "0"
+        ],
+        [
+          "1150",
+          "1725/2"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          1219.75919754679
+        ]
+      ]
+    },
+    {
+      "sheetId": "F2-02",
+      "faceId": "F2",
+      "sequence": 2,
+      "stripUMm": [
+        1100,
+        2250
+      ],
+      "requiredLengthMm": 2386.485386504598,
+      "requiredLengthSquaredProjectedFactor": "11390625/2",
+      "selectedLengthMm": 2390,
+      "retainedAreaMm2": 2043096.6558908804,
+      "sideLapAreaMm2": 59662.134662614946,
+      "newCoverAreaMm2": 1983434.5212282655,
+      "projectedPolygonUw": [
+        [
+          "1100",
+          "0"
+        ],
+        [
+          "2250",
+          "0"
+        ],
+        [
+          "2250",
+          "3375/2"
+        ],
+        [
+          "1100",
+          "825"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          1100.0,
+          0.0
+        ],
+        [
+          2250.0,
+          0.0
+        ],
+        [
+          2250.0,
+          2386.4853865046
+        ],
+        [
+          1100.0,
+          1166.7261889578
+        ]
+      ]
+    },
+    {
+      "sheetId": "F2-03",
+      "faceId": "F2",
+      "sequence": 3,
+      "stripUMm": [
+        2200,
+        3350
+      ],
+      "requiredLengthMm": 3553.2115754624015,
+      "requiredLengthSquaredProjectedFactor": "25250625/2",
+      "selectedLengthMm": 3560,
+      "retainedAreaMm2": 3384831.7731923545,
+      "sideLapAreaMm2": 117998.44411050511,
+      "newCoverAreaMm2": 3266833.329081849,
+      "projectedPolygonUw": [
+        [
+          "2200",
+          "0"
+        ],
+        [
+          "3350",
+          "0"
+        ],
+        [
+          "3350",
+          "5025/2"
+        ],
+        [
+          "2200",
+          "1650"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          2200.0,
+          0.0
+        ],
+        [
+          3350.0,
+          0.0
+        ],
+        [
+          3350.0,
+          3553.2115754624
+        ],
+        [
+          2200.0,
+          2333.45237791561
+        ]
+      ]
+    },
+    {
+      "sheetId": "F2-04",
+      "faceId": "F2",
+      "sequence": 4,
+      "stripUMm": [
+        3300,
+        4450
+      ],
+      "requiredLengthMm": 4242.640687119285,
+      "requiredLengthSquaredProjectedFactor": "18000000",
+      "selectedLengthMm": 4250,
+      "retainedAreaMm2": 4511783.205708414,
+      "sideLapAreaMm2": 176334.75355839526,
+      "newCoverAreaMm2": 4335448.452150019,
+      "projectedPolygonUw": [
+        [
+          "3300",
+          "0"
+        ],
+        [
+          "4450",
+          "0"
+        ],
+        [
+          "4450",
+          "5325/2"
+        ],
+        [
+          "4000",
+          "3000"
+        ],
+        [
+          "3300",
+          "2475"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          3300.0,
+          0.0
+        ],
+        [
+          4450.0,
+          0.0
+        ],
+        [
+          4450.0,
+          3765.34360981837
+        ],
+        [
+          4000.0,
+          4242.64068711928
+        ],
+        [
+          3300.0,
+          3500.17856687341
+        ]
+      ]
+    },
+    {
+      "sheetId": "F2-05",
+      "faceId": "F2",
+      "sequence": 5,
+      "stripUMm": [
+        4400,
+        5550
+      ],
+      "requiredLengthMm": 3818.3766184073565,
+      "requiredLengthSquaredProjectedFactor": "14580000",
+      "selectedLengthMm": 3820,
+      "retainedAreaMm2": 3689771.5725790528,
+      "sideLapAreaMm2": 189593.00570564304,
+      "newCoverAreaMm2": 3500178.56687341,
+      "projectedPolygonUw": [
+        [
+          "4400",
+          "0"
+        ],
+        [
+          "5550",
+          "0"
+        ],
+        [
+          "5550",
+          "3675/2"
+        ],
+        [
+          "4400",
+          "2700"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          4400.0,
+          0.0
+        ],
+        [
+          5550.0,
+          0.0
+        ],
+        [
+          5550.0,
+          2598.61742086056
+        ],
+        [
+          4400.0,
+          3818.37661840736
+        ]
+      ]
+    },
+    {
+      "sheetId": "F2-06",
+      "faceId": "F2",
+      "sequence": 6,
+      "stripUMm": [
+        5500,
+        6650
+      ],
+      "requiredLengthMm": 2651.650429449553,
+      "requiredLengthSquaredProjectedFactor": "7031250",
+      "selectedLengthMm": 2660,
+      "retainedAreaMm2": 2348036.4552775794,
+      "sideLapAreaMm2": 131256.6962577529,
+      "newCoverAreaMm2": 2216779.7590198265,
+      "projectedPolygonUw": [
+        [
+          "5500",
+          "0"
+        ],
+        [
+          "6650",
+          "0"
+        ],
+        [
+          "6650",
+          "2025/2"
+        ],
+        [
+          "5500",
+          "1875"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          5500.0,
+          0.0
+        ],
+        [
+          6650.0,
+          0.0
+        ],
+        [
+          6650.0,
+          1431.89123190276
+        ],
+        [
+          5500.0,
+          2651.65042944955
+        ]
+      ]
+    },
+    {
+      "sheetId": "F2-07",
+      "faceId": "F2",
+      "sequence": 7,
+      "stripUMm": [
+        6600,
+        7750
+      ],
+      "requiredLengthMm": 1484.9242404917497,
+      "requiredLengthSquaredProjectedFactor": "2205000",
+      "selectedLengthMm": 1490,
+      "retainedAreaMm2": 1006301.3379761054,
+      "sideLapAreaMm2": 72920.38680986271,
+      "newCoverAreaMm2": 933380.9511662427,
+      "projectedPolygonUw": [
+        [
+          "6600",
+          "0"
+        ],
+        [
+          "7750",
+          "0"
+        ],
+        [
+          "7750",
+          "375/2"
+        ],
+        [
+          "6600",
+          "1050"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          6600.0,
+          0.0
+        ],
+        [
+          7750.0,
+          0.0
+        ],
+        [
+          7750.0,
+          265.16504294496
+        ],
+        [
+          6600.0,
+          1484.92424049175
+        ]
+      ]
+    },
+    {
+      "sheetId": "F2-08",
+      "faceId": "F2",
+      "sequence": 8,
+      "stripUMm": [
+        7700,
+        8850
+      ],
+      "requiredLengthMm": 318.1980515339464,
+      "requiredLengthSquaredProjectedFactor": "101250",
+      "selectedLengthMm": 320,
+      "retainedAreaMm2": 47729.70773009195,
+      "sideLapAreaMm2": 14584.07736197254,
+      "newCoverAreaMm2": 33145.63036811941,
+      "projectedPolygonUw": [
+        [
+          "7700",
+          "0"
+        ],
+        [
+          "8000",
+          "0"
+        ],
+        [
+          "7700",
+          "225"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          7700.0,
+          0.0
+        ],
+        [
+          8000.0,
+          0.0
+        ],
+        [
+          7700.0,
+          318.19805153395
+        ]
+      ]
+    },
+    {
+      "sheetId": "F3-01",
+      "faceId": "F3",
+      "sequence": 1,
+      "stripUMm": [
+        0,
+        1150
+      ],
+      "requiredLengthMm": 1916.6666666666667,
+      "requiredLengthSquaredProjectedFactor": "33062500/9",
+      "selectedLengthMm": 1920,
+      "retainedAreaMm2": 1102083.3333333333,
+      "sideLapAreaMm2": 0.0,
+      "newCoverAreaMm2": 1102083.3333333333,
+      "projectedPolygonUw": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1150",
+          "0"
+        ],
+        [
+          "1150",
+          "4600/3"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          1916.66666666667
+        ]
+      ]
+    },
+    {
+      "sheetId": "F3-02",
+      "faceId": "F3",
+      "sequence": 2,
+      "stripUMm": [
+        1100,
+        2250
+      ],
+      "requiredLengthMm": 3750.0,
+      "requiredLengthSquaredProjectedFactor": "14062500",
+      "selectedLengthMm": 3750,
+      "retainedAreaMm2": 3210416.666666667,
+      "sideLapAreaMm2": 93750.0,
+      "newCoverAreaMm2": 3116666.666666667,
+      "projectedPolygonUw": [
+        [
+          "1100",
+          "0"
+        ],
+        [
+          "2250",
+          "0"
+        ],
+        [
+          "2250",
+          "3000"
+        ],
+        [
+          "1100",
+          "4400/3"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          1100.0,
+          0.0
+        ],
+        [
+          2250.0,
+          0.0
+        ],
+        [
+          2250.0,
+          3750.0
+        ],
+        [
+          1100.0,
+          1833.33333333333
+        ]
+      ]
+    },
+    {
+      "sheetId": "F3-03",
+      "faceId": "F3",
+      "sequence": 3,
+      "stripUMm": [
+        2200,
+        3350
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5216666.666666667,
+      "sideLapAreaMm2": 185416.66666666666,
+      "newCoverAreaMm2": 5031250.0,
+      "projectedPolygonUw": [
+        [
+          "2200",
+          "0"
+        ],
+        [
+          "3350",
+          "0"
+        ],
+        [
+          "3350",
+          "4000"
+        ],
+        [
+          "3000",
+          "4000"
+        ],
+        [
+          "2200",
+          "8800/3"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          2200.0,
+          0.0
+        ],
+        [
+          3350.0,
+          0.0
+        ],
+        [
+          3350.0,
+          5000.0
+        ],
+        [
+          3000.0,
+          5000.0
+        ],
+        [
+          2200.0,
+          3666.66666666667
+        ]
+      ]
+    },
+    {
+      "sheetId": "F3-04",
+      "faceId": "F3",
+      "sequence": 4,
+      "stripUMm": [
+        3300,
+        4450
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "3300",
+          "0"
+        ],
+        [
+          "4450",
+          "0"
+        ],
+        [
+          "4450",
+          "4000"
+        ],
+        [
+          "3300",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          3300.0,
+          0.0
+        ],
+        [
+          4450.0,
+          0.0
+        ],
+        [
+          4450.0,
+          5000.0
+        ],
+        [
+          3300.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F3-05",
+      "faceId": "F3",
+      "sequence": 5,
+      "stripUMm": [
+        4400,
+        5550
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "4400",
+          "0"
+        ],
+        [
+          "5550",
+          "0"
+        ],
+        [
+          "5550",
+          "4000"
+        ],
+        [
+          "4400",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          4400.0,
+          0.0
+        ],
+        [
+          5550.0,
+          0.0
+        ],
+        [
+          5550.0,
+          5000.0
+        ],
+        [
+          4400.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F3-06",
+      "faceId": "F3",
+      "sequence": 6,
+      "stripUMm": [
+        5500,
+        6650
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "5500",
+          "0"
+        ],
+        [
+          "6650",
+          "0"
+        ],
+        [
+          "6650",
+          "4000"
+        ],
+        [
+          "5500",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          5500.0,
+          0.0
+        ],
+        [
+          6650.0,
+          0.0
+        ],
+        [
+          6650.0,
+          5000.0
+        ],
+        [
+          5500.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F3-07",
+      "faceId": "F3",
+      "sequence": 7,
+      "stripUMm": [
+        6600,
+        7750
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "6600",
+          "0"
+        ],
+        [
+          "7750",
+          "0"
+        ],
+        [
+          "7750",
+          "4000"
+        ],
+        [
+          "6600",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          6600.0,
+          0.0
+        ],
+        [
+          7750.0,
+          0.0
+        ],
+        [
+          7750.0,
+          5000.0
+        ],
+        [
+          6600.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F3-08",
+      "faceId": "F3",
+      "sequence": 8,
+      "stripUMm": [
+        7700,
+        8850
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "7700",
+          "0"
+        ],
+        [
+          "8850",
+          "0"
+        ],
+        [
+          "8850",
+          "4000"
+        ],
+        [
+          "7700",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          7700.0,
+          0.0
+        ],
+        [
+          8850.0,
+          0.0
+        ],
+        [
+          8850.0,
+          5000.0
+        ],
+        [
+          7700.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F3-09",
+      "faceId": "F3",
+      "sequence": 9,
+      "stripUMm": [
+        8800,
+        9950
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "8800",
+          "0"
+        ],
+        [
+          "9950",
+          "0"
+        ],
+        [
+          "9950",
+          "4000"
+        ],
+        [
+          "8800",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          8800.0,
+          0.0
+        ],
+        [
+          9950.0,
+          0.0
+        ],
+        [
+          9950.0,
+          5000.0
+        ],
+        [
+          8800.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F3-10",
+      "faceId": "F3",
+      "sequence": 10,
+      "stripUMm": [
+        9900,
+        11050
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "projectedPolygonUw": [
+        [
+          "9900",
+          "0"
+        ],
+        [
+          "11050",
+          "0"
+        ],
+        [
+          "11050",
+          "4000"
+        ],
+        [
+          "9900",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          9900.0,
+          0.0
+        ],
+        [
+          11050.0,
+          0.0
+        ],
+        [
+          11050.0,
+          5000.0
+        ],
+        [
+          9900.0,
+          5000.0
+        ]
+      ]
+    },
+    {
+      "sheetId": "F3-11",
+      "faceId": "F3",
+      "sequence": 11,
+      "stripUMm": [
+        11000,
+        12150
+      ],
+      "requiredLengthMm": 5000.0,
+      "requiredLengthSquaredProjectedFactor": "25000000",
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5000000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 4750000.0,
+      "projectedPolygonUw": [
+        [
+          "11000",
+          "0"
+        ],
+        [
+          "12000",
+          "0"
+        ],
+        [
+          "12000",
+          "4000"
+        ],
+        [
+          "11000",
+          "4000"
+        ]
+      ],
+      "truePolygonMm": [
+        [
+          11000.0,
+          0.0
+        ],
+        [
+          12000.0,
+          0.0
+        ],
+        [
+          12000.0,
+          5000.0
+        ],
+        [
+          11000.0,
+          5000.0
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sheetId": "F1-01",
+      "sourceBlankId": "F1-01-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 0.0,
+      "newCoverAreaMm2": 5750000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F1-01-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F1-02",
+      "sourceBlankId": "F1-02-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F1-02-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F1-03",
+      "sourceBlankId": "F1-03-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F1-03-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F1-04",
+      "sourceBlankId": "F1-04-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F1-04-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F1-05",
+      "sourceBlankId": "F1-05-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F1-05-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F1-06",
+      "sourceBlankId": "F1-06-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F1-06-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F1-07",
+      "sourceBlankId": "F1-07-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F1-07-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F1-08",
+      "sourceBlankId": "F1-08-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F1-08-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F1-09",
+      "sourceBlankId": "F1-09-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 4997916.666666667,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 4747916.666666667,
+      "removedAreaMm2": 1902083.333333333,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          3416.66666666667
+        ],
+        [
+          200.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F1-09-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        },
+        {
+          "id": "F1-09-O2",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 752083.3333333331,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              3416.66666666667
+            ],
+            [
+              200.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F1-10",
+      "sourceBlankId": "F1-10-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 3500.0,
+      "selectedLengthMm": 3500,
+      "retainedAreaMm2": 2922916.666666667,
+      "sideLapAreaMm2": 172916.66666666666,
+      "newCoverAreaMm2": 2750000.0000000005,
+      "removedAreaMm2": 3977083.333333333,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          1583.33333333333
+        ],
+        [
+          0.0,
+          3500.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F1-10-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 2875000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              3500.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              3500.0
+            ]
+          ]
+        },
+        {
+          "id": "F1-10-O2",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 1102083.3333333333,
+          "polygonMm": [
+            [
+              1150.0,
+              3500.0
+            ],
+            [
+              1150.0,
+              1583.33333333333
+            ],
+            [
+              0.0,
+              3500.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F1-11",
+      "sourceBlankId": "F1-11-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 1666.6666666666667,
+      "selectedLengthMm": 1670,
+      "retainedAreaMm2": 833333.3333333333,
+      "sideLapAreaMm2": 81250.0,
+      "newCoverAreaMm2": 752083.3333333333,
+      "removedAreaMm2": 6066666.666666667,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1000.0,
+          0.0
+        ],
+        [
+          0.0,
+          1666.66666666667
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F1-11-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 4979500.0,
+          "polygonMm": [
+            [
+              1150.0,
+              1670.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              1670.0
+            ]
+          ]
+        },
+        {
+          "id": "F1-11-O2",
+          "kind": "FINISH_LENGTH",
+          "areaMm2": 3833.333333333246,
+          "polygonMm": [
+            [
+              1150.0,
+              1666.66666666667
+            ],
+            [
+              1150.0,
+              1670.0
+            ],
+            [
+              0.0,
+              1670.0
+            ],
+            [
+              0.0,
+              1666.66666666667
+            ]
+          ]
+        },
+        {
+          "id": "F1-11-O3",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 1083333.3333333335,
+          "polygonMm": [
+            [
+              0.0,
+              1666.66666666667
+            ],
+            [
+              1150.0,
+              1666.66666666667
+            ],
+            [
+              1150.0,
+              0.0
+            ],
+            [
+              1000.0,
+              0.0
+            ],
+            [
+              0.0,
+              1666.66666666667
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F2-01",
+      "sourceBlankId": "F2-01-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 1219.7591975467944,
+      "selectedLengthMm": 1220,
+      "retainedAreaMm2": 701361.5385894068,
+      "sideLapAreaMm2": 0.0,
+      "newCoverAreaMm2": 701361.5385894068,
+      "removedAreaMm2": 6198638.461410593,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          1219.75919754679
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F2-01-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 5497000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              1220.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              1220.0
+            ]
+          ]
+        },
+        {
+          "id": "F2-01-O2",
+          "kind": "FINISH_LENGTH",
+          "areaMm2": 276.9228211863947,
+          "polygonMm": [
+            [
+              1150.0,
+              1219.75919754679
+            ],
+            [
+              1150.0,
+              1220.0
+            ],
+            [
+              0.0,
+              1220.0
+            ],
+            [
+              0.0,
+              1219.75919754679
+            ]
+          ]
+        },
+        {
+          "id": "F2-01-O3",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 701361.5385894068,
+          "polygonMm": [
+            [
+              0.0,
+              1219.75919754679
+            ],
+            [
+              1150.0,
+              1219.75919754679
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F2-02",
+      "sourceBlankId": "F2-02-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 2386.485386504598,
+      "selectedLengthMm": 2390,
+      "retainedAreaMm2": 2043096.6558908804,
+      "sideLapAreaMm2": 59662.134662614946,
+      "newCoverAreaMm2": 1983434.5212282655,
+      "removedAreaMm2": 4856903.34410912,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          2386.4853865046
+        ],
+        [
+          0.0,
+          1166.7261889578
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F2-02-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 4151500.0,
+          "polygonMm": [
+            [
+              1150.0,
+              2390.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              2390.0
+            ]
+          ]
+        },
+        {
+          "id": "F2-02-O2",
+          "kind": "FINISH_LENGTH",
+          "areaMm2": 4041.805519712352,
+          "polygonMm": [
+            [
+              1150.0,
+              2386.4853865046
+            ],
+            [
+              1150.0,
+              2390.0
+            ],
+            [
+              0.0,
+              2390.0
+            ],
+            [
+              0.0,
+              2386.4853865046
+            ]
+          ]
+        },
+        {
+          "id": "F2-02-O3",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 701361.5385894072,
+          "polygonMm": [
+            [
+              0.0,
+              2386.4853865046
+            ],
+            [
+              1150.0,
+              2386.4853865046
+            ],
+            [
+              1150.0,
+              2386.4853865046
+            ],
+            [
+              0.0,
+              1166.7261889578
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F2-03",
+      "sourceBlankId": "F2-03-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 3553.2115754624015,
+      "selectedLengthMm": 3560,
+      "retainedAreaMm2": 3384831.7731923545,
+      "sideLapAreaMm2": 117998.44411050511,
+      "newCoverAreaMm2": 3266833.329081849,
+      "removedAreaMm2": 3515168.2268076455,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          3553.2115754624
+        ],
+        [
+          0.0,
+          2333.45237791561
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F2-03-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 2806000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              3560.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              3560.0
+            ]
+          ]
+        },
+        {
+          "id": "F2-03-O2",
+          "kind": "FINISH_LENGTH",
+          "areaMm2": 7806.68821823831,
+          "polygonMm": [
+            [
+              1150.0,
+              3553.2115754624
+            ],
+            [
+              1150.0,
+              3560.0
+            ],
+            [
+              0.0,
+              3560.0
+            ],
+            [
+              0.0,
+              3553.2115754624
+            ]
+          ]
+        },
+        {
+          "id": "F2-03-O3",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 701361.5385894073,
+          "polygonMm": [
+            [
+              0.0,
+              3553.2115754624
+            ],
+            [
+              1150.0,
+              3553.2115754624
+            ],
+            [
+              1150.0,
+              3553.2115754624
+            ],
+            [
+              0.0,
+              2333.45237791561
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F2-04",
+      "sourceBlankId": "F2-04-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 4242.640687119285,
+      "selectedLengthMm": 4250,
+      "retainedAreaMm2": 4511783.205708414,
+      "sideLapAreaMm2": 176334.75355839526,
+      "newCoverAreaMm2": 4335448.452150019,
+      "removedAreaMm2": 2388216.7942915857,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          3765.34360981837
+        ],
+        [
+          700.0,
+          4242.64068711928
+        ],
+        [
+          0.0,
+          3500.17856687341
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F2-04-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 2012500.0,
+          "polygonMm": [
+            [
+              1150.0,
+              4250.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              4250.0
+            ]
+          ]
+        },
+        {
+          "id": "F2-04-O2",
+          "kind": "FINISH_LENGTH",
+          "areaMm2": 8463.209812822424,
+          "polygonMm": [
+            [
+              1150.0,
+              4242.64068711928
+            ],
+            [
+              1150.0,
+              4250.0
+            ],
+            [
+              0.0,
+              4250.0
+            ],
+            [
+              0.0,
+              4242.64068711928
+            ]
+          ]
+        },
+        {
+          "id": "F2-04-O3",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 107391.84239270692,
+          "polygonMm": [
+            [
+              1150.0,
+              4242.64068711928
+            ],
+            [
+              1150.0,
+              3765.34360981837
+            ],
+            [
+              700.0,
+              4242.64068711928
+            ]
+          ]
+        },
+        {
+          "id": "F2-04-O4",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 259861.74208605615,
+          "polygonMm": [
+            [
+              0.0,
+              4242.64068711928
+            ],
+            [
+              700.0,
+              4242.64068711928
+            ],
+            [
+              0.0,
+              3500.17856687341
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F2-05",
+      "sourceBlankId": "F2-05-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 3818.3766184073565,
+      "selectedLengthMm": 3820,
+      "retainedAreaMm2": 3689771.5725790528,
+      "sideLapAreaMm2": 189593.00570564304,
+      "newCoverAreaMm2": 3500178.56687341,
+      "removedAreaMm2": 3210228.427420947,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          2598.61742086056
+        ],
+        [
+          0.0,
+          3818.37661840736
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F2-05-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 2507000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              3820.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              3820.0
+            ]
+          ]
+        },
+        {
+          "id": "F2-05-O2",
+          "kind": "FINISH_LENGTH",
+          "areaMm2": 1866.8888315399727,
+          "polygonMm": [
+            [
+              1150.0,
+              3818.37661840736
+            ],
+            [
+              1150.0,
+              3820.0
+            ],
+            [
+              0.0,
+              3820.0
+            ],
+            [
+              0.0,
+              3818.37661840736
+            ]
+          ]
+        },
+        {
+          "id": "F2-05-O3",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 701361.538589407,
+          "polygonMm": [
+            [
+              0.0,
+              3818.37661840736
+            ],
+            [
+              1150.0,
+              3818.37661840736
+            ],
+            [
+              1150.0,
+              2598.61742086056
+            ],
+            [
+              0.0,
+              3818.37661840736
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F2-06",
+      "sourceBlankId": "F2-06-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 2651.650429449553,
+      "selectedLengthMm": 2660,
+      "retainedAreaMm2": 2348036.4552775794,
+      "sideLapAreaMm2": 131256.6962577529,
+      "newCoverAreaMm2": 2216779.7590198265,
+      "removedAreaMm2": 4551963.544722421,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          1431.89123190276
+        ],
+        [
+          0.0,
+          2651.65042944955
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F2-06-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 3841000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              2660.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              2660.0
+            ]
+          ]
+        },
+        {
+          "id": "F2-06-O2",
+          "kind": "FINISH_LENGTH",
+          "areaMm2": 9602.006133014016,
+          "polygonMm": [
+            [
+              1150.0,
+              2651.65042944955
+            ],
+            [
+              1150.0,
+              2660.0
+            ],
+            [
+              0.0,
+              2660.0
+            ],
+            [
+              0.0,
+              2651.65042944955
+            ]
+          ]
+        },
+        {
+          "id": "F2-06-O3",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 701361.5385894068,
+          "polygonMm": [
+            [
+              1150.0,
+              2651.65042944955
+            ],
+            [
+              1150.0,
+              1431.89123190276
+            ],
+            [
+              0.0,
+              2651.65042944955
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F2-07",
+      "sourceBlankId": "F2-07-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 1484.9242404917497,
+      "selectedLengthMm": 1490,
+      "retainedAreaMm2": 1006301.3379761054,
+      "sideLapAreaMm2": 72920.38680986271,
+      "newCoverAreaMm2": 933380.9511662427,
+      "removedAreaMm2": 5893698.6620238945,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          265.16504294496
+        ],
+        [
+          0.0,
+          1484.92424049175
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F2-07-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 5186500.0,
+          "polygonMm": [
+            [
+              1150.0,
+              1490.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              1490.0
+            ]
+          ]
+        },
+        {
+          "id": "F2-07-O2",
+          "kind": "FINISH_LENGTH",
+          "areaMm2": 5837.123434487796,
+          "polygonMm": [
+            [
+              1150.0,
+              1484.92424049175
+            ],
+            [
+              1150.0,
+              1490.0
+            ],
+            [
+              0.0,
+              1490.0
+            ],
+            [
+              0.0,
+              1484.92424049175
+            ]
+          ]
+        },
+        {
+          "id": "F2-07-O3",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 701361.5385894068,
+          "polygonMm": [
+            [
+              1150.0,
+              1484.92424049175
+            ],
+            [
+              1150.0,
+              265.16504294496
+            ],
+            [
+              0.0,
+              1484.92424049175
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F2-08",
+      "sourceBlankId": "F2-08-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 318.1980515339464,
+      "selectedLengthMm": 320,
+      "retainedAreaMm2": 47729.70773009195,
+      "sideLapAreaMm2": 14584.07736197254,
+      "newCoverAreaMm2": 33145.63036811941,
+      "removedAreaMm2": 6852270.292269908,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          300.0,
+          0.0
+        ],
+        [
+          0.0,
+          318.19805153395
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F2-08-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 6532000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              320.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              320.0
+            ]
+          ]
+        },
+        {
+          "id": "F2-08-O2",
+          "kind": "FINISH_LENGTH",
+          "areaMm2": 2072.2407359616427,
+          "polygonMm": [
+            [
+              1150.0,
+              318.19805153395
+            ],
+            [
+              1150.0,
+              320.0
+            ],
+            [
+              0.0,
+              320.0
+            ],
+            [
+              0.0,
+              318.19805153395
+            ]
+          ]
+        },
+        {
+          "id": "F2-08-O3",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 318198.0515339464,
+          "polygonMm": [
+            [
+              0.0,
+              318.19805153395
+            ],
+            [
+              1150.0,
+              318.19805153395
+            ],
+            [
+              1150.0,
+              0.0
+            ],
+            [
+              300.0,
+              0.0
+            ],
+            [
+              0.0,
+              318.19805153395
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F3-01",
+      "sourceBlankId": "F3-01-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 1916.6666666666667,
+      "selectedLengthMm": 1920,
+      "retainedAreaMm2": 1102083.3333333333,
+      "sideLapAreaMm2": 0.0,
+      "newCoverAreaMm2": 1102083.3333333333,
+      "removedAreaMm2": 5797916.666666667,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          1916.66666666667
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F3-01-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 4692000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              1920.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              1920.0
+            ]
+          ]
+        },
+        {
+          "id": "F3-01-O2",
+          "kind": "FINISH_LENGTH",
+          "areaMm2": 3833.333333333246,
+          "polygonMm": [
+            [
+              1150.0,
+              1916.66666666667
+            ],
+            [
+              1150.0,
+              1920.0
+            ],
+            [
+              0.0,
+              1920.0
+            ],
+            [
+              0.0,
+              1916.66666666667
+            ]
+          ]
+        },
+        {
+          "id": "F3-01-O3",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 1102083.3333333337,
+          "polygonMm": [
+            [
+              0.0,
+              1916.66666666667
+            ],
+            [
+              1150.0,
+              1916.66666666667
+            ],
+            [
+              1150.0,
+              1916.66666666667
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F3-02",
+      "sourceBlankId": "F3-02-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 3750.0,
+      "selectedLengthMm": 3750,
+      "retainedAreaMm2": 3210416.666666667,
+      "sideLapAreaMm2": 93750.0,
+      "newCoverAreaMm2": 3116666.666666667,
+      "removedAreaMm2": 3689583.333333333,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          3750.0
+        ],
+        [
+          0.0,
+          1833.33333333333
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F3-02-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 2587500.0,
+          "polygonMm": [
+            [
+              1150.0,
+              3750.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              3750.0
+            ]
+          ]
+        },
+        {
+          "id": "F3-02-O2",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 1102083.3333333333,
+          "polygonMm": [
+            [
+              0.0,
+              3750.0
+            ],
+            [
+              1150.0,
+              3750.0
+            ],
+            [
+              0.0,
+              1833.33333333333
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F3-03",
+      "sourceBlankId": "F3-03-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5216666.666666667,
+      "sideLapAreaMm2": 185416.66666666666,
+      "newCoverAreaMm2": 5031250.0,
+      "removedAreaMm2": 1683333.3333333333,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          800.0,
+          5000.0
+        ],
+        [
+          0.0,
+          3666.66666666667
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F3-03-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        },
+        {
+          "id": "F3-03-O2",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 533333.3333333333,
+          "polygonMm": [
+            [
+              0.0,
+              5000.0
+            ],
+            [
+              800.0,
+              5000.0
+            ],
+            [
+              0.0,
+              3666.66666666667
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F3-04",
+      "sourceBlankId": "F3-04-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F3-04-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F3-05",
+      "sourceBlankId": "F3-05-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F3-05-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F3-06",
+      "sourceBlankId": "F3-06-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F3-06-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F3-07",
+      "sourceBlankId": "F3-07-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F3-07-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F3-08",
+      "sourceBlankId": "F3-08-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F3-08-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F3-09",
+      "sourceBlankId": "F3-09-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F3-09-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F3-10",
+      "sourceBlankId": "F3-10-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5750000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 5500000.0,
+      "removedAreaMm2": 1150000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          0.0
+        ],
+        [
+          1150.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F3-10-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sheetId": "F3-11",
+      "sourceBlankId": "F3-11-B6000",
+      "dimensionsMm": [
+        1150,
+        6000
+      ],
+      "requiredLengthMm": 5000.0,
+      "selectedLengthMm": 5000,
+      "retainedAreaMm2": 5000000.0,
+      "sideLapAreaMm2": 250000.0,
+      "newCoverAreaMm2": 4750000.0,
+      "removedAreaMm2": 1900000.0,
+      "keptPolygonLocalMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1000.0,
+          0.0
+        ],
+        [
+          1000.0,
+          5000.0
+        ],
+        [
+          0.0,
+          5000.0
+        ]
+      ],
+      "removedPolygons": [
+        {
+          "id": "F3-11-O1",
+          "kind": "SOURCE_LENGTH",
+          "areaMm2": 1150000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              6000.0
+            ],
+            [
+              0.0,
+              6000.0
+            ],
+            [
+              0.0,
+              5000.0
+            ]
+          ]
+        },
+        {
+          "id": "F3-11-O2",
+          "kind": "CONTOUR_TRIM",
+          "areaMm2": 750000.0,
+          "polygonMm": [
+            [
+              1150.0,
+              5000.0
+            ],
+            [
+              1150.0,
+              0.0
+            ],
+            [
+              1000.0,
+              0.0
+            ],
+            [
+              1000.0,
+              5000.0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "sourceBlankCount": 30,
+    "installedSheetCount": 30,
+    "runningLengthMm": 180000,
+    "grossAreaMm2": 207000000,
+    "roofCoverAreaMm2": 121970562.74847713,
+    "retainedAreaMm2": 127266245.58027722,
+    "sideLapAreaMm2": 5295682.83180008,
+    "removedAreaMm2": 79733754.41972278,
+    "selectedLengthSumMm": 120550,
+    "removedByKindMm2": {
+      "SOURCE_LENGTH": 68367500.0,
+      "FINISH_LENGTH": 47633.5521736294,
+      "CONTOUR_TRIM": 11318620.867549153
+    },
+    "uniqueIdCount": 0,
+    "uniqueSheetSourceAndOffcutIds": 116
+  }
+}

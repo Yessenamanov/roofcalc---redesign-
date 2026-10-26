@@ -1,0 +1,107 @@
+[
+  {
+    "id": "S20_VALID_MAIN",
+    "L": 12000,
+    "W": 8000,
+    "r": 4000,
+    "c": 3000,
+    "h": 3000,
+    "selectedMax": 5000,
+    "sourceCount": 30,
+    "status": "STOCK_DRAFT"
+  },
+  {
+    "id": "S20_H4472_ACCEPT",
+    "L": 12000,
+    "W": 8000,
+    "r": 4000,
+    "c": 3000,
+    "h": 4472,
+    "selectedMax": 6000,
+    "sourceCount": 30,
+    "status": "STOCK_DRAFT"
+  },
+  {
+    "id": "S20_H4473_REJECT",
+    "L": 12000,
+    "W": 8000,
+    "r": 4000,
+    "c": 3000,
+    "h": 4473,
+    "selectedMax": 6010,
+    "sourceCount": null,
+    "status": "WHOLE_ROOF_REFUSAL"
+  },
+  {
+    "id": "S20_C5196_ACCEPT",
+    "L": 12000,
+    "W": 8000,
+    "r": 4000,
+    "c": 5196,
+    "h": 3000,
+    "selectedMax": 6000,
+    "sourceCount": 30,
+    "status": "STOCK_DRAFT"
+  },
+  {
+    "id": "S20_C5200_REJECT",
+    "L": 12000,
+    "W": 8000,
+    "r": 4000,
+    "c": 5200,
+    "h": 3000,
+    "selectedMax": 6010,
+    "sourceCount": null,
+    "status": "WHOLE_ROOF_REFUSAL"
+  },
+  {
+    "id": "S20_FULL_PROFILE_WIDTH_MISMATCH",
+    "widthG": 1150,
+    "widthW": 1150,
+    "status": "OTHER_CASE_RECALCULATE_NOT_FIXED30"
+  },
+  {
+    "id": "S20_MISSING_F2",
+    "status": "INVALID_TOPOLOGY_NO_PARTIAL_PURCHASE"
+  },
+  {
+    "id": "S20_INSERT_FAKE_F4",
+    "status": "INVALID_TOPOLOGY"
+  },
+  {
+    "id": "S20_LABEL_GABLE_AS_EAVE",
+    "status": "INVALID_UX_TOPOLOGY"
+  },
+  {
+    "id": "S20_STALE_P13_20_SOURCE",
+    "status": "NO_SOURCE_ALLOCATION_FOR_S20"
+  },
+  {
+    "id": "S20_FORCE_20_SOURCE_AS_PURCHASE",
+    "status": "INVALID_NOT_SUPPORTED"
+  },
+  {
+    "id": "S20_KERF_ASSUMED_ZERO_AS_FACTORY",
+    "status": "INVALID_ORDER_CLAIM"
+  },
+  {
+    "id": "S20_ASYMMETRIC_MIRROR",
+    "status": "RECHECK_ORIENTATION_NO_BLIND_REUSE"
+  },
+  {
+    "id": "S20_METAL_TILES_IN_STOCK",
+    "status": "UNSUPPORTED"
+  },
+  {
+    "id": "S20_BOUNDARY_NONZERO",
+    "status": "UNSUPPORTED"
+  },
+  {
+    "id": "S20_COMPOUND_ROW",
+    "status": "UNSUPPORTED"
+  },
+  {
+    "id": "S20_S11_S12_S13_REGRESSION",
+    "status": "UNCHANGED"
+  }
+]

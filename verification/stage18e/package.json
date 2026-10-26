@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "verificationMode": "ACTUAL_CHECKOUT",
+  "candidate": "roofcalc-static-d79f5d345115c8326df0fc10.zip",
+  "sha256": "fee625fd1d738b2ca03162a86c8be82439f355f013b8c6c9b2b9ec6caf68cd02",
+  "bytes": 236283,
+  "version": "d79f5d345115c8326df0fc10",
+  "runtimeFiles": 38,
+  "runtimeChanged": [
+    "index.html",
+    "prototype/connected-stock-draft.mjs",
+    "prototype/connected-stock-ui.mjs",
+    "sw.js"
+  ],
+  "runtimeAdded": [],
+  "unchangedAcceptedRuntimeFiles": 34,
+  "serviceWorkerResourcesVerified": 37,
+  "twoBuildsByteIdentical": true,
+  "deterministicZIP": true,
+  "runtimeDiffReplayed": true,
+  "sourceDiffReplayed": true,
+  "taskDiffReplayed": true,
+  "changedPreexistingSourceFiles": [
+    "prototype/connected-stock-draft.mjs",
+    "prototype/connected-stock-s13.test.mjs",
+    "prototype/connected-stock-ui.mjs",
+    "prototype/connected-stock.test.mjs",
+    "prototype/physical-sheet-sim.html",
+    "PROJECT_CONTEXT.md"
+  ],
+  "HEADUnchanged": true,
+  "indexUnchanged": true,
+  "distFilesUnchanged": 32,
+  "LENGTH01SHA256": "4e3545fef2955bb9fabf2284e1ed43937bd2f3dd3d821cf5759a066f2a5888c5",
+  "productionDependenciesAdded": 0
+}

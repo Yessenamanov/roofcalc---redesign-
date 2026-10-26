@@ -1,0 +1,52 @@
+[
+  {
+    "id": "P13",
+    "stockSources": 36,
+    "runningLengthMm": 216000,
+    "comparison": "AVAILABLE_TEST_ONLY",
+    "acceptedSnapshotDeepEqual": true
+  },
+  {
+    "id": "L9950",
+    "stockSources": 34,
+    "runningLengthMm": 204000,
+    "comparison": "UNAVAILABLE",
+    "acceptedSnapshotDeepEqual": true
+  },
+  {
+    "id": "L9951",
+    "stockSources": 36,
+    "runningLengthMm": 216000,
+    "comparison": "UNAVAILABLE",
+    "acceptedSnapshotDeepEqual": true
+  },
+  {
+    "id": "H3316",
+    "stockSources": 36,
+    "runningLengthMm": 216000,
+    "comparison": "UNAVAILABLE",
+    "acceptedSnapshotDeepEqual": true
+  },
+  {
+    "id": "S11",
+    "stockSources": 38,
+    "runningLengthMm": 228000,
+    "comparison": "UNAVAILABLE",
+    "acceptedSnapshotDeepEqual": true
+  },
+  {
+    "id": "S12",
+    "stockSources": 38,
+    "runningLengthMm": 228000,
+    "comparison": "UNAVAILABLE",
+    "acceptedSnapshotDeepEqual": true
+  },
+  {
+    "id": "N13",
+    "wholeRoofStop": true
+  },
+  {
+    "id": "H3317",
+    "wholeRoofStop": true
+  }
+]

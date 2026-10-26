@@ -1,0 +1,27 @@
+✔ all 38 sources match immutable independent Main oracle, every contour/quantity/ID (193.9868ms)
+✔ F2-04 apex, true length, symbolic projected coordinates and classified disjoint removals (62.4644ms)
+✔ whole-roof h4492 fails selected 6020, exact boundary 6000 passes, next grid fails (147.4763ms)
+✔ apex on strip boundary, last positive sliver, G=W and G=2W; >2W unsupported (131.4007ms)
+✔ reflection and non-S11 families never gain a stock branch; S13 has no ridge, S20 no F4 (105.3453ms)
+✔ reject stale/tampered model, orientation, lengths, IDs, missing face, duplicate edge and compound input (122.1321ms)
+✔ UI settings explicitly reject shifted cover, end-lap and non-profiled material (2.1203ms)
+✔ no-grid integrity rejects even sub-nanometre edits to selected length (45.4021ms)
+✔ S19 and T17 protected numeric regressions remain 22/132m/151.8 and 6/36m/41.4 (57.4229ms)
+✔ sheet count copy agrees in purchase, face and print labels, including teen exceptions (2.7877ms)
+✔ S19 full stock snapshot remains byte-equivalent to accepted Stage15 (108.585ms)
+✔ fixed stock limit and stricter explicit maximum are distinguished without changing lengths (58.4336ms)
+✔ survey 5960 + explicit 35 + grid10 selects 6000; 5980 selects 6020 and is rejected (10.1574ms)
+✔ connected rejected whole row exposes existing choice as error evidence; legacy message stays unchanged (44.7344ms)
+✔ survey explicit maximum exposes exact chosen length without reducing allowance (2.9133ms)
+✔ edge coverage risk follows existing screen precision, preserving exact counts and physical data (16.9031ms)
+✔ edge warning is about loss in 0.1mm display, not a factory width or floating-point epsilon (6.7989ms)
+✔ marking distinguishes exact millimetres from rounded rational coordinates (60.0991ms)
+✔ a positive sub-resolution endpoint is never labelled zero millimetres (0.8499ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1134.2246

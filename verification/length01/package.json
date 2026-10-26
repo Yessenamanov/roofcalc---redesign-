@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "version": "c9f78badb0af7679035500cf",
+  "candidate": "roofcalc-static-c9f78badb0af7679035500cf.zip",
+  "sha256": "becadaac9a3bcc57fff8485254510351205ff46726ec6ea14c4eaff34d08c99c",
+  "bytes": 224824,
+  "reproducibleBuildFiles": 36,
+  "reproducibleZipBytes": true,
+  "serviceWorkerResourceHashes": 35,
+  "runtimeDelta": [
+    "index.html",
+    "prototype/cover-layout.mjs",
+    "sw.js"
+  ],
+  "unchangedRuntimeFiles": 33,
+  "publicDataContracts": "UNCHANGED",
+  "PWAWorkerLogic": "UNCHANGED",
+  "indexChange": "BUILD_ID_ONLY"
+}

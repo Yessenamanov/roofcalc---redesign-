@@ -1,0 +1,841 @@
+{
+  "status": "PASS",
+  "pdf": [
+    {
+      "variant": "color",
+      "pages": 79,
+      "physicalIDs": 256,
+      "mainDiagrams": 36,
+      "selectedPage": 7,
+      "minimumFontPt": 7.9949995168750085,
+      "maxChroma": 0,
+      "bounds": [
+        {
+          "page": 1,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1209
+        },
+        {
+          "page": 2,
+          "fontPt": 7.9949995168750085,
+          "textChars": 536
+        },
+        {
+          "page": 3,
+          "fontPt": 7.9949995168750085,
+          "textChars": 600
+        },
+        {
+          "page": 4,
+          "fontPt": 7.9949995168750085,
+          "textChars": 598
+        },
+        {
+          "page": 5,
+          "fontPt": 7.9949995168750085,
+          "textChars": 596
+        },
+        {
+          "page": 6,
+          "fontPt": 7.9949995168750085,
+          "textChars": 588
+        },
+        {
+          "page": 7,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1003
+        },
+        {
+          "page": 8,
+          "fontPt": 7.9949995168750085,
+          "textChars": 883
+        },
+        {
+          "page": 9,
+          "fontPt": 7.9949995168750085,
+          "textChars": 925
+        },
+        {
+          "page": 10,
+          "fontPt": 7.9949995168750085,
+          "textChars": 926
+        },
+        {
+          "page": 11,
+          "fontPt": 7.9949995168750085,
+          "textChars": 926
+        },
+        {
+          "page": 12,
+          "fontPt": 7.9949995168750085,
+          "textChars": 971
+        },
+        {
+          "page": 13,
+          "fontPt": 7.9949995168750085,
+          "textChars": 926
+        },
+        {
+          "page": 14,
+          "fontPt": 7.9949995168750085,
+          "textChars": 926
+        },
+        {
+          "page": 15,
+          "fontPt": 7.9949995168750085,
+          "textChars": 926
+        },
+        {
+          "page": 16,
+          "fontPt": 7.9949995168750085,
+          "textChars": 924
+        },
+        {
+          "page": 17,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1028
+        },
+        {
+          "page": 18,
+          "fontPt": 7.9949995168750085,
+          "textChars": 893
+        },
+        {
+          "page": 19,
+          "fontPt": 7.9949995168750085,
+          "textChars": 937
+        },
+        {
+          "page": 20,
+          "fontPt": 7.9949995168750085,
+          "textChars": 940
+        },
+        {
+          "page": 21,
+          "fontPt": 7.9949995168750085,
+          "textChars": 940
+        },
+        {
+          "page": 22,
+          "fontPt": 7.9949995168750085,
+          "textChars": 940
+        },
+        {
+          "page": 23,
+          "fontPt": 7.9949995168750085,
+          "textChars": 939
+        },
+        {
+          "page": 24,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1041
+        },
+        {
+          "page": 25,
+          "fontPt": 7.9949995168750085,
+          "textChars": 878
+        },
+        {
+          "page": 26,
+          "fontPt": 7.9949995168750085,
+          "textChars": 920
+        },
+        {
+          "page": 27,
+          "fontPt": 7.9949995168750085,
+          "textChars": 920
+        },
+        {
+          "page": 28,
+          "fontPt": 7.9949995168750085,
+          "textChars": 920
+        },
+        {
+          "page": 29,
+          "fontPt": 7.9949995168750085,
+          "textChars": 965
+        },
+        {
+          "page": 30,
+          "fontPt": 7.9949995168750085,
+          "textChars": 920
+        },
+        {
+          "page": 31,
+          "fontPt": 7.9949995168750085,
+          "textChars": 920
+        },
+        {
+          "page": 32,
+          "fontPt": 7.9949995168750085,
+          "textChars": 920
+        },
+        {
+          "page": 33,
+          "fontPt": 7.9949995168750085,
+          "textChars": 918
+        },
+        {
+          "page": 34,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1022
+        },
+        {
+          "page": 35,
+          "fontPt": 7.9949995168750085,
+          "textChars": 890
+        },
+        {
+          "page": 36,
+          "fontPt": 7.9949995168750085,
+          "textChars": 934
+        },
+        {
+          "page": 37,
+          "fontPt": 7.9949995168750085,
+          "textChars": 937
+        },
+        {
+          "page": 38,
+          "fontPt": 7.9949995168750085,
+          "textChars": 986
+        },
+        {
+          "page": 39,
+          "fontPt": 7.9949995168750085,
+          "textChars": 937
+        },
+        {
+          "page": 40,
+          "fontPt": 7.9949995168750085,
+          "textChars": 937
+        },
+        {
+          "page": 41,
+          "fontPt": 7.9949995168750085,
+          "textChars": 936
+        },
+        {
+          "page": 42,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1038
+        },
+        {
+          "page": 43,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1082
+        },
+        {
+          "page": 44,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2847
+        },
+        {
+          "page": 45,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1689
+        },
+        {
+          "page": 46,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1841
+        },
+        {
+          "page": 47,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1845
+        },
+        {
+          "page": 48,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1845
+        },
+        {
+          "page": 49,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2302
+        },
+        {
+          "page": 50,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1851
+        },
+        {
+          "page": 51,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1851
+        },
+        {
+          "page": 52,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1848
+        },
+        {
+          "page": 53,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1829
+        },
+        {
+          "page": 54,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1716
+        },
+        {
+          "page": 55,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2049
+        },
+        {
+          "page": 56,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2289
+        },
+        {
+          "page": 57,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2262
+        },
+        {
+          "page": 58,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2293
+        },
+        {
+          "page": 59,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2301
+        },
+        {
+          "page": 60,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2303
+        },
+        {
+          "page": 61,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2112
+        },
+        {
+          "page": 62,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1687
+        },
+        {
+          "page": 63,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1839
+        },
+        {
+          "page": 64,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1843
+        },
+        {
+          "page": 65,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1843
+        },
+        {
+          "page": 66,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2300
+        },
+        {
+          "page": 67,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1849
+        },
+        {
+          "page": 68,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1849
+        },
+        {
+          "page": 69,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1846
+        },
+        {
+          "page": 70,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1827
+        },
+        {
+          "page": 71,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1714
+        },
+        {
+          "page": 72,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2048
+        },
+        {
+          "page": 73,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2288
+        },
+        {
+          "page": 74,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2261
+        },
+        {
+          "page": 75,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2846
+        },
+        {
+          "page": 76,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2292
+        },
+        {
+          "page": 77,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2300
+        },
+        {
+          "page": 78,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2302
+        },
+        {
+          "page": 79,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2111
+        }
+      ],
+      "sha256": "b3ae99075a4f57e4498b671b2288f60f0ad4f0b99d472c8bf7b03a1a5e6fe7c5"
+    },
+    {
+      "variant": "grayscale",
+      "pages": 79,
+      "physicalIDs": 256,
+      "mainDiagrams": 36,
+      "selectedPage": 7,
+      "minimumFontPt": 7.9949995168750085,
+      "maxChroma": 0,
+      "bounds": [
+        {
+          "page": 1,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1209
+        },
+        {
+          "page": 2,
+          "fontPt": 7.9949995168750085,
+          "textChars": 536
+        },
+        {
+          "page": 3,
+          "fontPt": 7.9949995168750085,
+          "textChars": 600
+        },
+        {
+          "page": 4,
+          "fontPt": 7.9949995168750085,
+          "textChars": 598
+        },
+        {
+          "page": 5,
+          "fontPt": 7.9949995168750085,
+          "textChars": 596
+        },
+        {
+          "page": 6,
+          "fontPt": 7.9949995168750085,
+          "textChars": 588
+        },
+        {
+          "page": 7,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1003
+        },
+        {
+          "page": 8,
+          "fontPt": 7.9949995168750085,
+          "textChars": 883
+        },
+        {
+          "page": 9,
+          "fontPt": 7.9949995168750085,
+          "textChars": 925
+        },
+        {
+          "page": 10,
+          "fontPt": 7.9949995168750085,
+          "textChars": 926
+        },
+        {
+          "page": 11,
+          "fontPt": 7.9949995168750085,
+          "textChars": 926
+        },
+        {
+          "page": 12,
+          "fontPt": 7.9949995168750085,
+          "textChars": 971
+        },
+        {
+          "page": 13,
+          "fontPt": 7.9949995168750085,
+          "textChars": 926
+        },
+        {
+          "page": 14,
+          "fontPt": 7.9949995168750085,
+          "textChars": 926
+        },
+        {
+          "page": 15,
+          "fontPt": 7.9949995168750085,
+          "textChars": 926
+        },
+        {
+          "page": 16,
+          "fontPt": 7.9949995168750085,
+          "textChars": 924
+        },
+        {
+          "page": 17,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1028
+        },
+        {
+          "page": 18,
+          "fontPt": 7.9949995168750085,
+          "textChars": 893
+        },
+        {
+          "page": 19,
+          "fontPt": 7.9949995168750085,
+          "textChars": 937
+        },
+        {
+          "page": 20,
+          "fontPt": 7.9949995168750085,
+          "textChars": 940
+        },
+        {
+          "page": 21,
+          "fontPt": 7.9949995168750085,
+          "textChars": 940
+        },
+        {
+          "page": 22,
+          "fontPt": 7.9949995168750085,
+          "textChars": 940
+        },
+        {
+          "page": 23,
+          "fontPt": 7.9949995168750085,
+          "textChars": 939
+        },
+        {
+          "page": 24,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1041
+        },
+        {
+          "page": 25,
+          "fontPt": 7.9949995168750085,
+          "textChars": 878
+        },
+        {
+          "page": 26,
+          "fontPt": 7.9949995168750085,
+          "textChars": 920
+        },
+        {
+          "page": 27,
+          "fontPt": 7.9949995168750085,
+          "textChars": 920
+        },
+        {
+          "page": 28,
+          "fontPt": 7.9949995168750085,
+          "textChars": 920
+        },
+        {
+          "page": 29,
+          "fontPt": 7.9949995168750085,
+          "textChars": 965
+        },
+        {
+          "page": 30,
+          "fontPt": 7.9949995168750085,
+          "textChars": 920
+        },
+        {
+          "page": 31,
+          "fontPt": 7.9949995168750085,
+          "textChars": 920
+        },
+        {
+          "page": 32,
+          "fontPt": 7.9949995168750085,
+          "textChars": 920
+        },
+        {
+          "page": 33,
+          "fontPt": 7.9949995168750085,
+          "textChars": 918
+        },
+        {
+          "page": 34,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1022
+        },
+        {
+          "page": 35,
+          "fontPt": 7.9949995168750085,
+          "textChars": 890
+        },
+        {
+          "page": 36,
+          "fontPt": 7.9949995168750085,
+          "textChars": 934
+        },
+        {
+          "page": 37,
+          "fontPt": 7.9949995168750085,
+          "textChars": 937
+        },
+        {
+          "page": 38,
+          "fontPt": 7.9949995168750085,
+          "textChars": 986
+        },
+        {
+          "page": 39,
+          "fontPt": 7.9949995168750085,
+          "textChars": 937
+        },
+        {
+          "page": 40,
+          "fontPt": 7.9949995168750085,
+          "textChars": 937
+        },
+        {
+          "page": 41,
+          "fontPt": 7.9949995168750085,
+          "textChars": 936
+        },
+        {
+          "page": 42,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1038
+        },
+        {
+          "page": 43,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1082
+        },
+        {
+          "page": 44,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2847
+        },
+        {
+          "page": 45,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1689
+        },
+        {
+          "page": 46,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1841
+        },
+        {
+          "page": 47,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1845
+        },
+        {
+          "page": 48,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1845
+        },
+        {
+          "page": 49,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2302
+        },
+        {
+          "page": 50,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1851
+        },
+        {
+          "page": 51,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1851
+        },
+        {
+          "page": 52,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1848
+        },
+        {
+          "page": 53,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1829
+        },
+        {
+          "page": 54,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1716
+        },
+        {
+          "page": 55,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2049
+        },
+        {
+          "page": 56,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2289
+        },
+        {
+          "page": 57,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2262
+        },
+        {
+          "page": 58,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2293
+        },
+        {
+          "page": 59,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2301
+        },
+        {
+          "page": 60,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2303
+        },
+        {
+          "page": 61,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2112
+        },
+        {
+          "page": 62,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1687
+        },
+        {
+          "page": 63,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1839
+        },
+        {
+          "page": 64,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1843
+        },
+        {
+          "page": 65,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1843
+        },
+        {
+          "page": 66,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2300
+        },
+        {
+          "page": 67,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1849
+        },
+        {
+          "page": 68,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1849
+        },
+        {
+          "page": 69,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1846
+        },
+        {
+          "page": 70,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1827
+        },
+        {
+          "page": 71,
+          "fontPt": 7.9949995168750085,
+          "textChars": 1714
+        },
+        {
+          "page": 72,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2048
+        },
+        {
+          "page": 73,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2288
+        },
+        {
+          "page": 74,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2261
+        },
+        {
+          "page": 75,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2846
+        },
+        {
+          "page": 76,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2292
+        },
+        {
+          "page": 77,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2300
+        },
+        {
+          "page": 78,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2302
+        },
+        {
+          "page": 79,
+          "fontPt": 7.9949995168750085,
+          "textChars": 2111
+        }
+      ],
+      "sha256": "9cb24ae586760e435068fbfcf2cf865f75a0c1183f6cd8ab63f09d1365ded13d"
+    }
+  ],
+  "sameText": true,
+  "sameVectorGeometry": true,
+  "allTextWithinPaper": true,
+  "svgXML": [
+    "01-S13-plan.svg",
+    "02-F1.svg",
+    "02-F2.svg",
+    "02-F3.svg",
+    "02-F4.svg",
+    "03-F1-05-detail.svg",
+    "03-F1-05-source.svg",
+    "03-F1-10-detail.svg",
+    "03-F1-10-source.svg",
+    "03-F2-04-detail.svg",
+    "03-F2-04-source.svg",
+    "03-F2-08-detail.svg",
+    "03-F2-08-source.svg",
+    "03-F3-10-detail.svg",
+    "03-F3-10-source.svg",
+    "03-F4-08-detail.svg",
+    "03-F4-08-source.svg"
+  ]
+}

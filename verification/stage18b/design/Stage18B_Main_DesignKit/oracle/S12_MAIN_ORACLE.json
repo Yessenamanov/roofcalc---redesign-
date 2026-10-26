@@ -1,0 +1,1803 @@
+{
+  "source": "INDEPENDENT_MAIN_SHAPELY_FROM_EXPLICIT_XYZ",
+  "assumptions": {
+    "template": "S12",
+    "L": 12000,
+    "W": 8000,
+    "r": 3500,
+    "h": 2800,
+    "a": 2000,
+    "c": 2400,
+    "grossWidth": 1150,
+    "workingWidth": 1100,
+    "stepLength": 10,
+    "stockLength": 6000,
+    "addEaveAndRidgeMm": 0,
+    "offcutReuseAllowed": false,
+    "kerf": "UNKNOWN",
+    "orderExportAllowed": false
+  },
+  "verticesXYZmm": {
+    "E0": [
+      0,
+      0,
+      0
+    ],
+    "E1": [
+      12000,
+      0,
+      0
+    ],
+    "E2": [
+      12000,
+      8000,
+      0
+    ],
+    "E3": [
+      0,
+      8000,
+      0
+    ],
+    "R0": [
+      2000,
+      3500,
+      2800
+    ],
+    "R1": [
+      9600,
+      3500,
+      2800
+    ]
+  },
+  "faces": [
+    {
+      "face": "F1",
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "faceVertices": [
+        "E0",
+        "E1",
+        "R1",
+        "R0"
+      ],
+      "chartOrigin": "E0",
+      "surfaceScale": 1.2806248474865698,
+      "planLocalPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          12000.0,
+          0.0
+        ],
+        [
+          9600.0,
+          3500.0
+        ],
+        [
+          2000.0,
+          3500.0
+        ]
+      ],
+      "count": 11,
+      "coverMm2": 43925432.26878934,
+      "retainedMm2": 45905064.845529,
+      "lapMm2": 1979632.5767396558,
+      "removedMm2": 29994935.154470995,
+      "selectedRunningMm": 44300
+    },
+    {
+      "face": "F2",
+      "eave": [
+        "E1",
+        "E2"
+      ],
+      "faceVertices": [
+        "E1",
+        "E2",
+        "R1"
+      ],
+      "chartOrigin": "E1",
+      "surfaceScale": 1.536590742882148,
+      "planLocalPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          8000.0,
+          0.0
+        ],
+        [
+          3500.0,
+          2400.0
+        ]
+      ],
+      "count": 8,
+      "coverMm2": 14751271.13166862,
+      "retainedMm2": 15418444.198030498,
+      "lapMm2": 667173.0663618773,
+      "removedMm2": 39781555.8019695,
+      "selectedRunningMm": 17230
+    },
+    {
+      "face": "F3",
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "faceVertices": [
+        "E2",
+        "E3",
+        "R0",
+        "R1"
+      ],
+      "chartOrigin": "E2",
+      "surfaceScale": 1.1777777777777778,
+      "planLocalPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          12000.0,
+          0.0
+        ],
+        [
+          10000.0,
+          4500.0
+        ],
+        [
+          2400.0,
+          4500.0
+        ]
+      ],
+      "count": 11,
+      "coverMm2": 51940000.0,
+      "retainedMm2": 54294083.333333336,
+      "lapMm2": 2354083.3333333335,
+      "removedMm2": 21605916.666666664,
+      "selectedRunningMm": 52560
+    },
+    {
+      "face": "F4",
+      "eave": [
+        "E3",
+        "E0"
+      ],
+      "faceVertices": [
+        "E3",
+        "E0",
+        "R0"
+      ],
+      "chartOrigin": "E3",
+      "surfaceScale": 1.7204650534085253,
+      "planLocalPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          8000.0,
+          0.0
+        ],
+        [
+          4500.0,
+          2000.0
+        ]
+      ],
+      "count": 8,
+      "coverMm2": 13763720.427268201,
+      "retainedMm2": 14390870.902689261,
+      "lapMm2": 627150.4754210601,
+      "removedMm2": 40809129.09731074,
+      "selectedRunningMm": 16180
+    }
+  ],
+  "sheets": [
+    {
+      "id": "F1-01",
+      "face": "F1",
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "ordinal": 1,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 0,
+      "requiredLengthMm": 2577.2575055667216,
+      "selectedLengthMm": 2580,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          2577.2575055667
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 1481923.065700865,
+      "newCoverMm2": 1481923.065700865,
+      "sideLapMm2": 0.0,
+      "sourceLengthRemovedMm2": 3933000,
+      "finishRemovedMm2": 3153.8685982701054,
+      "contourRemovedMm2": 1481923.065700865,
+      "removedMm2": 5418076.934299136,
+      "reusable": false
+    },
+    {
+      "id": "F1-02",
+      "face": "F1",
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "ordinal": 2,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 1100,
+      "requiredLengthMm": 4482.186966202994,
+      "selectedLengthMm": 4490,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2465.2028314116
+        ],
+        [
+          900.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 4246872.150477337,
+      "newCoverMm2": 4120810.6420528777,
+      "sideLapMm2": 126061.50842445921,
+      "sourceLengthRemovedMm2": 1736500,
+      "finishRemovedMm2": 8984.988866556932,
+      "contourRemovedMm2": 907642.8606561059,
+      "removedMm2": 2653127.849522663,
+      "reusable": false
+    },
+    {
+      "id": "F1-03",
+      "face": "F1",
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "ordinal": 3,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 2200,
+      "requiredLengthMm": 4482.186966202994,
+      "selectedLengthMm": 4490,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 5154515.011133444,
+      "newCoverMm2": 4930405.662823293,
+      "sideLapMm2": 224109.3483101497,
+      "sourceLengthRemovedMm2": 1736500,
+      "finishRemovedMm2": 8984.988866556932,
+      "contourRemovedMm2": -9.313225746154785e-10,
+      "removedMm2": 1745484.988866556,
+      "reusable": false
+    },
+    {
+      "id": "F1-04",
+      "face": "F1",
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "ordinal": 4,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 3300,
+      "requiredLengthMm": 4482.186966202994,
+      "selectedLengthMm": 4490,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 5154515.011133444,
+      "newCoverMm2": 4930405.662823293,
+      "sideLapMm2": 224109.3483101497,
+      "sourceLengthRemovedMm2": 1736500,
+      "finishRemovedMm2": 8984.988866556932,
+      "contourRemovedMm2": -9.313225746154785e-10,
+      "removedMm2": 1745484.988866556,
+      "reusable": false
+    },
+    {
+      "id": "F1-05",
+      "face": "F1",
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "ordinal": 5,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 4400,
+      "requiredLengthMm": 4482.186966202994,
+      "selectedLengthMm": 4490,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 5154515.011133444,
+      "newCoverMm2": 4930405.662823293,
+      "sideLapMm2": 224109.3483101497,
+      "sourceLengthRemovedMm2": 1736500,
+      "finishRemovedMm2": 8984.988866556932,
+      "contourRemovedMm2": -9.313225746154785e-10,
+      "removedMm2": 1745484.988866556,
+      "reusable": false
+    },
+    {
+      "id": "F1-06",
+      "face": "F1",
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "ordinal": 6,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 5500,
+      "requiredLengthMm": 4482.186966202994,
+      "selectedLengthMm": 4490,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 5154515.011133444,
+      "newCoverMm2": 4930405.662823293,
+      "sideLapMm2": 224109.3483101497,
+      "sourceLengthRemovedMm2": 1736500,
+      "finishRemovedMm2": 8984.988866556932,
+      "contourRemovedMm2": -9.313225746154785e-10,
+      "removedMm2": 1745484.988866556,
+      "reusable": false
+    },
+    {
+      "id": "F1-07",
+      "face": "F1",
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "ordinal": 7,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 6600,
+      "requiredLengthMm": 4482.186966202994,
+      "selectedLengthMm": 4490,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 5154515.011133444,
+      "newCoverMm2": 4930405.662823293,
+      "sideLapMm2": 224109.3483101497,
+      "sourceLengthRemovedMm2": 1736500,
+      "finishRemovedMm2": 8984.988866556932,
+      "contourRemovedMm2": -9.313225746154785e-10,
+      "removedMm2": 1745484.988866556,
+      "reusable": false
+    },
+    {
+      "id": "F1-08",
+      "face": "F1",
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "ordinal": 8,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 7700,
+      "requiredLengthMm": 4482.186966202994,
+      "selectedLengthMm": 4490,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 5154515.011133444,
+      "newCoverMm2": 4930405.662823293,
+      "sideLapMm2": 224109.3483101497,
+      "sourceLengthRemovedMm2": 1736500,
+      "finishRemovedMm2": 8984.988866556932,
+      "contourRemovedMm2": -9.313225746154785e-10,
+      "removedMm2": 1745484.988866556,
+      "reusable": false
+    },
+    {
+      "id": "F1-09",
+      "face": "F1",
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "ordinal": 9,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 8800,
+      "requiredLengthMm": 4482.186966202994,
+      "selectedLengthMm": 4490,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4482.186966203
+        ],
+        [
+          800.0,
+          4482.186966203
+        ],
+        [
+          1150.0,
+          3828.5347002984
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 5040125.864600138,
+      "newCoverMm2": 4816016.5162899885,
+      "sideLapMm2": 224109.3483101497,
+      "sourceLengthRemovedMm2": 1736500,
+      "finishRemovedMm2": 8984.988866556932,
+      "contourRemovedMm2": 114389.14653330483,
+      "removedMm2": 1859874.1353998617,
+      "reusable": false
+    },
+    {
+      "id": "F1-10",
+      "face": "F1",
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "ordinal": 10,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 9900,
+      "requiredLengthMm": 3921.91359542762,
+      "selectedLengthMm": 3930,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3921.9135954276
+        ],
+        [
+          1150.0,
+          1774.1990074554
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 3275264.746657709,
+      "newCoverMm2": 3081503.5392645583,
+      "sideLapMm2": 193761.20739315028,
+      "sourceLengthRemovedMm2": 2380500,
+      "finishRemovedMm2": 9299.365258237185,
+      "contourRemovedMm2": 1234935.8880840535,
+      "removedMm2": 3624735.253342291,
+      "reusable": false
+    },
+    {
+      "id": "F1-11",
+      "face": "F1",
+      "eave": [
+        "E0",
+        "E1"
+      ],
+      "ordinal": 11,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 11000,
+      "requiredLengthMm": 1867.577902584581,
+      "selectedLengthMm": 1870,
+      "localKeptPolygonMm": [
+        [
+          1000.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1867.5779025846
+        ]
+      ],
+      "retainedMm2": 933788.9512922905,
+      "newCoverMm2": 842744.5285412921,
+      "sideLapMm2": 91044.42275099832,
+      "sourceLengthRemovedMm2": 4749500,
+      "finishRemovedMm2": 2785.412027731968,
+      "contourRemovedMm2": 1213925.6366799776,
+      "removedMm2": 5966211.048707709,
+      "reusable": false
+    },
+    {
+      "id": "F2-01",
+      "face": "F2",
+      "eave": [
+        "E1",
+        "E2"
+      ],
+      "ordinal": 1,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 0,
+      "requiredLengthMm": 1211.711557244208,
+      "selectedLengthMm": 1220,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          1211.7115572442
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 696734.1454154196,
+      "newCoverMm2": 696734.1454154196,
+      "sideLapMm2": 0.0,
+      "sourceLengthRemovedMm2": 5497000,
+      "finishRemovedMm2": 9531.70916916074,
+      "contourRemovedMm2": 696734.1454154196,
+      "removedMm2": 6203265.85458458,
+      "reusable": false
+    },
+    {
+      "id": "F2-02",
+      "face": "F2",
+      "eave": [
+        "E1",
+        "E2"
+      ],
+      "ordinal": 2,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 1100,
+      "requiredLengthMm": 2370.7400033038853,
+      "selectedLengthMm": 2380,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1159.0284460597
+        ],
+        [
+          1150.0,
+          2370.7400033039
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 2029616.8583840486,
+      "newCoverMm2": 1970348.3583014514,
+      "sideLapMm2": 59268.50008259712,
+      "sourceLengthRemovedMm2": 4163000,
+      "finishRemovedMm2": 10648.99620053195,
+      "contourRemovedMm2": 696734.1454154197,
+      "removedMm2": 4870383.141615951,
+      "reusable": false
+    },
+    {
+      "id": "F2-03",
+      "face": "F2",
+      "eave": [
+        "E1",
+        "E2"
+      ],
+      "ordinal": 3,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 2200,
+      "requiredLengthMm": 3529.768449363563,
+      "selectedLengthMm": 3530,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2318.0568921194
+        ],
+        [
+          1150.0,
+          3529.7684493636
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 3362499.571352678,
+      "newCoverMm2": 3245279.648967097,
+      "sideLapMm2": 117219.922385581,
+      "sourceLengthRemovedMm2": 2840500,
+      "finishRemovedMm2": 266.2832319026393,
+      "contourRemovedMm2": 696734.1454154192,
+      "removedMm2": 3537500.428647322,
+      "reusable": false
+    },
+    {
+      "id": "F2-04",
+      "face": "F2",
+      "eave": [
+        "E1",
+        "E2"
+      ],
+      "ordinal": 4,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 3300,
+      "requiredLengthMm": 3687.817782917155,
+      "selectedLengthMm": 3690,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3477.085338179
+        ],
+        [
+          200.0,
+          3687.8177829172
+        ],
+        [
+          1150.0,
+          2909.2784731902
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 3850111.0337606124,
+      "newCoverMm2": 3674939.6890720474,
+      "sideLapMm2": 175171.34468856483,
+      "sourceLengthRemovedMm2": 2656500,
+      "finishRemovedMm2": 2509.54964527175,
+      "contourRemovedMm2": 390879.41659411555,
+      "removedMm2": 3049888.966239387,
+      "reusable": false
+    },
+    {
+      "id": "F2-05",
+      "face": "F2",
+      "eave": [
+        "E1",
+        "E2"
+      ],
+      "ordinal": 5,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 4400,
+      "requiredLengthMm": 2950.254226333724,
+      "selectedLengthMm": 2960,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2950.2542263337
+        ],
+        [
+          1150.0,
+          2007.8119040327
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 2850888.0249606785,
+      "newCoverMm2": 2704399.70747258,
+      "sideLapMm2": 146488.31748809808,
+      "sourceLengthRemovedMm2": 3496000,
+      "finishRemovedMm2": 11207.639716217294,
+      "contourRemovedMm2": 541904.3353231042,
+      "removedMm2": 4049111.9750393215,
+      "reusable": false
+    },
+    {
+      "id": "F2-06",
+      "face": "F2",
+      "eave": [
+        "E1",
+        "E2"
+      ],
+      "ordinal": 6,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 5500,
+      "requiredLengthMm": 2048.787657176197,
+      "selectedLengthMm": 2050,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2048.7876571762
+        ],
+        [
+          1150.0,
+          1106.3453348751
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 1814201.4704295225,
+      "newCoverMm2": 1712786.4813993007,
+      "sideLapMm2": 101414.98903022177,
+      "sourceLengthRemovedMm2": 4542500,
+      "finishRemovedMm2": 1394.1942473732524,
+      "contourRemovedMm2": 541904.3353231042,
+      "removedMm2": 5085798.529570477,
+      "reusable": false
+    },
+    {
+      "id": "F2-07",
+      "face": "F2",
+      "eave": [
+        "E1",
+        "E2"
+      ],
+      "ordinal": 7,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 6600,
+      "requiredLengthMm": 1147.3210880186705,
+      "selectedLengthMm": 1150,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1147.3210880187
+        ],
+        [
+          1150.0,
+          204.8787657176
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 777514.9158983668,
+      "newCoverMm2": 721173.2553260215,
+      "sideLapMm2": 56341.66057234542,
+      "sourceLengthRemovedMm2": 5577500,
+      "finishRemovedMm2": 3080.748778528948,
+      "contourRemovedMm2": 541904.3353231042,
+      "removedMm2": 6122485.084101632,
+      "reusable": false
+    },
+    {
+      "id": "F2-08",
+      "face": "F2",
+      "eave": [
+        "E1",
+        "E2"
+      ],
+      "ordinal": 8,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 7700,
+      "requiredLengthMm": 245.85451886114367,
+      "selectedLengthMm": 250,
+      "localKeptPolygonMm": [
+        [
+          300.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          245.8545188611
+        ]
+      ],
+      "retainedMm2": 36878.17782917155,
+      "newCoverMm2": 25609.845714702467,
+      "sideLapMm2": 11268.332114469085,
+      "sourceLengthRemovedMm2": 6612500,
+      "finishRemovedMm2": 4767.303309684775,
+      "contourRemovedMm2": 245854.51886114365,
+      "removedMm2": 6863121.8221708285,
+      "reusable": false
+    },
+    {
+      "id": "F3-01",
+      "face": "F3",
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "ordinal": 1,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 0,
+      "requiredLengthMm": 2539.5833333333335,
+      "selectedLengthMm": 2540,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          2539.5833333333
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 1460260.4166666667,
+      "newCoverMm2": 1460260.4166666667,
+      "sideLapMm2": 0.0,
+      "sourceLengthRemovedMm2": 3979000,
+      "finishRemovedMm2": 479.16666666649235,
+      "contourRemovedMm2": 1460260.4166666667,
+      "removedMm2": 5439739.583333333,
+      "reusable": false
+    },
+    {
+      "id": "F3-02",
+      "face": "F3",
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "ordinal": 2,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 1100,
+      "requiredLengthMm": 4968.75,
+      "selectedLengthMm": 4970,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2429.1666666667
+        ],
+        [
+          1150.0,
+          4968.75
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 4253802.083333333,
+      "newCoverMm2": 4129583.3333333335,
+      "sideLapMm2": 124218.75,
+      "sourceLengthRemovedMm2": 1184500,
+      "finishRemovedMm2": 1437.5,
+      "contourRemovedMm2": 1460260.416666667,
+      "removedMm2": 2646197.916666667,
+      "reusable": false
+    },
+    {
+      "id": "F3-03",
+      "face": "F3",
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "ordinal": 3,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 2200,
+      "requiredLengthMm": 5300.0,
+      "selectedLengthMm": 5300,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4858.3333333333
+        ],
+        [
+          200.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 6050833.333333334,
+      "newCoverMm2": 5805156.25,
+      "sideLapMm2": 245677.08333333334,
+      "sourceLengthRemovedMm2": 805000,
+      "finishRemovedMm2": 0.0,
+      "contourRemovedMm2": 44166.666666666046,
+      "removedMm2": 849166.666666666,
+      "reusable": false
+    },
+    {
+      "id": "F3-04",
+      "face": "F3",
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "ordinal": 4,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 3300,
+      "requiredLengthMm": 5300.0,
+      "selectedLengthMm": 5300,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 6095000.0,
+      "newCoverMm2": 5830000.0,
+      "sideLapMm2": 265000.0,
+      "sourceLengthRemovedMm2": 805000,
+      "finishRemovedMm2": 0.0,
+      "contourRemovedMm2": 0.0,
+      "removedMm2": 805000.0,
+      "reusable": false
+    },
+    {
+      "id": "F3-05",
+      "face": "F3",
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "ordinal": 5,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 4400,
+      "requiredLengthMm": 5300.0,
+      "selectedLengthMm": 5300,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 6095000.0,
+      "newCoverMm2": 5830000.0,
+      "sideLapMm2": 265000.0,
+      "sourceLengthRemovedMm2": 805000,
+      "finishRemovedMm2": 0.0,
+      "contourRemovedMm2": 0.0,
+      "removedMm2": 805000.0,
+      "reusable": false
+    },
+    {
+      "id": "F3-06",
+      "face": "F3",
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "ordinal": 6,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 5500,
+      "requiredLengthMm": 5300.0,
+      "selectedLengthMm": 5300,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 6095000.0,
+      "newCoverMm2": 5830000.0,
+      "sideLapMm2": 265000.0,
+      "sourceLengthRemovedMm2": 805000,
+      "finishRemovedMm2": 0.0,
+      "contourRemovedMm2": 0.0,
+      "removedMm2": 805000.0,
+      "reusable": false
+    },
+    {
+      "id": "F3-07",
+      "face": "F3",
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "ordinal": 7,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 6600,
+      "requiredLengthMm": 5300.0,
+      "selectedLengthMm": 5300,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 6095000.0,
+      "newCoverMm2": 5830000.0,
+      "sideLapMm2": 265000.0,
+      "sourceLengthRemovedMm2": 805000,
+      "finishRemovedMm2": 0.0,
+      "contourRemovedMm2": 0.0,
+      "removedMm2": 805000.0,
+      "reusable": false
+    },
+    {
+      "id": "F3-08",
+      "face": "F3",
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "ordinal": 8,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 7700,
+      "requiredLengthMm": 5300.0,
+      "selectedLengthMm": 5300,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 6095000.0,
+      "newCoverMm2": 5830000.0,
+      "sideLapMm2": 265000.0,
+      "sourceLengthRemovedMm2": 805000,
+      "finishRemovedMm2": 0.0,
+      "contourRemovedMm2": 0.0,
+      "removedMm2": 805000.0,
+      "reusable": false
+    },
+    {
+      "id": "F3-09",
+      "face": "F3",
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "ordinal": 9,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 8800,
+      "requiredLengthMm": 5300.0,
+      "selectedLengthMm": 5300,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 6095000.0,
+      "newCoverMm2": 5830000.0,
+      "sideLapMm2": 265000.0,
+      "sourceLengthRemovedMm2": 805000,
+      "finishRemovedMm2": 0.0,
+      "contourRemovedMm2": 0.0,
+      "removedMm2": 805000.0,
+      "reusable": false
+    },
+    {
+      "id": "F3-10",
+      "face": "F3",
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "ordinal": 10,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 9900,
+      "requiredLengthMm": 5300.0,
+      "selectedLengthMm": 5300,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5300.0
+        ],
+        [
+          100.0,
+          5300.0
+        ],
+        [
+          1150.0,
+          2517.5
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 4634187.5,
+      "newCoverMm2": 4369187.5,
+      "sideLapMm2": 265000.0,
+      "sourceLengthRemovedMm2": 805000,
+      "finishRemovedMm2": 0.0,
+      "contourRemovedMm2": 1460812.5,
+      "removedMm2": 2265812.5,
+      "reusable": false
+    },
+    {
+      "id": "F3-11",
+      "face": "F3",
+      "eave": [
+        "E2",
+        "E3"
+      ],
+      "ordinal": 11,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 11000,
+      "requiredLengthMm": 2650.0,
+      "selectedLengthMm": 2650,
+      "localKeptPolygonMm": [
+        [
+          1000.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2650.0
+        ]
+      ],
+      "retainedMm2": 1325000.0,
+      "newCoverMm2": 1195812.5,
+      "sideLapMm2": 129187.5,
+      "sourceLengthRemovedMm2": 3852500,
+      "finishRemovedMm2": 0.0,
+      "contourRemovedMm2": 1722500.0,
+      "removedMm2": 5575000.0,
+      "reusable": false
+    },
+    {
+      "id": "F4-01",
+      "face": "F4",
+      "eave": [
+        "E3",
+        "E0"
+      ],
+      "ordinal": 1,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 0,
+      "requiredLengthMm": 879.3488050754685,
+      "selectedLengthMm": 880,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1150.0,
+          879.3488050755
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 505625.56291839434,
+      "newCoverMm2": 505625.56291839434,
+      "sideLapMm2": 0.0,
+      "sourceLengthRemovedMm2": 5888000,
+      "finishRemovedMm2": 748.8741632112522,
+      "contourRemovedMm2": 505625.56291839445,
+      "removedMm2": 6394374.437081606,
+      "reusable": false
+    },
+    {
+      "id": "F4-02",
+      "face": "F4",
+      "eave": [
+        "E3",
+        "E0"
+      ],
+      "ordinal": 2,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 1100,
+      "requiredLengthMm": 1720.4650534085254,
+      "selectedLengthMm": 1730,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          841.1162483331
+        ],
+        [
+          1150.0,
+          1720.4650534085
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 1472909.2485014098,
+      "newCoverMm2": 1429897.6221661966,
+      "sideLapMm2": 43011.626335213135,
+      "sourceLengthRemovedMm2": 4910500,
+      "finishRemovedMm2": 10965.18858019583,
+      "contourRemovedMm2": 505625.56291839434,
+      "removedMm2": 5427090.751498589,
+      "reusable": false
+    },
+    {
+      "id": "F4-03",
+      "face": "F4",
+      "eave": [
+        "E3",
+        "E0"
+      ],
+      "ordinal": 3,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 2200,
+      "requiredLengthMm": 2561.581301741582,
+      "selectedLengthMm": 2570,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1682.2324966661
+        ],
+        [
+          1150.0,
+          2561.5813017416
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 2440192.934084425,
+      "newCoverMm2": 2355125.495332559,
+      "sideLapMm2": 85067.43875186598,
+      "sourceLengthRemovedMm2": 3944500,
+      "finishRemovedMm2": 9681.502997180542,
+      "contourRemovedMm2": 505625.56291839434,
+      "removedMm2": 4459807.065915575,
+      "reusable": false
+    },
+    {
+      "id": "F4-04",
+      "face": "F4",
+      "eave": [
+        "E3",
+        "E0"
+      ],
+      "ordinal": 4,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 3300,
+      "requiredLengthMm": 3402.697550074639,
+      "selectedLengthMm": 3410,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2523.3487449992
+        ],
+        [
+          1150.0,
+          3402.6975500746
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 3407476.61966744,
+      "newCoverMm2": 3280353.3684989214,
+      "sideLapMm2": 127123.25116851884,
+      "sourceLengthRemovedMm2": 2978500,
+      "finishRemovedMm2": 8397.817414165253,
+      "contourRemovedMm2": 505625.56291839434,
+      "removedMm2": 3492523.38033256,
+      "reusable": false
+    },
+    {
+      "id": "F4-05",
+      "face": "F4",
+      "eave": [
+        "E3",
+        "E0"
+      ],
+      "ordinal": 5,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 4400,
+      "requiredLengthMm": 3440.9301068170507,
+      "selectedLengthMm": 3450,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3364.4649933322
+        ],
+        [
+          100.0,
+          3440.9301068171
+        ],
+        [
+          1150.0,
+          2408.6510747719
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 3411299.8753416813,
+      "newCoverMm2": 3242120.81175651,
+      "sideLapMm2": 169179.06358517168,
+      "sourceLengthRemovedMm2": 2932500,
+      "finishRemovedMm2": 10430.377160391663,
+      "contourRemovedMm2": 545769.7474979269,
+      "removedMm2": 3488700.1246583187,
+      "reusable": false
+    },
+    {
+      "id": "F4-06",
+      "face": "F4",
+      "eave": [
+        "E3",
+        "E0"
+      ],
+      "ordinal": 6,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 5500,
+      "requiredLengthMm": 2457.8072191550364,
+      "selectedLengthMm": 2460,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2457.807219155
+        ],
+        [
+          1150.0,
+          1327.2158983437
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 2176388.2925617844,
+      "newCoverMm2": 2054726.8352136107,
+      "sideLapMm2": 121661.45734817428,
+      "sourceLengthRemovedMm2": 4071000,
+      "finishRemovedMm2": 2521.6979717081813,
+      "contourRemovedMm2": 650090.0094665075,
+      "removedMm2": 4723611.707438216,
+      "reusable": false
+    },
+    {
+      "id": "F4-07",
+      "face": "F4",
+      "eave": [
+        "E3",
+        "E0"
+      ],
+      "ordinal": 7,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 6600,
+      "requiredLengthMm": 1376.3720427268202,
+      "selectedLengthMm": 1380,
+      "localKeptPolygonMm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1376.3720427268
+        ],
+        [
+          1150.0,
+          245.7807219155
+        ],
+        [
+          1150.0,
+          0.0
+        ]
+      ],
+      "retainedMm2": 932737.8396693362,
+      "newCoverMm2": 865148.1411425727,
+      "sideLapMm2": 67589.6985267635,
+      "sourceLengthRemovedMm2": 5313000,
+      "finishRemovedMm2": 4172.150864156822,
+      "contourRemovedMm2": 650090.0094665069,
+      "removedMm2": 5967262.160330663,
+      "reusable": false
+    },
+    {
+      "id": "F4-08",
+      "face": "F4",
+      "eave": [
+        "E3",
+        "E0"
+      ],
+      "ordinal": 8,
+      "blankMm": [
+        6000,
+        1150
+      ],
+      "offsetAlongEaveMm": 7700,
+      "requiredLengthMm": 294.9368662986043,
+      "selectedLengthMm": 300,
+      "localKeptPolygonMm": [
+        [
+          300.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          294.9368662986
+        ]
+      ],
+      "retainedMm2": 44240.52994479065,
+      "newCoverMm2": 30722.59023943795,
+      "sideLapMm2": 13517.939705352697,
+      "sourceLengthRemovedMm2": 6555000,
+      "finishRemovedMm2": 5822.603756605071,
+      "contourRemovedMm2": 294936.8662986043,
+      "removedMm2": 6855759.4700552095,
+      "reusable": false
+    }
+  ],
+  "totals": {
+    "blankCount": 38,
+    "sourceRunningMm": 228000,
+    "grossAreaMm2": 262200000,
+    "roofAreaMm2": 124380423.82772617,
+    "retainedMm2": 130008463.2795821,
+    "sideLapMm2": 5628039.451855927,
+    "removedMm2": 132191536.7204179,
+    "selectedRunningMm": 130270,
+    "sourceLengthRemovedMm2": 112389500,
+    "finishRemovedMm2": 185181.86068964718,
+    "contourRemovedMm2": 19616854.859728254
+  }
+}

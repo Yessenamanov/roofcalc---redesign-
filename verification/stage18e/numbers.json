@@ -1,0 +1,90 @@
+[
+  {
+    "id": "S20",
+    "max": 5000,
+    "sources": 30,
+    "purchasedLengthMm": 180000,
+    "grossAreaMm2": 207000000,
+    "coCut": "UNAVAILABLE"
+  },
+  {
+    "id": "H4472",
+    "max": 6000,
+    "sources": 30,
+    "purchasedLengthMm": 180000,
+    "grossAreaMm2": 207000000,
+    "coCut": "UNAVAILABLE"
+  },
+  {
+    "id": "H4473",
+    "max": 6010,
+    "wholeRoofStop": true
+  },
+  {
+    "id": "C5196",
+    "max": 6000,
+    "sources": 30,
+    "purchasedLengthMm": 180000,
+    "grossAreaMm2": 207000000,
+    "coCut": "UNAVAILABLE"
+  },
+  {
+    "id": "C5200",
+    "max": 6010,
+    "wholeRoofStop": true
+  },
+  {
+    "id": "ASYMMETRIC",
+    "max": 5410,
+    "sources": 30,
+    "purchasedLengthMm": 180000,
+    "grossAreaMm2": 207000000,
+    "coCut": "UNAVAILABLE"
+  },
+  {
+    "id": "THIN",
+    "max": 5000,
+    "sources": 32,
+    "purchasedLengthMm": 192000,
+    "grossAreaMm2": 220800000,
+    "coCut": "UNAVAILABLE"
+  },
+  {
+    "id": "WORK1150",
+    "max": 5000,
+    "sources": 29,
+    "purchasedLengthMm": 174000,
+    "grossAreaMm2": 200100000,
+    "coCut": "UNAVAILABLE"
+  },
+  {
+    "id": "S11",
+    "acceptedDeepEqual": true,
+    "sources": 38,
+    "coCut": "UNAVAILABLE"
+  },
+  {
+    "id": "S12",
+    "acceptedDeepEqual": true,
+    "sources": 38,
+    "coCut": "UNAVAILABLE"
+  },
+  {
+    "id": "S13",
+    "acceptedDeepEqual": true,
+    "sources": 36,
+    "coCut": "AVAILABLE_TEST_ONLY"
+  },
+  {
+    "id": "S19",
+    "sources": 22,
+    "runningLengthMm": 132000,
+    "grossAreaMm2": 151800000
+  },
+  {
+    "id": "T17",
+    "sources": 6,
+    "runningLengthMm": 36000,
+    "grossAreaMm2": 41400000
+  }
+]

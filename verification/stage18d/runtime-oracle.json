@@ -1,0 +1,208 @@
+{
+  "status": "PASS",
+  "sources": 20,
+  "sheets": 36,
+  "independentOfRuntimeHelpers": true,
+  "sourcePartitions": [
+    {
+      "sourceID": "P13-SRC-01",
+      "sheetIDs": "F1-05 + F1-10",
+      "grossMm2": 6900000,
+      "keptMm2": 5423750.0,
+      "removedMm2": 1476250.0,
+      "tailMm": 900,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-02",
+      "sheetIDs": "F1-04 + F1-09",
+      "grossMm2": 6900000,
+      "keptMm2": 5175000.0,
+      "removedMm2": 1725000.0,
+      "tailMm": 350,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-03",
+      "sheetIDs": "F1-03 + F1-08",
+      "grossMm2": 6900000,
+      "keptMm2": 5175000.0,
+      "removedMm2": 1725000.0,
+      "tailMm": 350,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-04",
+      "sheetIDs": "F1-06 + F1-01",
+      "grossMm2": 6900000,
+      "keptMm2": 5175000.0,
+      "removedMm2": 1725000.0,
+      "tailMm": 350,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-05",
+      "sheetIDs": "F1-07 + F1-02",
+      "grossMm2": 6900000,
+      "keptMm2": 5175000.0,
+      "removedMm2": 1725000.0,
+      "tailMm": 350,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-06",
+      "sheetIDs": "F2-03 + F2-08",
+      "grossMm2": 6900000,
+      "keptMm2": 4717604.517423277,
+      "removedMm2": 2182395.4825767237,
+      "tailMm": 670,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-07",
+      "sheetIDs": "F2-06 + F2-01",
+      "grossMm2": 6900000,
+      "keptMm2": 4190996.67442006,
+      "removedMm2": 2709003.32557994,
+      "tailMm": 670,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-08",
+      "sheetIDs": "F2-02 + F2-07",
+      "grossMm2": 6900000,
+      "keptMm2": 4190996.6744200597,
+      "removedMm2": 2709003.32557994,
+      "tailMm": 670,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-09",
+      "sheetIDs": "F2-04",
+      "grossMm2": 6900000,
+      "keptMm2": 6200852.90567455,
+      "removedMm2": 699147.0943254507,
+      "tailMm": 160,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-10",
+      "sheetIDs": "F2-05",
+      "grossMm2": 6900000,
+      "keptMm2": 5071105.976048273,
+      "removedMm2": 1828894.0239517272,
+      "tailMm": 750,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-11",
+      "sheetIDs": "F3-05 + F3-10",
+      "grossMm2": 6900000,
+      "keptMm2": 5423750.0,
+      "removedMm2": 1476250.0,
+      "tailMm": 900,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-12",
+      "sheetIDs": "F3-04 + F3-09",
+      "grossMm2": 6900000,
+      "keptMm2": 5175000.0,
+      "removedMm2": 1725000.0,
+      "tailMm": 350,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-13",
+      "sheetIDs": "F3-03 + F3-08",
+      "grossMm2": 6900000,
+      "keptMm2": 5175000.0,
+      "removedMm2": 1725000.0,
+      "tailMm": 350,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-14",
+      "sheetIDs": "F3-06 + F3-01",
+      "grossMm2": 6900000,
+      "keptMm2": 5175000.0,
+      "removedMm2": 1725000.0,
+      "tailMm": 350,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-15",
+      "sheetIDs": "F3-07 + F3-02",
+      "grossMm2": 6900000,
+      "keptMm2": 5175000.0,
+      "removedMm2": 1725000.0,
+      "tailMm": 350,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-16",
+      "sheetIDs": "F4-03 + F4-08",
+      "grossMm2": 6900000,
+      "keptMm2": 4717604.517423277,
+      "removedMm2": 2182395.4825767237,
+      "tailMm": 670,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-17",
+      "sheetIDs": "F4-06 + F4-01",
+      "grossMm2": 6900000,
+      "keptMm2": 4190996.67442006,
+      "removedMm2": 2709003.32557994,
+      "tailMm": 670,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-18",
+      "sheetIDs": "F4-02 + F4-07",
+      "grossMm2": 6900000,
+      "keptMm2": 4190996.6744200597,
+      "removedMm2": 2709003.32557994,
+      "tailMm": 670,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-19",
+      "sheetIDs": "F4-04",
+      "grossMm2": 6900000,
+      "keptMm2": 6200852.90567455,
+      "removedMm2": 699147.0943254507,
+      "tailMm": 160,
+      "partitionSymdiffMm2": 0.0
+    },
+    {
+      "sourceID": "P13-SRC-20",
+      "sheetIDs": "F4-05",
+      "grossMm2": 6900000,
+      "keptMm2": 5071105.976048273,
+      "removedMm2": 1828894.0239517272,
+      "tailMm": 750,
+      "partitionSymdiffMm2": 0.0
+    }
+  ],
+  "negativeCasesRejected": [
+    "duplicate sheet",
+    "missing piece",
+    "duplicate source",
+    "working width substituted",
+    "stale length",
+    "mirror",
+    "cross-face",
+    "altered kept",
+    "removal hole",
+    "overrun",
+    "kerf assumed",
+    "edge forbidden",
+    "diagonal reuse",
+    "order permission",
+    "factory claimed"
+  ],
+  "nominalOnly": true,
+  "kerfVerified": false,
+  "orderExportAllowed": false
+}

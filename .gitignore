@@ -24,3 +24,16 @@ __pycache__/
 Thumbs.db
 verification/**/server-stdout.txt
 verification/**/server-stderr.txt
+
+# Generated delivery and disposable QA state; source and selected evidence stay in Git.
+/dist/
+/delivery.rar
+verification/**/*.7z
+verification/**/qa-deps/
+verification/**/*profile*/
+verification/**/portable-review-check/
+verification/**/review-replay/
+verification/**/runtime-replay*/
+verification/**/source-replay*/
+verification/**/task-replay*/
+verification/github-sync/

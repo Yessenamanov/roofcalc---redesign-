@@ -1,0 +1,595 @@
+--- a/prototype/trapezoid-stock-ui.mjs
++++ b/prototype/trapezoid-stock-ui.mjs
+@@ -2,9 +2,27 @@
+ const ns='http://www.w3.org/2000/svg';
+ const n=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+ const v=(tag,attrs={},text)=>{const e=document.createElementNS(ns,tag);for(const [k,value]of Object.entries(attrs))e.setAttribute(k,String(value));if(text!==undefined)e.textContent=text;return e;};
+-const f=value=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:6}).format(value);
++// Presentation only. Never feed these strings back into the frozen ledger.
++const f=(value,digits=2)=>{
++  const rounded=Number(value.toFixed(digits));
++  if(value>0&&rounded===0)return 'менее '+new Intl.NumberFormat('ru-RU').format(10**-digits);
++  return (rounded!==value?'≈':'')+new Intl.NumberFormat('ru-RU',{maximumFractionDigits:digits}).format(rounded);
++};
+ const q=value=>value.n+(value.d==='1'?'':'/'+value.d);
+-const pt=p=>'('+p.map(f).join('; ')+')';
++export function trapezoidMarkingDimension(value){
++  // Round the existing exact coordinate, not its binary64 display projection.
++  const numerator=BigInt(value.n),denominator=BigInt(value.d),tenths=(numerator*10n+denominator/2n)/denominator;
++  if(numerator>0n&&tenths===0n)return 'менее 0,1 мм';
++  const whole=tenths/10n,decimal=tenths%10n;
++  return (tenths*denominator!==numerator*10n?'≈':'')+new Intl.NumberFormat('ru-RU').format(whole)+(decimal?','+decimal:'')+' мм';
++}
++const coordinateInstructions=p=>[
++  BigInt(p[0].n)===0n?'На левом продольном краю':'От левого края: '+trapezoidMarkingDimension(p[0]),
++  BigInt(p[1].n)===0n?'На карнизном торце':'От карниза вверх: '+trapezoidMarkingDimension(p[1])
++];
++const cutInstructions=o=>[o.fromExact,o.toExact].map((p,i)=>({id:o.id+'-'+(i?'Б':'А'),point:i?o.to:o.from,exact:p,lines:coordinateInstructions(p)}));
++const precisionNote='Размеры разметки округлены до 0,1 мм, площади до 0,01 м²; ≈ означает округление. Малые положительные размеры указаны как «менее 0,1 мм». Это не точность обмера и не допуск резки. Точные дроби доступны отдельно.';
++const pt=p=>'('+p.map(value=>f(value,1)).join('; ')+')';
+ const points=p=>p.map(x=>x.join(',')).join(' ');
+ export const isTrapezoidStock=s=>s?.kind==='TRAPEZOID_DRAFT'&&s.supply?.mode==='STANDARD_6000';
+ export const TRAPEZOID_STOCK_NOTE='Предварительно: наличие, диагональные резы и монтаж не подтверждены. Ширина реза неизвестна. Повторное использование не учитывается. Заказный экспорт запрещён.';
+@@ -54,22 +72,61 @@
+ function table(headers,rows){const t=n('table',undefined,'trap-table'),head=n('thead'),hr=n('tr');for(const h of headers){const th=n('th',h);th.scope='col';hr.append(th);}head.append(hr);t.append(head);const body=n('tbody');for(const row of rows){const tr=n('tr');for(const cell of row)tr.append(n('td',String(cell)));body.append(tr);}t.append(body);return t;}
+ export function trapezoidCutPanel(r,{print=false}={}){
+   const panel=n('section',undefined,'stock-cut-panel trap-cut-panel');panel.dataset.cutSheetId=r.id;panel.append(n('h3','Лист '+r.id+' · исходник '+r.sourceBlank.id),trapezoidSheetSummary(r));
+-  const root=v('svg',{viewBox:'0 0 900 300',role:'img','aria-label':r.id+': действительный многоугольник в исходнике 6000 мм. x поперёк ширины, y вверх по скату.',class:'trap-cut-svg'});
++  const diagonals=r.cutOperations.filter(o=>o.fromExact[0].n!==o.toExact[0].n||o.fromExact[0].d!==o.toExact[0].d).filter(o=>o.from[1]!==o.to[1]);
++  const straight=r.cutOperations.filter(o=>!diagonals.includes(o));
++  const k=Math.min(770/6000,145/r.widthMm),bottom=80+r.widthMm*k;
++  const labelBase=Math.max(285,bottom+60+4*(straight.length+2*diagonals.length));
++  const height=labelBase+straight.length*30+(diagonals.length?(diagonals.length-1)*100+80:15);
++  const root=v('svg',{viewBox:'0 0 900 '+height,role:'img','aria-label':r.id+': исходник 6000 мм. Карниз слева, вверх по скату вправо. Размеры точек от левого продольного края и карнизного торца.',class:'trap-cut-svg'});
++  // Two contour cuts need an extra callout row. Keep the entire source on its
++  // printed page; 16-unit text at 170 mm remains above 8 pt.
++  if(print&&diagonals.length>1)root.style.width='170mm';
+   // Rotate clockwise on screen: (x,y)->(y,G-x); preserves the side of each diagonal.
+-  const k=Math.min(770/6000,165/r.widthMm),map=([x,y])=>[65+y*k,65+(r.widthMm-x)*k],rect=[[0,0],[r.widthMm,0],[r.widthMm,6000],[0,6000]];
++  const map=([x,y])=>[65+y*k,80+(r.widthMm-x)*k],rect=[[0,0],[r.widthMm,0],[r.widthMm,6000],[0,6000]];
+   const patternId='trap-removed-'+r.id+(print?'-print':'-screen');pattern(root,patternId);
+   root.append(v('polygon',{points:points(rect.map(map)),class:'stock-source'}));
+   for(const o of r.offcuts)root.append(v('polygon',{points:points(o.polygon.map(map)),fill:`url(#${patternId})`,stroke:'#94775c','stroke-width':1,'data-offcut-id':o.id,'data-local-polygon':JSON.stringify(o.polygon)}));
+   root.append(v('polygon',{points:points(r.installedFootprint.polygon.map(map)),class:'stock-metal','data-geometry':'retained','data-local-polygon':JSON.stringify(r.installedFootprint.polygon)}));
+   if(r.lapPolygon.length)root.append(v('polygon',{points:points(r.lapPolygon.map(map)),class:'stock-lap','data-geometry':'lap','data-local-polygon':JSON.stringify(r.lapPolygon)}));
+-  for(const [i,o]of r.cutOperations.entries()){const a=map(o.from),b=map(o.to);root.append(v('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'stock-cut-line','data-cut-operation':o.id,'data-local-line':JSON.stringify([o.from,o.to])}));const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;root.append(v('line',{x1:x,y1:y,x2:65+i*120,y2:250,class:'trap-leader'}),v('text',{x:65+i*120,y:273,'font-size':16},'C'+(i+1)));}
+-  root.append(v('text',{x:65,y:28,'font-size':18},'6000 мм · исходный лист'),v('text',{x:825,y:50,'font-size':16,'text-anchor':'end'},'Полная ширина '+f(r.widthMm)+' мм'));
+-  const drawing=n('div',undefined,'trap-cut-scroll');drawing.append(root);panel.append(drawing,trapezoidLegend(),n('p','Схема и таблицы прокручиваются по горизонтали. Начало координат (0; 0): левый край листа на карнизе. x поперёк полной ширины; y от карниза вверх. На рисунке длина направлена вправо.','hint'));
+-  const cuts=table(['Линия реза, мм','Связанные удаляемые части'],r.cutOperations.map(o=>[o.id+' · '+pt(o.from)+' → '+pt(o.to),o.offcutIDs.join(', ')||'Граница сохраняемого контура']));
++  for(const o of r.cutOperations){const a=map(o.from),b=map(o.to);root.append(v('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'stock-cut-line','data-cut-operation':o.id,'data-local-line':JSON.stringify([o.from,o.to])}));}
++  const text=(x,y,t,attrs={})=>root.append(v('text',{x,y,'font-size':16,...attrs},t));
++  text(65,24,'6000 мм · исходный лист',{'font-size':18});text(835,48,'Полная ширина '+f(r.widthMm)+' мм',{'text-anchor':'end'});
++  text(65,64,'КАРНИЗНЫЙ ТОРЕЦ СЛЕВА');text(450,64,'ВВЕРХ ПО СКАТУ →');
++  text(65,bottom+24,'ЛЕВЫЙ ПРОДОЛЬНЫЙ КРАЙ · отсчёт поперёк полной ширины ↑');
++  root.append(v('circle',{cx:65,cy:bottom,r:4,class:'trap-origin'}));
++  // Endpoint callouts live outside the physical contour. Text never shrinks to fit
++  // a short edge. Solid leaders/dots are distinct from dashed cut lines in gray.
++  for(const [index,o]of straight.entries()){
++    const y=labelBase+index*30,a=map(o.from),b=map(o.to),mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],gutter=45+index*6,lane=bottom+36+index*4;
++    const horizontal=o.from[1]===o.to[1];
++    const label=horizontal?trapezoidMarkingDimension(o.fromExact[1])+' от карнизного торца · по ширине '+f(r.widthMm)+' мм':trapezoidMarkingDimension(o.fromExact[0])+' от левого продольного края';
++    root.append(v('path',{d:`M${mid[0]} ${mid[1]} L${mid[0]} ${lane} L${gutter} ${lane} L${gutter} ${y-5} L60 ${y-5}`,class:'trap-mark-leader','data-dimension-cut':o.id}));
++    text(65,y,o.id+' · '+label,{'data-dimension-cut':o.id});
++  }
++  for(const [index,o]of diagonals.entries())for(const [endpoint,item]of cutInstructions(o).entries()){
++    const [x,y]=map(item.point),labelX=endpoint?485:65,labelY=labelBase+straight.length*30+index*100,gutter=endpoint?865+index*8:35-index*8,lane=bottom+36+(straight.length+index*2+endpoint)*4;
++    const group=v('g',{'data-marking-endpoint':item.id,'data-dimension-cut':o.id,'data-exact-point':JSON.stringify(item.exact)});
++    group.append(v('circle',{cx:x,cy:y,r:4,class:'trap-mark-point'}),v('path',{d:`M${x} ${y} L${x} ${lane} L${gutter} ${lane} L${gutter} ${labelY-6} L${endpoint?835:60} ${labelY-6}`,class:'trap-mark-leader'}));
++    group.append(v('text',{x:labelX,y:labelY,'font-size':17,'font-weight':600},item.id));
++    item.lines.forEach((line,i)=>group.append(v('text',{x:labelX,y:labelY+26+i*26,'font-size':17},line)));
++    root.append(group);
++  }
++  const drawing=n('div',undefined,'trap-cut-scroll');drawing.append(root);panel.append(drawing,trapezoidLegend());
++  const marking=n('div',undefined,'trap-marking-card');marking.append(n('p','Отсчёт: карнизный торец внизу листа; левый продольный край выбран при взгляде от карниза вверх. На схеме карниз слева, вверх по скату вправо. Поворот не меняет стороны листа.'));
++  for(const o of r.cutOperations){
++    const block=n('div',undefined,'trap-marking-operation');block.dataset.markingCut=o.id;
++    block.append(n('strong',o.id+(diagonals.includes(o)?' · соединить точки А и Б':' · линия реза')));
++    for(const item of cutInstructions(o))block.append(n('p',item.id+': '+item.lines.join('; ')+'.'));
++    marking.append(block);
++  }
++  panel.append(marking,n('p',print?'≈: округлено до 0,1 мм / 0,01 м², не допуск резки. Точные дроби: «Точные контуры».':precisionNote,'hint trap-precision'));
++  if(!print)panel.append(n('p','Схема и таблицы прокручиваются по горизонтали. Размеры каждой точки также приведены в карточке под схемой.','hint trap-screen-hint'));
++  const cuts=table([print?'Линия реза':'Линия реза, мм','Связанные удаляемые части'],r.cutOperations.map(o=>[print?o.id:o.id+' · '+pt(o.from)+' → '+pt(o.to),o.offcutIDs.join(', ')||'Граница сохраняемого контура']));
+   const removed=table(['Удаляемая часть','Площадь, м²','Причина'],r.offcuts.map(o=>[o.id,f(o.areaMm2/1e6),kindName[o.kind]]));
+   const wrap=n('div',undefined,'trap-table-wrap');wrap.append(cuts,removed);panel.append(wrap);
+   const exact=n('details');exact.open=print;exact.className='trap-exact';exact.append(n('summary','Точные вершины и рациональные значения'));
+-  exact.append(n('p','Оставляемый контур (x; y), мм: '+r.installedFootprint.polygon.map(pt).join(' → ')));
++  exact.append(n('p','Оставляемый контур (x; y), мм: '+r.installedFootprint.polygonExact.map(p=>'('+p.map(q).join('; ')+')').join(' → ')));
++  for(const o of r.cutOperations)exact.append(n('p',o.id+': '+[o.fromExact,o.toExact].map(p=>'('+p.map(q).join('; ')+')').join(' → ')+' мм.'));
+   for(const o of r.offcuts)exact.append(n('p',o.id+': '+o.polygonExact.map(p=>'('+p.map(q).join('; ')+')').join(' → ')+' мм; площадь '+q(o.areaExact)+' мм².'));
+   panel.append(exact);if(!print)panel.append(n('p','Линии задают номинальную геометрию, порядок реальных операций и возможность реза не подтверждены. Размеры после резки не гарантированы.','hint'));return panel;
+ }
+@@ -77,7 +134,9 @@
+  .trap-face-svg,.trap-cut-svg{display:block;width:100%;height:auto;font-family:"Segoe UI",Arial,sans-serif;color:#243d4b}
+  .trap-face-svg text,.trap-cut-svg text{fill:#243d4b}.trap-face-svg{min-width:520px}.trap-cut-scroll{overflow-x:auto}.trap-cut-svg{min-width:720px}.trap-selected-id{display:none}.stock-sheet[aria-pressed=true] .trap-selected-id{display:block}.trap-outline{fill:none;stroke:#324f5f;stroke-width:1.5;pointer-events:none}.trap-dimension{stroke:#324f5f;stroke-width:1.3}.trap-guide{stroke:#8799a4;stroke-dasharray:4 4;stroke-width:1}.trap-leader{stroke:#637781;stroke-width:1;pointer-events:none}.trap-legend{font-size:13px;color:#40596a}.trap-sheet-summary p{margin:8px 0}.trap-table-wrap{overflow-x:auto}.trap-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;margin:12px 0}.trap-table td,.trap-table th{white-space:normal;overflow-wrap:anywhere;vertical-align:top;padding:8px;border-bottom:1px solid #d7e0e5;text-align:left}.trap-table th{background:#edf3f6}.trap-table td{font-variant-numeric:tabular-nums}.trap-table-wrap .trap-table{min-width:340px}
+  .trap-orientation{margin:10px 0;font-size:14px;line-height:1.5}.trap-picker{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.trap-picker button{min-height:44px}.trap-picker button[aria-pressed=true]{background:#185775;color:white}.trap-cut-panel details p{overflow-wrap:anywhere}
+- @media print{#cover-print-root.trap-print{font-size:10pt}#cover-print-root .trap-print-page{break-before:page;page-break-before:always}#cover-print-root .trap-face-svg{height:135mm;width:250mm;min-width:0}#cover-print-root .trap-cut-svg{width:250mm;height:auto;min-width:0}#cover-print-root .trap-table{font-size:9pt}#cover-print-root .trap-table th,#cover-print-root .trap-table td{font-size:9pt;padding:1.3mm}#cover-print-root .trap-cut-panel p,#cover-print-root .trap-cut-panel li,#cover-print-root .trap-orientation,#cover-print-root .trap-legend{font-size:10pt;line-height:1.3}#cover-print-root .trap-cut-panel details{border:0;margin:0;padding:0}#cover-print-root .trap-cut-panel details summary{display:none}#cover-print-root .trap-sheet-summary p{margin:0 0 1.5mm}#cover-print-root .trap-sheet-summary p:nth-child(n+3){display:none}#cover-print-root .trap-cut-panel .trap-exact{display:none}#cover-print-root .trap-table-wrap .trap-table{min-width:0}#cover-print-root .trap-cut-panel{break-inside:auto}#cover-print-root.trap-gray svg{filter:grayscale(1)}#cover-print-root.trap-gray .stock-metal{fill:#dce1e4}#cover-print-root .trap-vertices p{font-size:9pt}}
++ .trap-cut-svg .trap-mark-leader{fill:none;stroke:#40596a;stroke-width:1}.trap-cut-svg .trap-mark-point,.trap-cut-svg .trap-origin{fill:#fff;stroke:#243d4b;stroke-width:1.5}.trap-marking-card{line-height:1.5;overflow-wrap:anywhere}.trap-marking-operation{margin:12px 0}.trap-marking-operation p{margin:4px 0}.trap-cut-panel .trap-precision{line-height:1.5}
++ @media print{#cover-print-root .trap-marking-card{display:none}#cover-print-root .trap-screen-hint{display:none}#cover-print-root .trap-precision{font-size:9pt;line-height:1.2;margin:1mm 0}#cover-print-root .trap-cut-scroll{overflow:visible}#cover-print-root .trap-table-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4mm;overflow:visible}}
++ @media print{#cover-print-root.trap-print{font-size:10pt}#cover-print-root .trap-print-page{break-before:page;page-break-before:always}#cover-print-root .trap-face-svg{height:135mm;width:250mm;min-width:0}#cover-print-root .trap-cut-svg{width:190mm;height:auto;min-width:0}#cover-print-root .trap-table{font-size:9pt;margin:1mm 0}#cover-print-root .trap-table th,#cover-print-root .trap-table td{font-size:9pt;padding:1.3mm}#cover-print-root .trap-cut-panel p,#cover-print-root .trap-cut-panel li,#cover-print-root .trap-orientation,#cover-print-root .trap-legend{font-size:10pt;line-height:1.3}#cover-print-root .trap-cut-panel details{border:0;margin:0;padding:0}#cover-print-root .trap-cut-panel details summary{display:none}#cover-print-root .trap-sheet-summary p{margin:0 0 1.5mm}#cover-print-root .trap-sheet-summary p:nth-child(n+3){display:none}#cover-print-root .trap-cut-panel .trap-exact{display:none}#cover-print-root .trap-table-wrap .trap-table{min-width:0}#cover-print-root .trap-cut-panel{break-inside:auto}#cover-print-root.trap-gray svg{filter:grayscale(1)}#cover-print-root.trap-gray .stock-metal{fill:#dce1e4}#cover-print-root .trap-vertices p{font-size:9pt}}
+ `;
+ export function renderTrapezoidPrint(root,s){
+   root.classList.add('trap-print');root.dataset.stockSnapshot='STANDARD_6000';
+@@ -89,7 +148,7 @@
+   const roof=section('Один скат · номера листов и ориентиры');roof.append(trapezoidFaceSVG(s,s.drawings[0]),trapezoidLegend(),n('p',trapezoidOrientation(s)));if(s.schedule.length>12)roof.append(n('p','В плотной раскладке ID вынесены в ведомость и индивидуальные схемы. Положение каждого исходника вдоль карниза указано на следующих страницах.'));
+   for(const r of s.schedule){const page=section('Раскрой исходного листа · '+r.id);page.append(trapezoidCutPanel(r,{print:true}));}
+   const geometry=section('Точные контуры · все координаты в мм');geometry.classList.add('trap-vertices');
+-  geometry.append(n('p','Печатные десятичные числа округлены до 0,000001 мм и м². Рациональные координаты n/d ниже сохраняют точное значение; это не допуск резки.'));
+-  for(const r of s.schedule){geometry.append(n('p',r.id+' · положение вдоль карниза '+f(r.origin.u)+'…'+f(r.origin.u+r.widthMm)+' мм; сохранить (x; y): '+r.installedFootprint.polygonExact.map(p=>'('+p.map(q).join('; ')+')').join(' → ')));for(const o of r.offcuts)geometry.append(n('p',o.id+' · '+o.polygonExact.map(p=>'('+p.map(q).join('; ')+')').join(' → ')+' мм; площадь '+q(o.areaExact)+' мм².'));}
++  geometry.append(n('p',precisionNote+' Рациональные координаты n/d ниже сохраняют точное значение.'));
++  for(const r of s.schedule){geometry.append(n('p',r.id+' · положение вдоль карниза '+f(r.origin.u)+'…'+f(r.origin.u+r.widthMm)+' мм; сохранить (x; y): '+r.installedFootprint.polygonExact.map(p=>'('+p.map(q).join('; ')+')').join(' → ')));for(const o of r.cutOperations)geometry.append(n('p',o.id+' · '+[o.fromExact,o.toExact].map(p=>'('+p.map(q).join('; ')+')').join(' → ')+' мм.'));for(const o of r.offcuts)geometry.append(n('p',o.id+' · '+o.polygonExact.map(p=>'('+p.map(q).join('; ')+')').join(' → ')+' мм; площадь '+q(o.areaExact)+' мм².'));}
+   geometry.append(n('p',TRAPEZOID_STOCK_NOTE));return root;
+ }
+--- a/scripts/check-stage17-browser.mjs
++++ b/scripts/check-stage17-browser.mjs
+@@ -39,8 +39,8 @@
+  await p.locator('button[data-view=overview]').click();
+  for(const width of [1440,1024,390,320]){await p.setViewportSize({width,height:1000});await p.evaluate(()=>scrollTo(0,0));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const tabs=await p.locator('.view-nav button:visible').evaluateAll(es=>es.map(e=>({text:e.textContent,height:e.getBoundingClientRect().height,x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y})));assert.equal(tabs.length,4);if(width<=390){assert.ok(tabs.every(t=>t.height>=44));assert.equal(new Set(tabs.map(t=>Math.round(t.y))).size,2);}await p.screenshot({path:resolve(out,'roof-'+width+'.png'),fullPage:true});await p.locator('button[data-view=cut]').click();assert.match(await p.locator('#stock-cut-view').textContent(),/Исходный лист: 6000 мм/);assert.match(await p.locator('#stock-cut-view').textContent(),/Повторное использование не учитывается/);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.ok(await p.locator('#stock-cut-view .trap-cut-svg').evaluate(e=>e.getBoundingClientRect().width>=720));await p.screenshot({path:resolve(out,'cut-'+width+'.png'),fullPage:true});report.responsive.push({width,globalOverflow:false,tabs,cutDiagramMinWidth:720});await p.locator('button[data-view=overview]').click();}
+  await p.setViewportSize({width:1440,height:1000});
+- await writeFile(resolve(out,'roof.svg'),await p.locator('[data-stock-view=overview] svg').evaluate(e=>{const c=e.cloneNode(true),style=document.createElementNS('http://www.w3.org/2000/svg','style');style.textContent=document.querySelector('#stock-style').textContent;c.prepend(style);c.setAttribute('xmlns','http://www.w3.org/2000/svg');return c.outerHTML;}));
+- await p.locator('button[data-view=cut]').click();await writeFile(resolve(out,'F1-06-cut.svg'),await p.locator('#stock-cut-view svg').evaluate(e=>{const c=e.cloneNode(true),style=document.createElementNS('http://www.w3.org/2000/svg','style');style.textContent=document.querySelector('#stock-style').textContent;c.prepend(style);c.setAttribute('xmlns','http://www.w3.org/2000/svg');return c.outerHTML;}));
++  await writeFile(resolve(out,'roof.svg'),await p.locator('[data-stock-view=overview] svg').evaluate(e=>{const c=e.cloneNode(true),style=document.createElementNS('http://www.w3.org/2000/svg','style');style.textContent=document.querySelector('#stock-style').textContent;c.prepend(style);return new XMLSerializer().serializeToString(c);}));
++ await p.locator('button[data-view=cut]').click();await writeFile(resolve(out,'F1-06-cut.svg'),await p.locator('#stock-cut-view svg').evaluate(e=>{const c=e.cloneNode(true),style=document.createElementNS('http://www.w3.org/2000/svg','style');style.textContent=document.querySelector('#stock-style').textContent;c.prepend(style);return new XMLSerializer().serializeToString(c);}));
+  // Print from the frozen snapshot; all six individual diagrams are rendered.
+  await p.emulateMedia({media:'print'});await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));const printGeometry=await p.locator('#cover-print-root [data-local-polygon],#cover-print-root [data-local-line]').evaluateAll(es=>es.map(e=>[e.getAttribute('data-geometry')??e.getAttribute('data-offcut-id')??e.getAttribute('data-cut-operation'),e.getAttribute('data-local-polygon')??e.getAttribute('data-local-line')]));
+  const printText=await p.locator('#cover-print-root').textContent();for(const r of oracle.schedule)for(const id of [r.id,r.sourceBlank.id,...r.cutOperations.map(o=>o.id),...r.offcuts.map(o=>o.id)])assert.ok(printText.includes(id),id);
+--- /dev/null
++++ b/prototype/trapezoid-stock-ui.test.mjs
+@@ -0,0 +1,18 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {trapezoidMarkingDimension as marking} from './trapezoid-stock-ui.mjs';
++
++test('marking distinguishes exact millimetres from rounded rational coordinates',()=>{
++  const compact=s=>s.replaceAll('\u00a0','');
++  assert.equal(compact(marking({n:'2000500',d:'999'})),'≈2002,5 мм');
++  assert.equal(marking({n:'500',d:'1'}),'500 мм');
++  assert.equal(marking({n:'1',d:'10'}),'0,1 мм');
++  assert.equal(marking({n:'20000000000000001',d:'10000000000000000'}),'≈2 мм');
++});
++
++test('a positive sub-resolution endpoint is never labelled zero millimetres',()=>{
++  for(const denominator of ['21','1000','9999999999999999999999999999999999']){
++    assert.equal(marking({n:'1',d:denominator}),'менее 0,1 мм');
++  }
++  assert.equal(marking({n:'0',d:'1'}),'0 мм');
++});
+--- /dev/null
++++ b/scripts/check-stage17-final-artifacts.py
+@@ -0,0 +1,137 @@
++"""Independent Fraction polygon audit, PDF text/physical IDs/fonts/bounds, all-page rendering."""
++from pathlib import Path
++from fractions import Fraction as F
++import hashlib,json,re,subprocess
++import xml.etree.ElementTree as ET
++from pypdf import PdfReader
++import pdfplumber
++from PIL import Image,ImageOps,ImageDraw,ImageChops
++root=Path(__file__).resolve().parents[1]; out=root/'verification/stage17-final-corrective/run-11'
++s=json.loads((out/'t17-snapshot.json').read_text('utf-8'))
++q=lambda x:F(int(x['n']),int(x['d']))
++def cross(a,b,c): return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
++def area(p): return abs(sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(p,p[1:]+p[:1])))/2 if p else F(0)
++def clip(p,a,b):
++    result=[]
++    for c,d in zip(p,p[1:]+p[:1]):
++        ca,da=cross(a,b,c),cross(a,b,d)
++        if ca>=0: result.append(c)
++        if (ca>=0)!=(da>=0):
++            t=ca/(ca-da); result.append(tuple(c[i]+t*(d[i]-c[i]) for i in range(2)))
++    return result
++def intersection(p,k):
++    for a,b in zip(k,k[1:]+k[:1]): p=clip(p,a,b)
++    return p
++def poly(exact): return [tuple(map(q,p)) for p in exact]
++C=[(F(0),F(0)),(F(6000),F(0)),(F(5000),F(4000)),(F(500),F(4000))]
++expected=[(3600000,0,2300000,1000000),(4600000,200000,2300000,0),(4600000,200000,2300000,0),(4600000,200000,2300000,0),(3995000,200000,2300000,605000),(500000,95000,4600000,1800000)]
++rows=[]; ids=[]; union_area=F(0)
++for i,r in enumerate(s['schedule']):
++    G=F(r['widthMm']); blank=[(F(0),F(0)),(G,F(0)),(G,F(6000)),(F(0),F(6000))]
++    kept=poly(r['installedFootprint']['polygonExact']); pieces=[poly(o['polygonExact']) for o in r['offcuts']]
++    global_kept=[(x+F(r['origin']['u']),y) for x,y in kept]
++    assert area(intersection(global_kept,C))==area(kept)
++    regions=[kept,*pieces]
++    for a in regions: assert area(a)>0 and area(intersection(a,blank))==area(a)
++    for ai,a in enumerate(regions):
++        for b in regions[ai+1:]: assert area(intersection(a,b))==0
++    assert sum(map(area,regions))==G*6000
++    source=sum((area(p) for p,o in zip(pieces,r['offcuts']) if o['kind']=='SOURCE_LENGTH'),F(0))
++    contour=sum((area(p) for p,o in zip(pieces,r['offcuts']) if o['kind']=='CONTOUR_TRIM'),F(0))
++    # Independent unique coverage: subtract preceding physical polygons, which are
++    # contiguous in this contained-top vertical-strip model. No pairwise triple sum.
++    lo=0 if i==0 else (i-1)*1100+1150
++    new=clip(global_kept,(F(lo),F(1)),(F(lo),F(0)))
++    fresh=area(new); union_area+=fresh; lap=area(kept)-fresh
++    assert (area(kept),lap,source,contour)==expected[i]
++    for op in r['cutOperations']:
++        for p in [op['fromExact'],op['toExact']]: assert F(0)<=q(p[0])<=G and F(0)<=q(p[1])<=6000
++    row={'sheetID':r['id'],'sourceMm':6000,'selectedMm':r['lengthMm'],'retainedMm2':str(area(kept)),'lapMm2':str(lap),'sourceRemovedMm2':str(source),'contourRemovedMm2':str(contour),'sourcePartitionExact':True,'disjointExact':True}
++    rows.append(row);ids += [r['id'],r['sourceBlank']['id'],*[o['id'] for o in r['cutOperations']],*[o['id'] for o in r['offcuts']]]
++assert union_area==area(C)==21000000 and len(ids)==len(set(ids))
++(out/'independent-oracle.json').write_text(json.dumps({'status':'PASS','method':'Independent Python Fraction polygon intersection, partition and unique coverage','sources':rows,'coverAreaMm2':str(union_area)},ensure_ascii=False,indent=2),encoding='utf-8')
++reports=[]
++for path in [out/'t17-color.pdf',out/'t17-grayscale.pdf']:
++    reader=PdfReader(path);texts=[p.extract_text() or '' for p in reader.pages];compact=re.sub(r'\s+','','\n'.join(texts))
++    assert len(texts)==9,('T17-01 expects intro + roof + six source pages + exact geometry',path.name,len(texts))
++    for text in texts[2:8]: assert 'Раскрой исходного листа' in text
++    assert 'прокручива' not in '\n'.join(texts).lower()
++    for index, sheet in [(2, 'F1-01'), (6, 'F1-05'), (7, 'F1-06')]:
++        text=re.sub(r'\s+', '', texts[index])
++        assert sheet+'-C2-А' in text and sheet+'-C2-Б' in text
++        assert 'Отлевогокрая:' in text or 'Налевомпродольномкраю' in text
++        assert 'Откарнизавверх:' in text
++    assert '500мм' in re.sub(r'\s+', '', texts[7])
++    assert '2000мм' in re.sub(r'\s+', '', texts[7])
++    assert all(id in compact for id in ids),[id for id in ids if id not in compact]
++    assert 'Заказныйэкспортзапрещён' in compact
++    minima=[]
++    with pdfplumber.open(path) as pdf:
++        for i,page in enumerate(pdf.pages):
++            chars=[c for c in page.chars if c['text'].strip()]; assert chars,('blank page',i)
++            minima.append(min(c['size'] for c in chars)); assert minima[-1]>=7.99,(path.name,i,minima[-1])
++            for w in page.extract_words(): assert w['x0']>=8 and w['x1']<=page.width-8 and w['top']>=5 and w['bottom']<=page.height-5,(path.name,i,w)
++            assert abs(page.width-841.89)<1 and abs(page.height-595.28)<1
++    for i,text in enumerate(texts): assert 'Предварительный расчёт' in text and 'не проверено для заказа' in text.lower(),(path,i)
++    render=out/'pdf-render'/path.stem/hashlib.sha256(path.read_bytes()).hexdigest()[:12];render.mkdir(parents=True,exist_ok=True)
++    subprocess.run(['pdftoppm','-r','96','-png',str(path),str(render/'page')],check=True,capture_output=True)
++    pages=sorted(render.glob('page-*.png')); assert len(pages)==len(texts)
++    if 'grayscale' in path.name:
++        for image_path in pages:
++            with Image.open(image_path).convert('RGB') as im:
++                assert ImageChops.difference(im.getchannel('R'),im.getchannel('G')).getextrema()[1]<=1
++                assert ImageChops.difference(im.getchannel('G'),im.getchannel('B')).getextrema()[1]<=1
++    for start in range(0,len(pages),6):
++        batch=pages[start:start+6]; canvas=Image.new('RGB',(1200,450*((len(batch)+1)//2)),'#e6eaed')
++        for j,img_path in enumerate(batch):
++            with Image.open(img_path) as im:
++                thumb=ImageOps.contain(im.convert('RGB'),(580,410));canvas.paste(thumb,((j%2)*600+(600-thumb.width)//2,(j//2)*450+8))
++            ImageDraw.Draw(canvas).text(((j%2)*600+12,(j//2)*450+428),f'{path.stem} / {start+j+1}',fill='black')
++        canvas.save(render/f'contact-{start//6+1}.jpg')
++    reports.append({'file':path.name,'pages':len(texts),'allIDs':len(ids),'minimumFontPt':min(minima),'noBlankOrOrphanPages':True,'allTextInsidePaper':True,'statusEveryPage':True,'renderDirectory':render.relative_to(out).as_posix(),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
++(out/'pdf-results.json').write_text(json.dumps({'status':'PASS','files':reports},ensure_ascii=False,indent=2),encoding='utf-8')
++print(json.dumps(reports,ensure_ascii=False))
++
++xml=[]
++for path in sorted(out.glob('*.svg')):
++    raw=path.read_text('utf-8')
++    assert '&nbsp;' not in raw
++    svg=ET.fromstring(raw)
++    assert svg.tag=='{http://www.w3.org/2000/svg}svg'
++    ns={'s':'http://www.w3.org/2000/svg'}
++    assert svg.findall('.//s:polygon', ns)
++    assert svg.findall('.//s:style', ns)
++    if 'cut' in path.name or path.name.startswith(('tiny-', 'two-')):
++        assert svg.findall('.//s:pattern', ns)
++        assert any('data-marking-endpoint' in e.attrib for e in svg.iter())
++    xml.append(dict(file=path.name,status='XML PASS',sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
++assert {'roof.svg','F1-06-cut.svg'} <= {r['file'] for r in xml}
++(out/'xml-results.json').write_text(json.dumps(dict(status='PASS',parser='Python standard-library ElementTree / Expat, unmodified bytes',files=xml),ensure_ascii=False,indent=2),encoding='utf8')
++
++extra=[]
++for path in [out/'fraction-2000500-over-999.pdf',out/'two-contour-removals.pdf']:
++    reader=PdfReader(path)
++    texts=[p.extract_text() or '' for p in reader.pages]
++    compact=re.sub(r'\s+', '', '\n'.join(texts))
++    assert 'прокручива' not in compact.lower()
++    if path.name.startswith('fraction'):
++        assert '2000500/999' in compact and '≈2002,5мм' in compact
++    with pdfplumber.open(path) as pdf:
++        for i,page in enumerate(pdf.pages):
++            chars=[c for c in page.chars if c['text'].strip()]
++            assert min(c['size'] for c in chars)>=7.99
++            assert len(chars)>200,('orphan page',path.name,i)
++            for w in page.extract_words():assert w['x0']>=8 and w['x1']<=page.width-8 and w['top']>=5 and w['bottom']<=page.height-5
++    render=out/'pdf-render'/path.stem;render.mkdir(parents=True)
++    subprocess.run(['pdftoppm','-r','80','-png',str(path),str(render/'page')],check=True,capture_output=True)
++    pages=sorted(render.glob('page-*.png'))
++    for start in range(0,len(pages),6):
++        batch=pages[start:start+6];canvas=Image.new('RGB',(1200,450*((len(batch)+1)//2)),'#e6eaed')
++        for j,img_path in enumerate(batch):
++            with Image.open(img_path) as im:
++                thumb=ImageOps.contain(im.convert('RGB'),(580,410));canvas.paste(thumb,((j%2)*600+(600-thumb.width)//2,(j//2)*450+8))
++            ImageDraw.Draw(canvas).text(((j%2)*600+12,(j//2)*450+428),f'{path.stem} / {start+j+1}',fill='black')
++        canvas.save(render/f'contact-{start//6+1}.jpg')
++    extra.append(dict(file=path.name,pages=len(pages),status='PASS',renderDirectory=render.relative_to(out).as_posix()))
++(out/'additional-pdf-results.json').write_text(json.dumps(extra,indent=2),encoding='utf8')
++print(json.dumps(dict(xml='PASS',files=len(xml),additionalPDFs=extra)))
+--- /dev/null
++++ b/scripts/check-stage17-final-browser.mjs
+@@ -0,0 +1,161 @@
++// Isolated synthetic Chrome profile; no installed PWA or real project access.
++import assert from 'node:assert/strict';
++import {createRequire} from 'node:module';
++import {createServer} from 'node:http';
++import {readFile,writeFile,mkdir} from 'node:fs/promises';
++import {resolve} from 'node:path';
++const {chromium}=createRequire(import.meta.url)('C:/Users/ASUS/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
++const artifactRoot=resolve('verification/stage17-final-corrective'),run=process.env.STAGE17_EVIDENCE??'run-02';assert.match(run,/^run-\d+$/);
++const out=resolve(artifactRoot,run),origin='http://127.0.0.1:4377';await mkdir(out);
++const report={status:'RUNNING',cases:[],responsive:[],errors:[],external:[]};
++const server=createServer(async(req,res)=>{const match=req.url.split('?')[0].match(/^\/(app|accepted|candidate)\/(.*)$/);if(!match||match[2].includes('..'))return res.writeHead(404).end();const rel=match[2]||'index.html';try{res.setHeader('Content-Type',/\.(mjs|js)$/.test(rel)?'text/javascript':rel.endsWith('.html')?'text/html':rel.endsWith('.png')?'image/png':'application/json');res.end(await readFile(resolve(artifactRoot,match[1],rel)));}catch{res.writeHead(404).end();}});
++await new Promise(r=>server.listen(4377,'127.0.0.1',r));
++const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
++const ctx=await browser.newContext({viewport:{width:1440,height:1000}}),p=await ctx.newPage();
++ctx.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin))report.external.push(r.url());});ctx.on('page',p=>p.on('pageerror',e=>report.errors.push(e.message)));p.on('pageerror',e=>report.errors.push(e.message));p.setDefaultTimeout(10000);
++const stage=s=>p.locator('button[data-stage='+s+']').click(),snap=()=>p.evaluate(()=>window.physicalSnapshot),pass=name=>report.cases.push({name,pass:true});
++async function set(id,value){const e=p.locator('#'+id);await stage(await e.evaluate(e=>e.closest('#input-roof')?'roof':'material'));await e.evaluate(e=>{for(let n=e.parentElement;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;});if(await e.evaluate(e=>e.tagName==='SELECT'))await e.selectOption(value);else await e.fill(value);}
++async function calc(valid=true){await stage('material');await p.locator('#calculate').click();await p.waitForFunction(()=>window.physicalSnapshot||document.querySelector('#status').classList.contains('invalid'));if(valid)assert.ok(await snap(),await p.locator('#explanation').textContent());else assert.equal(await snap(),null);}
++const saved=()=>p.waitForFunction(()=>document.querySelector('#project-save-state').textContent==='Изменения сохранены');
++async function download(id){const wait=p.waitForEvent('download');await p.locator('#'+id).click();const d=await wait;return JSON.parse(await readFile(await d.path(),'utf8'));}
++async function noStale(){assert.equal(await snap(),null);assert.equal(await p.locator('#schedule tr').count(),0);assert.equal(await p.locator('#stock-card').count(),0);assert.equal(await p.locator('#cover-print-root').count(),0);assert.equal(await p.locator('#print-calculation').isDisabled(),true);assert.equal(await p.locator('#drawing svg').count(),0);assert.equal(await p.locator('#stock-cut-view svg,.trap-marking-card,[data-marking-endpoint]').count(),0);}
++async function ready(path='app'){await p.goto(origin+'/'+path+'/');await p.waitForFunction(()=>!document.querySelector('.controls').inert);}
++async function importProject(value){await p.locator('#project-library-open').click();await p.locator('#project-file').setInputFiles({name:'stage17-synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(value))});await p.waitForFunction(()=>!document.querySelector('.controls').inert);await p.locator('#project-library-close').click();}
++const fixture=JSON.parse(await readFile('verification/stage16/test-project.json','utf8'));fixture.projects[0].data.fields.shape='TRAPEZOID';fixture.projects[0].data.fields['step-length']='';fixture.projects[0].data.sheetState={shape:'TRAPEZOID',mode:'CUSTOM'};
++async function selectCut(id){await p.locator('button[data-view=overview]').click();await p.locator('.trap-picker [data-sheet-id="'+id+'"]').click();await p.locator('button[data-view=cut]').click();}
++async function serialize(selector){return p.locator(selector).evaluate(e=>{const c=e.cloneNode(true),style=document.createElementNS('http://www.w3.org/2000/svg','style');style.textContent=document.querySelector('#stock-style').textContent;c.prepend(style);return new XMLSerializer().serializeToString(c);});}
++async function grayscaleProof(){
++ await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
++ const style=await p.addStyleTag({content:'@page{@top-left{color:#333}@bottom-right{color:#666}}'});
++ await p.evaluate(()=>{
++  window.evidenceGray=()=>{
++   const root=document.querySelector('#cover-print-root');if(!root)return;
++   const rows=[root,...root.querySelectorAll('*')].map(e=>{const c=getComputedStyle(e);return [e,...['color','background-color','border-top-color','border-right-color','border-bottom-color','border-left-color','fill','stroke'].map(key=>[key,c.getPropertyValue(key)])];});
++   for(const [e,...properties]of rows)for(const [key,value]of properties){const m=value.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/);if(m){const gray=Math.round(+m[1]*.2126 + +m[2]*.7152 + +m[3]*.0722);e.style.setProperty(key,`rgba(${gray},${gray},${gray},${m[4]??1})`,'important');}}
++  };
++  addEventListener('beforeprint',window.evidenceGray);window.evidenceGray();
++ });
++ await p.pdf({path:resolve(out,'t17-grayscale.pdf'),preferCSSPageSize:true,printBackground:true});
++ await p.evaluate(()=>{removeEventListener('beforeprint',window.evidenceGray);delete window.evidenceGray;});await style.evaluate(e=>e.remove());
++}
++async function beforeEvidence(){
++ await mkdir(resolve(out,'before'));await ready('candidate');await importProject(fixture);await calc();
++ await writeFile(resolve(out,'before/snapshot.json'),JSON.stringify(await snap(),null,2));
++ for(const id of ['F1-01','F1-05','F1-06']){await selectCut(id);assert.equal(await p.locator('[data-marking-endpoint]').count(),0);for(const width of [1440,390]){await p.setViewportSize({width,height:1000});await p.screenshot({path:resolve(out,'before/'+id+'-'+width+'.png'),fullPage:true});}await writeFile(resolve(out,'before/'+id+'.svg'),await serialize('#stock-cut-view svg'));}
++ await p.setViewportSize({width:1440,height:1000});
++ pass('Baseline: all three diagonal drawings lack marking callouts; comparable screenshots captured');
++}
++async function endpointEvidence(row){
++ const svg=p.locator('#stock-cut-view svg');
++ const items=await svg.locator('[data-marking-endpoint]').evaluateAll(es=>es.map(e=>({id:e.dataset.markingEndpoint,cut:e.dataset.dimensionCut,exact:JSON.parse(e.dataset.exactPoint),text:e.textContent,circle:[+e.querySelector('circle').getAttribute('cx'),+e.querySelector('circle').getAttribute('cy')]})));
++ for(const item of items){const op=row.cutOperations.find(o=>o.id===item.cut),isB=item.id.endsWith('-Б'),point=isB?op.to:op.from;assert.deepEqual(item.exact,isB?op.toExact:op.fromExact);const k=Math.min(770/6000,145/row.widthMm);assert.deepEqual(item.circle,[65+point[1]*k,80+(row.widthMm-point[0])*k]);assert.ok(item.text.includes('От левого края')||item.text.includes('На левом продольном краю'));assert.ok(item.text.includes('От карниза')||item.text.includes('На карнизном торце'));}
++ // Test rendered text boxes against viewport and each other, not just classes.
++ const boxes=await svg.locator('text').evaluateAll(es=>es.map(e=>{const b=e.getBBox();return {text:e.textContent,x:b.x,y:b.y,w:b.width,h:b.height};}));
++ const view=await svg.evaluate(e=>({w:e.viewBox.baseVal.width,h:e.viewBox.baseVal.height}));
++ for(const b of boxes)assert.ok(b.x>=0&&b.y>=0&&b.x+b.w<=view.w&&b.y+b.h<=view.h,JSON.stringify(b));
++ for(let i=0;i<boxes.length;i++)for(const b of boxes.slice(i+1)){const a=boxes[i];assert.ok(Math.min(a.x+a.w,b.x+b.w)<=Math.max(a.x,b.x)||Math.min(a.y+a.h,b.y+b.h)<=Math.max(a.y,b.y),JSON.stringify([a,b]));}
++ return {items,textBoxes:boxes.length,insideSVG:true,textOverlap:false};
++}
++async function finalCorrectiveCases(oracle){
++ await mkdir(resolve(out,'after'));report.markings=[];
++ assert.deepEqual(JSON.parse(await readFile(resolve(out,'before/snapshot.json'),'utf8')),oracle);
++ for(const id of ['F1-01','F1-05','F1-06']){await selectCut(id);const row=oracle.schedule.find(r=>r.id===id);report.markings.push({sheet:id,...await endpointEvidence(row)});for(const width of [1440,390]){await p.setViewportSize({width,height:1000});await p.screenshot({path:resolve(out,'after/'+id+'-'+width+'.png'),fullPage:true});}await writeFile(resolve(out,id+'-cut.svg'),await serialize('#stock-cut-view svg'));}
++ const last=oracle.schedule.at(-1);assert.deepEqual(last.installedFootprint.polygon,[[0,0],[500,0],[0,2000]]);assert.equal(last.retainedAreaMm2,500000);assert.equal(last.lapAreaMm2,95000);
++ assert.match(await p.locator('#stock-cut-view svg').textContent(),/500 мм/);assert.match(await p.locator('#stock-cut-view svg').textContent(),/2.?000 мм/);
++ pass('F1-01/F1-05/F1-06 rendered endpoint measurements match frozen exact points and clockwise mapping; nonoverlapping labels; F1-06 triangle unchanged');
++ // Additional isolated inputs exercise real UI, adapter and exact-point callouts.
++ const configs=[
++  {name:'X=0',values:{'trap-offset':'0'}},
++  {name:'X=B-T',values:{'trap-offset':'1500'}},
++  {name:'two-contour-removals',values:{'trap-bottom':'1100','trap-top':'200','trap-offset':'300'}},
++  {name:'tiny-positive',values:{'trap-bottom':'1000000','trap-top':'1','trap-offset':'499999','trap-height':'1','gross-width':'500000','working-width':'499999'}},
++  {name:'fraction-2000500-over-999',values:{'trap-offset':'501','trap-height':'4001'}}
++ ];
++ const restore={'trap-bottom':'6000','trap-top':'4500','trap-offset':'500','trap-height':'4000','gross-width':'1150','working-width':'1100'};report.boundaries=[];const vertices=new Set();
++ for(const config of configs){for(const [id,value]of Object.entries({...restore,...config.values}))await set(id,value);await calc();const snapshot=await snap();assert.equal(snapshot.orderExportAllowed,false);const result={name:config.name,sheets:[]};
++  for(const row of snapshot.schedule){vertices.add(row.installedFootprint.polygon.length);await selectCut(row.id);const rendered=await endpointEvidence(row);assert.equal(rendered.items.length,row.cutOperations.filter(o=>o.from[0]!==o.to[0]&&o.from[1]!==o.to[1]).length*2);result.sheets.push({id:row.id,polygon:row.installedFootprint.polygon,rendered});
++   if(config.name==='tiny-positive'){assert.doesNotMatch(await p.locator('.trap-marking-card').textContent(),/(?<![\d,])0 мм/);}
++   if(config.name==='fraction-2000500-over-999'&&row.id==='F1-06'){assert.match(await p.locator('#stock-cut-view svg').textContent(),/≈2.?002,5 мм/);await p.locator('.trap-exact').evaluate(e=>e.open=true);assert.match(await p.locator('.trap-exact').textContent(),/2000500\/999/);await writeFile(resolve(out,'fraction-cut.svg'),await serialize('#stock-cut-view svg'));await p.screenshot({path:resolve(out,'fraction.png'),fullPage:true});}
++   if(config.name==='two-contour-removals'){assert.equal(row.offcuts.filter(o=>o.kind==='CONTOUR_TRIM').length,2);await writeFile(resolve(out,'two-removals.svg'),await serialize('#stock-cut-view svg'));}
++   if(config.name==='tiny-positive')await writeFile(resolve(out,'tiny-'+row.id+'.svg'),await serialize('#stock-cut-view svg'));
++  }
++  if(['fraction-2000500-over-999','two-contour-removals'].includes(config.name)){
++    await p.emulateMedia({media:'print'});await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
++    const text=await p.locator('#cover-print-root').textContent();assert.doesNotMatch(text,/прокручива/);
++    if(config.name.startsWith('fraction')){assert.match(text,/2000500\/999/);assert.match(text,/≈2.?002,5 мм/);}
++    await p.pdf({path:resolve(out,config.name+'.pdf'),preferCSSPageSize:true,printBackground:true});await p.emulateMedia({media:'screen'});
++  }
++  report.boundaries.push(result);
++ }
++ assert.ok([3,4,5].every(n=>vertices.has(n)));pass('X=0/X=B-T, 3–5 vertices, two removals, tiny positive and rational 2000500/999: actual rendered measurements, no zero fabrication, exact detail accessible');
++ for(const [id,value]of Object.entries(restore))await set(id,value);await calc();
++ // 200% browser zoom is emulated via CDP page scale plus CSS reflow at 720px.
++ await p.setViewportSize({width:720,height:500});await selectCut('F1-06');const session=await ctx.newCDPSession(p);await session.send('Emulation.setPageScaleFactor',{pageScaleFactor:2});assert.match(await p.locator('.trap-marking-card').textContent(),/500.*2.?000/s);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:resolve(out,'zoom-200.png'),fullPage:true});await session.send('Emulation.setPageScaleFactor',{pageScaleFactor:1});await session.detach();await p.setViewportSize({width:1440,height:1000});
++ // Standalone file navigations verify rendering without a running app or assets.
++ const standalone=await ctx.newPage();const assets=[];standalone.on('request',r=>assets.push(r.url()));report.standalone=[];
++ for(const file of ['roof.svg','F1-01-cut.svg','F1-05-cut.svg','F1-06-cut.svg']){const svg=await readFile(resolve(out,file),'utf8');await standalone.goto('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));assert.equal(await standalone.locator('parsererror').count(),0);assert.ok(await standalone.locator('svg polygon').count()>0);if(file.includes('cut'))assert.ok(await standalone.locator('[data-marking-endpoint]').count()>0);await standalone.screenshot({path:resolve(out,'after/standalone-'+file+'.png')});report.standalone.push({file,parserError:false,polygons:await standalone.locator('polygon').count()});}
++ assert.equal(assets.filter(u=>/^https?:/.test(u)).length,0);await standalone.close();pass('Standalone SVG viewer renders geometry/callouts/patterns with zero app/network dependencies');
++}
++try{
++ if(process.argv.includes('--pdf-only')){
++  await ready();await importProject(fixture);await calc();const oracle=await snap();
++  await writeFile(resolve(out,'t17-snapshot.json'),JSON.stringify(oracle,null,2));
++  await selectCut('F1-06');await p.emulateMedia({media:'print'});await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
++  assert.doesNotMatch(await p.locator('#cover-print-root').textContent(),/прокручива/);
++  await p.pdf({path:resolve(out,'t17-color.pdf'),preferCSSPageSize:true,printBackground:true});await grayscaleProof();
++  assert.deepEqual(await snap(),oracle);pass('Final color and vector grayscale PDFs; both margin boxes monochrome; snapshot unchanged');
++ }else if(process.argv.includes('--stale-only')){
++  await ready();await importProject(fixture);await calc();
++  for(const [id,value,restore]of [['trap-top','4400','4500'],['trap-offset','550','500'],['trap-height','4100','4000'],['gross-width','1160','1150'],['working-width','1090','1100'],['supply-mode','CUT_TO_SIZE','STANDARD_6000'],['material','METAL_TILE','PROFILED_SHEET']]){
++   await selectCut('F1-06');await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
++   assert.ok(await p.locator('[data-marking-endpoint]').count()>0);assert.ok(await p.locator('#cover-print-root').count()>0);
++   await set(id,value);await noStale();await set(id,restore);if(id==='material'){await set('shape','TRAPEZOID');await set('mode','CUSTOM');}await calc();
++   pass(id+': snapshot, endpoint dimensions, SVG, mobile card, tables and print invalidated together');
++  }
++ }else{
++ await beforeEvidence();
++ await ready();await importProject(fixture);await calc();
++ const oracle=await snap();await writeFile(resolve(out,'t17-snapshot.json'),JSON.stringify(oracle,null,2));
++ assert.equal(oracle.metrics.blankCount,6);assert.equal(oracle.metrics.runningLengthMm,36000);assert.equal(oracle.metrics.grossAreaMm2,41400000);assert.equal(oracle.orderExportAllowed,false);
++ assert.match(await p.locator('#stock-purchase-summary').textContent(),/одного трапециевидного ската/);assert.match(await p.locator('.trap-orientation').textContent(),/6.?000.*4.?500.*500.*4.?000/s);
++ // Every selectable roof element, card, line and removed polygon points into this snapshot.
++ for(const row of oracle.schedule){await p.locator('.trap-picker [data-sheet-id="'+row.id+'"]').click();assert.equal(await p.locator('#stock-card').getAttribute('data-sheet-id'),row.id);await p.locator('#stock-card button').filter({hasText:'Показать резы'}).click();assert.equal(await p.locator('#stock-cut-view [data-cut-sheet-id]').getAttribute('data-cut-sheet-id'),row.id);
++  assert.deepEqual(JSON.parse(await p.locator('#stock-cut-view [data-geometry=retained]').getAttribute('data-local-polygon')),row.installedFootprint.polygon);
++  if(row.lapPolygon.length)assert.deepEqual(JSON.parse(await p.locator('#stock-cut-view [data-geometry=lap]').getAttribute('data-local-polygon')),row.lapPolygon);
++  for(const op of row.cutOperations)assert.deepEqual(JSON.parse(await p.locator('#stock-cut-view [data-cut-operation="'+op.id+'"]').getAttribute('data-local-line')),[op.from,op.to]);
++  for(const piece of row.offcuts)assert.deepEqual(JSON.parse(await p.locator('#stock-cut-view [data-offcut-id="'+piece.id+'"]').getAttribute('data-local-polygon')),piece.polygon);
++  await p.locator('button[data-view=overview]').click();
++ }
++ pass('All six sheet IDs share roof/card/cut/table; every SVG polygon/line equals snapshot coordinates');
++ await p.locator('.trap-picker [data-sheet-id="F1-06"]').focus();await p.keyboard.press('Enter');assert.equal(await p.locator('#stock-card').getAttribute('data-sheet-id'),'F1-06');await p.locator('#stock-card button').filter({hasText:'В ведомости'}).click();assert.equal(await p.locator('#schedule [aria-selected=true]').getAttribute('data-sheet-id'),'F1-06');pass('Keyboard selection and linked selected row');
++ await p.locator('button[data-view=overview]').click();
++ for(const width of [1440,1024,390,320]){await p.setViewportSize({width,height:1000});await p.evaluate(()=>scrollTo(0,0));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const tabs=await p.locator('.view-nav button:visible').evaluateAll(es=>es.map(e=>({text:e.textContent,height:e.getBoundingClientRect().height,x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y})));assert.equal(tabs.length,4);if(width<=390){assert.ok(tabs.every(t=>t.height>=44));assert.equal(new Set(tabs.map(t=>Math.round(t.y))).size,2);}await p.screenshot({path:resolve(out,'roof-'+width+'.png'),fullPage:true});await p.locator('button[data-view=cut]').click();assert.match(await p.locator('#stock-cut-view').textContent(),/Исходный лист: 6000 мм/);assert.match(await p.locator('#stock-cut-view').textContent(),/Повторное использование не учитывается/);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.ok(await p.locator('#stock-cut-view .trap-cut-svg').evaluate(e=>e.getBoundingClientRect().width>=720));assert.match(await p.locator('.trap-marking-card').textContent(),/500.*2.?000/s);assert.match(await p.locator('.trap-screen-hint').textContent(),/прокручиваются/);await p.screenshot({path:resolve(out,'cut-'+width+'.png'),fullPage:true});report.responsive.push({width,globalOverflow:false,tabs,cutDiagramMinWidth:720});await p.locator('button[data-view=overview]').click();}
++ await p.setViewportSize({width:1440,height:1000});
++  await writeFile(resolve(out,'roof.svg'),await p.locator('[data-stock-view=overview] svg').evaluate(e=>{const c=e.cloneNode(true),style=document.createElementNS('http://www.w3.org/2000/svg','style');style.textContent=document.querySelector('#stock-style').textContent;c.prepend(style);return new XMLSerializer().serializeToString(c);}));
++ await p.locator('button[data-view=cut]').click();await writeFile(resolve(out,'F1-06-cut.svg'),await p.locator('#stock-cut-view svg').evaluate(e=>{const c=e.cloneNode(true),style=document.createElementNS('http://www.w3.org/2000/svg','style');style.textContent=document.querySelector('#stock-style').textContent;c.prepend(style);return new XMLSerializer().serializeToString(c);}));
++ // Print from the frozen snapshot; all six individual diagrams are rendered.
++ await p.emulateMedia({media:'print'});await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));const printGeometry=await p.locator('#cover-print-root [data-local-polygon],#cover-print-root [data-local-line]').evaluateAll(es=>es.map(e=>[e.getAttribute('data-geometry')??e.getAttribute('data-offcut-id')??e.getAttribute('data-cut-operation'),e.getAttribute('data-local-polygon')??e.getAttribute('data-local-line')]));
++ const printText=await p.locator('#cover-print-root').textContent();assert.doesNotMatch(printText,/прокручива/);for(const r of oracle.schedule)for(const id of [r.id,r.sourceBlank.id,...r.cutOperations.map(o=>o.id),...r.offcuts.map(o=>o.id)])assert.ok(printText.includes(id),id);
++ assert.equal(await p.locator('#cover-print-root .trap-cut-panel').count(),6);await p.pdf({path:resolve(out,'t17-color.pdf'),preferCSSPageSize:true,printBackground:true});await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));await grayscaleProof();await writeFile(resolve(out,'print-text.txt'),printText);await writeFile(resolve(out,'print-geometry.json'),JSON.stringify(printGeometry,null,2));await p.emulateMedia({media:'screen'});assert.deepEqual(await snap(),oracle);pass('Color/grayscale A4 PDFs contain every sheet/source/cut/offcut ID; print leaves snapshot unchanged');
++ await finalCorrectiveCases(oracle);
++ // All discriminating raw inputs clear old print, SVG, selected card and schedule.
++ for(const [id,value,restore]of [['trap-top','4400','4500'],['trap-offset','550','500'],['trap-height','4100','4000'],['gross-width','1160','1150'],['working-width','1090','1100'],['supply-mode','CUT_TO_SIZE','STANDARD_6000'],['material','METAL_TILE','PROFILED_SHEET']]){
++  await set(id,value);await noStale();await set(id,restore);if(id==='material'){await set('shape','TRAPEZOID');await set('mode','CUSTOM');}await calc();await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));}
++ pass('T/X/H, G/W, supply-mode, material invalidate every old output including print');
++ await set('trap-bottom','36000');await set('trap-top','24000');await set('trap-offset','4000');await calc();assert.ok((await snap()).schedule.length>12);assert.equal(await p.locator('[data-stock-view=overview] .trap-selected-id:visible').count(),1);assert.match(await p.locator('[data-stock-view=overview]').textContent(),/Плотная раскладка/);await set('trap-bottom','6000');await set('trap-top','4500');await set('trap-offset','500');await calc();pass('Dense roof uses one selected ID, full picker and exact position instead of overlapping labels');
++ await p.setViewportSize({width:720,height:500});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.setViewportSize({width:1440,height:1000});pass('200% equivalent reflow at 720 CSS px');
++ await set('supply-mode','CUT_TO_SIZE');await calc();assert.equal((await snap()).metrics.runningLengthMm,22000);assert.equal((await snap()).supply,undefined);pass('Existing trapezoid CUT_TO_SIZE stays 22 m');
++ await set('supply-mode','STANDARD_6000');for(const [height,ok,chosen]of [['6000',true,6000],['5995',true,6000],['6015',false,6020]]){await set('step-length','10');await set('trap-height',height);await calc(ok);if(ok)assert.equal((await snap()).schedule[0].lengthMm,chosen);else{assert.match(await p.locator('#explanation').textContent(),/6.?020/);await noStale();}}pass('UI exactly 6000; 5995 grid10→6000; 6015 grid10→6020 safe refusal');
++ await set('trap-height','4000');await set('step-length','');await calc();await saved();
++ // Save/load/export/import uses raw DTO; no result geometry stored as authority.
++ await p.locator('#project-library-open').click();const archive=await download('project-export');await writeFile(resolve(out,'synthetic-project.json'),JSON.stringify(archive,null,2));assert.equal(archive.projects[0].data.fields.shape,'TRAPEZOID');assert.equal(archive.projects[0].data.fields['supply-mode'],'STANDARD_6000');assert.equal(archive.projects[0].data.fields['trap-height'],'4000');assert.equal(archive.projects[0].data.snapshot,undefined);await p.locator('#project-library-close').click();await p.reload();await p.waitForFunction(()=>!document.querySelector('.controls').inert);await calc();assert.deepEqual(await snap(),oracle);await importProject(archive);await calc();assert.deepEqual(await snap(),oracle);pass('Native IndexedDB save/reload and JSON export/import regenerate identical snapshot');
++ // Unsupported connected shapes cannot publish a partial stock list.
++ await set('shape','CONNECTED');for(const family of ['S11','S12','S13','S20']){await set('family',family);await calc(false);await noStale();}pass('Connected S11/S12/S13/S20 refuse partial stock purchase');
++ // S19 regression: candidate snapshot and rendered stock views equal accepted bytes.
++ await set('family','S19');await set('cover-mode','WHOLE');await set('cover-eave','0');await set('cover-ridge','0');await set('step-length','10');await calc();const s19=await snap();assert.equal(s19.metrics.blankCount,22);assert.equal(s19.metrics.runningLengthMm,132000);assert.equal(s19.metrics.grossAreaMm2,151800000);await writeFile(resolve(out,'s19-snapshot.json'),JSON.stringify(s19,null,2));pass('S19 22 sources / 132 m / 151.8 m² preserved');
++ // Offline is tested only in this disposable origin/context, not an installed PWA.
++ await set('shape','TRAPEZOID');await set('step-length','');await calc();await saved();await p.evaluate(()=>navigator.serviceWorker.ready);await p.reload();await p.waitForFunction(()=>navigator.serviceWorker.controller&&!document.querySelector('.controls').inert);await ctx.setOffline(true);await p.reload();await p.waitForFunction(()=>!document.querySelector('.controls').inert);await calc();assert.deepEqual(await snap(),oracle);await ctx.setOffline(false);pass('Synthetic SW controlled reload offline retains saved inputs and recalculates exact snapshot');
++ }
++ report.version=await p.locator('meta[name=roof-build]').getAttribute('content');assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);report.status='PASS';
++}catch(e){report.status='FAIL';report.failure=e.stack;throw e;}finally{await writeFile(resolve(out,'browser.json'),JSON.stringify(report,null,2));await ctx.close();await browser.close();await new Promise(r=>server.close(r));}
++console.log(JSON.stringify({status:report.status,version:report.version,cases:report.cases.length,responsive:report.responsive.length}));
+--- /dev/null
++++ b/scripts/check-stage17-final-preflight.py
+@@ -0,0 +1,50 @@
++"""Freeze the existing working sources and verify both owner-pinned archives."""
++from pathlib import Path
++import hashlib, json, subprocess, zipfile
++import xml.etree.ElementTree as ET
++
++root = Path(__file__).resolve().parents[1]
++out = root / 'verification/stage17-final-corrective'
++out.mkdir()  # Existing evidence must never be overwritten.
++sha = lambda b: hashlib.sha256(b).hexdigest()
++archives = [
++    ('candidate', 'verification/stage17/roofcalc-static-7d84efc2b85d91f71bb670b8.zip', '4a34d78a72137004e669ac76bb8fe0762550f474f668bfe294279a8a0882246c'),
++    ('accepted', 'verification/compatibility-d2-corrective-2026-10-25/roofcalc-static-4cc3bb749f253a1c313f4cc1.zip', 'fa8867606332dfa678f327dfaf8ed8d40c50c05b82615a0dd222a88f267724bc'),
++]
++verified = []
++for name, path, expected in archives:
++    archive = root / path
++    assert sha(archive.read_bytes()) == expected
++    with zipfile.ZipFile(archive) as z:
++        assert z.testzip() is None
++        z.extractall(out / name)
++        if name == 'candidate':
++            for rel in z.namelist():
++                if rel.startswith(('prototype/', 'poc/')):
++                    assert z.read(rel) == (root / rel).read_bytes(), ('candidate drift', rel)
++    verified.append(dict(name=name, path=path, sha256=expected))
++files = [root / 'PROJECT_CONTEXT.md']
++for folder in ['prototype', 'poc', 'scripts', 'delivery']:
++    files.extend(p for p in (root / folder).rglob('*') if p.is_file())
++rows = []
++for p in files:
++    rel = p.relative_to(root).as_posix()
++    dest = out / 'source-before' / rel
++    dest.parent.mkdir(parents=True, exist_ok=True)
++    dest.write_bytes(p.read_bytes())
++    rows.append(dict(path=rel, sha256=sha(p.read_bytes())))
++for name, args in [('status.txt', ['status', '--short']), ('working.diff', ['diff', '--binary']), ('staged.diff', ['diff', '--cached', '--binary'])]:
++    (out / name).write_bytes(subprocess.check_output(['git', *args], cwd=root))
++red = []
++for name in ['roof.svg', 'F1-06-cut.svg']:
++    p = root / 'verification/stage17' / name
++    try:
++        ET.parse(p)
++        raise AssertionError('Expected the reported baseline XML failure')
++    except ET.ParseError as e:
++        assert 'undefined entity' in str(e)
++        red.append(dict(file=name, result='XML FAIL (expected baseline defect)', error=str(e)))
++assert '500 мм' not in (root / 'verification/stage17/F1-06-cut.svg').read_text('utf-8')
++report = dict(root=str(root), branch=subprocess.check_output(['git', 'branch', '--show-current'], cwd=root, text=True).strip(), head=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(), archives=verified, files=rows, baselineRed=red, baselineF106MarkingDimensions=False)
++(out / 'preflight.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
++print(json.dumps({k: report[k] for k in ['branch', 'head', 'archives', 'baselineRed', 'baselineF106MarkingDimensions']}, ensure_ascii=False))
+--- /dev/null
++++ b/scripts/package-stage17-final.py
+@@ -0,0 +1,79 @@
++"""Package only the verified local corrective; prove protected bytes and replay."""
++from pathlib import Path
++import difflib, hashlib, json, shutil, subprocess, zipfile
++
++root=Path(__file__).resolve().parents[1]
++out=root/'verification/stage17-final-corrective'
++evidence=out/'run-11'
++sha=lambda b:hashlib.sha256(b).hexdigest()
++load=lambda p:json.loads(p.read_text('utf-8-sig'))
++def save(p,value):
++    with p.open('x',encoding='utf8',newline='\n') as f:json.dump(value,f,ensure_ascii=False,indent=2);f.write('\n')
++pre=load(out/'preflight.json');build=load(out/'build.json')
++for item in pre['archives']:assert sha((root/item['path']).read_bytes())==item['sha256']
++assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()==pre['head']
++assert subprocess.check_output(['git','diff','--cached','--binary'],cwd=root)==(out/'staged.diff').read_bytes()
++assert subprocess.check_output(['git','diff','--binary'],cwd=root)==(out/'working.diff').read_bytes()
++
++allowed={'prototype/trapezoid-stock-ui.mjs','scripts/check-stage17-browser.mjs'}
++new={p.relative_to(root).as_posix() for p in (root/'scripts').glob('*stage17-final*')}|{'prototype/trapezoid-stock-ui.test.mjs'}
++changed=[];protected=[];patch=[]
++for item in pre['files']:
++    rel=item['path'];before=(out/'source-before'/rel).read_bytes();assert sha(before)==item['sha256']
++    after=(root/rel).read_bytes()
++    if rel in new:continue
++    if before==after:protected.append(item);continue
++    assert rel in allowed,('out of scope',rel)
++    changed.append(dict(path=rel,before=sha(before),after=sha(after)))
++    patch.extend(difflib.unified_diff(before.decode('utf8').splitlines(True),after.decode('utf8').splitlines(True),fromfile='a/'+rel,tofile='b/'+rel))
++assert {r['path'] for r in changed}==allowed
++for rel in sorted(new):
++    after=(root/rel).read_bytes();changed.append(dict(path=rel,before=None,after=sha(after)))
++    patch.extend(difflib.unified_diff([],after.decode('utf8').splitlines(True),fromfile='/dev/null',tofile='b/'+rel))
++with (out/'task.diff').open('x',encoding='utf8',newline='') as f:f.write(''.join(patch))
++save(out/'source-sha256.json',changed);save(out/'protected-sha256.json',protected)
++for item in changed:
++    dest=out/'final-source'/item['path'];dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes((root/item['path']).read_bytes())
++replay=out/('diff-replay-'+sha((out/'task.diff').read_bytes())[:12]);replay.mkdir()
++for item in pre['files']:
++    rel=item['path']
++    if rel in new:continue
++    dest=replay/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(out/'source-before'/rel,dest)
++subprocess.run(['git','apply','--no-index','--whitespace=nowarn','--directory='+replay.relative_to(root).as_posix(),str(out/'task.diff')],cwd=root,check=True,capture_output=True)
++for item in changed:assert sha((replay/item['path']).read_bytes())==item['after']
++rebuilt=json.loads(subprocess.check_output(['node',str(replay/'scripts/prepare-static.mjs'),str(replay/'app')],cwd=root,text=True,encoding='utf8'))
++assert rebuilt['version']==build['version'] and rebuilt['files']==build['files']
++full=load(evidence/'full-browser.json');stale=load(evidence/'stale-browser.json');pdf_browser=load(evidence/'browser.json')
++for report in [full,stale,pdf_browser]:assert report['status']=='PASS' and report['version']==build['version']
++assert len(full['cases'])==16 and len(stale['cases'])==7
++assert load(evidence/'xml-results.json')['status']=='PASS'
++assert load(evidence/'pdf-results.json')['status']=='PASS'
++assert load(evidence/'independent-oracle.json')['status']=='PASS'
++assert all(p['status']=='PASS' for p in load(evidence/'additional-pdf-results.json'))
++assert 'pass 24' in (out/'focused-tests.txt').read_text('utf8')
++d2src=root/'verification/compatibility-d2-corrective-2026-10-25/stage17-final-regression'
++shutil.copytree(d2src,out/'d2-regression');d2=load(out/'d2-regression/results.json')
++assert len(d2['tests'])==17 and all(t['result']=='PASS' for t in d2['tests'])
++archive=out/('roofcalc-static-'+build['version']+'.zip')
++with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as z:
++    for item in sorted(build['files'],key=lambda r:r['path']):
++        data=(out/'app'/item['path']).read_bytes();assert sha(data)==item['sha256']
++        info=zipfile.ZipInfo(item['path'],date_time=(2026,10,25,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,data)
++runtime_patch=[]
++with zipfile.ZipFile(root/pre['archives'][0]['path']) as before,zipfile.ZipFile(archive) as after:
++    assert set(before.namelist())==set(after.namelist()) and len(after.namelist())==34
++    delta=[p for p in before.namelist() if before.read(p)!=after.read(p)]
++    assert set(delta)=={'prototype/trapezoid-stock-ui.mjs','index.html','sw.js'}
++    assert after.testzip() is None
++    for rel in delta:runtime_patch.extend(difflib.unified_diff(before.read(rel).decode('utf8').splitlines(True),after.read(rel).decode('utf8').splitlines(True),fromfile='a/'+rel,tofile='b/'+rel))
++with (out/'runtime-from-stage17.diff').open('x',encoding='utf8',newline='') as f:f.write(''.join(runtime_patch))
++sw=(out/'app/sw.js').read_text('utf8');manifest,_=json.JSONDecoder().raw_decode(sw[sw.index('{"version":'):])
++assert manifest['version']==build['version']
++for item in manifest['resources']:assert sha((out/'app'/item['path']).read_bytes())==item['sha256']
++for item in build['files']:
++    if item['path'].endswith(('.mjs','.js')):subprocess.run(['node','--check',str(out/'app'/item['path'])],check=True,capture_output=True)
++result=dict(status='STAGE17_FINAL_CORRECTIVE_VERIFIED_LOCALLY / MAIN_ACCEPTANCE_PENDING',version=build['version'],zip=archive.name,sha256=sha(archive.read_bytes()),baselineArchives=pre['archives'],runtimeFiles=34,runtimeChanged=delta,sourceChanges=changed,protectedSourceFiles=len(protected),protectedRuntimeFiles=31,exactDiffReplayAndBuild=True,head=pre['head'],branch=pre['branch'],nodeTests=24,d2Tests=17,browserCases=16,staleInputs=7,svgXMLFiles=9,pdfPages=[9,9],additionalPDFPages=[9,4],engineering='VERIFIED_LOCALLY / NOMINAL_DRAFT_ONLY',humanUX='INTERNAL_COMPREHENSION_PASS / MAIN_AND_INSTALLER_ACCEPTANCE_NOT_VERIFIED',evidence='run-11',orderExportAllowed=False,commitPushDeployInstall=False,realUserDataAccess=False)
++save(out/'package.json',result)
++(out/'SHA256SUMS.txt').write_text(result['sha256']+'  '+archive.name+'\n',encoding='ascii')
++(out/'final-status.txt').write_bytes(subprocess.check_output(['git','status','--short'],cwd=root))
++print(json.dumps({k:result[k] for k in ['status','zip','sha256','exactDiffReplayAndBuild','protectedRuntimeFiles','protectedSourceFiles']},ensure_ascii=False))

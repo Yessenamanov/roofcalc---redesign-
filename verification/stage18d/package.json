@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "verificationMode": "ACTUAL_CHECKOUT",
+  "candidate": "roofcalc-static-2207cab3ef38e43114cef6ab.zip",
+  "sha256": "9fd87da2dc05c610f1cbe23aea75bfeab8934e5a6e59a37bfcf912e5729fab93",
+  "bytes": 235197,
+  "version": "2207cab3ef38e43114cef6ab",
+  "runtimeFiles": 38,
+  "runtimeChanged": [
+    "index.html",
+    "prototype/connected-stock-ui.mjs",
+    "sw.js"
+  ],
+  "runtimeAdded": [
+    "prototype/source-allocation-draft.mjs",
+    "prototype/source-allocation-ui.mjs"
+  ],
+  "unchangedAcceptedRuntimeFiles": 33,
+  "serviceWorkerResourcesVerified": 37,
+  "twoBuildsByteIdentical": true,
+  "deterministicZIP": true,
+  "runtimeDiffReplayed": true,
+  "sourceDiffReplayed": true,
+  "taskDiffReplayed": true,
+  "changedPreexistingSourceFiles": [
+    "prototype/connected-stock-ui.mjs",
+    "prototype/serve-preview.mjs",
+    "scripts/prepare-static.mjs",
+    "PROJECT_CONTEXT.md"
+  ],
+  "HEADUnchanged": true,
+  "indexUnchanged": true,
+  "distFilesUnchanged": 32,
+  "LENGTH01SHA256": "4e3545fef2955bb9fabf2284e1ed43937bd2f3dd3d821cf5759a066f2a5888c5",
+  "productionDependenciesAdded": 0
+}
