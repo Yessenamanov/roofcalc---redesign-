@@ -1,4 +1,5 @@
 import {PROJECT_LIMITS,ProjectDataError,createProjectId,makeProject,validateProject,validateProjectArchive} from './project-data.mjs';
+import {encodeRawEntry,RAW_LIMITS} from './project-raw-backup.mjs';
 
 export const PROJECT_DB_NAME='roofcalc-projects';
 export const PROJECT_DB_VERSION=1;
@@ -35,6 +36,58 @@ export async function openProjectStore({indexedDB=globalThis.indexedDB,name=PROJ
   });}
   function checkedRequest(request,onSuccess,abort){request.onsuccess=()=>{try{onSuccess(request.result);}catch(error){abort(error);}};}
   const api={
+    // This API only observes this already-open connection. Never open or upgrade
+    // a database to discover a raw source, and never pass raw values to the DTO.
+    async readRawSnapshot(){return new Promise((resolve,reject)=>{
+      const requestedAt=new Date().toISOString(),names=['projects','meta'];
+      const stop=(message,code='STOP_STRUCTURE')=>new ProjectStoreError(message,code);
+      const storeNames=[...db.objectStoreNames];
+      if(db.version!==PROJECT_DB_VERSION||storeNames.length!==2||storeNames.sort().join(',')!=='meta,projects'){
+        reject(stop('Неизвестная структура исходного хранилища.'));return;
+      }
+      let tx,failure;
+      try{tx=db.transaction(names,'readonly');}catch(error){reject(stop('Исходное соединение недоступно.','STOP_INCOMPLETE'));return;}
+      const snapshot={source:{dbName:db.name,dbVersion:db.version,stores:[]},times:{requestedAt,startedAt:new Date().toISOString(),completedAt:null},projects:[],meta:[]};
+      const counts={},terminal={},budget={nodes:0,bytes:0};
+      const abort=error=>{if(!failure)failure=error;try{tx.abort();}catch{/* Transaction has already stopped. */}};
+      tx.onabort=()=>reject(failure??stop('Чтение полной копии прервано.','STOP_INCOMPLETE'));
+      tx.onerror=()=>{};
+      tx.oncomplete=()=>{
+        if(failure){reject(failure);return;}
+        if(names.some(name=>!terminal[name]||counts[name]!==snapshot[name].length)){
+          reject(stop('Не удалось подтвердить полноту исходного снимка.','STOP_INCOMPLETE'));return;
+        }
+        snapshot.times.completedAt=new Date().toISOString();resolve(snapshot);
+      };
+      try{
+        for(const name of names){
+          const store=tx.objectStore(name),keyPath=name==='projects'?'id':'key';
+          if(store.keyPath!==keyPath||store.autoIncrement||store.indexNames.length){throw stop('Неизвестная структура исходного хранилища '+name+'.');}
+          snapshot.source.stores.push({name,keyPath:store.keyPath,autoIncrement:store.autoIncrement,indexes:[...store.indexNames]});
+        }
+        for(const name of names){
+          const store=tx.objectStore(name),count=store.count(),cursor=store.openCursor();
+          count.onerror=()=>abort(stop('Не удалось прочитать число записей '+name+'.','STOP_INCOMPLETE'));
+          count.onsuccess=()=>{
+            counts[name]=count.result;
+            if(!Number.isSafeInteger(count.result)||count.result<0)abort(stop('Некорректное число записей '+name+'.','STOP_INCOMPLETE'));
+            else if(count.result>RAW_LIMITS[name])abort(stop('Превышен лимит записей '+name+'.','STOP_LIMIT'));
+          };
+          cursor.onerror=()=>abort(stop('Не удалось полностью прочитать '+name+'.','STOP_INCOMPLETE'));
+          cursor.onsuccess=()=>{
+            try{
+              const row=cursor.result;
+              if(!row){terminal[name]=true;return;}
+              if(snapshot[name].length>=RAW_LIMITS[name])throw stop('Превышен лимит записей '+name+'.','STOP_LIMIT');
+              const entry={key:row.primaryKey,value:row.value};
+              // Synchronous bounded validation occurs before the next request.
+              // Hashing and file IO happen only after transaction completion.
+              encodeRawEntry(entry,{budget});snapshot[name].push(entry);row.continue();
+            }catch(error){abort(error);}
+          };
+        }
+      }catch(error){abort(error);}
+    });},
     async exportProjects(){return transaction(['projects'],'readonly',(tx,done,abort)=>checkedRequest(tx.objectStore('projects').getAll(),rows=>done(rows.map(validateProject)),abort));},
     async exportLegacyProjects(){return transaction(['meta'],'readonly',(tx,done,abort)=>checkedRequest(tx.objectStore('meta').getAll(),rows=>done(rows.filter(row=>typeof row.key==='string'&&row.key.startsWith(legacyBackupPrefix)).map(row=>validateProject(row.value))),abort));},
     async list(){return transaction(['projects'],'readonly',(tx,done)=>{const request=tx.objectStore('projects').getAll();request.onsuccess=()=>done(request.result.map(raw=>{

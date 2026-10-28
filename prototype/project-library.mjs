@@ -1,5 +1,6 @@
 import {openProjectStore} from './project-store.mjs';
 import {makeProject,projectSchemaVersion,parseProjectArchive,serializeProjectArchive,MAX_ARCHIVE_BYTES} from './project-data.mjs';
+import {serializeRawBackup,verifyRawReadback,encodeRawValue,RAW_LIMITS,RawBackupError} from './project-raw-backup.mjs';
 
 // DTO object key order is irrelevant; every saved user value must agree.
 function sameValues(a,b){
@@ -26,6 +27,9 @@ export async function mountProjectLibrary({form,workspace}){
   <button id="project-retry" type="button" hidden>Повторить сохранение</button>
   <h3>Резервные копии</h3><p class="hint">Объекты хранятся в этом браузере. Очистка его данных может удалить объекты. Сохраняйте копии JSON.</p>
   <div class="project-actions"><button id="project-backup" type="button">Резервная копия всех</button><button id="project-import" type="button">Импорт JSON</button></div>
+  <details id="project-raw-section"><summary>Полная копия исходных записей</summary><p class="hint">Сохраняет все поддерживаемые типы значений, включая неизвестные поля и служебные записи. Сначала сохраните правки. Этот файл не предназначен для обычного импорта JSON. Повреждённые объекты могут сохраниться в копии, но их восстановление не подтверждено.</p>
+  <div class="project-actions"><button id="project-raw-download" type="button">Скачать исходные записи</button><button id="project-raw-check" type="button" disabled>Выбрать скачанный файл и проверить</button><button id="project-raw-cancel" type="button" disabled>Отменить проверку</button></div>
+  <p id="project-raw-state" class="hint" role="status" aria-live="polite">Копия ещё не проверена.</p><input id="project-raw-file" type="file" accept="application/json,.json" hidden></details>
   <details><summary>Возврат к прежней версии</summary><p class="hint">Объекты с новым обмером требуют обновлённого приложения. Перед первым сохранением нового обмера старого объекта его прежняя версия резервируется отдельно. Эта копия не включает последующие правки.</p><button id="project-legacy-backup" type="button">Копия до нового обмера</button></details>
   <input id="project-file" type="file" accept="application/json,.json" hidden>
   <details><summary>О хранении данных</summary><p class="hint">Удаление профиля или приложения вместе с данными и смена адреса могут удалить объекты. Полная копия создаётся после сохранения правок. При конфликте или ошибке сохранения выгрузите черновик кнопкой «Объект в JSON». Импорт добавляет отдельные копии. Файл не подтверждает пригодность расчёта для заказа.</p>
@@ -35,7 +39,7 @@ export async function mountProjectLibrary({form,workspace}){
   let returnFocus=null,bodyOverflow='',scrollLocked=false;
   function showPanel(){if(panel.open)return;returnFocus=document.activeElement;bodyOverflow=document.body.style.overflow;scrollLocked=true;document.body.style.overflow='hidden';panel.showModal();$('project-library-close').focus();}
   function restoreFocus(){if(panel.open||!scrollLocked)return;scrollLocked=false;document.body.style.overflow=bodyOverflow;(returnFocus?.isConnected?returnFocus:opener).focus({preventScroll:true});}
-  function closePanel(){panel.close();restoreFocus();}
+  function closePanel(){if(rawPaused){if(!rawChecking)cancelRaw();return;}panel.close();restoreFocus();}
   opener.addEventListener('click',showPanel);$('project-library-close').addEventListener('click',closePanel);panel.addEventListener('close',restoreFocus);
   panel.addEventListener('cancel',event=>{event.preventDefault();closePanel();});
   panel.addEventListener('keydown',event=>{
@@ -50,6 +54,7 @@ export async function mountProjectLibrary({form,workspace}){
   // Native modal dialog supplies keyboard focus containment and Escape; scrolling
   // is contained separately so touch/wheel cannot move the calculator behind it.
   let store=null,active=null,stored=false,dirty=false,conflict=false,restoring=true,busy=false,version=0,timer=null,pending=null,saveError=null;
+  let rawPaused=false,rawChecking=false,rawReceipt=null,rawUnlock=null;
   function state(text){$('project-save-state').textContent=text;}
   function error(e){$('project-error').hidden=false;$('project-error').textContent=e.message??String(e);$('project-retry').hidden=false;showPanel();}
   function clearError(){$('project-error').hidden=true;$('project-error').textContent='';$('project-retry').hidden=true;}
@@ -61,7 +66,7 @@ export async function mountProjectLibrary({form,workspace}){
     if(!active){active=makeProject({name:'Объект 1',data:form.defaults()});stored=false;title();}
     active.data=data;active.schemaVersion=projectSchemaVersion(data);version++;dirty=true;state('Есть несохранённые изменения');schedule();
   }
-  function schedule(){clearTimeout(timer);if(!conflict)timer=setTimeout(()=>void flush(),300);}
+  function schedule(){clearTimeout(timer);if(!conflict&&!rawPaused)timer=setTimeout(()=>void flush(),300);}
   async function connect(){if(!store)store=await openProjectStore();return store;}
   async function refresh(selected){
     const list=await store.list(),choice=selected??($('project-list').value||active?.id);$('project-list').replaceChildren();
@@ -70,6 +75,7 @@ export async function mountProjectLibrary({form,workspace}){
     $('project-open').disabled=!list.length;$('project-backup').disabled=!list.length&&!active;
   }
   async function flush(){
+    if(rawPaused)return false;
     clearTimeout(timer);
     if(pending){const ok=await pending;return ok&&dirty?flush():ok;}
     if(!dirty)return true;if(conflict)return false;
@@ -109,6 +115,68 @@ export async function mountProjectLibrary({form,workspace}){
     try{await fn();}catch(e){error(e);}finally{busy=false;controls.inert=false;buttons.forEach((b,i)=>b.disabled=disabled[i]);$('project-open').disabled=!$('project-list').options.length;$('project-backup').disabled=!$('project-list').options.length&&!active;}
   }
   const on=(id,fn)=>$(id).addEventListener('click',()=>void action(fn));
+  function rawState(code,text){$('project-raw-state').dataset.state=code;$('project-raw-state').textContent=text;}
+  function releaseRaw(){
+    rawChecking=false;rawPaused=false;
+    const unlock=rawUnlock;rawUnlock=null;unlock?.();
+    $('project-raw-check').disabled=!rawReceipt;$('project-raw-cancel').disabled=!rawReceipt;
+    if(dirty&&!pending&&!conflict&&!saveError)schedule();
+  }
+  function cancelRaw(){rawReceipt=null;rawState('STOP_FILE','Проверка отменена. Копия не подтверждена.');releaseRaw();}
+  function lockRaw(){
+    if(busy||restoring||rawPaused)throw new RawBackupError('Дождитесь завершения текущего действия.','STOP_DRAFT');
+    // Synchronous guard precedes every await, native file picker and download.
+    rawPaused=true;rawChecking=true;clearTimeout(timer);busy=true;
+    const previousFocus=document.activeElement,previousInert=controls.inert;
+    const buttons=[...panel.querySelectorAll('button,input,select')],disabled=buttons.map(b=>b.disabled);
+    controls.inert=true;buttons.forEach(b=>b.disabled=true);
+    rawUnlock=()=>{busy=false;controls.inert=previousInert;buttons.forEach((b,i)=>b.disabled=disabled[i]);if(previousFocus?.isConnected&&!previousFocus.disabled)previousFocus.focus({preventScroll:true});};
+  }
+  function cleanRawDraft(){
+    if(dirty||pending||conflict||saveError||restoring)throw new RawBackupError('Есть несохранённые правки, ошибка или конфликт. Сначала завершите обычное сохранение либо сохраните правки отдельной копией.','STOP_DRAFT');
+    const captured=encodeRawValue(form.capture());
+    if(active){
+      if(!stored||captured!==encodeRawValue(active.data)||$('project-name').value!==active.name)throw new RawBackupError('Открытые данные не совпадают с сохранённым объектом.','STOP_DRAFT');
+    }else if(captured!==encodeRawValue(form.defaults())||$('project-name').value!=='')throw new RawBackupError('Не удалось однозначно определить текущий объект.','STOP_DRAFT');
+    if(!store)throw new RawBackupError('Открытое хранилище недоступно. Копия не создана.','STOP_INCOMPLETE');
+  }
+  $('project-raw-download').addEventListener('click',()=>void (async()=>{
+    if(rawPaused||busy)return;
+    try{
+      lockRaw();rawReceipt=null;cleanRawDraft();const stamp=version;
+      const snapshot=await store.readRawSnapshot();cleanRawDraft();
+      if(version!==stamp)throw new RawBackupError('Текущий объект изменился во время чтения.','STOP_DRAFT');
+      if(active){
+        const saved=snapshot.projects.find(entry=>entry.key===active.id);
+        if(!saved||encodeRawValue(saved.value)!==encodeRawValue(active))throw new RawBackupError('Объект изменён или удалён в другом окне. Откройте актуальную версию после сохранения своих правок.','STOP_CAS');
+      }
+      const receipt=await serializeRawBackup(snapshot,{source:{origin:location.origin,profileRef:'UNKNOWN',evidenceKind:'CURRENT_BROWSER_ORIGIN_PROFILE_UNVERIFIED',readerBuild:document.querySelector('meta[name="roof-build"]')?.content??'UNKNOWN',readerHash:'UNKNOWN',serviceWorker:navigator.serviceWorker?.controller?.scriptURL??'NONE',baselineSha256:'6cbc88d336dceffe6f752676ad899562d241742e2e1689c74b3c7f407e0976ab'},draft:active?{state:'CLEAN_MATCH',key:active.id,revision:active.revision,localStamp:stamp}:{state:'NONE'}});
+      rawReceipt={...receipt,localStamp:stamp};
+      const url=URL.createObjectURL(new Blob([receipt.bytes],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='roofcalc-raw-backup.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      rawState('AWAITING_READBACK','Выберите скачанный файл для проверки. SHA-256: '+receipt.sha256+'. Другие окна и принадлежность профиля не проверены.');
+    }catch(e){rawReceipt=null;rawState(e.code??'STOP_INCOMPLETE','Копия не подтверждена: '+e.message);}
+    finally{releaseRaw();}
+  })());
+  $('project-raw-check').addEventListener('click',()=>{
+    if(!rawReceipt||rawPaused||busy)return;
+    try{lockRaw();cleanRawDraft();if(version!==rawReceipt.localStamp)throw new RawBackupError('После создания снимка объект изменился. Создайте новую копию.','STOP_DRAFT');rawChecking=false;$('project-raw-cancel').disabled=false;$('project-raw-file').disabled=false;$('project-raw-file').value='';$('project-raw-file').click();}
+    catch(e){rawState(e.code??'STOP_FILE','Копия не подтверждена: '+e.message);releaseRaw();}
+  });
+  $('project-raw-cancel').addEventListener('click',()=>{if(!rawChecking)cancelRaw();});
+  $('project-raw-file').addEventListener('cancel',cancelRaw);
+  $('project-raw-file').addEventListener('change',()=>void(async()=>{
+    const file=$('project-raw-file').files[0];$('project-raw-file').value='';
+    if(!file){cancelRaw();return;}
+    rawChecking=true;$('project-raw-cancel').disabled=true;
+    try{
+      if(!rawPaused||!rawReceipt)throw new RawBackupError('Сначала скачайте новую копию в этом окне.','STOP_FILE');
+      if(file.size>RAW_LIMITS.fileBytes)throw new RawBackupError('Файл превышает допустимый размер.','STOP_LIMIT');
+      const verified=await verifyRawReadback(new Uint8Array(await file.arrayBuffer()),rawReceipt);
+      $('project-raw-state').dataset.sourceIdentity=verified.sourceIdentityStatus;
+      rawState(verified.status,'Файл проверен: все исходные поля совпадают со снимком. SHA-256: '+verified.sha256+'. Это проверка копии на момент чтения; восстановление повреждённых записей, другие окна и исходный профиль не подтверждены.');rawReceipt=null;
+    }catch(e){rawState(e.code??'STOP_FILE','Копия не подтверждена: '+e.message);}
+    finally{releaseRaw();}
+  })());
   on('project-new',async()=>{
     if(!await flush())return;await connect();
     const project=await store.create({name:'Новый объект',data:form.defaults()});await activate(project);$('project-name').focus();$('project-name').select();
@@ -172,7 +240,7 @@ export async function mountProjectLibrary({form,workspace}){
   });
   controls.addEventListener('input',changed);controls.addEventListener('change',changed);
   controls.addEventListener('click',e=>{if(e.target.closest('button'))queueMicrotask(changed);});
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&!restoring)void flush();});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&!restoring&&!rawPaused)void flush();});
   // An unload prompt is supplemental; asynchronous work is committed during editing.
   addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
   $('project-persist').addEventListener('click',async()=>{

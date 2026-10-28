@@ -79,6 +79,80 @@ export async function runProjectStoreChecks({indexedDB=globalThis.indexedDB}={})
     return results;
   }finally{first?.close();second?.close();await deleteDatabase();}
 }
+// D1-RAW checks retain their isolated synthetic databases for evidence; no
+// deleteDatabase/clear operation is part of the raw-backup path or this runner.
+export async function runRawSnapshotStoreChecks({indexedDB=globalThis.indexedDB}={}){
+  const results=[],connections=[],report=name=>results.push({name,passed:true});
+  const nativeOpen=(name,upgrade)=>new Promise((resolve,reject)=>{
+    const request=indexedDB.open(name,1);request.onupgradeneeded=()=>upgrade?.(request.result,request.transaction);
+    request.onsuccess=()=>{connections.push(request.result);resolve(request.result);};request.onerror=()=>reject(request.error);
+  });
+  const write=(db,run)=>new Promise((resolve,reject)=>{const tx=db.transaction(['projects','meta'],'readwrite');run(tx);tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);});
+  const read=db=>new Promise((resolve,reject)=>{
+    const tx=db.transaction(['projects','meta'],'readonly'),rows={projects:[],meta:[]};
+    for(const name of ['projects','meta']){const request=tx.objectStore(name).openCursor();request.onsuccess=()=>{const c=request.result;if(c){rows[name].push({key:c.primaryKey,value:c.value});c.continue();}};}
+    tx.oncomplete=()=>resolve(rows);tx.onabort=()=>reject(tx.error);
+  });
+  let source;
+  try{
+    const name='roofcalc-raw-storage-test-'+crypto.randomUUID();source=await openProjectStore({indexedDB,name});
+    const db=await nativeOpen(name),good=makeProject({name:'RAW synthetic supported',data:input()});
+    const unknown=JSON.parse('{"id":"raw-future","revision":0,"future":{"__proto__":{"polluted":"inert"},"constructor":"data","prototype":[null,false,42]}}');
+    await write(db,tx=>{
+      const projects=tx.objectStore('projects'),meta=tx.objectStore('meta');projects.add(good);projects.add(unknown);
+      projects.add({id:17,payload:'numeric key'});projects.add({id:[2,'array'],payload:{missingIsAbsent:true}});
+      meta.add({key:'lastId',value:good.id,unknown:'keep'});meta.add({key:'survey-v1-backup:'+good.id,value:good,extra:{untouched:true}});
+    });
+    const before=await read(db),snapshot=await source.readRawSnapshot();same({projects:snapshot.projects,meta:snapshot.meta},before);
+    check(snapshot.source.dbName===name&&snapshot.source.dbVersion===1,'Raw source descriptor differs');
+    same(snapshot.source.stores,[{name:'projects',keyPath:'id',autoIncrement:false,indexes:[]},{name:'meta',keyPath:'key',autoIncrement:false,indexes:[]}]);
+    check(snapshot.times.requestedAt<=snapshot.times.startedAt&&snapshot.times.startedAt<=snapshot.times.completedAt,'Raw snapshot times out of order');
+    check(snapshot.projects.some(e=>e.key===17)&&snapshot.projects.some(e=>Array.isArray(e.key)),'Typed primary keys lost');
+    check(Object.hasOwn(snapshot.projects.find(e=>e.key==='raw-future').value.future,'__proto__'),'Dangerous own key lost');
+    same(await read(db),before);report('one readonly snapshot retains all typed keys, unknown fields, bad revision and legacy meta exactly');
+    // Numeric-key raw fixture sorts first and has no supported schemaVersion.
+    await rejects(()=>source.exportProjects(),'UNSUPPORTED_SCHEMA');same(await read(db),before);report('standard D1 export remains strict and does not modify raw rows');
+    const snapshotPromise=source.readRawSnapshot();
+    const nextGood={...good,name:'concurrent successor',revision:2};
+    const mutation=write(db,tx=>{
+      tx.objectStore('projects').put(nextGood);tx.objectStore('projects').delete('raw-future');tx.objectStore('projects').add({id:'raw-added',revision:0,added:true});
+      tx.objectStore('meta').put({key:'lastId',value:'raw-added',epoch:2});
+    });
+    const prior=await snapshotPromise;await mutation;same({projects:prior.projects,meta:prior.meta},before);
+    const after=await read(db),latest=await source.readRawSnapshot();same({projects:latest.projects,meta:latest.meta},after);
+    check(!latest.projects.some(e=>e.key==='raw-future')&&latest.projects.some(e=>e.key==='raw-added'),'Concurrent committed rows missing');
+    report('concurrent atomic update/delete/add produces the old complete snapshot then the new complete snapshot');
+    source.close();source=null;
+    for(const [label,value,code] of [['Date',new Date(0),'STOP_TYPE'],['NaN',NaN,'STOP_TYPE'],['undefined',undefined,'STOP_TYPE'],['BigInt',1n,'STOP_TYPE'],['Blob',new Blob(['synthetic']),'STOP_TYPE']]){
+      const badName='roofcalc-raw-type-'+crypto.randomUUID(),store=await openProjectStore({indexedDB,name:badName}),badDB=await nativeOpen(badName);
+      try{
+        await write(badDB,tx=>{tx.objectStore('projects').add({id:'raw-bad',payload:value});tx.objectStore('meta').add({key:'untouched',value:'original'});});
+        await rejects(()=>store.readRawSnapshot(),code);const saved=await read(badDB);
+        check(saved.projects.length===1&&saved.meta[0].value.value==='original','STOP changed source records');
+        const actual=saved.projects[0].value.payload;
+        check(label==='Date'?actual instanceof Date&&actual.getTime()===0:label==='Blob'?actual instanceof Blob&&await actual.text()==='synthetic':Object.is(actual,value),'STOP transformed unsupported value');
+        report(label+' causes complete refusal while preserving native source value');
+      }finally{store.close();}
+    }
+    for(const [label,key] of [['Date',new Date(0)],['binary',new Uint8Array([1,2,3]).buffer],['Infinity',Infinity]]){
+      const keyName='roofcalc-raw-key-'+crypto.randomUUID(),keyStore=await openProjectStore({indexedDB,name:keyName}),keyDB=await nativeOpen(keyName);
+      try{await write(keyDB,tx=>tx.objectStore('projects').add({id:key,synthetic:true}));await rejects(()=>keyStore.readRawSnapshot(),'STOP_TYPE');const saved=await read(keyDB);check(saved.projects.length===1&&indexedDB.cmp(saved.projects[0].key,key)===0,'STOP changed unsupported key');report('native '+label+' primary key causes complete type refusal and remains intact');}finally{keyStore.close();}
+    }
+    const aliasName='roofcalc-raw-alias-'+crypto.randomUUID(),aliasStore=await openProjectStore({indexedDB,name:aliasName}),aliasDB=await nativeOpen(aliasName),shared={synthetic:true};
+    try{await write(aliasDB,tx=>tx.objectStore('projects').add({id:'alias',left:shared,right:shared}));await rejects(()=>aliasStore.readRawSnapshot(),'STOP_STRUCTURE');const saved=await read(aliasDB);check(saved.projects[0].value.left===saved.projects[0].value.right,'Native alias identity lost');report('structured-clone alias refuses the complete backup without changing identity');}finally{aliasStore.close();}
+    const limitName='roofcalc-raw-limit-'+crypto.randomUUID(),limitStore=await openProjectStore({indexedDB,name:limitName}),limitDB=await nativeOpen(limitName);
+    try{await write(limitDB,tx=>{for(let i=0;i<201;i++)tx.objectStore('projects').add({id:'limit-'+i});});await rejects(()=>limitStore.readRawSnapshot(),'STOP_LIMIT');check((await read(limitDB)).projects.length===201,'Limit refusal removed source rows');report('201 projects causes a complete limit refusal with all source rows intact');}finally{limitStore.close();}
+    for(const variant of ['index','extra-store','wrong-key-path','auto-increment']){
+      const schemaName='roofcalc-raw-schema-'+crypto.randomUUID();
+      await nativeOpen(schemaName,db=>{
+        const projects=db.createObjectStore('projects',{keyPath:variant==='wrong-key-path'?'different':'id',autoIncrement:variant==='auto-increment'});db.createObjectStore('meta',{keyPath:'key'});
+        if(variant==='index')projects.createIndex('unexpected','name');if(variant==='extra-store')db.createObjectStore('unexpected');
+      });
+      const schemaStore=await openProjectStore({indexedDB,name:schemaName});try{await rejects(()=>schemaStore.readRawSnapshot(),'STOP_STRUCTURE');report('unknown source schema '+variant+' refuses without upgrade or write');}finally{schemaStore.close();}
+    }
+    return results;
+  }finally{source?.close();for(const db of connections)db.close();}
+}
 if(typeof process!=='undefined'&&process.versions?.node){
   const {default:test}=await import('node:test');
   test('IndexedDB unavailable produces a recoverable storage error',async()=>{await rejects(()=>openProjectStore({indexedDB:null}),'UNAVAILABLE');});
@@ -91,6 +165,21 @@ if(typeof process!=='undefined'&&process.versions?.node){
     let options;
     const fake={open(){const request={};queueMicrotask(()=>{request.result={close(){},transaction(stores,mode,settings){options=settings;throw new DOMException('Test stop','QuotaExceededError');}};request.onsuccess();});return request;}};
     const store=await openProjectStore({indexedDB:fake});await rejects(()=>store.create({name:'Strict draft',data:input()}),'QUOTA');check(options?.durability==='strict','Write did not request strict durability');store.close();
+  });
+  test('raw snapshot refuses an unknown source schema before creating any transaction',async()=>{
+    let transactions=0;
+    const fake={open(){const request={};queueMicrotask(()=>{request.result={version:1,objectStoreNames:['projects','meta','unexpected'],close(){},transaction(){transactions++;throw Error('Must not transact');}};request.onsuccess();});return request;}};
+    const store=await openProjectStore({indexedDB:fake});await rejects(()=>store.readRawSnapshot(),'STOP_STRUCTURE');check(transactions===0,'Unknown schema entered a transaction');store.close();
+  });
+  test('raw snapshot never reports a count/cursor mismatch as a complete backup',async()=>{
+    let observedMode,observedStores;
+    const fake={open(){const request={};queueMicrotask(()=>{
+      request.result={name:'synthetic-incomplete',version:1,objectStoreNames:['projects','meta'],close(){},transaction(stores,mode){
+        observedMode=mode;observedStores=stores;const requests={};
+        const tx={objectStore(name){return {keyPath:name==='projects'?'id':'key',autoIncrement:false,indexNames:[],count(){return requests[name+'Count']={result:name==='projects'?1:0};},openCursor(){return requests[name+'Cursor']={result:null};}};},abort(){queueMicrotask(()=>tx.onabort());}};
+        queueMicrotask(()=>{for(const name of ['projects','meta']){requests[name+'Count'].onsuccess();requests[name+'Cursor'].onsuccess();}tx.oncomplete();});return tx;
+      }};request.onsuccess();});return request;}};
+    const store=await openProjectStore({indexedDB:fake});await rejects(()=>store.readRawSnapshot(),'STOP_INCOMPLETE');check(observedMode==='readonly','Raw snapshot requested a write transaction');same(observedStores,['projects','meta']);store.close();
   });
   test('transactional project scenarios use a real browser IndexedDB',{skip:!globalThis.indexedDB},async()=>{await runProjectStoreChecks();});
 }
