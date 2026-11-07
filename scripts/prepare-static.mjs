@@ -12,6 +12,7 @@ export const runtimeFiles = [
   ...['standard-sheet-draft','standard-sheet-ui','trapezoid-stock-draft','trapezoid-stock-ui'].map(n=>'prototype/'+n+'.mjs'),
   ...['connected-stock-draft','connected-stock-ui'].map(n=>'prototype/'+n+'.mjs'),
   ...['source-allocation-draft','source-allocation-ui'].map(n=>'prototype/'+n+'.mjs'),
+  ...['metal-physical-draft','metal-physical-ui'].map(n=>'prototype/'+n+'.mjs'),
   'delivery/pwa-client.mjs'
 ];
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');

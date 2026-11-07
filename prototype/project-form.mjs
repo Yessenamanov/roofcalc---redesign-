@@ -1,7 +1,7 @@
 import {PROJECT_FIELD_IDS,validateProjectData} from './project-data.mjs';
 
 // Explicit, raw form DTO. No DOM, snapshots, results or executable content.
-export function createProjectForm({coverUI,surveyUI,setupConnectedParams,syncMode,invalidate,calculate,getSheetState,setSheetState}){
+export function createProjectForm({coverUI,surveyUI,metalUI,setupConnectedParams,syncMode,invalidate,calculate,getSheetState,setSheetState}){
   const $=id=>document.getElementById(id);
   const choices=new Map([...document.querySelectorAll('.controls select')].map(n=>[n.id,new Set([...n.options].map(o=>o.value))]));
   let retained={},retainedSurvey=null;
@@ -14,13 +14,18 @@ export function createProjectForm({coverUI,surveyUI,setupConnectedParams,syncMod
   }
   function capture(){
     const fields={...retained};
-    for(const id of PROJECT_FIELD_IDS){const input=$(id);if(input)fields[id]=input.value;}
+    for(const id of PROJECT_FIELD_IDS){
+      const input=$(id);if(!input)continue;
+      if(id==='metal-preset'&&input.value==='CUSTOM'&&fields.material!=='METAL_TILE'&&!Object.hasOwn(retained,id))continue;
+      fields[id]=input.value;
+    }
     retained={...fields};
     const survey=surveyUI?surveyUI.capture():retainedSurvey;
     return {fields,cover:coverUI.capture(),sheetState:getSheetState(),...(survey&&(retainedSurvey||!emptyManualSurvey(survey))?{survey:structuredClone(survey)}:{})};
   }
   const defaults=capture();
   function unsupported(){
+    if(metalUI?.active&&metalUI.presetIssue)return metalUI.presetIssue;
     const input=[...choices].find(([id,values])=>$(id)&&!values.has($(id).value));
     if(input)return 'Значение «'+$(input[0]).value+'» в поле «'+($(''+input[0]).labels?.[0]?.textContent??input[0])+'» больше не поддерживается. Выберите доступное значение. Черновик сохранён.';
     if($('material').value==='METAL_TILE'&&($('shape').value!=='CONNECTED'||!['CUSTOM','MP20'].includes($('mode').value)))return 'Для металлочерепицы выберите связанную форму крыши и пользовательский профиль. Черновик сохранён.';
@@ -41,6 +46,7 @@ export function createProjectForm({coverUI,surveyUI,setupConnectedParams,syncMod
     const all={...defaults.fields,...data.fields};
     for(const id of ['material','shape','mode','family'])put(id,all[id]);
     setupConnectedParams();
+    if(!Object.hasOwn(data.fields,'metal-preset'))put('metal-preset','CUSTOM');
     for(const [id,value]of Object.entries(all))put(id,value);
     coverUI.restore(data.cover);surveyUI?.restore(retainedSurvey);setSheetState(data.sheetState);syncMode();invalidate();
     calculate();

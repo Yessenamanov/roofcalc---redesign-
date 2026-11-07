@@ -98,16 +98,18 @@ export function withConnectedStandardSheets(base,{material='PROFILED_SHEET'}={})
       if(step!==null){const prev=L-step;if(!Number.isSafeInteger(L)||L%step||cmp(square,Q(L*L))>0n||min!==null&&L<min||prev>=Math.max(1,min??1)&&cmp(square,Q(prev*prev))<=0n)fail('Нарушен выбор длины '+id+'.');}
       else if(L!==Math.max(min??0,required))fail('Нарушен выбор длины без сетки '+id+'.');
       const trueR=num(R)*scale,retained=num(area(K))*scale,fresh=band(C,right,Math.min(u+G,width)),overlap=band(C,u,Math.min(right,u+G)),lapArea=num(area(overlap))*scale;
+      // The selector and its requirement use the same squared length.
+      const needsFinish=L>required;
       unique=add(unique,area(fresh));lap=add(lap,area(overlap));keptTotal=add(keptTotal,area(K));right=Math.min(u+G,width);
       assertNear(retained,r.retainedAreaMm2);assertNear(lapArea,r.lapAreaMm2);
       const offcuts=[],operations=[],sourceBlank={id:idCheck(id+'-B6000'),sheetId:id,lengthMm:6000,widthMm:G,polygon:[[0,0],[G,0],[G,6000],[0,6000]]};idCheck(id);
       const addOffcut=(kind,polygon,projected=null)=>{const ar=projected?num(area(projected))*scale:numericArea(polygon);if(ar>0)offcuts.push({id:idCheck(id+'-O'+(offcuts.length+1)),sheetId:id,sourceBlankId:sourceBlank.id,kind,polygon,areaMm2:ar,...(projected?{polygonUw:pointsDTO(projected),vScaleSquared:d.vScaleSquared}:{}),reusable:false});};
       if(L<6000)addOffcut('SOURCE_LENGTH',[[0,L],[G,L],[G,6000],[0,6000]]);
-      if(L>trueR)addOffcut('FINISH_LENGTH',[[0,trueR],[G,trueR],[G,L],[0,L]]);
+      if(needsFinish)addOffcut('FINISH_LENGTH',[[0,trueR],[G,trueR],[G,L],[0,L]]);
       for(const p of difference(rect(G,Z,R),K))addOffcut('CONTOUR_TRIM',surface(p,scale),p);
       const operation=(kind,from,to)=>operations.push({id:idCheck(id+'-C'+(operations.length+1)),sheetId:id,sourceBlankId:sourceBlank.id,kind,from,to,status:'UNVERIFIED'});
       if(L<6000)operation('SOURCE_LENGTH',[0,L],[G,L]);
-      if(L>trueR)operation('FINISH_LENGTH',[0,trueR],[G,trueR]);
+      if(needsFinish)operation('FINISH_LENGTH',[0,trueR],[G,trueR]);
       // Nominal contour segments only; no claim about machine sequence/reachability.
       for(let j=0;j<local.length;j++){const p=local[j],t=local[(j+1)%local.length];if(p[1]===0&&t[1]===0||p[0]===0&&t[0]===0||p[0]===G&&t[0]===G||p[1]===trueR&&t[1]===trueR)continue;operation('CONTOUR_TRIM',p,t);}
       const upper=local.filter(p=>p[1]>0).sort((a,b)=>a[0]-b[0]),markingPoints=upper.map((p,j)=>({id:String.fromCharCode(65+j),point:p,chartPoint:pointsDTO([K.find(k=>approx(num(k[0]),p[0])&&approx(num(k[1])*scale,p[1]))])[0],vScaleSquared:d.vScaleSquared}));

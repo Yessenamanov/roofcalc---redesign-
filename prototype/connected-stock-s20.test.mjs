@@ -35,6 +35,20 @@ test('S20 exact independent height and hip-run boundaries refuse whole roof, nev
  assert.throws(()=>stock(roof(s20Raw({},{maxMm:'4999'}))),/Общая закупка отклонена/);
 });
 
+test('corrective #4: S20 finishing cuts exist only when the selected length exceeds the requirement',()=>{
+ const s=stock(roof(s20Raw({},{stepMm:''})));
+ for(const id of ['F1-11','F3-01']){
+  const r=s.schedule.find(r=>r.id===id);
+  assert.equal(r.lengthMm,r.requiredCover.lengthMm);
+  assert.ok(!r.offcuts.some(o=>o.kind==='FINISH_LENGTH'),id);
+  assert.ok(!r.cutOperations.some(o=>o.kind==='FINISH_LENGTH'),id);
+ }
+ const r=stock(roof(s20Raw())).schedule.find(r=>r.id==='F2-01');
+ assert.ok(r.lengthMm>r.requiredCover.lengthMm);
+ near(r.offcuts.find(o=>o.kind==='FINISH_LENGTH').areaMm2,r.widthMm*(r.lengthMm-r.requiredCover.lengthMm));
+ assert.equal(r.cutOperations.filter(o=>o.kind==='FINISH_LENGTH').length,1);
+});
+
 const mutations={
  'missing F2':b=>b.drawings.splice(1,1), 'fake F4':b=>b.drawings.push({...b.drawings[0],faceId:'F4'}),
  'extra gable eave':b=>b.geometryInput.eaves.push(['E3','E0']), 'missing ridge':b=>b.edges.splice(b.edges.findIndex(e=>e.kind==='RIDGE'),1),

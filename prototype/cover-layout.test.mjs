@@ -9,6 +9,53 @@ const input=(id='S19',overrides={})=>{
   return {roof,boundary:boundaryFromEave(roof,'0','0'),material:'PROFILED_SHEET',metalProfile:null,rows:structuredClone(rowDefaults)};
 };
 const balance=r=>{const bound=r.validation.numericAreaErrorBoundMm2;for(const m of [r.metrics,...r.faces.map(f=>f.metrics)])assert.ok(Math.abs(m.grossAreaMm2-m.coverAreaMm2-m.sideLapAreaMm2-m.endLapAreaMm2-m.geometricCutAreaMm2-m.roundingAreaMm2)<=bound);};
+test('corrective #3: explicit trim prohibition covers diagonal cuts even with endpoints at the extrema',()=>{
+  const raw=input('S20',{params:{L:'1100',W:'800',r:'400',h:'300',c:'300'}});
+  raw.material='METAL_TILE';raw.rows.mode='WHOLE';
+  raw.metalProfile={...metalProfileDefaults,allowUpperTrim:'NO'};
+  assert.throws(()=>calculateCoverLayout(raw),/верхняя или диагональная подрезка/);
+  raw.metalProfile.allowUpperTrim='YES';
+  const allowed=calculateCoverLayout(raw);
+  assert.deepEqual(allowed.schedule.map(r=>r.id),['F1-01','F2-01','F3-01']);
+  assert.equal(allowed.schedule.find(r=>r.id==='F2-01').cuts.filter(c=>c.edge==='DIAGONAL').length,2);
+  balance(allowed);
+  const rectangular=input();
+  rectangular.material='METAL_TILE';rectangular.metalProfile={...metalProfileDefaults,allowUpperTrim:'NO'};
+  assert.deepEqual([...new Set(calculateCoverLayout(rectangular).schedule.flatMap(r=>r.cuts.map(c=>c.edge)))],['RIGHT']);
+});
+test('corrective #5: exact pitch boundary agrees in AUTO and WHOLE and supports split rows when required',()=>{
+  const raw=input();
+  raw.material='METAL_TILE';raw.metalProfile={...metalProfileDefaults};
+  raw.boundary=boundaryFromEave(raw.roof,'0.034','0.034');
+  raw.rows={...rowDefaults,mode:'WHOLE',endLapMm:'100',maxParts:'2',metalJoint:'ALIGNED_MODULE_STARTS'};
+  const whole=calculateCoverLayout(raw);assert.equal(whole.schedule.length,22);
+  raw.rows.mode='AUTO';
+  const auto=calculateCoverLayout(raw);
+  assert.deepEqual(auto.schedule,whole.schedule);
+  assert.deepEqual(auto.metrics,whole.metrics);
+  raw.metalProfile.maxMm='3400';
+  const split=calculateCoverLayout(raw);
+  assert.equal(split.joints.length,22);
+  for(const j of split.joints)assert.equal(j.endLapMm,100);
+  const upper=split.schedule.find(r=>r.id==='F1-01.2');
+  assert.equal(upper.origin.v,2449.966); // floor((5000 - 100) / 2 / 350) * 350 from the required eave.
+  balance(split);
+});
+test('corrective #6: impossible compound rows do not consume the search budget',()=>{
+  const raw=input('S19',{grossWidthMm:'250',workingWidthMm:'240'});
+  raw.roof.params.L='30000';
+  raw.rows.mode='WHOLE';const whole=calculateCoverLayout(raw);
+  assert.equal(whole.schedule.length,250);
+  raw.rows.mode='AUTO';
+  for(const [endLapMm,maxParts]of [['','8'],['0','8'],['100','1']]){
+    Object.assign(raw.rows,{endLapMm,maxParts});
+    const auto=calculateCoverLayout(raw);
+    assert.deepEqual(auto.schedule,whole.schedule);
+    assert.equal(auto.optimization.checkedCandidates,250);
+  }
+  Object.assign(raw.rows,{endLapMm:'100',maxParts:'8'});
+  assert.throws(()=>calculateCoverLayout(raw),/Лимит 4096 кандидатов/);
+});
 for(const id of ['S19','S20','S11','S12','S13'])test(id+' whole and compound cover all faces; material partition',()=>{
   const raw=input(id),a=calculateCoverLayout(raw);balance(a);assert.equal(a.faces.length,id==='S19'?2:id==='S20'?3:4);
   Object.assign(raw.roof,{minMm:'500',maxMm:'3000',stepMm:'10'});raw.rows.endLapMm='200';const b=calculateCoverLayout(raw);balance(b);

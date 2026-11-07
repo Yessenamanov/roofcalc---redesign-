@@ -12,6 +12,17 @@ test('schema helpers copy inputs and contain exactly editable IDs',()=>{
   const source=data(),validated=validateProjectData(source);source.cover.values.F1.eaveMm='changed';assert.equal(validated.cover.values.F1.eaveMm,'');
   assert.ok(PROJECT_FIELD_IDS.includes('metal-forbidden'));assert.ok(PROJECT_FIELD_IDS.includes('connected-c'));assert.ok(!PROJECT_FIELD_IDS.includes('cover-F1-eaveMm'));
 });
+test('metal preset is raw user choice, including unknown or contradictory saved values',()=>{
+  const choices=['GL_CLASSIC','GL_MODERN','GL_KAMEA','GL_KVINTA_PLUS','GL_QUADRO_PROFI','COUNTRY','CUSTOM','UNKNOWN_FAMILY'];
+  const rows=choices.map(id=>{
+    const raw=data();
+    Object.assign(raw.fields,{material:'METAL_TILE',family:'S20','metal-preset':id,'metal-grossWidthMm':'001180','metal-modulePhaseMm':''});
+    return makeProject({id,name:id,data:raw});
+  });
+  assert.deepEqual(parseProjectArchive(serializeProjectArchive(rows)),rows);
+  assert.ok(rows.every(row=>row.schemaVersion===1));
+  assert.ok(!Object.hasOwn(validateProject(project()).data.fields,'metal-preset'));
+});
 test('blank and whitespace object names round trip as unfinished user drafts',()=>{
   for(const name of ['', '   ']){const p={...project(),name};assert.deepEqual(parseProjectArchive(serializeProjectArchive([p])),[p]);}
 });

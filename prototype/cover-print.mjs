@@ -2,6 +2,7 @@ import {connectedTemplates} from './connected-roof-draft.mjs';
 import {explainCandidateFailure} from './cover-layout.mjs';
 import {PRELIMINARY_WARNING,roofingText,diagnosticText,fieldNames,faceLabel} from './roofing-language.mjs';
 import {renderStandardPrint,sheetNoun} from './standard-sheet-ui.mjs';
+import {renderMetalPrint} from './metal-physical-ui.mjs';
 const WARNING=PRELIMINARY_WARNING;
 const ROOT_ID='cover-print-root';
 const fmt=(v,d=3)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(numeric(v));
@@ -132,6 +133,7 @@ export function renderPrint(snapshot,drawingDOM=document.getElementById('drawing
   const root=n('main');root.id=ROOT_ID;root.setAttribute('aria-label','Предварительный расчёт для печати');root.dataset.diagnostics=JSON.stringify(snapshot?.diagnostics??snapshot?.validation?.diagnostics??[]);document.body.append(root);
   if(!printable(snapshot)){root.append(n('p',WARNING,'print-warning'),n('p','Актуального расчёта нет. Вернитесь к форме и выполните расчёт.'));return root;}
   if(snapshot.supply?.mode==='STANDARD_6000')return renderStandardPrint(root,snapshot);
+  if(renderMetalPrint(root,snapshot,snapshot.metalPreset?.label))return root;
   // Let the browser fill physical pages. A fixed row count wasted most of the
   // previous 29-page document and could not account for wrapped cut coordinates.
   root.append(n('p',WARNING,'print-warning print-running-warning'));
@@ -139,6 +141,7 @@ export function renderPrint(snapshot,drawingDOM=document.getElementById('drawing
   function flowTable(title,headers,rows,cls){if(!rows.length)return;const p=page(title);p.append(table(headers,rows,cls));return p;}
   const purchase=page('Предварительная закупочная ведомость');purchase.classList.add('print-purchase');
   purchase.append(n('p',WARNING,'print-warning'),n('p',snapshot.schedule.length+' '+sheetNoun(snapshot.schedule.length)+' под размер','print-purchase-total'));
+  if(snapshot.metalPreset)purchase.append(n('p','Профиль металлочерепицы: '+snapshot.metalPreset.label+' · '+snapshot.metalPreset.id));
   const purchaseGroups=new Map();for(const r of snapshot.schedule){const key=JSON.stringify([r.faceId,r.lengthMm]);if(!purchaseGroups.has(key))purchaseGroups.set(key,{faceId:r.faceId,lengthMm:r.lengthMm,count:0});purchaseGroups.get(key).count++;}
   purchase.append(table(['Скат','Количество','Длина заготовки, мм'],[...purchaseGroups.values()].map(g=>[faceLabel(g.faceId),g.count+' шт.',fmt(g.lengthMm,6)])));
   const purchaseMetrics=snapshot.metrics??snapshot.validation?.metrics;

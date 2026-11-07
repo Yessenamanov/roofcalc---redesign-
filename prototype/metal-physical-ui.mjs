@@ -1,0 +1,106 @@
+import {buildMetalPhysical} from './metal-physical-draft.mjs';
+const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
+const n=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+const v=(tag,a={},text)=>{const e=document.createElementNS(ns,tag);for(const [k,x]of Object.entries(a))e.setAttribute(k,String(x));if(text!==undefined)e.textContent=text;return e;};
+const f=(x,d=3)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(x);
+// Display-only rounding: actual polygons, selected lengths and IDs stay exact.
+const mm=x=>f(x,0);
+const approxMm=x=>x>0&&x<.5?'< 1':'≈ '+mm(x);
+const areaText=x=>{const area=x/1e6;if(area===0)return '0';if(area>0&&area<.0001)return '< 0,0001';return '≈ '+f(area,Math.abs(area)>=1?2:4);};
+const sq=x=>areaText(x)+' м²';
+const names={F1:'передняя трапеция',F2:'правый треугольник',F3:'задняя трапеция'};
+export const METAL_NOTE='DRAFT + UNVERIFIED_PROFILE. Геометрические длины не подтверждены для изготовления. Заказный экспорт закрыт; повторное применение остатков выключено; ширина реза неизвестна.';
+const UNKNOWN_PHASE='Положение ступеней неизвестно; линии модуля не размечены.';
+const widths=p=>'Полная / рабочая: '+f(p.grossWidthMm)+' / '+f(p.workingWidthMm)+' мм.';
+const phaseNote=p=>p.modulePhaseMm===null?UNKNOWN_PHASE:'Фаза '+f(p.modulePhaseMm)+' мм задана для условного M1. Линии модуля справочные.';
+const profileTitle=(p,presetLabel)=>presetLabel? 'Выбранный профиль: '+presetLabel : p.modulePhaseMm===null?'Свои размеры':'Условный M1';
+const points=p=>p.map(q=>q.join(',')).join(' ');
+let drawingSerial=0;
+function style(){if($('metal-physical-style'))return;const s=n('style');s.id='metal-physical-style';s.textContent=`
+.metal-physical-svg{display:block;width:100%;height:auto;font-family:"Segoe UI",Arial,sans-serif;max-height:620px}.metal-physical-svg .mp-piece{fill:#d8e7ef;stroke:#537b95;stroke-width:1.3}.metal-physical-svg [aria-current=true] .mp-piece{fill:#9bc4d9;stroke:#153c53;stroke-width:3}.metal-physical-svg [role=button]{cursor:pointer}.metal-physical-svg [role=button]:focus-visible{outline:2px solid #205a7d}.mp-info{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.mp-info dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 16px}.mp-info dt{color:var(--muted)}.mp-info dd{margin:0;font-weight:600}.mp-selected{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.mp-actions{display:flex;gap:12px;margin:12px 0}.mp-actions button{width:auto}.mp-picker{max-width:360px;margin:12px 0}.mp-unavailable{padding:12px 0;color:var(--amber)}.mp-face-counts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0}.mp-face-counts p{margin:0}.mp-summary-title{font-size:21px}.mp-removed-list{overflow-wrap:anywhere}.mp-view{min-width:0}.mp-view svg{min-width:0!important}.mp-selected h3{font-size:19px}.results[data-metal-physical=true] #optimization-summary{display:none}.results[data-metal-physical=true] .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.results[data-metal-physical=true] .metrics>div:nth-child(n+3){display:none}.results[data-metal-physical=true] .metrics.expanded>div{display:block}.results[data-metal-physical=true] .metrics dd{font-size:20px}.mp-print-page{break-before:page;break-inside:avoid}.mp-print-page:first-child{break-before:auto}.mp-print-page svg{width:273mm;height:132mm;max-height:none}.mp-print-page .mp-removed-list{font-size:9pt}.mp-print-page p{margin-bottom:2mm}
+.mp-scroll{overflow-x:auto}.mp-scroll svg{min-width:800px!important}
+@media(max-width:520px){.mp-info dl{display:block}.mp-info dd{margin:0 0 10px}.mp-actions{flex-wrap:wrap}.mp-actions button{flex:1}.mp-summary-title{font-size:19px}body[data-stage=result] .results[data-metal-physical=true] .metrics{grid-template-columns:1fr}.mp-face-counts{gap:6px 14px}}
+@media print{#cover-print-root.mp-print{font-size:9pt}#cover-print-root.mp-print h2{font-size:13pt}#cover-print-root.mp-print .mp-print-page{margin:0}#cover-print-root.mp-print table{font-size:9pt}#cover-print-root.mp-print .mp-print-intro table{margin-top:3mm}#cover-print-root.mp-print .mp-print-overview svg{height:143mm}}
+`;document.head.append(s);}
+function text(svg,x,y,value,size=17,attrs={}){svg.append(v('text',{x,y,'font-size':size,fill:'#223548',...attrs},value));}
+function group(root,row,p,select,selected){const g=v('g',{'data-sheet-id':row.sheetID,...(select?{role:'button',tabindex:0,'aria-label':'Лист '+row.sheetID,'aria-current':String(selected===row.sheetID)}:{})});g.append(v('title',{},row.sheetID),v('polygon',{points:points(p),class:'mp-piece'}));if(select){g.addEventListener('click',()=>select(row.sheetID));g.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(row.sheetID);}});}root.append(g);return g;}
+export function metalRoofSVG(s,physical,select,selected){
+  const root=v('svg',{viewBox:'0 0 1000 650',class:'metal-physical-svg mp-roof',role:'group','aria-label':'S20: три ската, '+physical.rows.length+' геометрических листов, общий план'}),vertices=s.geometryInput.model.vertices,L=Number(s.input.params.L),W=Number(s.input.params.W),k=Math.min(780/L,440/W),project=([x,y])=>[90+x*k,90+(W-y)*k];
+  for(const d of s.drawings){const a=vertices[d.eave[0]],b=vertices[d.eave[1]],len=Math.hypot(b[0]-a[0],b[1]-a[1]),du=(b[0]-a[0])/len,dv=(b[1]-a[1])/len,sc=Math.sqrt(Number(d.vScaleSquared.n)/Number(d.vScaleSquared.d));
+    for(const r of physical.rows.filter(r=>r.faceId===d.faceId)){const p=r.keptPolygon.map(([u,y])=>{u+=r.origin.u;return project([a[0]+du*u-dv*y/sc,a[1]+dv*u+du*y/sc]);}),g=group(root,r,p,select,selected),cx=p.reduce((n,q)=>n+q[0]/p.length,0),cy=p.reduce((n,q)=>n+q[1]/p.length,0);// Keep narrow edge sheets interactive without overlapping their printed IDs.
+    // Full IDs remain available in the picker, card and schedule.
+    const bboxWidth=Math.max(...p.map(q=>q[0]))-Math.min(...p.map(q=>q[0]));
+    const bboxHeight=Math.max(...p.map(q=>q[1]))-Math.min(...p.map(q=>q[1]));
+    if(bboxWidth>=38&&bboxHeight>=(d.faceId==='F2'?65:30))
+      g.append(v('text',{x:cx,y:cy,'font-size':14,'font-weight':650,'text-anchor':'middle',fill:'#173c51','pointer-events':'none',...(d.faceId==='F2'?{transform:`rotate(-90 ${cx} ${cy})`}:{})},r.sheetID));}
+    const [e0,e1]=d.eave.map(id=>project(vertices[id]));root.append(v('line',{x1:e0[0],y1:e0[1],x2:e1[0],y2:e1[1],stroke:'#237364','stroke-width':4,'pointer-events':'none'}));
+    const y=d.faceId==='F1'?e0[1]+30:d.faceId==='F3'?e0[1]-25:(e0[1]+e1[1])/2;text(root,d.faceId==='F2'?e0[0]+35:(e0[0]+e1[0])/2,y,d.faceId+' · '+d.eave.join('→'),17,{'text-anchor':'middle',...(d.faceId==='F2'?{transform:`rotate(90 ${e0[0]+35} ${y})`}:{})});
+  }
+  for(const edge of s.edges.filter(e=>e.kind!=='EXTERIOR')){const [a,b]=edge.vertexIds.map(id=>project(vertices[id]));root.append(v('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#173c51','stroke-width':edge.kind==='RIDGE'?4:2,'stroke-dasharray':edge.kind==='HIP'?'8 5':'none','pointer-events':'none'}));}
+  for(const [id,p]of Object.entries(vertices)){const q=project(p);text(root,q[0]-15,q[1]+(id.startsWith('R')?-14:22),id,15,{'pointer-events':'none'});}
+  text(root,90,585,'План сверху. Слева фронтон; четвёртого ската нет.',18);text(root,90,615,'Зелёный край: карниз. Пунктир: вальмы. Толстая линия: конёк.',17);return root;
+}
+export function metalFaceSVG(s,physical,faceId,select,selected){const d=s.drawings.find(d=>d.faceId===faceId),root=v('svg',{viewBox:'0 0 1000 560',class:'metal-physical-svg mp-face',role:'group','aria-label':faceId+' · истинная развёртка'}),k=Math.min(850/d.cover.width,350/d.cover.height),project=([x,y])=>[70+x*k,420-y*k];
+  text(root,65,32,faceId+' · '+names[faceId]+' · карниз '+d.eave.join('→'),20);for(const r of physical.rows.filter(r=>r.faceId===faceId)){const p=r.keptPolygon.map(([x,y])=>project([x+r.origin.u,y])),g=group(root,r,p,select,selected),cx=(r.origin.u+r.widthMm/2)*k+70,cy=475+(Number(r.sheetID.slice(-2))%2)*30;g.append(v('line',{x1:cx,y1:420,x2:cx,y2:cy-18,stroke:'#537b95'}),v('text',{x:cx,y:cy,'font-size':16,'text-anchor':'middle',fill:'#173c51'},r.sheetID));}text(root,65,550,'Карниз снизу · вверх по истинной поверхности ската ↑',18);return root;}
+export function metalCutSVG(r,p){const root=v('svg',{viewBox:'0 0 1000 600',class:'metal-physical-svg mp-cut',role:'img','aria-label':r.sheetID+' · условная огибающая и сохраняемый контур'}),k=Math.min(320/r.widthMm,420/r.lengthMm),left=135,bottom=500,project=([x,y])=>[left+x*k,bottom-y*k],draw=(p,a)=>root.append(v('polygon',{points:points(p.map(project)),...a})),uid=r.sheetID.replaceAll('-','')+'-hatch-'+(++drawingSerial);
+  const defs=v('defs'),pattern=v('pattern',{id:uid,width:8,height:8,patternUnits:'userSpaceOnUse'});pattern.append(v('rect',{width:8,height:8,fill:'#f3d4cc'}),v('path',{d:'M-2 2L2-2 M0 8L8 0 M6 10L10 6',stroke:'#9f4436','stroke-width':1}));defs.append(pattern);root.append(defs);
+  text(root,40,30,r.sheetID+' · '+names[r.faceId]+' · одна цельная деталь',21);draw(r.blank,{fill:'#f3f6f8',stroke:'#536779','stroke-width':1.4,'stroke-dasharray':'7 5'});
+  for(const o of r.removed)draw(o.polygon,{fill:`url(#${uid})`,stroke:'#b64032','stroke-width':1,'data-removed-id':o.id});draw(r.keptPolygon,{fill:'#d8e7ef',stroke:'#205a7d','stroke-width':2});for(const p of r.overlapPolygons)draw(p,{fill:'#316878','fill-opacity':.8});
+  for(const y of r.moduleLinesMm){const y0=bottom-y*k;root.append(v('line',{x1:left,x2:left+r.widthMm*k,y1:y0,y2:y0,stroke:'#456e85','stroke-width':1,'stroke-dasharray':'5 5','data-module-y':y}));}
+  for(const m of r.marks){const q=project([m.x,m.y]);root.append(v('circle',{cx:q[0],cy:q[1],r:4,fill:'#b64032'}));text(root,q[0]+(m.x===0?-25:10),q[1]-9,m.label,18);const dimX=m.x===0?left-45:left+r.widthMm*k+45;root.append(v('path',{d:`M${q[0]} ${q[1]}H${dimX}V${bottom}`,fill:'none',stroke:'#5a7180','stroke-width':.8,'stroke-dasharray':'3 3'}));}
+  text(root,75,540,'Карниз · 0 мм · вверх по скату ↑',17);text(root,120,570,'← полная ширина '+f(r.widthMm)+' мм →',17);
+  text(root,470,80,'Геометрическая длина '+approxMm(r.lengthMm)+' мм',21);text(root,470,112,widths(p),17);text(root,470,144,'? Верхнее заводское окончание неизвестно',17);text(root,470,176,'? Нижнее заводское окончание неизвестно',17);
+  text(root,470,225,'Точки от левого края и карниза, мм:',18);r.marks.forEach((m,i)=>text(root,470,255+i*29,m.label+': x = '+mm(m.x)+'; y '+approxMm(m.y),17));
+  const y=290+r.marks.length*29;text(root,470,y,'Шаг модуля '+f(p.modulePitchMm)+' мм · '+(p.modulePhaseMm===null?'фаза неизвестна':'условная фаза '+f(p.modulePhaseMm)+' мм'),17);text(root,470,y+30,p.modulePhaseMm===null?'Линии модуля не размечены.':'Модульный пунктир: справочные линии.',17);text(root,470,y+70,'Голубой: сохраняется. Тёмный: нахлёст.',17);text(root,470,y+100,'Штриховка: геометрически удаляется.',17);return root;}
+function table(headers,rows){const t=n('table'),head=n('thead'),tr=n('tr'),body=n('tbody');for(const h of headers)tr.append(n('th',h));head.append(tr);for(const row of rows){const tr=n('tr');for(const cell of row)tr.append(n('td',cell));body.append(tr);}t.append(head,body);return t;}
+function dimensions(r,p){const dl=n('dl');for(const [a,b]of [['Условная огибающая',f(r.widthMm)+' × '+approxMm(r.lengthMm)+' мм'],['Рабочая ширина',f(p.workingWidthMm)+' мм'],['Сохраняемый металл',sq(r.retainedAreaMm2)],['Удаляется геометрически',sq(r.removedAreaMm2)],...r.marks.map(m=>['Точка '+m.label,'x='+mm(m.x)+'; y '+approxMm(m.y)+' мм'])])dl.append(n('dt',a),n('dd',b));return dl;}
+function removedList(r){return n('p',r.removed.map(o=>o.id+': '+sq(o.areaMm2)).join('; ')||'Областей удаления нет.','mp-removed-list');}
+
+export function renderMetalPrint(root,s,presetLabel){
+  if(s.material!=='METAL_TILE')return false;
+  let p;try{p=buildMetalPhysical(s);}catch(e){if(e.code?.startsWith('UNSUPPORTED_'))return false;root.append(n('h1','Физическая ведомость закрыта'),n('p',e.message));return true;}
+  style();root.classList.add('mp-print');const page=(title,cls='')=>{const el=n('section',undefined,'mp-print-page '+cls);el.append(n('h2',title));root.append(el);return el;};
+  const profile=s.materialProfile;
+  const intro=page('Металлочерепица · предварительная ведомость','mp-print-intro');intro.append(n('h1',p.rows.length+' цельных геометрических листов · S20'),n('p',METAL_NOTE),n('p',profileTitle(profile,presetLabel)+'. '+widths(profile)+' Шаг модуля '+f(profile.modulePitchMm)+' мм. '+phaseNote(profile)),n('p','Сумма геометрических длин ≈ '+f(p.metrics.runningLengthMm/1000,3)+' м. Номинальное брутто '+sq(p.metrics.grossAreaMm2)+'.'),n('p','Сохраняется '+sq(p.metrics.retainedAreaMm2)+'; геометрически удаляется '+sq(p.metrics.removedAreaMm2)+'.'),n('p',s.faces.map(d=>d.faceId+': '+d.count+' шт.').join(' · ')));
+  intro.append(table(['Условная длина, мм','Количество','Листы'],s.groups.map(g=>[approxMm(g.lengthMm),String(g.count),g.ids.join(', ')])),n('p','Округление только для чтения. Заводские длины, окончания, замки, диагональные резы и крепление не подтверждены. Это не заявка на производство.'));
+  page('На крыше · все sheetID','mp-print-overview').append(metalRoofSVG(s,p));
+  const selected=$('mp-selected')?.dataset.sheetId,rows=[...p.rows].sort((a,b)=>Number(b.sheetID===selected)-Number(a.sheetID===selected));
+  for(const r of rows){const pg=page(r.sheetID+' · '+r.faceId+' · '+(r.sheetID===selected?'выбран на экране · ':'')+'геометрический раскрой');pg.dataset.printSheet=r.sheetID;pg.append(metalCutSVG(r,profile),n('p','Брутто '+sq(r.grossAreaMm2)+' = сохраняется '+sq(r.retainedAreaMm2)+' + удаляется '+sq(r.removedAreaMm2)+'. Боковой нахлёст '+sq(r.sideLapAreaMm2)+' входит в сохраняемый металл.'),removedList(r),n('p',r.edgeRisk+' Ширина реза UNKNOWN; повторное применение OFF.'));
+  }return true;
+}
+
+export function mountMetalPhysicalUI({getSnapshot,onSelect}){
+  style();let physical=null,source=null,presetLabel=null,header=null,selected=null,activeFace='F1',view='overview',oldCutLabel=null;
+  const cutButton=document.querySelector('button[data-view=cut]');
+  const example=n('button','Условный пример M1 · 1190/1100 мм');example.type='button';example.id='metal-example-m1';example.addEventListener('click',()=>{for(const [key,value]of Object.entries({grossWidthMm:'1190',workingWidthMm:'1100',modulePitchMm:'350',modulePhaseMm:'50'})){const e=$('metal-'+key);e.value=value;e.dispatchEvent(new Event('input',{bubbles:true}));}});const exampleDetails=n('details'),exampleTitle=n('summary','Тестовый пример');exampleDetails.append(exampleTitle,example,n('p','Пример вымышленный и не подходит для заказа.','hint'));$('metal-fields').append(exampleDetails);
+  function clear(){physical=null;source=null;presetLabel=null;selected=null;delete document.querySelector('.results').dataset.metalPhysical;document.querySelectorAll('[data-mp-owned]').forEach(e=>e.remove());if(header){$('schedule').closest('table').tHead.replaceWith(header);header=null;}if(oldCutLabel!==null){cutButton.textContent=oldCutLabel;oldCutLabel=null;}cutButton.hidden=true;}
+  function select(id){if(!physical||source!==getSnapshot())return;const r=physical.rows.find(r=>r.sheetID===id);if(!r)return;selected=id;activeFace=r.faceId;
+    $('drawing').querySelectorAll('[data-sheet-id]').forEach(e=>{e.setAttribute('aria-current',String(e.dataset.sheetId===id));e.setAttribute('aria-pressed',String(e.dataset.sheetId===id));});
+    const p=source.materialProfile;
+    $('selection').textContent=id+' · '+names[r.faceId]+' · '+f(r.widthMm)+' × '+approxMm(r.lengthMm)+' мм (условно)';
+    const panel=$('mp-selected');panel.dataset.sheetId=id;panel.replaceChildren(n('h3',id+' · '+names[r.faceId]),n('p','Геометрическая длина '+approxMm(r.lengthMm)+' мм. Изготовление не подтверждено.'),dimensions(r,p),n('p',phaseNote(p),'hint'));const actions=n('div',undefined,'mp-actions');for(const [label,action]of [['Показать резы',()=>document.querySelector('button[data-view=cut]').click()],['В ведомости',()=>$('show-selected-row').click()]]){const b=n('button',label);b.type='button';b.addEventListener('click',action);actions.append(b);}panel.append(actions,n('p',r.edgeRisk,'hint'));
+    const drawing=n('div',undefined,'mp-scroll');drawing.append(metalCutSVG(r,p));$('mp-cut').replaceChildren(n('h3',id+' · условный раскрой'),n('p',widths(p)+' Геометрическая длина '+approxMm(r.lengthMm)+' мм.'),drawing,removedList(r));$('mp-sheet-picker').value=id;setView(view,activeFace);
+  }
+  function setView(next,face){if(!physical||source!==getSnapshot())return false;view=next;activeFace=face??activeFace;for(const el of $('drawing').querySelectorAll('.mp-view'))el.hidden=el.dataset.mpView!==view||(view==='layout'&&el.dataset.faceId!==activeFace);
+    $('drawing-title').textContent={overview:'На крыше',layout:'Скат подробно',cut:'Лист и геометрические резы',schedule:'Предварительная ведомость'}[view];$('drawing-legend').hidden=true;$('drawing-help').hidden=view==='schedule';$('drawing-help').textContent='S20: F1 и F3 трапеции, F2 треугольник; слева фронтон. Карниз каждого ската снизу на развёртке. Длины по истинному скату. Выберите лист по ID.';
+    for(const o of $('mp-sheet-picker').options)o.hidden=view==='layout'&&o.dataset.faceId!==activeFace;
+    return true;
+  }
+  function render(s,chosenPresetLabel){
+    if(s.material!=='METAL_TILE')return false;
+    try{physical=buildMetalPhysical(s);}catch(e){const reason=n('p',e.message,'mp-unavailable');reason.dataset.mpOwned='true';reason.id='mp-unavailable';$('metrics').before(reason);if(e.code?.startsWith('UNSUPPORTED_'))return false;throw e;}
+    const p=s.materialProfile;
+    source=s;presetLabel=chosenPresetLabel;document.querySelector('.results').dataset.metalPhysical='true';header=$('schedule').closest('table').tHead.cloneNode(true);oldCutLabel=cutButton.textContent;cutButton.hidden=false;cutButton.textContent='Лист и резы';
+    $('explanation').textContent=profileTitle(p,presetLabel)+'. Длины изготовления, окончания и монтаж не подтверждены.';$('proof').replaceChildren(n('span','DRAFT + UNVERIFIED_PROFILE'),n('span','Заказный экспорт закрыт'));
+    $('metrics').replaceChildren();for(const [title,value]of [['Сумма геометрических длин','≈ '+f(s.metrics.runningLengthMm/1000,3)+' м'],['Номинальное брутто',sq(s.metrics.grossAreaMm2)],['Сохраняемый металл',sq(s.metrics.retainedAreaMm2)],['Геометрически удаляется',sq(s.metrics.removedAreaMm2)],['Боковые нахлёсты',sq(s.metrics.sideLapAreaMm2)]]){const e=n('div');e.append(n('dt',title),n('dd',value));$('metrics').append(e);}
+    const summary=n('div');summary.dataset.mpOwned='true';summary.append(n('h3',physical.rows.length+' цельных листов на три ската','mp-summary-title'));const counts=n('div',undefined,'mp-face-counts');for(const d of s.faces)counts.append(n('p',d.faceId+': '+d.count+' шт.'));summary.append(counts,n('p',widths(p)+' Геометрический размер требует проверки для изготовления.','hint'));$('metrics').before(summary);
+    $('draft-summary').replaceChildren();$('length-groups').replaceChildren(n('h3','Предварительные группы геометрических длин'));for(const g of s.groups)$('length-groups').append(n('p',approxMm(g.lengthMm)+' мм × '+g.count+' · '+g.ids.join(', '),'hint'));
+    $('profile').replaceChildren(n('p',METAL_NOTE),n('p','Шаг модуля '+f(p.modulePitchMm)+' мм. '+phaseNote(p)));
+    $('drawing').replaceChildren();const pick=n('div',undefined,'mp-picker'),label=n('label','Выбранный лист'),picker=n('select');label.htmlFor=picker.id='mp-sheet-picker';for(const r of physical.rows){const o=n('option',r.sheetID+' · '+names[r.faceId]);o.value=r.sheetID;o.dataset.faceId=r.faceId;picker.append(o);}picker.addEventListener('change',()=>onSelect(picker.value));pick.append(label,picker);$('drawing').append(pick);
+    const add=(view,child,face)=>{const el=n('div',undefined,'mp-view');el.dataset.mpView=view;if(face)el.dataset.faceId=face;el.append(child);$('drawing').append(el);return el;};add('overview',metalRoofSVG(s,physical,onSelect));for(const d of s.drawings)add('layout',metalFaceSVG(s,physical,d.faceId,onSelect),d.faceId);add('cut',n('div')).id='mp-cut';
+    const card=n('section',undefined,'mp-selected mp-info');card.id='mp-selected';card.dataset.mpOwned='true';card.setAttribute('aria-live','polite');$('drawing').after(card);
+    const t=$('schedule').closest('table'),h=n('thead'),hr=n('tr');for(const text of ['Лист','Скат','Условная длина, мм','Полная ширина, мм','Сохраняется, м²','Геометрически удаляется, м²'])hr.append(n('th',text));h.append(hr);t.tHead.replaceWith(h);$('schedule').replaceChildren();for(const r of physical.rows){const tr=n('tr');tr.dataset.sheetId=r.sheetID;tr.dataset.faceId=r.faceId;tr.dataset.ordered='true';const td=n('td'),b=n('button',r.sheetID);b.type='button';b.addEventListener('click',()=>onSelect(r.sheetID));td.append(b);tr.append(td,...[r.faceId,approxMm(r.lengthMm),f(r.widthMm),areaText(r.retainedAreaMm2),areaText(r.removedAreaMm2)].map(x=>n('td',x)));$('schedule').append(tr);}
+    $('schedule-note').textContent=METAL_NOTE;onSelect(s.schedule[0].id);return true;
+  }
+  return {render,select,setView,clear,get available(){return !!physical&&source===getSnapshot();},get presetLabel(){return this.available?presetLabel:null;}};
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {calculateConnectedRoofDraft,connectedDefaults} from './connected-roof-draft.mjs';
 import {withConnectedStandardSheets as stock,connectedStockSettings} from './connected-stock-draft.mjs';
 import {isConnectedStock,connectedContourNote} from './connected-stock-ui.mjs';
@@ -26,7 +26,6 @@ test('S12: all 38 immutable physical blanks match independent Main oracle by ID,
  assert.equal(new Set(ids).size,ids.length);assert.equal(ids.length,266);
  for(const f of oracle.faces){const d=s.drawings.find(d=>d.faceId===f.face);assert.deepEqual(d.eave,f.eave);assert.equal(d.sheets.length,f.count);near(s.faces.find(d=>d.faceId===f.face).metrics.coverAreaMm2,f.coverMm2);}
  near(s.metrics.coverAreaMm2,oracle.totals.roofAreaMm2);near(s.metrics.retainedAreaMm2,oracle.totals.retainedMm2);near(s.metrics.lapAreaMm2,oracle.totals.sideLapMm2);near(s.metrics.removedAreaMm2,oracle.totals.removedMm2);
- writeFileSync(new URL('../verification/stage18b/nominal-snapshot.json',import.meta.url),JSON.stringify(s,null,2));
 });
 test('S12 true length boundary 3968 PASS / 3969 selects 6010 and refuses whole roof, including no-grid',()=>{
  const a=stock(calculateConnectedRoofDraft(raw({h:'3968'})));assert.equal(Math.max(...a.schedule.map(r=>r.lengthMm)),6000);

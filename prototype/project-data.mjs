@@ -8,7 +8,7 @@ export const PROJECT_FIELD_IDS=Object.freeze([
   'shape','mode','rule','fault','width','slope1','slope2','gross-width','working-width','eave','ridge','min-length','max-length','step-length','supply-mode',
   'trap-bottom','trap-top','trap-height','trap-offset','material','family',
   ...['L','W','r','h','a','c'].map(k=>'connected-'+k),
-  ...['grossWidthMm','workingWidthMm','modulePitchMm','modulePhaseMm','minMm','maxMm','orderLengthStepMm','orderLengthOriginMm','lowerEndPhaseMm','upperEndPhaseMm','allowLowerTrim','allowUpperTrim','installationDirection','forbidden'].map(k=>'metal-'+k),
+  ...['preset','grossWidthMm','workingWidthMm','modulePitchMm','modulePhaseMm','minMm','maxMm','orderLengthStepMm','orderLengthOriginMm','lowerEndPhaseMm','upperEndPhaseMm','allowLowerTrim','allowUpperTrim','installationDirection','forbidden'].map(k=>'metal-'+k),
   ...['eave','ridge','mode','endLapMm','maxParts','metalJoint'].map(k=>'cover-'+k)
 ]);
 const fieldIds=new Set(PROJECT_FIELD_IDS),encoder=new TextEncoder();

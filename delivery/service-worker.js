@@ -1,6 +1,7 @@
 /* The builder replaces this single configuration token with a hashed allowlist. */
 const BUILD = __ROOF_BUILD__;
 const BASE = new URL('./', self.location.href);
+const INDEX = new URL('index.html', BASE);
 const PREFIX = 'roof-static-' + encodeURIComponent(BASE.pathname) + '-';
 const CACHE = PREFIX + BUILD.version;
 const MARKER = new URL('./.offline-complete', BASE).href;
@@ -44,8 +45,12 @@ self.addEventListener('activate', event => {
 
 function resourceURL(request) {
   const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== BASE.origin || url.search) return null;
-  if (url.href === BASE.href) return new URL('index.html', BASE).href;
+  if (request.method !== 'GET' || url.origin !== BASE.origin) return null;
+  if (request.mode === 'navigate' && (url.pathname === BASE.pathname || url.pathname === INDEX.pathname)) {
+    url.search = '';
+  }
+  if (url.search) return null;
+  if (url.href === BASE.href) return INDEX.href;
   return RESOURCES.has(url.href) ? url.href : null;
 }
 

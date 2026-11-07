@@ -1,7 +1,7 @@
 // Presentation and navigation only. The calculation snapshot stays the sole result.
 import {roofingText,faceLabel,diagnosticText} from './roofing-language.mjs';
 import {stockEdgeWarnings,sheetNoun} from './standard-sheet-ui.mjs';
-export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,coverUI,stockUI}={}){
+export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,coverUI,stockUI,physicalUI}={}){
   const $=id=>document.getElementById(id),make=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
   const controls=document.querySelector('.controls'),results=document.querySelector('.results');
   const inputError=make('p',undefined,'input-error invalid');inputError.id='input-error';inputError.hidden=true;inputError.tabIndex=-1;inputError.setAttribute('role','alert');controls.prepend(inputError);
@@ -46,7 +46,7 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
     }
   }
   function setView(next){
-    if(next==='cut'&&!getSnapshot()?.supply)next='overview';
+    if(next==='cut'&&!getSnapshot()?.supply&&!physicalUI?.available)next='overview';
     view=next;results.dataset.view=view;
     document.querySelectorAll('button[data-view]').forEach(b=>{const on=b.dataset.view===view;b.setAttribute('aria-pressed',String(on));});
     $('drawing-title').textContent=view==='overview'?'Общая крыша':'Раскладка по скатам';
@@ -55,6 +55,7 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
     updateDrawing();
   }
   function updateDrawing(){
+    if(physicalUI?.setView(view,faceId))return;
     if(stockUI?.setView(view,faceId))return;
     const drawing=$('drawing'),plan=drawing.querySelector('.connected-plan,.roof-plan');
     const faces=[...drawing.querySelectorAll('.face')];
@@ -76,7 +77,7 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
   }
   function sync(){
     const s=getSnapshot(),simulationRejected=!!s?.simulationStatus&&s.simulationStatus!=='SIMULATED_CANDIDATE_VALID';
-    if(view==='cut'&&!s?.supply)setView('overview');
+    if(view==='cut'&&!s?.supply&&!physicalUI?.available)setView('overview');
     results.dataset.supply=s?.supply?.mode??'';
     $('result-count').textContent=simulationRejected?'Нет раскладки':s?.schedule?.length?String(s.schedule.length)+' '+sheetNoun(s.schedule.length):'Нет расчёта';
     for(const row of $('schedule').rows)if(!row.dataset.ordered){row.insertBefore(row.cells[4],row.cells[1]);row.dataset.ordered='true';}
@@ -95,7 +96,7 @@ export function mountWorkspace({getSnapshot,calculate,selectSheet,selectFace,cov
     const failed=$('status').classList.contains('invalid')||s?.status==='INVALID';
     $('result-empty').hidden=!!s||failed;
     $('result-tools').hidden=!s?.schedule?.length||rejected;
-    $('status').textContent=rulesFailed?'Ограничения длины нарушены · печать закрыта':failed?'Расчёт не выполнен':rejected?'Раскладка не получена':s?'Предварительная раскладка'+(s.faces?.length?' · '+s.faces.length+' ската':'')+(s.joints?.length?' · '+s.joints.length+' стыка':''):'Размеры изменены. Пересчитайте кровлю';
+    $('status').textContent=rulesFailed?'Ограничения длины нарушены · печать закрыта':failed?'Расчёт не выполнен':rejected?'Раскладка не получена':s?'Предварительная раскладка'+(s.faces?.length?' · скатов: '+s.faces.length:'')+(s.joints?.length?' · стыков: '+s.joints.length:''):'Размеры изменены. Пересчитайте кровлю';
     if(rulesFailed){$('explanation').textContent='Есть листы, которые не соответствуют заданным ограничениям длины. Проверьте параметры материала. Ведомость показывает только математическую потребность.';document.querySelector('.limitations').open=true;}
     inputError.hidden=!failed&&!rejected&&!rulesFailed;inputError.textContent=inputError.hidden?'':$('explanation').textContent;
     recovery.hidden=!failed||$('status').dataset.diagnostic!=='INCOMPATIBLE_HIP_EAVES';

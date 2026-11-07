@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {calculateConnectedRoofDraft,connectedDefaults,connectedTemplates} from './connected-roof-draft.mjs';
 import {withConnectedStandardSheets as stock,connectedStockSettings} from './connected-stock-draft.mjs';
 import {isConnectedStock,connectedContourNote} from './connected-stock-ui.mjs';
@@ -27,7 +27,6 @@ test('S13 all 36 dedicated sources: immutable contours, exact squares, IDs, ever
  assert.equal(ids.length,new Set(ids).size);for(const k of ['coverAreaMm2','retainedAreaMm2','lapAreaMm2','removedAreaMm2','geometricCutAreaMm2','sourceLengthOffcutAreaMm2','finishingLengthOffcutAreaMm2'])near(s.metrics[k],oracle.metrics[k]);
  assert.deepEqual(s.edges,base.edges);assert.equal(s.edges.filter(e=>e.kind==='RIDGE').length,0);assert.equal(s.edges.filter(e=>e.kind==='HIP').length,4);assert.equal(s.edges.filter(e=>e.kind==='EXTERIOR').length,4);
  assert.deepEqual(Object.keys(s.geometryInput.model.vertices),['E0','E1','E2','E3','A']);assert.ok(s.drawings.every(d=>d.vertexIds.length===3));
- writeFileSync(new URL('../verification/stage18c/nominal-snapshot.json',import.meta.url),JSON.stringify(s,null,2));
 });
 test('S13 N13 historical geometry valid but whole stock rejects 6710; 3316/3317 exact 6000/6010 boundary',()=>{
  const b=calculateConnectedRoofDraft(raw({L:'12000'}));assert.equal(b.metrics.blankCount,38);assert.equal(Math.max(...b.schedule.map(r=>r.lengthMm)),6710);assert.equal(b.supply,undefined);

@@ -19,9 +19,9 @@ export function mountCoverControls({invalidate,getRoof}={}){
     return input;
   }
   field('eave','Общий выпуск за карниз, мм','0');
-  root.append(el('p','Задаётся по поверхности первого ската. Выпуски остальных скатов автоматически согласуются до общей высоты при каждом изменении размеров крыши. При разных уклонах их длины по поверхности различаются.','hint'));
+  root.append(el('p','Измерьте по поверхности первого ската. Для остальных скатов выпуск согласуется автоматически; при разных уклонах его длина может отличаться.','hint'));
   field('ridge','Отступ от конька по поверхности, мм','0');
-  root.append(el('p','От горизонтального конька вниз по поверхности ската до верхнего края покрытия. Исходные размеры крыши остаются прежними.','hint'));
+  root.append(el('p','Расстояние от конька до верхнего края листа, по поверхности ската.','hint'));
   const toggle=el('button','Задать параметры каждого ската');toggle.type='button';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','cover-individual');root.append(toggle,errorNote);
   const individual=el('div');individual.id='cover-individual';individual.hidden=true;root.append(individual);
   const formNote=el('p','Измеряйте выпуски и отступы по поверхности каждого ската. На соседних скатах выпуски должны сходиться на общем наклонном ребре.','hint');individual.append(formNote);
@@ -91,14 +91,14 @@ export function mountCoverControls({invalidate,getRoof}={}){
     confirmation.close();invalidate?.();root.dispatchEvent(new Event('change',{bubbles:true}));toggle.focus();
   });
   root.append(el('h3','Листы по длине'));
-  field('mode','Состав ряда','AUTO',root,[['AUTO','Проверить цельные и составные ряды'],['WHOLE','Только цельный лист']]);
+  field('mode','Листы по длине ската','AUTO',root,[['AUTO','Подобрать цельные или составные листы'],['WHOLE','Только цельный лист']]);
   field('endLapMm','Нахлёст по длине, мм','');
-  root.append(el('p','На сколько верхний лист перекрывает нижний вдоль ската. Пустое поле: нахлёст неизвестен, составной ряд не рассчитывается.','hint'));
+  root.append(el('p','На сколько верхний лист перекрывает нижний. Если не знаете, оставьте поле пустым: расчёт составных листов не выполняется.','hint'));
   field('maxParts','Максимум частей в ряду (1–8)','8');
   const metal=el('div');metal.id='cover-metal-joint';root.append(metal);
   field('metalJoint','Условие стыка в модели металлочерепицы','UNKNOWN',metal,[['UNKNOWN','Условие неизвестно · только геометрия'],['ALIGNED_MODULE_STARTS','Начала листов через целые модули']]);
   metal.append(el('p','Составные ряды металлочерепицы показывают геометрическую симуляцию. Общая фаза модуля не подтверждает заводской замок, допустимость торцов или монтаж.','hint'));
-  root.append(el('p','Без явного нахлёста составной ряд не принимается. Проверяется ограниченный набор вариантов; глобальный оптимум не доказан.','hint'));
+  root.append(el('p','Калькулятор проверяет несколько вариантов раскладки, но не гарантирует самый экономный.','hint'));
   $('connected-fields').after(root);
   return {
     capture(){

@@ -61,9 +61,12 @@ function worker(basePath, version, storage = new MemoryStorage()) {
     cacheName:'roof-static-'+encodeURIComponent(base.pathname)+'-'+version,
     marker:new URL('.offline-complete',base).href,
     install:() => lifecycle('install'), activate:() => lifecycle('activate'),
-    async request(path, options) {
+    async request(path, {mode, ...options} = {}) {
+      const request = new Request(new URL(path,base),options);
+      // Browsers create navigate requests; the Request constructor rejects that mode.
+      if (mode === 'navigate') Object.defineProperty(request,'mode',{value:mode});
       let response;
-      listeners.get('fetch')({request:new Request(new URL(path,base),options), respondWith:promise => {response=promise;}});
+      listeners.get('fetch')({request, respondWith:promise => {response=promise;}});
       return response === undefined ? undefined : await response;
     },
     async status(restore=false) {
@@ -74,6 +77,32 @@ function worker(basePath, version, storage = new MemoryStorage()) {
     }
   };
 }
+
+test('/app/: query navigation keeps HTML and modules on the active build across an update', async () => {
+  const old = worker('/app/','old'); await old.install(); await old.activate();
+  const current = worker('/app/','new',old.storage); await current.install();
+  const navigation = {mode:'navigate'};
+  const entries = ['./?reload=1','index.html?rev=1','./','./?'];
+  const paths = ['index.html','prototype/main.mjs'];
+  const published = path => new Response(current.files.get(path).body);
+  async function checkPair(active, entry) {
+    const html = await active.request(entry,navigation);
+    const module = await active.request(paths[1]);
+    assert.deepEqual([await (html ?? published(paths[0])).text(),await (module ?? published(paths[1])).text()],
+      paths.map(path => active.files.get(path).body), entry);
+    assert.ok(html && module, 'active worker must intercept both resources: '+entry);
+  }
+  // The server already publishes NEW; the browser still routes to OLD until activation.
+  for (const entry of entries) await checkPair(old,entry);
+  await current.activate();
+  for (const entry of entries) await checkPair(current,entry);
+
+  for (const path of ['account?next=1','prototype/main.mjs?rev=1','../?reload=1','/app?reload=1','https://other.example/app/?reload=1']) {
+    assert.equal(await current.request(path,navigation),undefined,path);
+  }
+  assert.equal(await current.request('./?reload=1'),undefined,'non-navigation fetch');
+  assert.equal(await current.request('./?reload=1',{method:'POST',body:'form',...navigation}),undefined,'POST navigation');
+});
 
 for (const scope of ['/', '/app/']) {
   test(`${scope}: complete preparation precedes readiness; update preserves an open old version`, async () => {

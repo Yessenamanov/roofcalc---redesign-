@@ -1,0 +1,8119 @@
+[
+  {
+    "family": "S20",
+    "key": "M1",
+    "roof": {
+      "template": "S20",
+      "params": {
+        "L": "12000",
+        "W": "8000",
+        "r": "4000",
+        "c": "3000",
+        "h": "3000"
+      },
+      "profile": "CUSTOM",
+      "grossWidthMm": "1190",
+      "workingWidthMm": "1100",
+      "minMm": "",
+      "maxMm": "",
+      "stepMm": ""
+    },
+    "metalProfile": {
+      "grossWidthMm": "1190",
+      "workingWidthMm": "1100",
+      "modulePitchMm": "350",
+      "modulePhaseMm": "50",
+      "minMm": "",
+      "maxMm": "",
+      "orderLengthStepMm": "",
+      "orderLengthOriginMm": "",
+      "lowerEndPhaseMm": "",
+      "upperEndPhaseMm": "",
+      "allowLowerTrim": "UNKNOWN",
+      "allowUpperTrim": "UNKNOWN",
+      "installationDirection": "UNKNOWN",
+      "forbiddenIntervals": []
+    },
+    "metrics": {
+      "blankCount": 30,
+      "runningLengthMm": 120769.19207379593,
+      "roofAreaMm2": 121970562.74847715,
+      "coverAreaMm2": 121970562.74847715,
+      "grossAreaMm2": 143715338.56781715,
+      "retainedAreaMm2": 131500882.65740809,
+      "sideLapAreaMm2": 9530319.908930942,
+      "endLapAreaMm2": 0,
+      "lapAreaMm2": 9530319.908930942,
+      "geometricCutAreaMm2": 12214455.910409074,
+      "roundingAreaMm2": 0,
+      "removedAreaMm2": 12214455.910409074,
+      "jointCount": 0
+    },
+    "status": "DRAFT",
+    "factoryStatus": "UNVERIFIED_PROFILE",
+    "orderExportAllowed": false,
+    "faces": [
+      {
+        "id": "F1",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            9000,
+            5000
+          ],
+          [
+            0,
+            5000
+          ]
+        ],
+        "count": 11
+      },
+      {
+        "id": "F2",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            8000,
+            0
+          ],
+          [
+            4000,
+            4242.640687119286
+          ]
+        ],
+        "count": 8
+      },
+      {
+        "id": "F3",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5000
+          ],
+          [
+            3000,
+            5000
+          ]
+        ],
+        "count": 11
+      }
+    ],
+    "rows": [
+      {
+        "id": "F1-01",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1190,
+            0
+          ],
+          [
+            1190,
+            5000
+          ],
+          [
+            0,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-02",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 1100,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1100,
+            0
+          ],
+          [
+            2290,
+            0
+          ],
+          [
+            2290,
+            5000
+          ],
+          [
+            1100,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-03",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 2200,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2200,
+            0
+          ],
+          [
+            3390,
+            0
+          ],
+          [
+            3390,
+            5000
+          ],
+          [
+            2200,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-04",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 3300,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3300,
+            0
+          ],
+          [
+            4490,
+            0
+          ],
+          [
+            4490,
+            5000
+          ],
+          [
+            3300,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-05",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 4400,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4400,
+            0
+          ],
+          [
+            5590,
+            0
+          ],
+          [
+            5590,
+            5000
+          ],
+          [
+            4400,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-06",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 5500,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5500,
+            0
+          ],
+          [
+            6690,
+            0
+          ],
+          [
+            6690,
+            5000
+          ],
+          [
+            5500,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-07",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 6600,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6600,
+            0
+          ],
+          [
+            7790,
+            0
+          ],
+          [
+            7790,
+            5000
+          ],
+          [
+            6600,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-08",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 7700,
+          "v": 0
+        },
+        "polygon": [
+          [
+            7700,
+            0
+          ],
+          [
+            8890,
+            0
+          ],
+          [
+            8890,
+            5000
+          ],
+          [
+            7700,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-09",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 8800,
+          "v": 0
+        },
+        "polygon": [
+          [
+            8800,
+            0
+          ],
+          [
+            9990,
+            0
+          ],
+          [
+            9990,
+            3350
+          ],
+          [
+            9000,
+            5000
+          ],
+          [
+            8800,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5133250,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-10",
+        "faceId": "F1",
+        "lengthMm": 3500,
+        "requiredLengthMm": 3500,
+        "origin": {
+          "u": 9900,
+          "v": 0
+        },
+        "polygon": [
+          [
+            9900,
+            0
+          ],
+          [
+            11090,
+            0
+          ],
+          [
+            11090,
+            1516.6666666666667
+          ],
+          [
+            9900,
+            3500
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200
+        ],
+        "retainedAreaMm2": 2984916.666666668,
+        "lapAreaMm2": 308250,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-11",
+        "faceId": "F1",
+        "lengthMm": 1666.6666666666667,
+        "requiredLengthMm": 1666.6666666666667,
+        "origin": {
+          "u": 11000,
+          "v": 0
+        },
+        "polygon": [
+          [
+            11000,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            11000,
+            1666.6666666666665
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450
+        ],
+        "retainedAreaMm2": 833333.333333334,
+        "lapAreaMm2": 143250,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-01",
+        "faceId": "F2",
+        "lengthMm": 1262.1856044179874,
+        "requiredLengthMm": 1262.1856044179874,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1190,
+            0
+          ],
+          [
+            1190,
+            1262.1856044179874
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100
+        ],
+        "retainedAreaMm2": 751000.4346287025,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-02",
+        "faceId": "F2",
+        "lengthMm": 2428.9117933757907,
+        "requiredLengthMm": 2428.9117933757907,
+        "origin": {
+          "u": 1100,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1100,
+            0
+          ],
+          [
+            2290,
+            0
+          ],
+          [
+            2290,
+            2428.911793375791
+          ],
+          [
+            1100,
+            1166.7261889578037
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150
+        ],
+        "retainedAreaMm2": 2139404.599488489,
+        "lapAreaMm2": 109301.03070191073,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-03",
+        "faceId": "F2",
+        "lengthMm": 3595.637982333594,
+        "requiredLengthMm": 3595.637982333594,
+        "origin": {
+          "u": 2200,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2200,
+            0
+          ],
+          [
+            3390,
+            0
+          ],
+          [
+            3390,
+            3595.6379823335947
+          ],
+          [
+            2200,
+            2333.452377915607
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550
+        ],
+        "retainedAreaMm2": 3527808.7643482755,
+        "lapAreaMm2": 214306.38770811306,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-04",
+        "faceId": "F2",
+        "lengthMm": 4242.640687119285,
+        "requiredLengthMm": 4242.640687119285,
+        "origin": {
+          "u": 3300,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3300,
+            0
+          ],
+          [
+            4490,
+            0
+          ],
+          [
+            4490,
+            3722.917202947173
+          ],
+          [
+            4000,
+            4242.640687119286
+          ],
+          [
+            3300,
+            3500.178566873411
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900
+        ],
+        "retainedAreaMm2": 4661548.421963723,
+        "lapAreaMm2": 319311.744714316,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-05",
+        "faceId": "F2",
+        "lengthMm": 3818.3766184073565,
+        "requiredLengthMm": 3818.3766184073565,
+        "origin": {
+          "u": 4400,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4400,
+            0
+          ],
+          [
+            5590,
+            0
+          ],
+          [
+            5590,
+            2556.19101398937
+          ],
+          [
+            4400,
+            3818.3766184073575
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550
+        ],
+        "retainedAreaMm2": 3792867.741276052,
+        "lapAreaMm2": 339358.2219609525,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-06",
+        "faceId": "F2",
+        "lengthMm": 2651.650429449553,
+        "requiredLengthMm": 2651.650429449553,
+        "origin": {
+          "u": 5500,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5500,
+            0
+          ],
+          [
+            6690,
+            0
+          ],
+          [
+            6690,
+            1389.464825031566
+          ],
+          [
+            5500,
+            2651.6504294495535
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500
+        ],
+        "retainedAreaMm2": 2404463.576416267,
+        "lapAreaMm2": 234352.86495475285,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-07",
+        "faceId": "F2",
+        "lengthMm": 1484.9242404917497,
+        "requiredLengthMm": 1484.9242404917497,
+        "origin": {
+          "u": 6600,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6600,
+            0
+          ],
+          [
+            7790,
+            0
+          ],
+          [
+            7790,
+            222.73863607376248
+          ],
+          [
+            6600,
+            1484.92424049175
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450
+        ],
+        "retainedAreaMm2": 1016059.4115564795,
+        "lapAreaMm2": 129347.5079485504,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-08",
+        "faceId": "F2",
+        "lengthMm": 318.1980515339464,
+        "requiredLengthMm": 318.1980515339464,
+        "origin": {
+          "u": 7700,
+          "v": 0
+        },
+        "polygon": [
+          [
+            7700,
+            0
+          ],
+          [
+            8000,
+            0
+          ],
+          [
+            7700,
+            318.1980515339464
+          ]
+        ],
+        "moduleLinesMm": [
+          50
+        ],
+        "retainedAreaMm2": 47729.70773009211,
+        "lapAreaMm2": 24342.150942347012,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-01",
+        "faceId": "F3",
+        "lengthMm": 1983.3333333333333,
+        "requiredLengthMm": 1983.3333333333333,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1190,
+            0
+          ],
+          [
+            1190,
+            1983.333333333333
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800
+        ],
+        "retainedAreaMm2": 1180083.3333333333,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-02",
+        "faceId": "F3",
+        "lengthMm": 3816.6666666666665,
+        "requiredLengthMm": 3816.6666666666665,
+        "origin": {
+          "u": 1100,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1100,
+            0
+          ],
+          [
+            2290,
+            0
+          ],
+          [
+            2290,
+            3816.666666666667
+          ],
+          [
+            1100,
+            1833.3333333333335
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550
+        ],
+        "retainedAreaMm2": 3361750.0000000005,
+        "lapAreaMm2": 171750.00000000012,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-03",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 2200,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2200,
+            0
+          ],
+          [
+            3390,
+            0
+          ],
+          [
+            3390,
+            5000
+          ],
+          [
+            3000,
+            5000
+          ],
+          [
+            2200,
+            3666.666666666667
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5416666.666666666,
+        "lapAreaMm2": 336750.00000000047,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-04",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 3300,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3300,
+            0
+          ],
+          [
+            4490,
+            0
+          ],
+          [
+            4490,
+            5000
+          ],
+          [
+            3300,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-05",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 4400,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4400,
+            0
+          ],
+          [
+            5590,
+            0
+          ],
+          [
+            5590,
+            5000
+          ],
+          [
+            4400,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-06",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 5500,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5500,
+            0
+          ],
+          [
+            6690,
+            0
+          ],
+          [
+            6690,
+            5000
+          ],
+          [
+            5500,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-07",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 6600,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6600,
+            0
+          ],
+          [
+            7790,
+            0
+          ],
+          [
+            7790,
+            5000
+          ],
+          [
+            6600,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-08",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 7700,
+          "v": 0
+        },
+        "polygon": [
+          [
+            7700,
+            0
+          ],
+          [
+            8890,
+            0
+          ],
+          [
+            8890,
+            5000
+          ],
+          [
+            7700,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-09",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 8800,
+          "v": 0
+        },
+        "polygon": [
+          [
+            8800,
+            0
+          ],
+          [
+            9990,
+            0
+          ],
+          [
+            9990,
+            5000
+          ],
+          [
+            8800,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-10",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 9900,
+          "v": 0
+        },
+        "polygon": [
+          [
+            9900,
+            0
+          ],
+          [
+            11090,
+            0
+          ],
+          [
+            11090,
+            5000
+          ],
+          [
+            9900,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-11",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 11000,
+          "v": 0
+        },
+        "polygon": [
+          [
+            11000,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5000
+          ],
+          [
+            11000,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5000000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      }
+    ]
+  },
+  {
+    "family": "S20",
+    "key": "M2",
+    "roof": {
+      "template": "S20",
+      "params": {
+        "L": "12000",
+        "W": "8000",
+        "r": "4000",
+        "c": "3000",
+        "h": "3000"
+      },
+      "profile": "CUSTOM",
+      "grossWidthMm": "1195",
+      "workingWidthMm": "1155",
+      "minMm": "",
+      "maxMm": "",
+      "stepMm": ""
+    },
+    "metalProfile": {
+      "grossWidthMm": "1195",
+      "workingWidthMm": "1155",
+      "modulePitchMm": "400",
+      "modulePhaseMm": "0",
+      "minMm": "",
+      "maxMm": "",
+      "orderLengthStepMm": "",
+      "orderLengthOriginMm": "",
+      "lowerEndPhaseMm": "",
+      "upperEndPhaseMm": "",
+      "allowLowerTrim": "UNKNOWN",
+      "allowUpperTrim": "UNKNOWN",
+      "installationDirection": "UNKNOWN",
+      "forbiddenIntervals": []
+    },
+    "metrics": {
+      "blankCount": 29,
+      "runningLengthMm": 117733.53487813067,
+      "roofAreaMm2": 121970562.74847715,
+      "coverAreaMm2": 121970562.74847715,
+      "grossAreaMm2": 140691574.17936614,
+      "retainedAreaMm2": 126098440.68062638,
+      "sideLapAreaMm2": 4127877.9321492407,
+      "endLapAreaMm2": 0,
+      "lapAreaMm2": 4127877.9321492407,
+      "geometricCutAreaMm2": 14593133.498739766,
+      "roundingAreaMm2": 0,
+      "removedAreaMm2": 14593133.498739766,
+      "jointCount": 0
+    },
+    "status": "DRAFT",
+    "factoryStatus": "UNVERIFIED_PROFILE",
+    "orderExportAllowed": false,
+    "faces": [
+      {
+        "id": "F1",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            9000,
+            5000
+          ],
+          [
+            0,
+            5000
+          ]
+        ],
+        "count": 11
+      },
+      {
+        "id": "F2",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            8000,
+            0
+          ],
+          [
+            4000,
+            4242.640687119286
+          ]
+        ],
+        "count": 7
+      },
+      {
+        "id": "F3",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5000
+          ],
+          [
+            3000,
+            5000
+          ]
+        ],
+        "count": 11
+      }
+    ],
+    "rows": [
+      {
+        "id": "F1-01",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1195,
+            0
+          ],
+          [
+            1195,
+            5000
+          ],
+          [
+            0,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-02",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 1155,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1155,
+            0
+          ],
+          [
+            2350,
+            0
+          ],
+          [
+            2350,
+            5000
+          ],
+          [
+            1155,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-03",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 2310,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2310,
+            0
+          ],
+          [
+            3505,
+            0
+          ],
+          [
+            3505,
+            5000
+          ],
+          [
+            2310,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-04",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 3465,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3465,
+            0
+          ],
+          [
+            4660,
+            0
+          ],
+          [
+            4660,
+            5000
+          ],
+          [
+            3465,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-05",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 4620,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4620,
+            0
+          ],
+          [
+            5815,
+            0
+          ],
+          [
+            5815,
+            5000
+          ],
+          [
+            4620,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-06",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 5775,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5775,
+            0
+          ],
+          [
+            6970,
+            0
+          ],
+          [
+            6970,
+            5000
+          ],
+          [
+            5775,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-07",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 6930,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6930,
+            0
+          ],
+          [
+            8125,
+            0
+          ],
+          [
+            8125,
+            5000
+          ],
+          [
+            6930,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-08",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 8085,
+          "v": 0
+        },
+        "polygon": [
+          [
+            8085,
+            0
+          ],
+          [
+            9280,
+            0
+          ],
+          [
+            9280,
+            4533.333333333333
+          ],
+          [
+            9000,
+            5000
+          ],
+          [
+            8085,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5909666.666666664,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-09",
+        "faceId": "F1",
+        "lengthMm": 4600,
+        "requiredLengthMm": 4600,
+        "origin": {
+          "u": 9240,
+          "v": 0
+        },
+        "polygon": [
+          [
+            9240,
+            0
+          ],
+          [
+            10435,
+            0
+          ],
+          [
+            10435,
+            2608.333333333333
+          ],
+          [
+            9240,
+            4600
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400
+        ],
+        "retainedAreaMm2": 4306979.166666664,
+        "lapAreaMm2": 182666.66666666418,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-10",
+        "faceId": "F1",
+        "lengthMm": 2675,
+        "requiredLengthMm": 2675,
+        "origin": {
+          "u": 10395,
+          "v": 0
+        },
+        "polygon": [
+          [
+            10395,
+            0
+          ],
+          [
+            11590,
+            0
+          ],
+          [
+            11590,
+            683.3333333333333
+          ],
+          [
+            10395,
+            2675
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400
+        ],
+        "retainedAreaMm2": 2006604.1666666642,
+        "lapAreaMm2": 105666.66666666791,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-11",
+        "faceId": "F1",
+        "lengthMm": 750,
+        "requiredLengthMm": 750,
+        "origin": {
+          "u": 11550,
+          "v": 0
+        },
+        "polygon": [
+          [
+            11550,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            11550,
+            750
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400
+        ],
+        "retainedAreaMm2": 168750,
+        "lapAreaMm2": 28666.666666666046,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-01",
+        "faceId": "F2",
+        "lengthMm": 1267.4889052768865,
+        "requiredLengthMm": 1267.4889052768865,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1195,
+            0
+          ],
+          [
+            1195,
+            1267.4889052768865
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200
+        ],
+        "retainedAreaMm2": 757324.6209029397,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-02",
+        "faceId": "F2",
+        "lengthMm": 2492.55140368258,
+        "requiredLengthMm": 2492.55140368258,
+        "origin": {
+          "u": 1155,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1155,
+            0
+          ],
+          [
+            2350,
+            0
+          ],
+          [
+            2350,
+            2492.5514036825803
+          ],
+          [
+            1155,
+            1225.0624984056935
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400
+        ],
+        "retainedAreaMm2": 2221274.3064977434,
+        "lapAreaMm2": 49851.028073651716,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-03",
+        "faceId": "F2",
+        "lengthMm": 3717.613902088274,
+        "requiredLengthMm": 3717.613902088274,
+        "origin": {
+          "u": 2310,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2310,
+            0
+          ],
+          [
+            3505,
+            0
+          ],
+          [
+            3505,
+            3717.6139020882742
+          ],
+          [
+            2310,
+            2450.1249968113875
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600
+        ],
+        "retainedAreaMm2": 3685223.9920925493,
+        "lapAreaMm2": 98853.52800988033,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-04",
+        "faceId": "F2",
+        "lengthMm": 4242.640687119285,
+        "requiredLengthMm": 4242.640687119285,
+        "origin": {
+          "u": 3465,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3465,
+            0
+          ],
+          [
+            4660,
+            0
+          ],
+          [
+            4660,
+            3542.6049737446037
+          ],
+          [
+            4000,
+            4242.640687119286
+          ],
+          [
+            3465,
+            3675.187495217081
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000
+        ],
+        "retainedAreaMm2": 4687150.106860062,
+        "lapAreaMm2": 147856.0279461071,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-05",
+        "faceId": "F2",
+        "lengthMm": 3585.031380615796,
+        "requiredLengthMm": 3585.031380615796,
+        "origin": {
+          "u": 4620,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4620,
+            0
+          ],
+          [
+            5815,
+            0
+          ],
+          [
+            5815,
+            2317.5424753389098
+          ],
+          [
+            4620,
+            3585.0313806157965
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200
+        ],
+        "retainedAreaMm2": 3526787.878932935,
+        "lapAreaMm2": 142552.7270872062,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-06",
+        "faceId": "F2",
+        "lengthMm": 2359.9688822101025,
+        "requiredLengthMm": 2359.9688822101025,
+        "origin": {
+          "u": 5775,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5775,
+            0
+          ],
+          [
+            6970,
+            0
+          ],
+          [
+            6970,
+            1092.479976933216
+          ],
+          [
+            5775,
+            2359.9688822101025
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000
+        ],
+        "retainedAreaMm2": 2062838.1933381315,
+        "lapAreaMm2": 93550.22715098038,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-07",
+        "faceId": "F2",
+        "lengthMm": 1134.9063838044087,
+        "requiredLengthMm": 1134.9063838044087,
+        "origin": {
+          "u": 6930,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6930,
+            0
+          ],
+          [
+            8000,
+            0
+          ],
+          [
+            6930,
+            1134.906383804409
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800
+        ],
+        "retainedAreaMm2": 607174.915335359,
+        "lapAreaMm2": 44547.727214751765,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-01",
+        "faceId": "F3",
+        "lengthMm": 1991.6666666666667,
+        "requiredLengthMm": 1991.6666666666667,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1195,
+            0
+          ],
+          [
+            1195,
+            1991.6666666666665
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600
+        ],
+        "retainedAreaMm2": 1190020.8333333333,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-02",
+        "faceId": "F3",
+        "lengthMm": 3916.6666666666665,
+        "requiredLengthMm": 3916.6666666666665,
+        "origin": {
+          "u": 1155,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1155,
+            0
+          ],
+          [
+            2350,
+            0
+          ],
+          [
+            2350,
+            3916.666666666667
+          ],
+          [
+            1155,
+            1925
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600
+        ],
+        "retainedAreaMm2": 3490395.833333334,
+        "lapAreaMm2": 78333.33333333302,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-03",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 2310,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2310,
+            0
+          ],
+          [
+            3505,
+            0
+          ],
+          [
+            3505,
+            5000
+          ],
+          [
+            3000,
+            5000
+          ],
+          [
+            2310,
+            3850
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5578250,
+        "lapAreaMm2": 155333.3333333321,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-04",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 3465,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3465,
+            0
+          ],
+          [
+            4660,
+            0
+          ],
+          [
+            4660,
+            5000
+          ],
+          [
+            3465,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-05",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 4620,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4620,
+            0
+          ],
+          [
+            5815,
+            0
+          ],
+          [
+            5815,
+            5000
+          ],
+          [
+            4620,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-06",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 5775,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5775,
+            0
+          ],
+          [
+            6970,
+            0
+          ],
+          [
+            6970,
+            5000
+          ],
+          [
+            5775,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-07",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 6930,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6930,
+            0
+          ],
+          [
+            8125,
+            0
+          ],
+          [
+            8125,
+            5000
+          ],
+          [
+            6930,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-08",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 8085,
+          "v": 0
+        },
+        "polygon": [
+          [
+            8085,
+            0
+          ],
+          [
+            9280,
+            0
+          ],
+          [
+            9280,
+            5000
+          ],
+          [
+            8085,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-09",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 9240,
+          "v": 0
+        },
+        "polygon": [
+          [
+            9240,
+            0
+          ],
+          [
+            10435,
+            0
+          ],
+          [
+            10435,
+            5000
+          ],
+          [
+            9240,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-10",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 10395,
+          "v": 0
+        },
+        "polygon": [
+          [
+            10395,
+            0
+          ],
+          [
+            11590,
+            0
+          ],
+          [
+            11590,
+            5000
+          ],
+          [
+            10395,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-11",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 11550,
+          "v": 0
+        },
+        "polygon": [
+          [
+            11550,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5000
+          ],
+          [
+            11550,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 2250000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      }
+    ]
+  },
+  {
+    "family": "S20",
+    "key": "SYN",
+    "roof": {
+      "template": "S20",
+      "params": {
+        "L": "12000",
+        "W": "8000",
+        "r": "4000",
+        "c": "3000",
+        "h": "3000"
+      },
+      "profile": "CUSTOM",
+      "grossWidthMm": "1150",
+      "workingWidthMm": "1100",
+      "minMm": "",
+      "maxMm": "",
+      "stepMm": ""
+    },
+    "metalProfile": {
+      "grossWidthMm": "1150",
+      "workingWidthMm": "1100",
+      "modulePitchMm": "350",
+      "modulePhaseMm": "50",
+      "minMm": "",
+      "maxMm": "",
+      "orderLengthStepMm": "",
+      "orderLengthOriginMm": "",
+      "lowerEndPhaseMm": "",
+      "upperEndPhaseMm": "",
+      "allowLowerTrim": "UNKNOWN",
+      "allowUpperTrim": "UNKNOWN",
+      "installationDirection": "UNKNOWN",
+      "forbiddenIntervals": []
+    },
+    "metrics": {
+      "blankCount": 30,
+      "runningLengthMm": 120508.57951984902,
+      "roofAreaMm2": 121970562.74847715,
+      "coverAreaMm2": 121970562.74847715,
+      "grossAreaMm2": 138584866.4478264,
+      "retainedAreaMm2": 127266245.58027723,
+      "sideLapAreaMm2": 5295682.831800079,
+      "endLapAreaMm2": 0,
+      "lapAreaMm2": 5295682.831800079,
+      "geometricCutAreaMm2": 11318620.867549147,
+      "roundingAreaMm2": 0,
+      "removedAreaMm2": 11318620.867549147,
+      "jointCount": 0
+    },
+    "status": "DRAFT",
+    "factoryStatus": "UNVERIFIED_PROFILE",
+    "orderExportAllowed": false,
+    "faces": [
+      {
+        "id": "F1",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            9000,
+            5000
+          ],
+          [
+            0,
+            5000
+          ]
+        ],
+        "count": 11
+      },
+      {
+        "id": "F2",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            8000,
+            0
+          ],
+          [
+            4000,
+            4242.640687119286
+          ]
+        ],
+        "count": 8
+      },
+      {
+        "id": "F3",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5000
+          ],
+          [
+            3000,
+            5000
+          ]
+        ],
+        "count": 11
+      }
+    ],
+    "rows": [
+      {
+        "id": "F1-01",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1150,
+            0
+          ],
+          [
+            1150,
+            5000
+          ],
+          [
+            0,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-02",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 1100,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1100,
+            0
+          ],
+          [
+            2250,
+            0
+          ],
+          [
+            2250,
+            5000
+          ],
+          [
+            1100,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-03",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 2200,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2200,
+            0
+          ],
+          [
+            3350,
+            0
+          ],
+          [
+            3350,
+            5000
+          ],
+          [
+            2200,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-04",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 3300,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3300,
+            0
+          ],
+          [
+            4450,
+            0
+          ],
+          [
+            4450,
+            5000
+          ],
+          [
+            3300,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-05",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 4400,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4400,
+            0
+          ],
+          [
+            5550,
+            0
+          ],
+          [
+            5550,
+            5000
+          ],
+          [
+            4400,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-06",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 5500,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5500,
+            0
+          ],
+          [
+            6650,
+            0
+          ],
+          [
+            6650,
+            5000
+          ],
+          [
+            5500,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-07",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 6600,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6600,
+            0
+          ],
+          [
+            7750,
+            0
+          ],
+          [
+            7750,
+            5000
+          ],
+          [
+            6600,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-08",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 7700,
+          "v": 0
+        },
+        "polygon": [
+          [
+            7700,
+            0
+          ],
+          [
+            8850,
+            0
+          ],
+          [
+            8850,
+            5000
+          ],
+          [
+            7700,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-09",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 8800,
+          "v": 0
+        },
+        "polygon": [
+          [
+            8800,
+            0
+          ],
+          [
+            9950,
+            0
+          ],
+          [
+            9950,
+            3416.666666666667
+          ],
+          [
+            9000,
+            5000
+          ],
+          [
+            8800,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 4997916.666666672,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-10",
+        "faceId": "F1",
+        "lengthMm": 3500,
+        "requiredLengthMm": 3500,
+        "origin": {
+          "u": 9900,
+          "v": 0
+        },
+        "polygon": [
+          [
+            9900,
+            0
+          ],
+          [
+            11050,
+            0
+          ],
+          [
+            11050,
+            1583.3333333333333
+          ],
+          [
+            9900,
+            3500
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200
+        ],
+        "retainedAreaMm2": 2922916.666666664,
+        "lapAreaMm2": 172916.66666666418,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-11",
+        "faceId": "F1",
+        "lengthMm": 1666.6666666666667,
+        "requiredLengthMm": 1666.6666666666667,
+        "origin": {
+          "u": 11000,
+          "v": 0
+        },
+        "polygon": [
+          [
+            11000,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            11000,
+            1666.6666666666665
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450
+        ],
+        "retainedAreaMm2": 833333.333333334,
+        "lapAreaMm2": 81249.99999999814,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-01",
+        "faceId": "F2",
+        "lengthMm": 1219.7591975467944,
+        "requiredLengthMm": 1219.7591975467944,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1150,
+            0
+          ],
+          [
+            1150,
+            1219.7591975467947
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100
+        ],
+        "retainedAreaMm2": 701361.538589407,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-02",
+        "faceId": "F2",
+        "lengthMm": 2386.485386504598,
+        "requiredLengthMm": 2386.485386504598,
+        "origin": {
+          "u": 1100,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1100,
+            0
+          ],
+          [
+            2250,
+            0
+          ],
+          [
+            2250,
+            2386.485386504598
+          ],
+          [
+            1100,
+            1166.7261889578037
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150
+        ],
+        "retainedAreaMm2": 2043096.655890881,
+        "lapAreaMm2": 59662.13466261502,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-03",
+        "faceId": "F2",
+        "lengthMm": 3553.2115754624015,
+        "requiredLengthMm": 3553.2115754624015,
+        "origin": {
+          "u": 2200,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2200,
+            0
+          ],
+          [
+            3350,
+            0
+          ],
+          [
+            3350,
+            3553.211575462402
+          ],
+          [
+            2200,
+            2333.452377915607
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550
+        ],
+        "retainedAreaMm2": 3384831.773192356,
+        "lapAreaMm2": 117998.44411050482,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-04",
+        "faceId": "F2",
+        "lengthMm": 4242.640687119285,
+        "requiredLengthMm": 4242.640687119285,
+        "origin": {
+          "u": 3300,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3300,
+            0
+          ],
+          [
+            4450,
+            0
+          ],
+          [
+            4450,
+            3765.343609818366
+          ],
+          [
+            4000,
+            4242.640687119286
+          ],
+          [
+            3300,
+            3500.178566873411
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900
+        ],
+        "retainedAreaMm2": 4511783.205708416,
+        "lapAreaMm2": 176334.7535583945,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-05",
+        "faceId": "F2",
+        "lengthMm": 3818.3766184073565,
+        "requiredLengthMm": 3818.3766184073565,
+        "origin": {
+          "u": 4400,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4400,
+            0
+          ],
+          [
+            5550,
+            0
+          ],
+          [
+            5550,
+            2598.6174208605626
+          ],
+          [
+            4400,
+            3818.3766184073575
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550
+        ],
+        "retainedAreaMm2": 3689771.5725790504,
+        "lapAreaMm2": 189593.00570564345,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-06",
+        "faceId": "F2",
+        "lengthMm": 2651.650429449553,
+        "requiredLengthMm": 2651.650429449553,
+        "origin": {
+          "u": 5500,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5500,
+            0
+          ],
+          [
+            6650,
+            0
+          ],
+          [
+            6650,
+            1431.891231902759
+          ],
+          [
+            5500,
+            2651.6504294495535
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500
+        ],
+        "retainedAreaMm2": 2348036.455277579,
+        "lapAreaMm2": 131256.69625775423,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-07",
+        "faceId": "F2",
+        "lengthMm": 1484.9242404917497,
+        "requiredLengthMm": 1484.9242404917497,
+        "origin": {
+          "u": 6600,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6600,
+            0
+          ],
+          [
+            7750,
+            0
+          ],
+          [
+            7750,
+            265.16504294495536
+          ],
+          [
+            6600,
+            1484.92424049175
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450
+        ],
+        "retainedAreaMm2": 1006301.3379761064,
+        "lapAreaMm2": 72920.38680986315,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-08",
+        "faceId": "F2",
+        "lengthMm": 318.1980515339464,
+        "requiredLengthMm": 318.1980515339464,
+        "origin": {
+          "u": 7700,
+          "v": 0
+        },
+        "polygon": [
+          [
+            7700,
+            0
+          ],
+          [
+            8000,
+            0
+          ],
+          [
+            7700,
+            318.1980515339464
+          ]
+        ],
+        "moduleLinesMm": [
+          50
+        ],
+        "retainedAreaMm2": 47729.70773009211,
+        "lapAreaMm2": 14584.077361973003,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-01",
+        "faceId": "F3",
+        "lengthMm": 1916.6666666666667,
+        "requiredLengthMm": 1916.6666666666667,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1150,
+            0
+          ],
+          [
+            1150,
+            1916.6666666666665
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800
+        ],
+        "retainedAreaMm2": 1102083.3333333333,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-02",
+        "faceId": "F3",
+        "lengthMm": 3750,
+        "requiredLengthMm": 3750,
+        "origin": {
+          "u": 1100,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1100,
+            0
+          ],
+          [
+            2250,
+            0
+          ],
+          [
+            2250,
+            3750
+          ],
+          [
+            1100,
+            1833.3333333333335
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550
+        ],
+        "retainedAreaMm2": 3210416.6666666665,
+        "lapAreaMm2": 93749.99999999988,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-03",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 2200,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2200,
+            0
+          ],
+          [
+            3350,
+            0
+          ],
+          [
+            3350,
+            5000
+          ],
+          [
+            3000,
+            5000
+          ],
+          [
+            2200,
+            3666.666666666667
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5216666.666666666,
+        "lapAreaMm2": 185416.66666666837,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-04",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 3300,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3300,
+            0
+          ],
+          [
+            4450,
+            0
+          ],
+          [
+            4450,
+            5000
+          ],
+          [
+            3300,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-05",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 4400,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4400,
+            0
+          ],
+          [
+            5550,
+            0
+          ],
+          [
+            5550,
+            5000
+          ],
+          [
+            4400,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-06",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 5500,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5500,
+            0
+          ],
+          [
+            6650,
+            0
+          ],
+          [
+            6650,
+            5000
+          ],
+          [
+            5500,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-07",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 6600,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6600,
+            0
+          ],
+          [
+            7750,
+            0
+          ],
+          [
+            7750,
+            5000
+          ],
+          [
+            6600,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-08",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 7700,
+          "v": 0
+        },
+        "polygon": [
+          [
+            7700,
+            0
+          ],
+          [
+            8850,
+            0
+          ],
+          [
+            8850,
+            5000
+          ],
+          [
+            7700,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-09",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 8800,
+          "v": 0
+        },
+        "polygon": [
+          [
+            8800,
+            0
+          ],
+          [
+            9950,
+            0
+          ],
+          [
+            9950,
+            5000
+          ],
+          [
+            8800,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-10",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 9900,
+          "v": 0
+        },
+        "polygon": [
+          [
+            9900,
+            0
+          ],
+          [
+            11050,
+            0
+          ],
+          [
+            11050,
+            5000
+          ],
+          [
+            9900,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F3-11",
+        "faceId": "F3",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 11000,
+          "v": 0
+        },
+        "polygon": [
+          [
+            11000,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5000
+          ],
+          [
+            11000,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5000000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      }
+    ]
+  },
+  {
+    "family": "S19",
+    "key": "M1",
+    "roof": {
+      "template": "S19",
+      "params": {
+        "L": "12000",
+        "W": "9000",
+        "r": "4000",
+        "h": "3000"
+      },
+      "profile": "CUSTOM",
+      "grossWidthMm": "1190",
+      "workingWidthMm": "1100",
+      "minMm": "",
+      "maxMm": "",
+      "stepMm": ""
+    },
+    "metalProfile": {
+      "grossWidthMm": "1190",
+      "workingWidthMm": "1100",
+      "modulePitchMm": "350",
+      "modulePhaseMm": "50",
+      "minMm": "",
+      "maxMm": "",
+      "orderLengthStepMm": "",
+      "orderLengthOriginMm": "",
+      "lowerEndPhaseMm": "",
+      "upperEndPhaseMm": "",
+      "allowLowerTrim": "UNKNOWN",
+      "allowUpperTrim": "UNKNOWN",
+      "installationDirection": "UNKNOWN",
+      "forbiddenIntervals": []
+    },
+    "metrics": {
+      "blankCount": 22,
+      "runningLengthMm": 119140.47084329832,
+      "roofAreaMm2": 129971422.73814361,
+      "coverAreaMm2": 129971422.73814361,
+      "grossAreaMm2": 141777160.303525,
+      "retainedAreaMm2": 139719279.44350433,
+      "sideLapAreaMm2": 9747856.705360759,
+      "endLapAreaMm2": 0,
+      "lapAreaMm2": 9747856.705360759,
+      "geometricCutAreaMm2": 2057880.8600206273,
+      "roundingAreaMm2": 0,
+      "removedAreaMm2": 2057880.8600206273,
+      "jointCount": 0
+    },
+    "status": "DRAFT",
+    "factoryStatus": "UNVERIFIED_PROFILE",
+    "orderExportAllowed": false,
+    "faces": [
+      {
+        "id": "F1",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5000
+          ],
+          [
+            0,
+            5000
+          ]
+        ],
+        "count": 11
+      },
+      {
+        "id": "F2",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5830.951894845301
+          ],
+          [
+            0,
+            5830.951894845301
+          ]
+        ],
+        "count": 11
+      }
+    ],
+    "rows": [
+      {
+        "id": "F1-01",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1190,
+            0
+          ],
+          [
+            1190,
+            5000
+          ],
+          [
+            0,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-02",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 1100,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1100,
+            0
+          ],
+          [
+            2290,
+            0
+          ],
+          [
+            2290,
+            5000
+          ],
+          [
+            1100,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-03",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 2200,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2200,
+            0
+          ],
+          [
+            3390,
+            0
+          ],
+          [
+            3390,
+            5000
+          ],
+          [
+            2200,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-04",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 3300,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3300,
+            0
+          ],
+          [
+            4490,
+            0
+          ],
+          [
+            4490,
+            5000
+          ],
+          [
+            3300,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-05",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 4400,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4400,
+            0
+          ],
+          [
+            5590,
+            0
+          ],
+          [
+            5590,
+            5000
+          ],
+          [
+            4400,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-06",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 5500,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5500,
+            0
+          ],
+          [
+            6690,
+            0
+          ],
+          [
+            6690,
+            5000
+          ],
+          [
+            5500,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-07",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 6600,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6600,
+            0
+          ],
+          [
+            7790,
+            0
+          ],
+          [
+            7790,
+            5000
+          ],
+          [
+            6600,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-08",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 7700,
+          "v": 0
+        },
+        "polygon": [
+          [
+            7700,
+            0
+          ],
+          [
+            8890,
+            0
+          ],
+          [
+            8890,
+            5000
+          ],
+          [
+            7700,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-09",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 8800,
+          "v": 0
+        },
+        "polygon": [
+          [
+            8800,
+            0
+          ],
+          [
+            9990,
+            0
+          ],
+          [
+            9990,
+            5000
+          ],
+          [
+            8800,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-10",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 9900,
+          "v": 0
+        },
+        "polygon": [
+          [
+            9900,
+            0
+          ],
+          [
+            11090,
+            0
+          ],
+          [
+            11090,
+            5000
+          ],
+          [
+            9900,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5950000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-11",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 11000,
+          "v": 0
+        },
+        "polygon": [
+          [
+            11000,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5000
+          ],
+          [
+            11000,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5000000,
+        "lapAreaMm2": 450000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-01",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1190,
+            0
+          ],
+          [
+            1190,
+            5830.951894845301
+          ],
+          [
+            0,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6938832.754865908,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-02",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 1100,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1100,
+            0
+          ],
+          [
+            2290,
+            0
+          ],
+          [
+            2290,
+            5830.951894845301
+          ],
+          [
+            1100,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6938832.754865906,
+        "lapAreaMm2": 524785.6705360776,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-03",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 2200,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2200,
+            0
+          ],
+          [
+            3390,
+            0
+          ],
+          [
+            3390,
+            5830.951894845301
+          ],
+          [
+            2200,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6938832.754865907,
+        "lapAreaMm2": 524785.6705360767,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-04",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 3300,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3300,
+            0
+          ],
+          [
+            4490,
+            0
+          ],
+          [
+            4490,
+            5830.951894845301
+          ],
+          [
+            3300,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6938832.754865907,
+        "lapAreaMm2": 524785.6705360748,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-05",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 4400,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4400,
+            0
+          ],
+          [
+            5590,
+            0
+          ],
+          [
+            5590,
+            5830.951894845301
+          ],
+          [
+            4400,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6938832.754865907,
+        "lapAreaMm2": 524785.6705360785,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-06",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 5500,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5500,
+            0
+          ],
+          [
+            6690,
+            0
+          ],
+          [
+            6690,
+            5830.951894845301
+          ],
+          [
+            5500,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6938832.754865902,
+        "lapAreaMm2": 524785.6705360748,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-07",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 6600,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6600,
+            0
+          ],
+          [
+            7790,
+            0
+          ],
+          [
+            7790,
+            5830.951894845301
+          ],
+          [
+            6600,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6938832.754865907,
+        "lapAreaMm2": 524785.6705360711,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-08",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 7700,
+          "v": 0
+        },
+        "polygon": [
+          [
+            7700,
+            0
+          ],
+          [
+            8890,
+            0
+          ],
+          [
+            8890,
+            5830.951894845301
+          ],
+          [
+            7700,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6938832.754865907,
+        "lapAreaMm2": 524785.6705360785,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-09",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 8800,
+          "v": 0
+        },
+        "polygon": [
+          [
+            8800,
+            0
+          ],
+          [
+            9990,
+            0
+          ],
+          [
+            9990,
+            5830.951894845301
+          ],
+          [
+            8800,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6938832.754865907,
+        "lapAreaMm2": 524785.6705360785,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-10",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 9900,
+          "v": 0
+        },
+        "polygon": [
+          [
+            9900,
+            0
+          ],
+          [
+            11090,
+            0
+          ],
+          [
+            11090,
+            5830.951894845301
+          ],
+          [
+            9900,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6938832.754865907,
+        "lapAreaMm2": 524785.6705360785,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-11",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 11000,
+          "v": 0
+        },
+        "polygon": [
+          [
+            11000,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5830.951894845301
+          ],
+          [
+            11000,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 5830951.894845296,
+        "lapAreaMm2": 524785.6705360711,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      }
+    ]
+  },
+  {
+    "family": "S19",
+    "key": "M2",
+    "roof": {
+      "template": "S19",
+      "params": {
+        "L": "12000",
+        "W": "9000",
+        "r": "4000",
+        "h": "3000"
+      },
+      "profile": "CUSTOM",
+      "grossWidthMm": "1195",
+      "workingWidthMm": "1155",
+      "minMm": "",
+      "maxMm": "",
+      "stepMm": ""
+    },
+    "metalProfile": {
+      "grossWidthMm": "1195",
+      "workingWidthMm": "1155",
+      "modulePitchMm": "400",
+      "modulePhaseMm": "0",
+      "minMm": "",
+      "maxMm": "",
+      "orderLengthStepMm": "",
+      "orderLengthOriginMm": "",
+      "lowerEndPhaseMm": "",
+      "upperEndPhaseMm": "",
+      "allowLowerTrim": "UNKNOWN",
+      "allowUpperTrim": "UNKNOWN",
+      "installationDirection": "UNKNOWN",
+      "forbiddenIntervals": []
+    },
+    "metrics": {
+      "blankCount": 22,
+      "runningLengthMm": 119140.47084329832,
+      "roofAreaMm2": 129971422.73814361,
+      "coverAreaMm2": 129971422.73814361,
+      "grossAreaMm2": 142372862.6577415,
+      "retainedAreaMm2": 134303803.4960817,
+      "sideLapAreaMm2": 4332380.757938113,
+      "endLapAreaMm2": 0,
+      "lapAreaMm2": 4332380.757938113,
+      "geometricCutAreaMm2": 8069059.16165976,
+      "roundingAreaMm2": 0,
+      "removedAreaMm2": 8069059.16165976,
+      "jointCount": 0
+    },
+    "status": "DRAFT",
+    "factoryStatus": "UNVERIFIED_PROFILE",
+    "orderExportAllowed": false,
+    "faces": [
+      {
+        "id": "F1",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5000
+          ],
+          [
+            0,
+            5000
+          ]
+        ],
+        "count": 11
+      },
+      {
+        "id": "F2",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5830.951894845301
+          ],
+          [
+            0,
+            5830.951894845301
+          ]
+        ],
+        "count": 11
+      }
+    ],
+    "rows": [
+      {
+        "id": "F1-01",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1195,
+            0
+          ],
+          [
+            1195,
+            5000
+          ],
+          [
+            0,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-02",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 1155,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1155,
+            0
+          ],
+          [
+            2350,
+            0
+          ],
+          [
+            2350,
+            5000
+          ],
+          [
+            1155,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-03",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 2310,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2310,
+            0
+          ],
+          [
+            3505,
+            0
+          ],
+          [
+            3505,
+            5000
+          ],
+          [
+            2310,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-04",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 3465,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3465,
+            0
+          ],
+          [
+            4660,
+            0
+          ],
+          [
+            4660,
+            5000
+          ],
+          [
+            3465,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-05",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 4620,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4620,
+            0
+          ],
+          [
+            5815,
+            0
+          ],
+          [
+            5815,
+            5000
+          ],
+          [
+            4620,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-06",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 5775,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5775,
+            0
+          ],
+          [
+            6970,
+            0
+          ],
+          [
+            6970,
+            5000
+          ],
+          [
+            5775,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-07",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 6930,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6930,
+            0
+          ],
+          [
+            8125,
+            0
+          ],
+          [
+            8125,
+            5000
+          ],
+          [
+            6930,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-08",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 8085,
+          "v": 0
+        },
+        "polygon": [
+          [
+            8085,
+            0
+          ],
+          [
+            9280,
+            0
+          ],
+          [
+            9280,
+            5000
+          ],
+          [
+            8085,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-09",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 9240,
+          "v": 0
+        },
+        "polygon": [
+          [
+            9240,
+            0
+          ],
+          [
+            10435,
+            0
+          ],
+          [
+            10435,
+            5000
+          ],
+          [
+            9240,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-10",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 10395,
+          "v": 0
+        },
+        "polygon": [
+          [
+            10395,
+            0
+          ],
+          [
+            11590,
+            0
+          ],
+          [
+            11590,
+            5000
+          ],
+          [
+            10395,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 5975000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-11",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 11550,
+          "v": 0
+        },
+        "polygon": [
+          [
+            11550,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5000
+          ],
+          [
+            11550,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800
+        ],
+        "retainedAreaMm2": 2250000,
+        "lapAreaMm2": 200000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-01",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1195,
+            0
+          ],
+          [
+            1195,
+            5830.951894845301
+          ],
+          [
+            0,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800,
+          5200,
+          5600
+        ],
+        "retainedAreaMm2": 6967987.514340134,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-02",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 1155,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1155,
+            0
+          ],
+          [
+            2350,
+            0
+          ],
+          [
+            2350,
+            5830.951894845301
+          ],
+          [
+            1155,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800,
+          5200,
+          5600
+        ],
+        "retainedAreaMm2": 6967987.514340134,
+        "lapAreaMm2": 233238.07579381205,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-03",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 2310,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2310,
+            0
+          ],
+          [
+            3505,
+            0
+          ],
+          [
+            3505,
+            5830.951894845301
+          ],
+          [
+            2310,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800,
+          5200,
+          5600
+        ],
+        "retainedAreaMm2": 6967987.5143401325,
+        "lapAreaMm2": 233238.07579381205,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-04",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 3465,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3465,
+            0
+          ],
+          [
+            4660,
+            0
+          ],
+          [
+            4660,
+            5830.951894845301
+          ],
+          [
+            3465,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800,
+          5200,
+          5600
+        ],
+        "retainedAreaMm2": 6967987.5143401325,
+        "lapAreaMm2": 233238.0757938102,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-05",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 4620,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4620,
+            0
+          ],
+          [
+            5815,
+            0
+          ],
+          [
+            5815,
+            5830.951894845301
+          ],
+          [
+            4620,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800,
+          5200,
+          5600
+        ],
+        "retainedAreaMm2": 6967987.5143401325,
+        "lapAreaMm2": 233238.0757938102,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-06",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 5775,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5775,
+            0
+          ],
+          [
+            6970,
+            0
+          ],
+          [
+            6970,
+            5830.951894845301
+          ],
+          [
+            5775,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800,
+          5200,
+          5600
+        ],
+        "retainedAreaMm2": 6967987.5143401325,
+        "lapAreaMm2": 233238.0757938102,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-07",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 6930,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6930,
+            0
+          ],
+          [
+            8125,
+            0
+          ],
+          [
+            8125,
+            5830.951894845301
+          ],
+          [
+            6930,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800,
+          5200,
+          5600
+        ],
+        "retainedAreaMm2": 6967987.5143401325,
+        "lapAreaMm2": 233238.0757938102,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-08",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 8085,
+          "v": 0
+        },
+        "polygon": [
+          [
+            8085,
+            0
+          ],
+          [
+            9280,
+            0
+          ],
+          [
+            9280,
+            5830.951894845301
+          ],
+          [
+            8085,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800,
+          5200,
+          5600
+        ],
+        "retainedAreaMm2": 6967987.5143401325,
+        "lapAreaMm2": 233238.0757938102,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-09",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 9240,
+          "v": 0
+        },
+        "polygon": [
+          [
+            9240,
+            0
+          ],
+          [
+            10435,
+            0
+          ],
+          [
+            10435,
+            5830.951894845301
+          ],
+          [
+            9240,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800,
+          5200,
+          5600
+        ],
+        "retainedAreaMm2": 6967987.5143401325,
+        "lapAreaMm2": 233238.0757938102,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-10",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 10395,
+          "v": 0
+        },
+        "polygon": [
+          [
+            10395,
+            0
+          ],
+          [
+            11590,
+            0
+          ],
+          [
+            11590,
+            5830.951894845301
+          ],
+          [
+            10395,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800,
+          5200,
+          5600
+        ],
+        "retainedAreaMm2": 6967987.514340136,
+        "lapAreaMm2": 233238.0757938102,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-11",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 11550,
+          "v": 0
+        },
+        "polygon": [
+          [
+            11550,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5830.951894845301
+          ],
+          [
+            11550,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800,
+          5200,
+          5600
+        ],
+        "retainedAreaMm2": 2623928.352680385,
+        "lapAreaMm2": 233238.07579381764,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      }
+    ]
+  },
+  {
+    "family": "S19",
+    "key": "SYN",
+    "roof": {
+      "template": "S19",
+      "params": {
+        "L": "12000",
+        "W": "9000",
+        "r": "4000",
+        "h": "3000"
+      },
+      "profile": "CUSTOM",
+      "grossWidthMm": "1150",
+      "workingWidthMm": "1100",
+      "minMm": "",
+      "maxMm": "",
+      "stepMm": ""
+    },
+    "metalProfile": {
+      "grossWidthMm": "1150",
+      "workingWidthMm": "1100",
+      "modulePitchMm": "350",
+      "modulePhaseMm": "50",
+      "minMm": "",
+      "maxMm": "",
+      "orderLengthStepMm": "",
+      "orderLengthOriginMm": "",
+      "lowerEndPhaseMm": "",
+      "upperEndPhaseMm": "",
+      "allowLowerTrim": "UNKNOWN",
+      "allowUpperTrim": "UNKNOWN",
+      "installationDirection": "UNKNOWN",
+      "forbiddenIntervals": []
+    },
+    "metrics": {
+      "blankCount": 22,
+      "runningLengthMm": 119140.47084329832,
+      "roofAreaMm2": 129971422.73814361,
+      "coverAreaMm2": 129971422.73814361,
+      "grossAreaMm2": 137011541.46979305,
+      "retainedAreaMm2": 135386898.68556625,
+      "sideLapAreaMm2": 5415475.947422643,
+      "endLapAreaMm2": 0,
+      "lapAreaMm2": 5415475.947422643,
+      "geometricCutAreaMm2": 1624642.7842268096,
+      "roundingAreaMm2": 0,
+      "removedAreaMm2": 1624642.7842268096,
+      "jointCount": 0
+    },
+    "status": "DRAFT",
+    "factoryStatus": "UNVERIFIED_PROFILE",
+    "orderExportAllowed": false,
+    "faces": [
+      {
+        "id": "F1",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5000
+          ],
+          [
+            0,
+            5000
+          ]
+        ],
+        "count": 11
+      },
+      {
+        "id": "F2",
+        "coverPolygon": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5830.951894845301
+          ],
+          [
+            0,
+            5830.951894845301
+          ]
+        ],
+        "count": 11
+      }
+    ],
+    "rows": [
+      {
+        "id": "F1-01",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1150,
+            0
+          ],
+          [
+            1150,
+            5000
+          ],
+          [
+            0,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-02",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 1100,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1100,
+            0
+          ],
+          [
+            2250,
+            0
+          ],
+          [
+            2250,
+            5000
+          ],
+          [
+            1100,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-03",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 2200,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2200,
+            0
+          ],
+          [
+            3350,
+            0
+          ],
+          [
+            3350,
+            5000
+          ],
+          [
+            2200,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-04",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 3300,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3300,
+            0
+          ],
+          [
+            4450,
+            0
+          ],
+          [
+            4450,
+            5000
+          ],
+          [
+            3300,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-05",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 4400,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4400,
+            0
+          ],
+          [
+            5550,
+            0
+          ],
+          [
+            5550,
+            5000
+          ],
+          [
+            4400,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-06",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 5500,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5500,
+            0
+          ],
+          [
+            6650,
+            0
+          ],
+          [
+            6650,
+            5000
+          ],
+          [
+            5500,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-07",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 6600,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6600,
+            0
+          ],
+          [
+            7750,
+            0
+          ],
+          [
+            7750,
+            5000
+          ],
+          [
+            6600,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-08",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 7700,
+          "v": 0
+        },
+        "polygon": [
+          [
+            7700,
+            0
+          ],
+          [
+            8850,
+            0
+          ],
+          [
+            8850,
+            5000
+          ],
+          [
+            7700,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-09",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 8800,
+          "v": 0
+        },
+        "polygon": [
+          [
+            8800,
+            0
+          ],
+          [
+            9950,
+            0
+          ],
+          [
+            9950,
+            5000
+          ],
+          [
+            8800,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-10",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 9900,
+          "v": 0
+        },
+        "polygon": [
+          [
+            9900,
+            0
+          ],
+          [
+            11050,
+            0
+          ],
+          [
+            11050,
+            5000
+          ],
+          [
+            9900,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5750000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F1-11",
+        "faceId": "F1",
+        "lengthMm": 5000,
+        "requiredLengthMm": 5000,
+        "origin": {
+          "u": 11000,
+          "v": 0
+        },
+        "polygon": [
+          [
+            11000,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5000
+          ],
+          [
+            11000,
+            5000
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950
+        ],
+        "retainedAreaMm2": 5000000,
+        "lapAreaMm2": 250000,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-01",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 0,
+          "v": 0
+        },
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1150,
+            0
+          ],
+          [
+            1150,
+            5830.951894845301
+          ],
+          [
+            0,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6705594.679072096,
+        "lapAreaMm2": 0,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-02",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 1100,
+          "v": 0
+        },
+        "polygon": [
+          [
+            1100,
+            0
+          ],
+          [
+            2250,
+            0
+          ],
+          [
+            2250,
+            5830.951894845301
+          ],
+          [
+            1100,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6705594.679072096,
+        "lapAreaMm2": 291547.59474226553,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-03",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 2200,
+          "v": 0
+        },
+        "polygon": [
+          [
+            2200,
+            0
+          ],
+          [
+            3350,
+            0
+          ],
+          [
+            3350,
+            5830.951894845301
+          ],
+          [
+            2200,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6705594.679072097,
+        "lapAreaMm2": 291547.5947422646,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-04",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 3300,
+          "v": 0
+        },
+        "polygon": [
+          [
+            3300,
+            0
+          ],
+          [
+            4450,
+            0
+          ],
+          [
+            4450,
+            5830.951894845301
+          ],
+          [
+            3300,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6705594.679072093,
+        "lapAreaMm2": 291547.5947422646,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-05",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 4400,
+          "v": 0
+        },
+        "polygon": [
+          [
+            4400,
+            0
+          ],
+          [
+            5550,
+            0
+          ],
+          [
+            5550,
+            5830.951894845301
+          ],
+          [
+            4400,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6705594.679072097,
+        "lapAreaMm2": 291547.5947422646,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-06",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 5500,
+          "v": 0
+        },
+        "polygon": [
+          [
+            5500,
+            0
+          ],
+          [
+            6650,
+            0
+          ],
+          [
+            6650,
+            5830.951894845301
+          ],
+          [
+            5500,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6705594.679072091,
+        "lapAreaMm2": 291547.5947422646,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-07",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 6600,
+          "v": 0
+        },
+        "polygon": [
+          [
+            6600,
+            0
+          ],
+          [
+            7750,
+            0
+          ],
+          [
+            7750,
+            5830.951894845301
+          ],
+          [
+            6600,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6705594.6790720895,
+        "lapAreaMm2": 291547.5947422609,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-08",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 7700,
+          "v": 0
+        },
+        "polygon": [
+          [
+            7700,
+            0
+          ],
+          [
+            8850,
+            0
+          ],
+          [
+            8850,
+            5830.951894845301
+          ],
+          [
+            7700,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6705594.679072097,
+        "lapAreaMm2": 291547.5947422609,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-09",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 8800,
+          "v": 0
+        },
+        "polygon": [
+          [
+            8800,
+            0
+          ],
+          [
+            9950,
+            0
+          ],
+          [
+            9950,
+            5830.951894845301
+          ],
+          [
+            8800,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6705594.679072097,
+        "lapAreaMm2": 291547.5947422683,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-10",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 9900,
+          "v": 0
+        },
+        "polygon": [
+          [
+            9900,
+            0
+          ],
+          [
+            11050,
+            0
+          ],
+          [
+            11050,
+            5830.951894845301
+          ],
+          [
+            9900,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 6705594.679072097,
+        "lapAreaMm2": 291547.5947422683,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      },
+      {
+        "id": "F2-11",
+        "faceId": "F2",
+        "lengthMm": 5830.951894845301,
+        "requiredLengthMm": 5830.951894845301,
+        "origin": {
+          "u": 11000,
+          "v": 0
+        },
+        "polygon": [
+          [
+            11000,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            5830.951894845301
+          ],
+          [
+            11000,
+            5830.951894845301
+          ]
+        ],
+        "moduleLinesMm": [
+          50,
+          400,
+          750,
+          1100,
+          1450,
+          1800,
+          2150,
+          2500,
+          2850,
+          3200,
+          3550,
+          3900,
+          4250,
+          4600,
+          4950,
+          5300,
+          5650
+        ],
+        "retainedAreaMm2": 5830951.894845296,
+        "lapAreaMm2": 291547.5947422609,
+        "part": 1,
+        "parts": 1,
+        "conditionalLength": true
+      }
+    ]
+  }
+]

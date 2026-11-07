@@ -4,29 +4,14 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import {runtimeFiles} from '../scripts/prepare-static.mjs';
 
-// Fixed allowlist: this server cannot expose project documents or arbitrary paths.
+// Share the app's module allowlist, keeping the PWA client under /app/.
 const files=new Map([
-  ...['project-data','project-store','project-form','project-library','survey-draft','survey-ui'].map(name=>['/prototype/'+name+'.mjs',[new URL('./'+name+'.mjs',import.meta.url),'text/javascript; charset=utf-8']]),
-  ['/prototype/roofing-language.mjs',[new URL('./roofing-language.mjs',import.meta.url),'text/javascript; charset=utf-8']],
-  ...['required-cover.mjs','cover-layout.mjs','cover-ui.mjs','cover-print.mjs','workspace-ui.mjs'].map(name=>['/prototype/'+name,[new URL('./'+name,import.meta.url),'text/javascript; charset=utf-8']]),
+  ...runtimeFiles.filter(path=>/^(?:prototype|poc)\/[\w-]+\.mjs$/.test(path))
+    .map(path=>['/'+path,[new URL('../'+path,import.meta.url),'text/javascript; charset=utf-8']]),
   ['/',[new URL('./physical-sheet-sim.html',import.meta.url),'text/html; charset=utf-8']],
   ['/prototype/gable-preview.html',[new URL('./gable-preview.html',import.meta.url),'text/html; charset=utf-8']],
-  ['/poc/gable-preview.mjs',[new URL('../poc/gable-preview.mjs',import.meta.url),'text/javascript; charset=utf-8']],
   ['/prototype/multi-slope-preview.html',[new URL('./multi-slope-preview.html',import.meta.url),'text/html; charset=utf-8']],
-  ['/poc/multi-slope-preview.mjs',[new URL('../poc/multi-slope-preview.mjs',import.meta.url),'text/javascript; charset=utf-8']],
-  ['/prototype/physical-sheet-sim.html',[new URL('./physical-sheet-sim.html',import.meta.url),'text/html; charset=utf-8']],
-  ['/prototype/physical-sheet-adapter.mjs',[new URL('./physical-sheet-adapter.mjs',import.meta.url),'text/javascript; charset=utf-8']],
-  ['/prototype/trapezoid-draft.mjs',[new URL('./trapezoid-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
-  ...['standard-sheet-draft','standard-sheet-ui','trapezoid-stock-draft','trapezoid-stock-ui','connected-stock-draft','connected-stock-ui'].map(name=>['/prototype/'+name+'.mjs',[new URL('./'+name+'.mjs',import.meta.url),'text/javascript; charset=utf-8']]),
-  ...['source-allocation-draft','source-allocation-ui'].map(name=>['/prototype/'+name+'.mjs',[new URL('./'+name+'.mjs',import.meta.url),'text/javascript; charset=utf-8']]),
-  ['/prototype/metal-tile-draft.mjs',[new URL('./metal-tile-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
-  ['/prototype/metal-tile-rules.mjs',[new URL('./metal-tile-rules.mjs',import.meta.url),'text/javascript; charset=utf-8']],
-  ['/prototype/metal-tile-ui.mjs',[new URL('./metal-tile-ui.mjs',import.meta.url),'text/javascript; charset=utf-8']],
-  ['/prototype/connected-roof-draft.mjs',[new URL('./connected-roof-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
-  ['/prototype/rectangular-draft.mjs',[new URL('./rectangular-draft.mjs',import.meta.url),'text/javascript; charset=utf-8']],
-  ['/poc/physical-sheet-sim.mjs',[new URL('../poc/physical-sheet-sim.mjs',import.meta.url),'text/javascript; charset=utf-8']],
-  ['/poc/physical-sheet-validator.mjs',[new URL('../poc/physical-sheet-validator.mjs',import.meta.url),'text/javascript; charset=utf-8']],
-  ['/poc/geometry.mjs',[new URL('../poc/geometry.mjs',import.meta.url),'text/javascript; charset=utf-8']]
+  ['/prototype/physical-sheet-sim.html',[new URL('./physical-sheet-sim.html',import.meta.url),'text/html; charset=utf-8']]
 ]);
 // The preview stays available at /. The prepared portable PWA is isolated at /app/.
 const staticTypes=path=>path.endsWith('.html')?'text/html; charset=utf-8':path.endsWith('.webmanifest')?'application/manifest+json':path.endsWith('.png')?'image/png':'text/javascript; charset=utf-8';

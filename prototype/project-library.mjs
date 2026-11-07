@@ -54,6 +54,7 @@ export async function mountProjectLibrary({form,workspace}){
   // Native modal dialog supplies keyboard focus containment and Escape; scrolling
   // is contained separately so touch/wheel cannot move the calculator behind it.
   let store=null,active=null,stored=false,dirty=false,conflict=false,restoring=true,busy=false,version=0,timer=null,pending=null,saveError=null;
+  let formData=null;
   let rawPaused=false,rawChecking=false,rawReceipt=null,rawUnlock=null;
   function state(text){$('project-save-state').textContent=text;}
   function error(e){$('project-error').hidden=false;$('project-error').textContent=e.message??String(e);$('project-retry').hidden=false;showPanel();}
@@ -62,9 +63,9 @@ export async function mountProjectLibrary({form,workspace}){
   function changed(){
     if(restoring||busy)return;
     const data=form.capture();
-    if(active&&JSON.stringify(data)===JSON.stringify(active.data))return;
+    if(active&&sameValues(data,formData))return;
     if(!active){active=makeProject({name:'Объект 1',data:form.defaults()});stored=false;title();}
-    active.data=data;active.schemaVersion=projectSchemaVersion(data);version++;dirty=true;state('Есть несохранённые изменения');schedule();
+    formData=data;active.data=data;active.schemaVersion=projectSchemaVersion(data);version++;dirty=true;state('Есть несохранённые изменения');schedule();
   }
   function schedule(){clearTimeout(timer);if(!conflict&&!rawPaused)timer=setTimeout(()=>void flush(),300);}
   async function connect(){if(!store)store=await openProjectStore();return store;}
@@ -102,7 +103,15 @@ export async function mountProjectLibrary({form,workspace}){
     if(ok&&dirty)return flush();return ok;
   }
   async function activate(project){
-    restoring=true;try{active=structuredClone(project);stored=true;dirty=false;conflict=false;saveError=null;version++;clearTimeout(timer);$('project-conflict').hidden=true;clearError();title();form.restore(project.data);workspace.setStage('roof');state('Изменения сохранены');await refresh(project.id);}finally{restoring=false;}
+    restoring=true;
+    try{
+      active=structuredClone(project);stored=true;dirty=false;conflict=false;saveError=null;formData=null;
+      version++;clearTimeout(timer);$('project-conflict').hidden=true;clearError();title();
+      form.restore(project.data);workspace.setStage('roof');
+      // Older records may acquire display defaults without an edit to the saved DTO.
+      formData=form.capture();
+      state('Изменения сохранены');await refresh(project.id);
+    }finally{restoring=false;}
   }
   function download(projects,name){
     const text=serializeProjectArchive(projects),url=URL.createObjectURL(new Blob([text],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -136,7 +145,7 @@ export async function mountProjectLibrary({form,workspace}){
     if(dirty||pending||conflict||saveError||restoring)throw new RawBackupError('Есть несохранённые правки, ошибка или конфликт. Сначала завершите обычное сохранение либо сохраните правки отдельной копией.','STOP_DRAFT');
     const captured=encodeRawValue(form.capture());
     if(active){
-      if(!stored||captured!==encodeRawValue(active.data)||$('project-name').value!==active.name)throw new RawBackupError('Открытые данные не совпадают с сохранённым объектом.','STOP_DRAFT');
+      if(!stored||!formData||captured!==encodeRawValue(formData)||$('project-name').value!==active.name)throw new RawBackupError('Открытые данные не совпадают с сохранённым объектом.','STOP_DRAFT');
     }else if(captured!==encodeRawValue(form.defaults())||$('project-name').value!=='')throw new RawBackupError('Не удалось однозначно определить текущий объект.','STOP_DRAFT');
     if(!store)throw new RawBackupError('Открытое хранилище недоступно. Копия не создана.','STOP_INCOMPLETE');
   }
@@ -199,7 +208,7 @@ export async function mountProjectLibrary({form,workspace}){
   on('project-delete',async()=>{
     if(!active||!confirm('Удалить объект «'+active.name+'» из этого браузера?'))return;
     if(!await flush())return;await store.remove(active.id,active.revision);
-    active=null;stored=false;dirty=false;conflict=false;saveError=null;restoring=true;
+    active=null;formData=null;stored=false;dirty=false;conflict=false;saveError=null;restoring=true;
     try{form.restore(form.defaults());title();$('project-conflict').hidden=true;clearError();state('Объект удалён');await refresh();}finally{restoring=false;}
   });
   on('project-export',async()=>exportCurrent());
@@ -235,7 +244,7 @@ export async function mountProjectLibrary({form,workspace}){
   }));
   $('project-name').addEventListener('input',()=>{
     if(restoring||busy)return;
-    if(!active){active=makeProject({name:'Объект 1',data:form.capture()});stored=false;}
+    if(!active){formData=form.capture();active=makeProject({name:'Объект 1',data:formData});stored=false;}
     active.name=$('project-name').value;version++;dirty=true;$('project-current').textContent='Открыт: '+(active.name||'Без названия');state('Есть несохранённые изменения');schedule();
   });
   controls.addEventListener('input',changed);controls.addEventListener('change',changed);
