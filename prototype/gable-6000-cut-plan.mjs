@@ -20,10 +20,12 @@ export function planGable6000({
   const kerf = whole(kerfMm, 'Ширина реза', 0, 20);
   if (typeof allowPairedEdgeCut !== 'boolean') throw new TypeError('Подтверждение продольного раскроя должно быть логическим.');
 
-  const rowsPerSlope = Math.ceil(eave / working);
-  const edgeCoverMm = eave - (rowsPerSlope - 1) * working;
-  const narrowEdge = edgeCoverMm < working;
-  const edgeBlankWidthMm = edgeCoverMm + gross - working;
+  // Match the main physical layout: the first sheet covers gross width;
+  // every following sheet advances by the working width.
+  const rowsPerSlope = eave <= gross ? 1 : 1 + Math.ceil((eave - gross) / working);
+  const edgeBlankWidthMm = eave - (rowsPerSlope - 1) * working;
+  const narrowEdge = edgeBlankWidthMm < working;
+  const edgeCoverMm = rowsPerSlope === 1 ? edgeBlankWidthMm : edgeBlankWidthMm - (gross - working);
   const pairedEdgeFits = narrowEdge && 2 * edgeBlankWidthMm + kerf <= gross;
   // Pairing is a co-cut of two installed pieces from ONE new source, not reuse of an installed offcut.
   const pairedEdge = allowPairedEdgeCut && pairedEdgeFits;
