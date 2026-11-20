@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <link rel="icon" href="/lab/assets/roof.svg">
+  <link rel="stylesheet" href="/lab/gable-6m.css">
+  <script type="module" src="/lab/gable-6m.mjs"></script>
+  <title>Раскрой профлиста 6 м · RoofCalc</title>
+</head>
+<body>
+<main>
+  <a href="/lab/">Вернуться в основной калькулятор</a>
+  <h1>Раскрой профлиста 6 м</h1>
+  <p>Для двух одинаковых прямоугольных скатов. Сравните отдельные листы на крайние полосы и их совместный раскрой.</p>
+  <p class="warning">Предварительно, не для заказа. Возможность продольного раскроя и нахлёсты проверяет монтажник или изготовитель конкретного профиля.</p>
+  <form id="cut-form">
+    <div class="fields">
+      <label>Длина карниза одного ската, мм<input type="number" id="eave" min="1" max="200000" step="1" required></label>
+      <label>Длина ската по наклону, мм<input type="number" id="slope" min="1" max="11999" step="1" required><small>С нужным свесом и отступом у конька, без повторного прибавления.</small></label>
+      <label>Рабочая ширина листа, мм<input type="number" id="working" min="1" max="3000" step="1" required><small>Уже с учётом бокового нахлёста.</small></label>
+      <label>Полная ширина листа, мм<input type="number" id="gross" min="1" max="3000" step="1" required><small>От края до края. Уточните у поставщика.</small></label>
+      <label>Нахлёст между рядами по скату, мм<input type="number" id="lap" min="0" max="1000" step="1" required><small>Это нахлёст по длине, не боковой.</small></label>
+      <label>Ширина реза вашего инструмента, мм<input type="number" id="kerf" min="0" max="20" step="1" required></label>
+    </div>
+    <div class="actions">
+      <button type="submit">Рассчитать раскрой</button>
+      <button type="button" id="example" class="secondary">Пример 12,4 × 6,4 м</button>
+    </div>
+    <p id="example-note" class="hint" hidden>Учебный пример: полная ширина 1100 мм, торцевой нахлёст 100 мм и рез 3 мм условные. Это не подтверждённые параметры вашего профиля.</p>
+  </form>
+  <p id="stale" role="status" hidden>Параметры изменились. Пересчитайте раскрой.</p>
+  <p id="error" role="alert" hidden></p>
+  <section id="result" aria-live="polite" hidden>
+    <h2>Два варианта расхода</h2>
+    <dl class="comparison">
+      <div><dt>Консервативно</dt><dd id="conservative"></dd><p>Отдельный исходный лист на каждую крайнюю полосу.</p></div>
+      <div><dt>Экономный условный вариант</dt><dd id="economic"></dd><p id="condition"></p></div>
+    </dl>
+    <p id="sources"></p>
+    <p id="width-cut"></p>
+    <figure id="paired-drawing" hidden>
+      <figcaption><h3>Один лист на две крайние полосы</h3><p>Условный продольный раскрой. Совместимость волн и кромок требует подтверждения.</p></figcaption>
+      <div class="paired-bar" id="paired-bar"></div>
+    </figure>
+    <figure>
+      <figcaption><h3>Один скат, вид сверху</h3><p>Второй скат такой же. Рисунок условный, без масштаба.</p></figcaption>
+      <div id="slope-drawing" class="slope-drawing" role="img"></div>
+    </figure>
+    <h3>Как нарезать верхние доборы</h3>
+    <p id="upper"></p>
+    <ol id="upper-cuts"></ol>
+    <p id="leftovers"></p>
+    <p class="hint">Общий раскрой крайних полос показан только как возможность по размерам. Правильные кромки, волны и ориентация не подтверждены. Остатки повторно не используются. Основная ведомость калькулятора не изменяется.</p>
+    <p class="hint">DRAFT · UNVERIFIED_PROFILE · не для заказа</p>
+  </section>
+</main>
+</body>
+</html>

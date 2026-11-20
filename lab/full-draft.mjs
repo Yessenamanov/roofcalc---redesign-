@@ -223,6 +223,10 @@ export function mountFullDraft({getSnapshot,workspaceUI,setupConnectedParams,syn
   const reset = make('button','Очистить ввод');
   const demoNote = make('p','Учебный пример · синтетические размеры');
   secondary.append(demo,backFromDemo,reset,demoNote);
+  const cutPlanLink = make('a','Раскрой профлиста 6 м: два одинаковых ската');
+  cutPlanLink.href = '/lab/gable-6m.html';
+  cutPlanLink.id = 'gable-cut-plan';
+  secondary.append(cutPlanLink);
   controls.after(secondary);
   const resetDialog = make('dialog');
   resetDialog.setAttribute('aria-label','Очистка ввода');

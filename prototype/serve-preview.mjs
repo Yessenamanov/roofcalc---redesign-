@@ -15,6 +15,7 @@ const files=new Map([
   ['/prototype/physical-sheet-sim.html',[new URL('./physical-sheet-sim.html',import.meta.url),'text/html; charset=utf-8']]
 ]);
 const labFiles = new Map([
+  ['gable-6m.html','text/html'], ['gable-6m.mjs','text/javascript'], ['gable-6m.css','text/css'],
   ['index.html', 'text/html'], ['live.mjs', 'text/javascript'], ['live.css', 'text/css'],
   ['full-draft.mjs', 'text/javascript'], ['full-draft.css', 'text/css'],
   ...['styles', 'print', 'trusted-existing-svg', 'one-page'].map(name => ['assets/'+name+'.css', 'text/css']),
@@ -24,6 +25,7 @@ const labFiles = new Map([
     .map(name => ['assets/'+name+'.svg', 'image/svg+xml'])
 ].map(([path, type]) => ['/lab/'+path, [new URL('../lab/'+path,import.meta.url), type+'; charset=utf-8']]));
 const fullDraftPage = '/lab/';
+files.set('/prototype/gable-6000-cut-plan.mjs',[new URL('./gable-6000-cut-plan.mjs',import.meta.url),'text/javascript; charset=utf-8']);
 labFiles.set(fullDraftPage, files.get('/'));
 for (const shape of ['S19','S20','S11','S12','S13','RECTANGLE','TRAPEZOID']) {
   for (const name of ['tile', 'plan_desktop', 'plan_mobile', 'section_desktop', 'section_mobile']) {
