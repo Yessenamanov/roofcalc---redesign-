@@ -6,7 +6,7 @@ const example={eaveMm:12400,slopeMm:6400,workingWidthMm:1000,grossWidthMm:1100,e
 test('13 strips per slope, no pairing: 29 source sheets; 11 + 11 + 4 dobór strips',()=>{
   const p=planGable6000(example);
   assert.equal(p.rowsPerSlope,13); assert.equal(p.fullRowsPerSlope,12);
-  assert.equal(p.edgeCoverMm,400); assert.equal(p.edgeBlankWidthMm,500);
+  assert.equal(p.edgeCoverMm,300); assert.equal(p.edgeBlankWidthMm,400);
   assert.equal(p.mainSourceCount,26); assert.equal(p.upperPieceCount,26);
   assert.equal(p.upperLengthMm,500); assert.equal(p.upperPerSource,11);
   assert.deepEqual(p.upperSources.map(x=>x.pieces),[11,11,4]);
