@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Профлист 6 м — раскрой двухскатной крыши (DRAFT)</title>
+<link rel="stylesheet" href="./gable-6m.css">
+<script type="module" src="./gable-6m.mjs"></script>
+</head>
+<body>
+<main>
+<a href="/lab/" class="back">← Основной калькулятор</a>
+<h1>Раскрой профлиста по 6 м</h1>
+<p class="hint">Два одинаковых прямоугольных ската. Предварительная оценка, не заводская карта заказа.</p>
+<form id="cut-form">
+<div class="fields">
+<label>Длина карниза одного ската, мм<input type="number" id="eave" min="1" max="200000" step="1" value="12400" required></label>
+<label>Длина ската по наклону, мм<input type="number" id="slope" min="1" max="11999" step="1" value="6400" required></label>
+<label>Рабочая ширина листа, мм<input type="number" id="working" min="1" max="3000" step="1" value="1000" required></label>
+<label>Полная ширина листа, мм<input type="number" id="gross" min="1" max="3000" step="1" value="1100" required><small>1100 мм — пример. Нужно уточнить для конкретного профиля.</small></label>
+<label>Нахлёст по длине, мм<input type="number" id="lap" min="0" max="1000" step="1" value="100" required></label>
+<label>Ширина реза, мм<input type="number" id="kerf" min="0" max="20" step="1" value="3" required><small>3 мм — пример. Задай по своему инструменту.</small></label>
+</div>
+<label class="confirm"><input type="checkbox" id="paired"><span>Подтверждено: из одного листа можно вырезать две крайние узкие полосы с правильными боковыми нахлёстами и ориентацией волн.</span></label>
+<button type="submit">Рассчитать раскрой</button>
+</form>
+<section id="error" role="alert" hidden></section>
+<section id="result" aria-live="polite" hidden>
+<p class="tag">DRAFT · профиль не подтверждён</p>
+<h2 id="total"></h2>
+<p id="result-condition"></p>
+<div class="cards">
+<div class="card"><h3>На каждый скат</h3><p id="rows"></p><div id="bars"></div></div>
+<div class="card"><h3>Листы на основное покрытие</h3><p id="main-sources"></p><p id="width-cut"></p></div>
+<div class="card"><h3>Доборы и остатки</h3><p id="upper"></p><ol id="upper-cuts"></ol></div>
+</div>
+<p id="warning" class="warning"></p>
+</section>
+</main>
+</body>
+</html>
