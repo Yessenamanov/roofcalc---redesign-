@@ -21,7 +21,7 @@ test('explicitly allowed paired narrow cuts reduce total to 28 without lifting D
   assert.equal(p.offcutReuseAllowed,false);assert.equal(p.orderExportAllowed,false);
 });
 test('cannot claim 28 when two side strips do not fit gross width',()=>{
-  const p=planGable6000({...example,eaveMm:12500,allowPairedEdgeCut:true});
+  const p=planGable6000({...example,eaveMm:12600,allowPairedEdgeCut:true});
   assert.equal(p.pairedEdgeFits,false);assert.equal(p.purchasedSourceCount,29);
 });
 test('exact working-width multiple has no invented narrow strip',()=>{
