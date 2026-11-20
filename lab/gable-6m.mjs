@@ -26,7 +26,7 @@ function compute(event){
       ? 'Включён условный общий раскрой двух крайних полос. Совместимость реального профиля должна быть подтверждена.'
       : 'Консервативный вариант: одна исходная заготовка на каждую крайнюю полосу.';
     $('rows').textContent=p.narrowEdge
-      ? `На одном скате: ${fmt(p.fullRowsPerSlope)} полных полос и 1 крайняя с полезной шириной ${fmt(p.edgeCoverMm)} мм. Всего ${fmt(p.totalRows)} полос на два ската.`
+      ? `На одном скате: ${fmt(p.fullRowsPerSlope)} полных полос и 1 крайняя физической шириной ${fmt(p.edgeBlankWidthMm)} мм (добавляет ${fmt(p.edgeCoverMm)} мм покрытия). Всего ${fmt(p.totalRows)} полос на два ската.`
       : `${fmt(p.rowsPerSlope)} полных полос на скат, всего ${fmt(p.totalRows)}.`;
     rowBars($('bars'),p.rowsPerSlope,p.narrowEdge);
     $('main-sources').textContent=`${fmt(p.mainSourceCount)} шестиметровых исходников: ${fmt(p.fullRowsPerSlope*2)} полных полос`+
