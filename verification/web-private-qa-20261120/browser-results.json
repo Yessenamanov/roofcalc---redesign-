@@ -1,0 +1,328 @@
+{
+  "checks": [
+    "1440 project auto-save, same ID/revision after reload and JSON export",
+    "JSON import creates a separate copy with identical measurements in another clean browser context",
+    "1440 saved project CAS-checked print action renders measurement context synchronously",
+    "1440 example browser PDF generated",
+    "1440 stale and invalid measurements block previous result/PDF",
+    "1440 input, S19/S20, schemes, selected sheets, schedule and seven shapes without document overflow",
+    "768 input, S19/S20, schemes, selected sheets, schedule and seven shapes without document overflow",
+    "390 project auto-save, same ID/revision after reload and JSON export",
+    "390 saved project CAS-checked print action renders measurement context synchronously",
+    "390 example browser PDF generated",
+    "390 stale and invalid measurements block previous result/PDF",
+    "390 input, S19/S20, schemes, selected sheets, schedule and seven shapes without document overflow with synthesized touch",
+    "320 input, S19/S20, schemes, selected sheets, schedule and seven shapes without document overflow with synthesized touch",
+    "allowlisted static Full DRAFT snapshot with frozen generated HTML, CSP, no-store and noindex; not uploaded",
+    "all 39 captured runtime/core/project-store source hashes unchanged",
+    "no page errors or failed application resource requests"
+  ],
+  "viewports": [
+    {
+      "label": "1440 empty",
+      "width": 1440,
+      "document": 1440,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "1440 S19",
+      "width": 1440,
+      "document": 1440,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "1440 drawing",
+      "width": 1440,
+      "document": 1440,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "1440 schedule",
+      "width": 1440,
+      "document": 1440,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "1440 S20",
+      "width": 1440,
+      "document": 1440,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "1440 S11",
+      "width": 1440,
+      "document": 1440,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "1440 S12",
+      "width": 1440,
+      "document": 1440,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "1440 S13",
+      "width": 1440,
+      "document": 1440,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "1440 TRAPEZOID",
+      "width": 1440,
+      "document": 1440,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "1440 RECTANGLE",
+      "width": 1440,
+      "document": 1440,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "1440 project dialog",
+      "width": 1440,
+      "document": 1440,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "768 empty",
+      "width": 768,
+      "document": 768,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "768 S19",
+      "width": 768,
+      "document": 768,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "768 drawing",
+      "width": 768,
+      "document": 768,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "768 schedule",
+      "width": 768,
+      "document": 768,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "768 S20",
+      "width": 768,
+      "document": 768,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "768 S11",
+      "width": 768,
+      "document": 768,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "768 S12",
+      "width": 768,
+      "document": 768,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "768 S13",
+      "width": 768,
+      "document": 768,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "768 TRAPEZOID",
+      "width": 768,
+      "document": 768,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "768 RECTANGLE",
+      "width": 768,
+      "document": 768,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "390 empty",
+      "width": 390,
+      "document": 390,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "390 S19",
+      "width": 390,
+      "document": 390,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "390 drawing",
+      "width": 390,
+      "document": 390,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "390 schedule",
+      "width": 390,
+      "document": 390,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "390 S20",
+      "width": 390,
+      "document": 390,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "390 S11",
+      "width": 390,
+      "document": 390,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "390 S12",
+      "width": 390,
+      "document": 390,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "390 S13",
+      "width": 390,
+      "document": 390,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "390 TRAPEZOID",
+      "width": 390,
+      "document": 390,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "390 RECTANGLE",
+      "width": 390,
+      "document": 390,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "390 project dialog",
+      "width": 390,
+      "document": 390,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "320 empty",
+      "width": 320,
+      "document": 320,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "320 S19",
+      "width": 320,
+      "document": 320,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "320 drawing",
+      "width": 320,
+      "document": 320,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "320 schedule",
+      "width": 320,
+      "document": 320,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "320 S20",
+      "width": 320,
+      "document": 320,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "320 S11",
+      "width": 320,
+      "document": 320,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "320 S12",
+      "width": 320,
+      "document": 320,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "320 S13",
+      "width": 320,
+      "document": 320,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "320 TRAPEZOID",
+      "width": 320,
+      "document": 320,
+      "unlabelled": [],
+      "smallTargets": []
+    },
+    {
+      "label": "320 RECTANGLE",
+      "width": 320,
+      "document": 320,
+      "unlabelled": [],
+      "smallTargets": []
+    }
+  ],
+  "errors": [],
+  "failedResponses": [],
+  "limitations": [
+    "Only Chrome on Windows and emulated touch/viewport sizes were exercised; no physical Android/iOS/macOS/Linux or Safari/Firefox acceptance.",
+    "Browser PDF was generated through Chromium printToPDF, not physical printers or a smartphone share sheet."
+  ],
+  "browser": "158.0.8127.36",
+  "snapshot": {
+    "files": 90,
+    "root": "https-preview",
+    "uploaded": false
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 325" role="img" aria-labelledby="title">
+  <title id="title">Поперечное сечение А–А через скаты 1 и 3</title>
+  <rect width="360" height="325" rx="18" fill="#F5F9FC"/>
+  <path d="M42 193L163 64L318 193" fill="none" stroke="#11699C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M42 193H318" fill="none" stroke="#92B1C3" stroke-width="2" stroke-dasharray="7 5"/>
+  <path d="M163 64V193" fill="none" stroke="#91531E" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M42 218V285M163 193V237M318 218V285M42 230H163M42 279H318" fill="none" stroke="#547084" stroke-width="1.5"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#193448" font-size="15">
+    <text x="163" y="46" font-weight="700">Конёк</text>
+    <text x="75" y="128">Скат 1</text>
+    <text x="267" y="128">Скат 3</text>
+    <text x="205" y="162" fill="#91531E">h · высота</text>
+    <text x="103" y="252">r · до конька в плане</text>
+    <text x="180" y="305">W · ширина между карнизами</text>
+    <text x="42" y="213" font-size="13">Карниз</text>
+    <text x="318" y="213" font-size="13">Карниз</text>
+  </g>
+</svg>

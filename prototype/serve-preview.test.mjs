@@ -36,4 +36,17 @@ test('preview serves the new runtime modules without opening arbitrary paths', a
   const head = await request('/', {method: 'HEAD'});
   assert.equal(head.status, 200);
   assert.equal(head.body, undefined);
+
+  const lab = await request('/lab/');
+  assert.equal(lab.status, 200);
+  assert.match(lab.body.toString(), /\/lab\/full-draft\.mjs/);
+  assert.match(lab.body.toString(), /fullDraft\.projectBinding\(projectForm\)/);
+  assert.doesNotMatch(page.body.toString(), /mountFullDraft/);
+  assert.match((await request('/lab/index.html')).body.toString(), /\/lab\/live\.mjs/);
+  assert.equal((await request('/lab/assets/measure/S12_plan_mobile.svg')).headers['Content-Type'], 'image/svg+xml');
+  assert.equal((await request('/lab/assets/styles.css')).headers['Content-Type'], 'text/css; charset=utf-8');
+  assert.equal((await request('/lab/assets/roof.svg')).headers['Content-Type'], 'image/svg+xml; charset=utf-8');
+  assert.equal((await request('/lab/assets/../README.md')).status, 404);
+  server.address = () => ({port: 4198});
+  assert.equal((await request('/lab/', {host: '127.0.0.1:4198'})).status, 404);
 });

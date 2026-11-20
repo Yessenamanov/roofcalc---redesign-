@@ -1,0 +1,102 @@
+[
+  {
+    "width": 1440,
+    "images": [
+      {
+        "src": "/lab/assets/measure/S19_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/S20_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/S11_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/S12_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/S13_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/TRAPEZOID_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/RECTANGLE_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/S19_plan_desktop.svg",
+        "width": 276,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/ridge-gap.svg",
+        "width": 281,
+        "complete": true
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "images": [
+      {
+        "src": "/lab/assets/measure/S19_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/S20_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/S11_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/S12_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/S13_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/TRAPEZOID_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/RECTANGLE_tile.svg",
+        "width": 243,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/S19_plan_desktop.svg",
+        "width": 108,
+        "complete": true
+      },
+      {
+        "src": "/lab/assets/measure/ridge-gap.svg",
+        "width": 281,
+        "complete": true
+      }
+    ]
+  }
+]

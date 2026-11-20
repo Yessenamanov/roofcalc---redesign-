@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/lab/assets/roof.svg">
+  <link rel="stylesheet" href="/lab/assets/one-page.css">
+  <link rel="stylesheet" href="/lab/assets/print.css" media="print">
+  <link rel="stylesheet" href="/lab/assets/trusted-existing-svg.css">
+  <link id="lab-layout" rel="stylesheet" href="/lab/live.css">
+  <title>RoofCalc · Калькулятор кровли</title>
+  <script type="module" src="/lab/live.mjs"></script>
+</head>
+<body>
+<div class="rc-one">
+  <header class="rc-head">
+    <div class="rc-head-inner">
+      <div class="rc-brand"><img src="/lab/assets/roof.svg" alt=""> RoofCalc</div>
+      <div class="rc-head-actions">
+        <span class="rc-badge">DRAFT · не для заказа</span>
+        <button class="rc-head-link" id="open-demo" type="button">Пример</button>
+        <button class="rc-head-link" id="open-projects" type="button">Мои расчёты</button>
+      </div>
+    </div>
+  </header>
+  <main class="rc-wrap">
+    <div id="calculator">
+      <h1 class="rc-title">Калькулятор кровли</h1>
+      <p class="rc-lead">Укажите размеры и материал. Ответ появится на этой странице.</p>
+      <div class="rc-alert" id="demo-banner" hidden>
+        <strong>Учебный пример</strong>
+        <p>Размеры приведены для примера. Сохранённые расчёты не меняются.</p>
+        <button class="rc-outline" id="exit-demo" type="button">Вернуться к своему вводу</button>
+      </div>
+      <p class="rc-note" id="project-note" hidden></p>
+      <div class="rc-layout">
+        <form id="calculator-form" class="rc-left" novalidate>
+          <fieldset id="input-fields">
+            <section class="rc-card" aria-labelledby="measure-title">
+              <div class="rc-section-head"><h2 id="measure-title" class="rc-section-title">Крыша и размеры</h2><span class="rc-note">Всё в мм</span></div>
+              <div class="rc-tabs"><span class="rc-choice active">Двухскатная</span></div>
+              <figure class="rc-drawing">
+                <img src="/lab/assets/s19_plan_symbols.svg" alt="План крыши. L вдоль карниза, W между карнизами, r от карниза первого ската до проекции конька.">
+                <figcaption class="rc-drawing-label">План сверху · условная схема</figcaption>
+              </figure>
+              <div class="rc-meas-grid" id="measure-fields"></div>
+              <details class="rc-advanced">
+                <summary>Как измерить высоту конька?</summary>
+                <div class="rc-drawing rc-section"><img src="/lab/assets/s19_section_symbols.svg" alt="Высота h по вертикали от плоскости карнизов до конька"></div>
+                <p class="rc-note">Измерьте по вертикали от плоскости карнизов до конька.</p>
+              </details>
+            </section>
+            <section class="rc-card" aria-labelledby="material-title">
+              <h2 id="material-title" class="rc-section-title">Материал</h2>
+              <div class="rc-material-layout">
+                <div class="rc-control-stack">
+                  <label class="rc-label" for="material">Вид материала</label>
+                  <select class="rc-selectlike" id="material" name="material">
+                    <option value="PROFILED_SHEET">Профлист</option>
+                    <option value="METAL_TILE">Металлочерепица</option>
+                  </select>
+                  <label class="rc-label" for="supply">Способ поставки</label>
+                  <select class="rc-selectlike" id="supply" name="supply">
+                    <option value="STANDARD_6000">Отдельные заготовки по 6 м</option>
+                    <option value="CUT_TO_SIZE">Листы под размер</option>
+                  </select>
+                </div>
+                <figure class="rc-drawing">
+                  <img src="/lab/assets/s19_width_symbols.svg" alt="Полная ширина включает боковой нахлёст, рабочая показывает ширину покрытия">
+                  <figcaption class="rc-drawing-label">Полная и рабочая ширина</figcaption>
+                </figure>
+              </div>
+              <div class="rc-material-inputs" id="widths"></div>
+              <details class="rc-advanced" id="advanced">
+                <summary>Дополнительные условия</summary>
+                <p class="rc-note">Выпуск и отступ измеряются по поверхности ската. Шаг и пределы длины указывайте, если они известны.</p>
+                <div class="rc-meas-grid" id="conditions"></div>
+              </details>
+              <div id="unsupported" class="rc-alert" role="status" hidden></div>
+            </section>
+          </fieldset>
+          <div class="rc-card">
+            <div id="failure" class="rc-alert" role="alert" tabindex="-1" hidden></div>
+            <button class="rc-primary" id="calculate" type="submit">Рассчитать кровлю</button>
+            <button class="rc-hintlink" id="clear-input" type="button">Очистить ввод</button>
+          </div>
+        </form>
+        <div class="rc-right">
+          <section class="rc-card" id="empty-result">
+            <div class="rc-blank">
+              <img src="/lab/assets/roof.svg" alt="">
+              <strong>Здесь появится результат</strong>
+              <p>Введите размеры и параметры листа, затем нажмите «Рассчитать кровлю».</p>
+            </div>
+          </section>
+          <section class="rc-card" id="stale" hidden>
+            <div class="rc-alert stale" role="status">
+              <strong>Размеры или условия изменились. Пересчитайте кровлю.</strong>
+              <p>Схема, резы, ведомость и PDF появятся после пересчёта.</p>
+              <button class="rc-outline" id="recalculate" type="submit" form="calculator-form">Пересчитать кровлю</button>
+            </div>
+          </section>
+          <section class="rc-card rc-result" id="result" aria-labelledby="result-title" hidden>
+            <div class="rc-result-head"><span class="rc-result-kicker">Ваш результат</span><span class="rc-tag">Предварительно</span></div>
+            <h2 class="rc-big-result" id="result-title" tabindex="-1"></h2>
+            <p class="rc-totalnote" id="purchase-note"></p>
+            <div class="rc-face-grid" id="purchase-faces"></div>
+            <details class="rc-disclose" id="breakdown">
+              <summary id="breakdown-title">Как получилось?</summary>
+              <div class="rc-disclose-content" id="breakdown-content"></div>
+            </details>
+            <div id="purchase-metrics"></div>
+            <p class="rc-smallmeta" id="purchase-conditions"></p>
+            <p class="rc-stoptext">DRAFT · не для заказа. Профиль и резы требуют проверки. Повторное использование обрезков не учтено.</p>
+            <nav class="rc-actions four" aria-label="Детали результата">
+              <button class="rc-outline" id="open-scheme" type="button" data-view="scheme" aria-controls="details-panel" aria-expanded="false">Схема</button>
+              <button class="rc-outline" id="open-cuts" type="button" data-view="cuts" aria-controls="details-panel" aria-expanded="false">Резы</button>
+              <button class="rc-outline" id="open-bill" type="button" data-view="bill" aria-controls="details-panel" aria-expanded="false">Ведомость</button>
+              <button class="rc-outline" id="print-calculation" type="button" disabled><img src="/lab/assets/print.svg" alt=""> PDF</button>
+            </nav>
+          </section>
+        </div>
+      </div>
+
+      <section class="rc-card" id="details-panel" aria-labelledby="details-title" hidden>
+        <div class="rc-detailbar">
+          <h2 id="details-title" tabindex="-1"></h2>
+          <button class="rc-outline" id="back-to-result" type="button"><img src="/lab/assets/back.svg" alt=""> К результату</button>
+        </div>
+        <div id="sheets" hidden>
+          <div class="rc-sheet-controls">
+            <label class="rc-label" id="drawing-control">Вид схемы
+              <select class="rc-selectlike" id="drawing-view"><option value="roof">Вся крыша</option><option value="face">Выбранный скат</option></select>
+            </label>
+            <label class="rc-label">Выберите лист
+              <select class="rc-selectlike" id="sheet-picker"></select>
+            </label>
+          </div>
+          <div id="drawing"></div>
+          <h3 id="sheet-heading"></h3>
+          <div class="rc-actions">
+            <button class="rc-outline" id="to-cuts" type="button">Показать резы</button>
+            <button class="rc-outline" id="to-row" type="button">Найти лист в ведомости</button>
+          </div>
+          <div id="cut-view"></div>
+        </div>
+        <div id="bill" hidden>
+          <p class="rc-note">Выбранный лист: <strong id="bill-selection"></strong></p>
+          <div id="bill-groups"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="rc-card" id="projects" aria-labelledby="projects-title" hidden>
+      <div class="rc-detailbar">
+        <h2 id="projects-title" tabindex="-1">Мои расчёты</h2>
+        <button class="rc-outline" id="close-projects" type="button"><img src="/lab/assets/back.svg" alt=""> К калькулятору</button>
+      </div>
+      <p>Сохранённые проекты можно открыть как рабочую копию в этой вкладке.</p>
+      <div class="rc-project-list" id="project-list" aria-live="polite"></div>
+      <p class="rc-note">Сохранение и резервные копии доступны в <a class="rc-hintlink" href="/">основном калькуляторе Lab</a>.</p>
+    </section>
+  </main>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog" class="rc-card">
+      <h2 id="reset-title">Очистить текущий ввод?</h2>
+      <p>Поля в этой вкладке будут очищены. Сохранённый проект останется в списке.</p>
+      <div class="rc-actions">
+        <button class="rc-outline" value="cancel" autofocus>Отмена</button>
+        <button class="rc-primary" value="reset">Очистить ввод</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+</body>
+</html>

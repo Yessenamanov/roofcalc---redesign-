@@ -1,5 +1,5 @@
-import {readFile,writeFile,mkdir,readdir,access} from 'node:fs/promises';
-import {resolve,dirname,relative,sep} from 'node:path';
+import {readFile,writeFile,mkdir,readdir,lstat,realpath} from 'node:fs/promises';
+import {resolve,dirname,isAbsolute,relative,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {deflateSync} from 'node:zlib';
@@ -40,7 +40,20 @@ function icon(size) {
 export async function prepareStatic(out=resolve(ROOT,'dist')) {
   out=resolve(out);
   // Never wipe directories. Refuse existing files outside our output allowlist.
-  if(out===resolve(ROOT)||relative(ROOT,out).split(sep).includes('..')||out.includes(sep+'.git'+sep))throw new Error('Output must be a dedicated directory inside this project');
+  const outputPath=relative(ROOT,out),parts=outputPath.split(sep);
+  if(!outputPath||isAbsolute(outputPath)||parts.some(part=>part==='..'||part.toLowerCase()==='.git'))throw new Error('Output must be a dedicated directory inside this project');
+  const root=await realpath(ROOT);
+  async function checkDirectories(components){
+    let dir=root;
+    for(const part of components){
+      dir=resolve(dir,part);
+      const stat=await lstat(dir).catch(error=>{if(error.code!=='ENOENT')throw error;return null;});
+      if(!stat)return;
+      if(stat.isSymbolicLink()||!stat.isDirectory()||relative(dir,await realpath(dir)))throw new Error('Output directory redirects or is not a directory: '+dir);
+    }
+  }
+  await checkDirectories(parts);
+  out=resolve(root,...parts);
   const bytes=new Map();
   for(const path of runtimeFiles) bytes.set(path,await readFile(resolve(ROOT,path)));
   bytes.set('icons/roof-192.png',icon(192));bytes.set('icons/roof-512.png',icon(512));
@@ -60,9 +73,15 @@ export async function prepareStatic(out=resolve(ROOT,'dist')) {
   const resources=[...bytes].map(([path,body])=>({path,sha256:sha(body),types:mime(path)}));
   bytes.set('sw.js',utf8(template.replace('__ROOF_BUILD__',JSON.stringify({version,resources}))));
   async function list(dir,prefix=''){let result=[];for(const e of await readdir(dir,{withFileTypes:true})){if(e.isSymbolicLink())throw new Error('Output symlinks are forbidden');const p=prefix+e.name;if(e.isDirectory())result.push(...await list(resolve(dir,e.name),p+'/'));else result.push(p);}return result;}
-  try { await access(out);for(const path of await list(out))if(!bytes.has(path))throw new Error('Unexpected existing output file: '+path); } catch(e) { if(e.code!=='ENOENT')throw e; }
+  try { for(const path of await list(out))if(!bytes.has(path))throw new Error('Unexpected existing output file: '+path); } catch(e) { if(e.code!=='ENOENT')throw e; }
   await mkdir(out,{recursive:true});
-  for(const [path,body]of bytes){await mkdir(dirname(resolve(out,path)),{recursive:true});await writeFile(resolve(out,path),body);}
+  for(const [path,body]of bytes){
+    const destination=resolve(out,path),dir=dirname(destination),components=relative(root,dir).split(sep);
+    await checkDirectories(components);
+    await mkdir(dir,{recursive:true});
+    await checkDirectories(components);
+    await writeFile(destination,body);
+  }
   return {version,out,files:[...bytes].map(([path,body])=>({path,sha256:sha(body),size:body.length}))};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)) {

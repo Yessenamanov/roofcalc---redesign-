@@ -10,7 +10,7 @@ function sameValues(a,b){
   return keys.length===Object.keys(b).length&&keys.every(key=>Object.hasOwn(b,key)&&sameValues(a[key],b[key]));
 }
 
-export async function mountProjectLibrary({form,workspace}){
+export async function mountProjectLibrary({form,workspace,lab=false}){
   const $=id=>document.getElementById(id),controls=document.querySelector('.controls');
   const current=document.createElement('div');current.className='project-current';current.innerHTML=`<strong id="project-current">Первый расчёт</strong><span id="project-save-state" role="status" aria-live="polite">Открытие хранилища…</span>`;
   const opener=document.createElement('button');opener.type='button';opener.id='project-library-open';opener.textContent='Мои объекты';opener.setAttribute('aria-haspopup','dialog');opener.setAttribute('aria-controls','project-library');
@@ -56,9 +56,15 @@ export async function mountProjectLibrary({form,workspace}){
   let store=null,active=null,stored=false,dirty=false,conflict=false,restoring=true,busy=false,version=0,timer=null,pending=null,saveError=null;
   let formData=null;
   let rawPaused=false,rawChecking=false,rawReceipt=null,rawUnlock=null;
+  const savedText=lab?'Текущая форма сохранена':'Изменения сохранены';
   function state(text){$('project-save-state').textContent=text;}
   function error(e){$('project-error').hidden=false;$('project-error').textContent=e.message??String(e);$('project-retry').hidden=false;showPanel();}
   function clearError(){$('project-error').hidden=true;$('project-error').textContent='';$('project-retry').hidden=true;}
+  function showConflict(message){
+    conflict=true;
+    $('project-conflict').hidden=false;
+    error(message);
+  }
   function title(){$('project-current').textContent=active?'Открыт: '+(active.name||'Без названия'):'Первый расчёт';$('project-current').dataset.projectId=active?.id??'';$('project-name').value=active?.name??'';$('project-empty').hidden=!!active;}
   function changed(){
     if(restoring||busy)return;
@@ -89,14 +95,14 @@ export async function mountProjectLibrary({form,workspace}){
           // A newer edit may have arrived during this transaction. Keep its raw values.
           for(const key of ['id','revision','createdAt','updatedAt'])active[key]=saved[key];
           $('project-current').dataset.projectId=active.id;
-          stored=true;dirty=version!==stamp;saveError=null;state(dirty?'Есть несохранённые изменения':'Изменения сохранены');clearError();
+          stored=true;dirty=version!==stamp;saveError=null;state(dirty?'Есть несохранённые изменения':savedText);clearError();
         }
         try{await refresh();}catch(e){error(e);}
         return true;
       }catch(e){
         dirty=true;saveError=e;state('Не удалось сохранить');
-        if(e.code==='CONFLICT'){conflict=true;$('project-conflict').hidden=false;}
-        error(e);return false;
+        if(e.code==='CONFLICT')showConflict(e);else error(e);
+        return false;
       }
     })();
     const ok=await pending;pending=null;
@@ -110,13 +116,41 @@ export async function mountProjectLibrary({form,workspace}){
       form.restore(project.data);workspace.setStage('roof');
       // Older records may acquire display defaults without an edit to the saved DTO.
       formData=form.capture();
-      state('Изменения сохранены');await refresh(project.id);
+      state(savedText);await refresh(project.id);
     }finally{restoring=false;}
   }
   function download(projects,name){
     const text=serializeProjectArchive(projects),url=URL.createObjectURL(new Blob([text],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   function exportCurrent(){if(!active)throw new Error('Сначала создайте объект или введите размеры.');download([active],'roofcalc-project.json');}
+  async function confirmPrint(){
+    if(busy||restoring||rawPaused||conflict)return false;
+    if(!active)return true;
+    const target=active,stamp=version;
+    if(!await flush()||active!==target||stamp!==version||dirty||conflict)return false;
+    const revision=target.revision;
+    try{
+      const saved=await store.get(target.id);
+      if(active!==target||stamp!==version||dirty||conflict||busy||restoring)return false;
+      if(!saved||saved.revision!==revision){
+        state('Открытая версия объекта устарела');
+        showConflict('Объект изменён в другом окне. Откройте актуальную версию перед печатью.');
+        return false;
+      }
+      return true;
+    }catch(e){error(e);return false;}
+  }
+  async function detachDraft(){
+    if(busy||restoring||rawPaused)return false;
+    busy=true;controls.inert=true;
+    try{
+      if(!await flush())return false;
+      active=null;formData=null;stored=false;dirty=false;conflict=false;saveError=null;version++;
+      form.restore(form.defaults());
+      title();clearError();state('Новый черновик');
+      return true;
+    }finally{busy=false;controls.inert=false;}
+  }
   // Lock only during deliberate navigation; ordinary autosave never blocks editing.
   async function action(fn){
     if(busy||restoring)return;busy=true;controls.inert=true;
@@ -248,7 +282,7 @@ export async function mountProjectLibrary({form,workspace}){
     active.name=$('project-name').value;version++;dirty=true;$('project-current').textContent='Открыт: '+(active.name||'Без названия');state('Есть несохранённые изменения');schedule();
   });
   controls.addEventListener('input',changed);controls.addEventListener('change',changed);
-  controls.addEventListener('click',e=>{if(e.target.closest('button'))queueMicrotask(changed);});
+  if(!lab)controls.addEventListener('click',e=>{if(e.target.closest('button'))queueMicrotask(changed);});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&!restoring&&!rawPaused)void flush();});
   // An unload prompt is supplemental; asynchronous work is committed during editing.
   addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
@@ -263,5 +297,5 @@ export async function mountProjectLibrary({form,workspace}){
   }catch(e){state('Не удалось сохранить');error(e);}
   finally{restoring=false;controls.inert=false;}
   title();
-  return {flush};
+  return {flush,detachDraft,confirmPrint,hasProject:()=>!!active};
 }

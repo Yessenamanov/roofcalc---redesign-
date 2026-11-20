@@ -20,11 +20,12 @@ export function mountCoverControls({invalidate,getRoof}={}){
   }
   field('eave','Общий выпуск за карниз, мм','0');
   root.append(el('p','Измерьте по поверхности первого ската. Для остальных скатов выпуск согласуется автоматически; при разных уклонах его длина может отличаться.','hint'));
-  field('ridge','Отступ от конька по поверхности, мм','0');
-  root.append(el('p','Расстояние от конька до верхнего края листа, по поверхности ската.','hint'));
+  const ridgeLabel='На сколько лист не доходит до конька, мм';
+  field('ridge',ridgeLabel,'0');
+  root.append(el('p','Расстояние от линии конька до верхнего края листа по наклонной поверхности ската.','hint'));
   const toggle=el('button','Задать параметры каждого ската');toggle.type='button';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','cover-individual');root.append(toggle,errorNote);
   const individual=el('div');individual.id='cover-individual';individual.hidden=true;root.append(individual);
-  const formNote=el('p','Измеряйте выпуски и отступы по поверхности каждого ската. На соседних скатах выпуски должны сходиться на общем наклонном ребре.','hint');individual.append(formNote);
+  const formNote=el('p','На каждом скате измеряйте недовод от линии конька до верхнего края листа по наклонной поверхности. На соседних скатах выпуски за карниз должны сходиться на общем наклонном ребре.','hint');individual.append(formNote);
   let expanded=false,individualMode=false,geometry=null,geometryKey=null,individualKey=null;
   const values=new Map();
   function roofGeometry(raw){
@@ -41,7 +42,7 @@ export function mountCoverControls({invalidate,getRoof}={}){
     individualKey=key;individual.replaceChildren(formNote);
     for(const id of ids){const group=el('fieldset');group.style.cssText='border:1px solid var(--line);margin:14px 0;padding:12px;min-width:0';group.append(el('legend','Скат '+(ids.indexOf(id)+1)));
       const saved=values.get(id)??{eaveMm:'0',ridgeMm:'0'};
-      for(const [kind,label]of [['eaveMm','Карнизный выпуск по поверхности, мм'],...(ridges.has(id)?[['ridgeMm','Отступ конька по поверхности, мм']]:[])]){
+      for(const [kind,label]of [['eaveMm','Карнизный выпуск по поверхности, мм'],...(ridges.has(id)?[['ridgeMm',ridgeLabel]]:[])]){
         const input=field(id+'-'+kind,label,saved[kind],group);for(const event of ['input','change'])input.addEventListener(event,()=>{individualMode=true;for(const key of ['eave','ridge'])fields.get(key).disabled=true;const v=values.get(id)??{eaveMm:'0',ridgeMm:'0'};v[kind]=input.value;values.set(id,v);});
       }
       if(!ridges.has(id))group.append(el('p','У ската нет ребра конька. Отступ конька не применяется.','hint'));
@@ -75,8 +76,9 @@ export function mountCoverControls({invalidate,getRoof}={}){
           if(source.length>32||!/^\d+(?:\.\d+)?(?:e[+-]?\d{1,3})?$/i.test(source)||!Number.isFinite(n)||n>100000||n===0&&/[1-9]/.test(source.split(/[eE]/)[0]))return 'некорректное значение';
           const short=n.toFixed(2).replace(/\.?0+$/,'');return (Number(short)!==n?'≈ ':'')+short.replace('.',',')+' мм';
         };
-        preview.append(el('li','Скат '+index+': выпуск '+text(old.eaveMm)+' → '+text(next.eaveMm)+'; отступ конька '+text(old.ridgeMm)+' → '+text(next.ridgeMm)));
-        fullValues.append(el('li','Скат '+index+': выпуск '+old.eaveMm+' мм → '+next.eaveMm+' мм; отступ конька '+old.ridgeMm+' мм → '+next.ridgeMm+' мм'));
+        const hasRidge=individual.querySelector('#cover-'+id+'-ridgeMm');
+        preview.append(el('li','Скат '+index+': выпуск '+text(old.eaveMm)+' → '+text(next.eaveMm)+(hasRidge ? '; лист не доходит до конька на '+text(old.ridgeMm)+' → '+text(next.ridgeMm) : '')));
+        fullValues.append(el('li','Скат '+index+': выпуск '+old.eaveMm+' мм → '+next.eaveMm+' мм'+(hasRidge ? '; лист не доходит до конька на '+old.ridgeMm+' мм → '+next.ridgeMm+' мм' : '')));
       }
       proposed={raw:JSON.stringify(raw),boundary};confirmation.showModal();cancel.focus();
     }catch(error){errorNote.textContent=inputErrorText(error);errorNote.hidden=false;}

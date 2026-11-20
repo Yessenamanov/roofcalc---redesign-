@@ -1,0 +1,546 @@
+{
+  "generatedFrom": "/lab/",
+  "files": [
+    {
+      "route": "/lab/",
+      "file": "lab/index.html",
+      "sha256": "f722b2a1cd813a00b85345d520b20abf5707092f74ff9fdd90b188e74fe4119d",
+      "bytes": 108621
+    },
+    {
+      "route": "/poc/geometry.mjs",
+      "file": "poc/geometry.mjs",
+      "sha256": "2a1fcce0e7a5b7c7f30f112055febff454db31adf993f0df7ca087f696dcee22",
+      "bytes": 48127
+    },
+    {
+      "route": "/poc/gable-preview.mjs",
+      "file": "poc/gable-preview.mjs",
+      "sha256": "4e1aebe7b44bdd4c306eec65a41c3a70f90631aff4fee3fb1cf03853f0cea4cd",
+      "bytes": 14086
+    },
+    {
+      "route": "/poc/multi-slope-preview.mjs",
+      "file": "poc/multi-slope-preview.mjs",
+      "sha256": "c88efc79b75a947388ff1cebc98be3f4598a4a877be8309b5ab922b77acb9640",
+      "bytes": 18624
+    },
+    {
+      "route": "/poc/physical-sheet-sim.mjs",
+      "file": "poc/physical-sheet-sim.mjs",
+      "sha256": "02f43947ae1f25beffa92276c9c676b6569f192f41f2281250b33238089bf482",
+      "bytes": 8652
+    },
+    {
+      "route": "/poc/physical-sheet-validator.mjs",
+      "file": "poc/physical-sheet-validator.mjs",
+      "sha256": "4b0bd427690d3f5e49769535b9372be68d96f976e556e7211b986d8f9929aad6",
+      "bytes": 21233
+    },
+    {
+      "route": "/prototype/physical-sheet-adapter.mjs",
+      "file": "prototype/physical-sheet-adapter.mjs",
+      "sha256": "e3398be0a3abf341976bcba61698f0cd37c5d9a013ef03988fe9f0a457dcca10",
+      "bytes": 3278
+    },
+    {
+      "route": "/prototype/rectangular-draft.mjs",
+      "file": "prototype/rectangular-draft.mjs",
+      "sha256": "d97775b477138cdfc84a32e342cd523f8c07fb76d2ee1c6f8032b7ea87884edd",
+      "bytes": 7854
+    },
+    {
+      "route": "/prototype/trapezoid-draft.mjs",
+      "file": "prototype/trapezoid-draft.mjs",
+      "sha256": "95529340ecf31054d765471b03d17c3b0d3dd640f6dd3f42f864a5682c4c6661",
+      "bytes": 10354
+    },
+    {
+      "route": "/prototype/connected-roof-draft.mjs",
+      "file": "prototype/connected-roof-draft.mjs",
+      "sha256": "06c21e75799e937cb66adb56f2778c1db0c60aa18d8f2ad8f7758745c3cbef15",
+      "bytes": 14213
+    },
+    {
+      "route": "/prototype/metal-tile-draft.mjs",
+      "file": "prototype/metal-tile-draft.mjs",
+      "sha256": "eb0623dc8ef35115cf39e90a780159e9068aac00c1b9f661130121c69c2b5e87",
+      "bytes": 7345
+    },
+    {
+      "route": "/prototype/metal-tile-rules.mjs",
+      "file": "prototype/metal-tile-rules.mjs",
+      "sha256": "bbced17b6f283e341772d3e55234e6d1cdc1920ce94ef1991dc74f88fdab532f",
+      "bytes": 13278
+    },
+    {
+      "route": "/prototype/metal-tile-ui.mjs",
+      "file": "prototype/metal-tile-ui.mjs",
+      "sha256": "fd02aeb7e58ba4ef50f677d1080d3e6ef55b765bc3063714aaebe9b1ba01d74e",
+      "bytes": 14101
+    },
+    {
+      "route": "/prototype/required-cover.mjs",
+      "file": "prototype/required-cover.mjs",
+      "sha256": "1228fb19b904d0051d9b410ebc81295996b60594c701ebfdc330e37f28c47ae4",
+      "bytes": 13865
+    },
+    {
+      "route": "/prototype/cover-layout.mjs",
+      "file": "prototype/cover-layout.mjs",
+      "sha256": "97d2e6b586ad2218d2169cf1fd819af3d35b9d02337e18bbaf8ab4f617bdc4c8",
+      "bytes": 25432
+    },
+    {
+      "route": "/prototype/cover-ui.mjs",
+      "file": "prototype/cover-ui.mjs",
+      "sha256": "962b90d7011ba17e90b5065c6cb14a96dce2c7d824bd469f5c1db5f47beadf6a",
+      "bytes": 13338
+    },
+    {
+      "route": "/prototype/cover-print.mjs",
+      "file": "prototype/cover-print.mjs",
+      "sha256": "5c476396ff7d019d9de75e72b45654bd6deb5d4f3b70269317ea4f97ba339ce5",
+      "bytes": 37266
+    },
+    {
+      "route": "/prototype/workspace-ui.mjs",
+      "file": "prototype/workspace-ui.mjs",
+      "sha256": "1e4e91f1dfc6ecfcd46963fe7953bbc9a8c40d29f0ac9084dcacc74de91c1b7f",
+      "bytes": 18211
+    },
+    {
+      "route": "/prototype/roofing-language.mjs",
+      "file": "prototype/roofing-language.mjs",
+      "sha256": "8ee28c021eca1780dca2bceacafbd0c57e021dd04e46a578c0a8f10be44a1d95",
+      "bytes": 10295
+    },
+    {
+      "route": "/prototype/project-data.mjs",
+      "file": "prototype/project-data.mjs",
+      "sha256": "8a9e35132625dde4ea4db0da8e8bc7fa5ecc4f3f2a05be40f2246d66e3369a68",
+      "bytes": 10960
+    },
+    {
+      "route": "/prototype/project-store.mjs",
+      "file": "prototype/project-store.mjs",
+      "sha256": "be7f377fa36f9f010fb86789aa27a61817ca44c6ad0005da9414c6600efa9c74",
+      "bytes": 12261
+    },
+    {
+      "route": "/prototype/project-form.mjs",
+      "file": "prototype/project-form.mjs",
+      "sha256": "282d1bb89e052b2c6dd0e8da7024047d2e51682f3d1affc99a0ee76a362cd720",
+      "bytes": 3654
+    },
+    {
+      "route": "/prototype/project-library.mjs",
+      "file": "prototype/project-library.mjs",
+      "sha256": "fa8d9d0212e74ef5bfb58d9dc058d85a5fdb0b5ef08d9c14864176a93b85eebe",
+      "bytes": 28430
+    },
+    {
+      "route": "/prototype/project-raw-backup.mjs",
+      "file": "prototype/project-raw-backup.mjs",
+      "sha256": "93755a8ff60f30371f86cab41079989af20769ae3bf21da9a902b35b20f2fd4f",
+      "bytes": 15155
+    },
+    {
+      "route": "/prototype/survey-draft.mjs",
+      "file": "prototype/survey-draft.mjs",
+      "sha256": "ca106b9f6a6351ac6f6042638645d5454692eaaf58e7a69fc701c47d11e01a89",
+      "bytes": 9811
+    },
+    {
+      "route": "/prototype/survey-ui.mjs",
+      "file": "prototype/survey-ui.mjs",
+      "sha256": "fb0a25bb11053124fa3aab16c78687361ffc2e493de5b7550d0924bae572a6d9",
+      "bytes": 14959
+    },
+    {
+      "route": "/prototype/standard-sheet-draft.mjs",
+      "file": "prototype/standard-sheet-draft.mjs",
+      "sha256": "436cc8a2f03b636c065681dadd57405289f34a27a8e62bd400d75988df81b757",
+      "bytes": 8675
+    },
+    {
+      "route": "/prototype/standard-sheet-ui.mjs",
+      "file": "prototype/standard-sheet-ui.mjs",
+      "sha256": "bdbf7c1a8860f1d19a9ea88dcf9a5b14ebfaf1e1b0c8b2d1ca0bbe161183e2ad",
+      "bytes": 48007
+    },
+    {
+      "route": "/prototype/trapezoid-stock-draft.mjs",
+      "file": "prototype/trapezoid-stock-draft.mjs",
+      "sha256": "4b36ee512403768f66be9816290bff30bcbc98158e445767c7512e1b928e9604",
+      "bytes": 17971
+    },
+    {
+      "route": "/prototype/trapezoid-stock-ui.mjs",
+      "file": "prototype/trapezoid-stock-ui.mjs",
+      "sha256": "b01b2d29cc469fdeb5ef59ae31a0ff51c1db620dfb4623ea3bc5e7dfed50489d",
+      "bytes": 24179
+    },
+    {
+      "route": "/prototype/connected-stock-draft.mjs",
+      "file": "prototype/connected-stock-draft.mjs",
+      "sha256": "6924debb8d441470018e0895386eff90658b226aefc876bc85a472c1df99c1c1",
+      "bytes": 18205
+    },
+    {
+      "route": "/prototype/connected-stock-ui.mjs",
+      "file": "prototype/connected-stock-ui.mjs",
+      "sha256": "313210d5664ca1c990abb674a17aba4ba5a8bb90001d4790a0b34aff3f6f0652",
+      "bytes": 42501
+    },
+    {
+      "route": "/prototype/source-allocation-draft.mjs",
+      "file": "prototype/source-allocation-draft.mjs",
+      "sha256": "5940a6869235544f42fe8d22e0e18307042ff67904938711785c305581ab45a1",
+      "bytes": 9214
+    },
+    {
+      "route": "/prototype/source-allocation-ui.mjs",
+      "file": "prototype/source-allocation-ui.mjs",
+      "sha256": "eb4c48808754573ae08d83e1a0f393f98569964e79a98ed69985adae503d20f1",
+      "bytes": 13446
+    },
+    {
+      "route": "/prototype/metal-physical-draft.mjs",
+      "file": "prototype/metal-physical-draft.mjs",
+      "sha256": "fb1f4b7ae76092814aea6f64c169c3f63c7a90d1b441478c64c162828525290e",
+      "bytes": 11794
+    },
+    {
+      "route": "/prototype/metal-physical-ui.mjs",
+      "file": "prototype/metal-physical-ui.mjs",
+      "sha256": "fdeb3ec1816712ba2c02cb395c7b3a04b7ca3de755e4201af7ef2586477c48be",
+      "bytes": 23462
+    },
+    {
+      "route": "/lab/full-draft.mjs",
+      "file": "lab/full-draft.mjs",
+      "sha256": "61a0df71a757a745a2f70ce8454a0124518e3ffc4777cfdee111eb7f91a7c6b7",
+      "bytes": 30793
+    },
+    {
+      "route": "/lab/full-draft.css",
+      "file": "lab/full-draft.css",
+      "sha256": "85329b98ab796b083a83e5c88d63dd2a94f22e82b0057bebc96d7834ce7dae2f",
+      "bytes": 5434
+    },
+    {
+      "route": "/lab/assets/03_measure_s19_01.svg",
+      "file": "lab/assets/03_measure_s19_01.svg",
+      "sha256": "9ad8df871552bd627916541c952c3f669b931a1619c3c794894cb1c9d9f7a056",
+      "bytes": 1710
+    },
+    {
+      "route": "/lab/assets/03_measure_s19_02.svg",
+      "file": "lab/assets/03_measure_s19_02.svg",
+      "sha256": "0dc00e4c2f9f811efae4d1f26ecf1dfda21d3b510f78e288cac802a55d2cea75",
+      "bytes": 1049
+    },
+    {
+      "route": "/lab/assets/05_material_profile_01.svg",
+      "file": "lab/assets/05_material_profile_01.svg",
+      "sha256": "84343fef437ca7ebb8f4fcb6b5d8b86c414d68dc3c38d025b8fb45a57fe60723",
+      "bytes": 919
+    },
+    {
+      "route": "/lab/assets/back.svg",
+      "file": "lab/assets/back.svg",
+      "sha256": "00f78d3fc2e72974f9e084b25d5e659cf52d7a695bc0feba53ee1601536aadc0",
+      "bytes": 238
+    },
+    {
+      "route": "/lab/assets/measure/RECTANGLE_plan_desktop.svg",
+      "file": "lab/assets/measure/RECTANGLE_plan_desktop.svg",
+      "sha256": "b0921b9c624d3235bc7aec70b5976bd2c8278b69a423737080028ec28855bcb7",
+      "bytes": 2153
+    },
+    {
+      "route": "/lab/assets/measure/RECTANGLE_plan_mobile.svg",
+      "file": "lab/assets/measure/RECTANGLE_plan_mobile.svg",
+      "sha256": "38b1cebdad399eb6822d1b3455c093a9d5603e80b75783c4fd0406b6de70faf5",
+      "bytes": 2740
+    },
+    {
+      "route": "/lab/assets/measure/RECTANGLE_section_desktop.svg",
+      "file": "lab/assets/measure/RECTANGLE_section_desktop.svg",
+      "sha256": "b0921b9c624d3235bc7aec70b5976bd2c8278b69a423737080028ec28855bcb7",
+      "bytes": 2153
+    },
+    {
+      "route": "/lab/assets/measure/RECTANGLE_section_mobile.svg",
+      "file": "lab/assets/measure/RECTANGLE_section_mobile.svg",
+      "sha256": "38b1cebdad399eb6822d1b3455c093a9d5603e80b75783c4fd0406b6de70faf5",
+      "bytes": 2740
+    },
+    {
+      "route": "/lab/assets/measure/RECTANGLE_tile.svg",
+      "file": "lab/assets/measure/RECTANGLE_tile.svg",
+      "sha256": "413754dde9112d13943bb15a9011da72e8aad523b6fdcda7d7940762769ef19c",
+      "bytes": 630
+    },
+    {
+      "route": "/lab/assets/measure/ridge-gap.svg",
+      "file": "lab/assets/measure/ridge-gap.svg",
+      "sha256": "3ad38eb5d9a5c651e0edee2d7e9694df92381d1a8a23f78afaf255d4fd51d8e3",
+      "bytes": 1200
+    },
+    {
+      "route": "/lab/assets/measure/S11_plan_desktop.svg",
+      "file": "lab/assets/measure/S11_plan_desktop.svg",
+      "sha256": "becff50b1a0c7f3e202cafd1b47fb4f904319f4f257d0bac2fdf9a480711b0e7",
+      "bytes": 2943
+    },
+    {
+      "route": "/lab/assets/measure/S11_plan_mobile.svg",
+      "file": "lab/assets/measure/S11_plan_mobile.svg",
+      "sha256": "5e15d8e9d9d30db7a51dbaa747f1e3a9b2017179b91e9a0ea901b47a7c55f5f3",
+      "bytes": 3710
+    },
+    {
+      "route": "/lab/assets/measure/S11_section_desktop.svg",
+      "file": "lab/assets/measure/S11_section_desktop.svg",
+      "sha256": "77ae0ad248640866cb8576dbc5b2186ace4a8cb0b8fb191c816641592818368a",
+      "bytes": 1565
+    },
+    {
+      "route": "/lab/assets/measure/S11_section_mobile.svg",
+      "file": "lab/assets/measure/S11_section_mobile.svg",
+      "sha256": "565742339124380762421a1519b327832c42ac22e58565db0cfeff88bad65f19",
+      "bytes": 2184
+    },
+    {
+      "route": "/lab/assets/measure/S11_tile.svg",
+      "file": "lab/assets/measure/S11_tile.svg",
+      "sha256": "8d980c83a5c8f345d4a965bd224d603e70d3f32fa8f2778c5a4ef1f9f405b6de",
+      "bytes": 629
+    },
+    {
+      "route": "/lab/assets/measure/S12_plan_desktop.svg",
+      "file": "lab/assets/measure/S12_plan_desktop.svg",
+      "sha256": "8d754efcd7c5ff3ef7c503ed10be1d66aaf318c487925710cdb55ee27d31b0c7",
+      "bytes": 3583
+    },
+    {
+      "route": "/lab/assets/measure/S12_plan_mobile.svg",
+      "file": "lab/assets/measure/S12_plan_mobile.svg",
+      "sha256": "bb46685dcb403dfd91b38bbad19123104798804f3abe99f2d7db838700de0b30",
+      "bytes": 4720
+    },
+    {
+      "route": "/lab/assets/measure/S12_section_desktop.svg",
+      "file": "lab/assets/measure/S12_section_desktop.svg",
+      "sha256": "3e68d0e98a99df732b95c372d8549da274f10b29caa53e5664bed493c6909f6f",
+      "bytes": 1769
+    },
+    {
+      "route": "/lab/assets/measure/S12_section_mobile.svg",
+      "file": "lab/assets/measure/S12_section_mobile.svg",
+      "sha256": "8e545bf5c5acdfce4a77df4aa4bcbdc66274fb3984477dbe57985840e18401bf",
+      "bytes": 2393
+    },
+    {
+      "route": "/lab/assets/measure/S12_tile.svg",
+      "file": "lab/assets/measure/S12_tile.svg",
+      "sha256": "2b9071df2af6b231f29062b906fec9b30bb78abbf9f70542e368435c0a5c7975",
+      "bytes": 629
+    },
+    {
+      "route": "/lab/assets/measure/S13_plan_desktop.svg",
+      "file": "lab/assets/measure/S13_plan_desktop.svg",
+      "sha256": "f8cc7337e5ad02ca153530eab3e43f2f4eea72b84ce2ceb6ead4c487c78b5200",
+      "bytes": 2482
+    },
+    {
+      "route": "/lab/assets/measure/S13_plan_mobile.svg",
+      "file": "lab/assets/measure/S13_plan_mobile.svg",
+      "sha256": "260a88ca6126926d00cd0c52d48269c8ddf68e0999d01e45d3e96c3c591353d7",
+      "bytes": 3057
+    },
+    {
+      "route": "/lab/assets/measure/S13_section_desktop.svg",
+      "file": "lab/assets/measure/S13_section_desktop.svg",
+      "sha256": "332ba9eddbe476ffbae7fe74a073ddaef19b40b817556940561454d56ed22378",
+      "bytes": 1380
+    },
+    {
+      "route": "/lab/assets/measure/S13_section_mobile.svg",
+      "file": "lab/assets/measure/S13_section_mobile.svg",
+      "sha256": "700d77ed4e6453dea3d3e0923fcc17dac13685ceb1911eb0aefde362f011351c",
+      "bytes": 1999
+    },
+    {
+      "route": "/lab/assets/measure/S13_tile.svg",
+      "file": "lab/assets/measure/S13_tile.svg",
+      "sha256": "7e37aaa3cced0d5ee2a39098439067c1f4ee41705f2e1a91a9aca7ffa0a1524b",
+      "bytes": 557
+    },
+    {
+      "route": "/lab/assets/measure/S19_plan_desktop.svg",
+      "file": "lab/assets/measure/S19_plan_desktop.svg",
+      "sha256": "cfba2f4e6c9484ab7fcb374831b20f1793c96659b86395cb971910c7c6094de3",
+      "bytes": 2318
+    },
+    {
+      "route": "/lab/assets/measure/S19_plan_mobile.svg",
+      "file": "lab/assets/measure/S19_plan_mobile.svg",
+      "sha256": "df343d1148ab554a864c240c91adb5f749551b18bc3efbf44f78d92247a92985",
+      "bytes": 3052
+    },
+    {
+      "route": "/lab/assets/measure/S19_section_desktop.svg",
+      "file": "lab/assets/measure/S19_section_desktop.svg",
+      "sha256": "0904e8316e536da1b43c8c269d25f2f03811e838dadea890e5e27438153c8fb5",
+      "bytes": 1769
+    },
+    {
+      "route": "/lab/assets/measure/S19_section_mobile.svg",
+      "file": "lab/assets/measure/S19_section_mobile.svg",
+      "sha256": "0029e734077ffe713a957ea8878e76d8d692010c8d1dbffb6523bcba35238ffd",
+      "bytes": 2393
+    },
+    {
+      "route": "/lab/assets/measure/S19_tile.svg",
+      "file": "lab/assets/measure/S19_tile.svg",
+      "sha256": "fb287b80ce1a2f4ed0a3b9dcb6f85eb7c8a30c5570ae24ce6239fa898f7d90d6",
+      "bytes": 609
+    },
+    {
+      "route": "/lab/assets/measure/S20_plan_desktop.svg",
+      "file": "lab/assets/measure/S20_plan_desktop.svg",
+      "sha256": "975fd8ad3012dde3c576463eb3c7d1af482c2cd84235181b561a5bb9b96503f2",
+      "bytes": 3586
+    },
+    {
+      "route": "/lab/assets/measure/S20_plan_mobile.svg",
+      "file": "lab/assets/measure/S20_plan_mobile.svg",
+      "sha256": "ce4f8b96a0a462b87827724798b109ee8cfa02ebd7e329762cd17b12699226da",
+      "bytes": 4444
+    },
+    {
+      "route": "/lab/assets/measure/S20_section_desktop.svg",
+      "file": "lab/assets/measure/S20_section_desktop.svg",
+      "sha256": "197648bb0668372c860deacaf1c6d45809f2c1ea3f3ce7cd6e786986f3da262a",
+      "bytes": 1295
+    },
+    {
+      "route": "/lab/assets/measure/S20_section_mobile.svg",
+      "file": "lab/assets/measure/S20_section_mobile.svg",
+      "sha256": "8e9dfdaf046689895df007e406a6791ed5f0f2c6470d548cc7ee6ee6255e759e",
+      "bytes": 1264
+    },
+    {
+      "route": "/lab/assets/measure/S20_tile.svg",
+      "file": "lab/assets/measure/S20_tile.svg",
+      "sha256": "1c7cdc626fc9378e6073c5afdcb0e6e92d87463566894aad922681e4a61abf76",
+      "bytes": 560
+    },
+    {
+      "route": "/lab/assets/measure/TRAPEZOID_plan_desktop.svg",
+      "file": "lab/assets/measure/TRAPEZOID_plan_desktop.svg",
+      "sha256": "4f1777690759107e3abfe9bc5594ffb0d6a505508ea7ef87c6117eeef380013f",
+      "bytes": 2232
+    },
+    {
+      "route": "/lab/assets/measure/TRAPEZOID_plan_mobile.svg",
+      "file": "lab/assets/measure/TRAPEZOID_plan_mobile.svg",
+      "sha256": "996bfc22a94793f41fce57c8b927b0f033e8d1f38976d505d7b840568486d730",
+      "bytes": 3043
+    },
+    {
+      "route": "/lab/assets/measure/TRAPEZOID_section_desktop.svg",
+      "file": "lab/assets/measure/TRAPEZOID_section_desktop.svg",
+      "sha256": "4f1777690759107e3abfe9bc5594ffb0d6a505508ea7ef87c6117eeef380013f",
+      "bytes": 2232
+    },
+    {
+      "route": "/lab/assets/measure/TRAPEZOID_section_mobile.svg",
+      "file": "lab/assets/measure/TRAPEZOID_section_mobile.svg",
+      "sha256": "996bfc22a94793f41fce57c8b927b0f033e8d1f38976d505d7b840568486d730",
+      "bytes": 3043
+    },
+    {
+      "route": "/lab/assets/measure/TRAPEZOID_tile.svg",
+      "file": "lab/assets/measure/TRAPEZOID_tile.svg",
+      "sha256": "3b2caaae66614348685304d16b10295e904d652d4c8d0830ea41cc37f3e96ade",
+      "bytes": 535
+    },
+    {
+      "route": "/lab/assets/one-page.css",
+      "file": "lab/assets/one-page.css",
+      "sha256": "db096feced8718af6a657b656ad32b7528a648c6084bb7ba2dbbb57bb8ddb698",
+      "bytes": 10629
+    },
+    {
+      "route": "/lab/assets/print.css",
+      "file": "lab/assets/print.css",
+      "sha256": "92859c8982448b5cdad279325ee82d62c35f54b724da492c05d8e3d6e96b66a5",
+      "bytes": 643
+    },
+    {
+      "route": "/lab/assets/print.svg",
+      "file": "lab/assets/print.svg",
+      "sha256": "f68d8833aae7aaabcd1c6433439b1f6589f4fe3b6e08be03c5a3e009d61a752c",
+      "bytes": 269
+    },
+    {
+      "route": "/lab/assets/roof.svg",
+      "file": "lab/assets/roof.svg",
+      "sha256": "69e3d85ce09af8a20a5d2d3ca95a179f6c722d401866cb7a41346d11196ced28",
+      "bytes": 258
+    },
+    {
+      "route": "/lab/assets/s19_plan_symbols.svg",
+      "file": "lab/assets/s19_plan_symbols.svg",
+      "sha256": "c06e82c77e31178f22fcbf63864bab09608cc637a2d72724b523d833a66a2a00",
+      "bytes": 1761
+    },
+    {
+      "route": "/lab/assets/s19_section_symbols.svg",
+      "file": "lab/assets/s19_section_symbols.svg",
+      "sha256": "51f243ada5f775cba0ce6e156456847b78bf3fa7490df8046467572176742d90",
+      "bytes": 1090
+    },
+    {
+      "route": "/lab/assets/s19_width_symbols.svg",
+      "file": "lab/assets/s19_width_symbols.svg",
+      "sha256": "f56cdcf7eb22125caab8e5da3c20d3180f3cc36dc46c1664413bbef1d82b2ac4",
+      "bytes": 913
+    },
+    {
+      "route": "/lab/assets/shape_S19.svg",
+      "file": "lab/assets/shape_S19.svg",
+      "sha256": "fb287b80ce1a2f4ed0a3b9dcb6f85eb7c8a30c5570ae24ce6239fa898f7d90d6",
+      "bytes": 609
+    },
+    {
+      "route": "/lab/assets/snapshot-presentation-gate.mjs",
+      "file": "lab/assets/snapshot-presentation-gate.mjs",
+      "sha256": "8139786f7555b32e860a88145b4fd1e9fb753a671041ffaa00dbbbb8e84f7d87",
+      "bytes": 2401
+    },
+    {
+      "route": "/lab/assets/styles.css",
+      "file": "lab/assets/styles.css",
+      "sha256": "0305caf7dc5cdfab1e69f11877e2e82a3ca1f3c3a66df1398d94f98f362c433c",
+      "bytes": 13569
+    },
+    {
+      "route": "/lab/assets/trusted-existing-svg.css",
+      "file": "lab/assets/trusted-existing-svg.css",
+      "sha256": "7b5b44c449f30c1308ce2544804286dd520e11d39c533e0b24ce642fd556a9ac",
+      "bytes": 1261
+    },
+    {
+      "route": "/lab/assets/trusted-existing-svg.mjs",
+      "file": "lab/assets/trusted-existing-svg.mjs",
+      "sha256": "162b09fea99eaaca54e2bde7a47fab1b211358330caf363b272f656c04fa2dd7",
+      "bytes": 2952
+    }
+  ],
+  "headers": "default-src 'none'; script-src 'self' 'sha256-4DlD7UPx4oWLWVVTrrqXL4rghVXQtsCOncEPApuiFHU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+}

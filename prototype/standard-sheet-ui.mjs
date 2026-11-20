@@ -61,6 +61,7 @@ function sheetGroup(r,points,onSelect){
   if(onSelect){g.addEventListener('click',()=>onSelect(r.id));g.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();onSelect(r.id);}});}
   return g;
 }
+export const STOCK_MOUNTING_NOTE='Направление монтажа уточните по правилам выбранного профиля.';
 export function stockFaceSVG(s,face,onSelect){
   if(isTrapezoidStock(s))return trapezoidFaceSVG(s,face,onSelect);
   const display=onSelect?practical:f,b=face.cover,W=b.width,H=b.height,pad=700;
@@ -84,10 +85,10 @@ export function stockFaceSVG(s,face,onSelect){
     root.append(g);
   }
   root.append(svg('polygon',{points:measured.map(flip).map(p=>p.join(',')).join(' '),fill:'none',stroke:'#445e6c','stroke-dasharray':'3 3','stroke-width':1.5,'vector-effect':'non-scaling-stroke','pointer-events':'none','data-measured-outline':face.faceId}));
-  text(b.x,hi+300,'Карниз · '+display(W)+' мм · монтаж слева направо →');
+  text(b.x,hi+300,'Карниз · '+display(W)+' мм');
   text(b.x,hi+560,'Контур '+display(H)+' мм; пунктир: исходный скат');
   const eave=face.boundary?.eaveMm??Number(s.input.eaveMm),ridge=face.boundary?.ridgeMm??Number(s.input.ridgeMm);
-  text(b.x,hi+790,'Выпуск '+display(eave)+' мм · отступ от конька '+display(ridge)+' мм');
+  text(b.x,hi+790,'Выпуск '+display(eave)+' мм · лист не доходит до конька на '+display(ridge)+' мм');
   return root;
 }
 export function stockRoofSVG(s,onSelect){
@@ -219,7 +220,7 @@ export function renderStandardPrint(root,s){
   intro.append(n('p','Далее: общая крыша, развёртки с номерами, индивидуальная ведомость, физические резы и каждый отдельный остаток. Все сведения получены из одного расчёта.'));root.append(intro);
   const section=(title,content)=>{const e=n('section',undefined,'stock-print-page');e.append(n('h2',title),content);root.append(e);};
   const roof=stockRoofSVG(s);if(roof){const block=n('div');block.append(printDiagram(roof,{snapshot:s}),n('p','Геометрия построена по введённым размерам. Каждый номер листа показан на следующей развёртке своего ската. Цвет не обозначает разрешение монтажа.'));section('На крыше · геометрия по введённым размерам',block);}
-  for(const face of s.drawings){const block=n('div',undefined,'stock-print-geometry'),rows=s.schedule.filter(r=>r.faceId===face.faceId);block.append(printDiagram(stockFaceSVG(s,face),{face,snapshot:s}),n('p','Карниз '+f(face.cover.width)+' мм · контур '+f(face.cover.height)+' мм. Верх: к коньку; монтаж слева направо.'),n('p','Выпуск '+f(face.boundary?.eaveMm??Number(s.input.eaveMm))+' мм · отступ от конька '+f(face.boundary?.ridgeMm??Number(s.input.ridgeMm))+' мм. Пунктир: исходный скат; штриховая линия: рез. Выносные ID соответствуют ведомости.'));
+  for(const face of s.drawings){const block=n('div',undefined,'stock-print-geometry'),rows=s.schedule.filter(r=>r.faceId===face.faceId);block.append(printDiagram(stockFaceSVG(s,face),{face,snapshot:s}),n('p','Карниз '+f(face.cover.width)+' мм · контур '+f(face.cover.height)+' мм. Верх ската у конька. '+STOCK_MOUNTING_NOTE),n('p','Выпуск '+f(face.boundary?.eaveMm??Number(s.input.eaveMm))+' мм · лист не доходит до конька на '+f(face.boundary?.ridgeMm??Number(s.input.ridgeMm))+' мм. Пунктир: исходный скат; штриховая линия: рез. Выносные ID соответствуют ведомости.'));
     const t=n('table',undefined,'stock-print-face-data'),head=n('thead'),hr=n('tr');for(const title of ['ID листа','Первый рез, мм','Контур: длина × ширина, мм','Нахлёст / добавочное покрытие по ширине, мм']){const th=n('th',title);th.scope='col';hr.append(th);}head.append(hr);t.append(head);const body=n('tbody');for(const r of rows){const tr=n('tr');for(const value of [r.id,f(r.cutTarget.lengthMm),f(r.installedFootprint.lengthMm)+' × '+f(r.installedFootprint.widthMm),f(r.sideLapWidthMm)+' / '+f(r.requiredCover.additionalCoverageWidthMm)])tr.append(n('td',value));body.append(tr);}t.append(body);block.append(t);section(faceLabel(face.faceId)+' подробно · все размеры в мм',block);}
   const table=n('table',undefined,'stock-print-schedule'),head=n('thead'),tr=n('tr');for(const h of stockHeaders)tr.append(n('th',h));head.append(tr);table.append(head);const body=n('tbody');for(const r of s.schedule){const row=n('tr');row.dataset.sheetId=r.id;for(const [i,cell]of stockCells(r).entries())row.append(n('td',i===0?cell+' / исходник '+r.sourceBlank.id:cell));body.append(row);}table.append(body);section('Ведомость: каждый ID соответствует одной заготовке 6000 мм',table);
   // One diagram for each distinct physical operation/dimension pattern, with all member IDs.
@@ -230,7 +231,7 @@ export function renderStandardPrint(root,s){
   const conditions=n('ul');for(const d of [...s.diagnostics,...stockEdgeWarnings(s)])conditions.append(n('li',d.message));balance.append(n('h2','Ограничения расчёта'),conditions);
   return root;
 }
-function styles(){if($('stock-style'))return;const e=n('style');e.id='stock-style';e.textContent=`
+export function installStandardSheetStyles(){if($('stock-style'))return;const e=n('style');e.id='stock-style';e.textContent=`
  .stock-sheet{cursor:pointer;outline:none}.stock-metal{fill:#e6ebed;stroke:#637781;stroke-width:1.1;vector-effect:non-scaling-stroke}.stock-sheet:hover .stock-metal{fill:#dce5e9}.stock-sheet[aria-pressed=true] .stock-metal{fill:#c9e6f3;stroke:#185775;stroke-width:2}.stock-sheet:focus .stock-metal{stroke:#185775;stroke-width:3}.stock-sheet text{fill:#243d4b;pointer-events:none}.stock-lap{fill:#a7b8c0;opacity:.65;pointer-events:none}.stock-cut-line{stroke:#9b542f;stroke-width:1.3;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:none}.stock-leader,.stock-ridge{stroke:#324f5f;stroke-width:2;vector-effect:non-scaling-stroke}.stock-source{fill:#fafbfb;stroke:#617783;stroke-width:1;vector-effect:non-scaling-stroke}.stock-offcut{fill:#f6ebdf;stroke:#ae9476;stroke-width:.6;vector-effect:non-scaling-stroke}.stock-face-svg,.stock-roof-svg,.stock-cut-svg{width:100%;height:auto;display:block;max-height:470px}.stock-face-svg{min-width:650px}.stock-view{overflow:auto}.stock-data{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px;margin:12px 0;font-size:13px;font-variant-numeric:tabular-nums}.stock-data dt{color:#536779}.stock-data dd{margin:0;font-weight:600;overflow-wrap:anywhere}.stock-card{border-top:1px solid #d7e0e5;padding-top:14px;margin-top:16px}.stock-card h3{margin:0 0 8px}.stock-card p{margin:6px 0;font-size:13px}.stock-cut-panel ol{padding-left:22px;font-size:13px}.stock-cut-panel li{margin:10px 0;overflow-wrap:anywhere}.stock-schedule{min-width:1200px} .results[data-view=cut] .schedule-panel{display:none} .stock-view[hidden]{display:none!important}
  @media(max-width:520px){.stock-data{grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-size:12px;gap:8px}.stock-roof-svg{min-height:200px}.stock-cut-panel p{font-size:13px}.view-nav{flex-wrap:wrap}.stock-cut-svg{min-height:110px}}
  .stock-strip{display:flex;height:32px;gap:2px;margin:14px 0 6px;overflow:hidden}.stock-strip>span{flex-basis:0;min-width:2px}.stock-strip-kept{background:#c9e6f3;border:1px solid #185775}.stock-strip-offcut{background:#f6ebdf;border:1px solid #ae9476}.stock-retained{font-weight:600}.stock-steps{padding-left:22px}.stock-steps li{margin:12px 0}.stock-steps span{display:block;margin-top:4px}.stock-cut-panel details,.stock-card details{margin-top:14px}.stock-face-summary{margin:12px 0}.stock-face-summary p{margin:8px 0}.stock-sheet-picker{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.stock-sheet-picker button{min-height:44px}.stock-sheet-picker button[aria-pressed=true]{background:#185775;color:#fff}.stock-face-label{fill:#183c50;paint-order:stroke;stroke:#fff;stroke-width:5px;pointer-events:none}.results[data-view=cut] #stock-card{display:none}.stock-card,.stock-cut-panel{overflow-wrap:anywhere}.stock-card button{min-height:44px;margin:6px 8px 0 0}
@@ -240,7 +241,7 @@ function styles(){if($('stock-style'))return;const e=n('style');e.id='stock-styl
  ${connectedStockStyles}
  `;document.head.append(e);}
 export function mountStandardSheetUI({getSnapshot,onSelect,onFace}){
-  styles();let selected=null,legacyHeader=null,legacyLabels=null;
+  installStandardSheetStyles();let selected=null,legacyHeader=null,legacyLabels=null;
   const connectedUI=mountConnectedStockUI({getSnapshot,onSelect});
   const originalFields=new Map(['min-length','max-length','step-length'].map(id=>[id,{label:document.querySelector('label[for="'+id+'"]').textContent,help:$(id+'-help').textContent}]));
   function syncFields(){const active=$('supply-mode').value==='STANDARD_6000',copy={
@@ -269,7 +270,7 @@ export function mountStandardSheetUI({getSnapshot,onSelect,onFace}){
     if(isConnectedStock(s)){connectedUI.setView(view,faceId);return true;}
     for(const el of $('drawing').querySelectorAll('.stock-view'))el.hidden=el.dataset.stockView!==view||(view==='layout'&&faceId&&el.dataset.faceId!==faceId);
     $('drawing-title').textContent={overview:'На крыше',layout:'Скат подробно',cut:'Раскрой листа 6 м',schedule:'Ведомость'}[view];
-    $('drawing-legend').hidden=true;$('drawing-help').textContent=(view==='overview'?(s.geometryInput?'Скат 1 и скат 2 показаны по расчётным координатам, без натурного обмера. Выберите лист; голубым отмечен выбранный.':'Развёртки по заданным длинам. Уклон и пространственное положение неизвестны. Выберите лист.'):'Все размеры в миллиметрах. Первый рез задаёт выбранную длину; после доводки остаётся требуемый контур. Выбранный лист связан с ведомостью.')+(view==='overview'||view==='layout'?' Схему можно прокручивать внутри её рамки.':'');
+    $('drawing-legend').hidden=true;$('drawing-help').textContent=(view==='overview'?(s.geometryInput?'Скат 1 и скат 2 показаны по расчётным координатам, без натурного обмера. Выберите лист; голубым отмечен выбранный.':'Развёртки по заданным длинам. Уклон и пространственное положение неизвестны. Выберите лист.'):'Все размеры в миллиметрах. Первый рез задаёт выбранную длину; после доводки остаётся требуемый контур. Выбранный лист связан с ведомостью.'+(view==='layout'?' '+STOCK_MOUNTING_NOTE:''))+(view==='overview'||view==='layout'?' Схему можно прокручивать внутри её рамки.':'');
     if(isTrapezoidStock(s))$('drawing-help').textContent='Один скат, вид по поверхности. Нажмите номер листа на схеме или кнопку с его ID, затем «Показать резы». Размеры и смещение продублированы над схемой; на телефоне схему можно прокрутить.';
     return true;
   }

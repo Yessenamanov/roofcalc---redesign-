@@ -37,3 +37,18 @@ verification/**/runtime-replay*/
 verification/**/source-replay*/
 verification/**/task-replay*/
 verification/github-sync/
+
+# Local-only analysis, Windows client builds and signing material.
+/graphify-out/
+*.rcbackup
+studio.dpapi
+/verification/real-client-052-20261120/
+
+# Web QA keeps reproducible scripts/reports, not generated payloads or projects.
+/verification/web-private-qa-20261120/https-preview/
+/verification/web-private-qa-20261120/*.zip
+/verification/web-private-qa-20261120/*.png
+/verification/web-private-qa-20261120/*.jpg
+/verification/web-private-qa-20261120/*.pdf
+/verification/web-private-qa-20261120/project-*.json
+/verification/web-private-qa-20261120/live-project-*.json

@@ -1,0 +1,56 @@
+.rc-one [hidden]{display:none!important}
+.rc-one fieldset{border:0;min-width:0;margin:0;padding:0}
+.rc-one button:disabled{opacity:.6;cursor:not-allowed}
+.rc-one button.rc-head-link,.rc-one button.rc-hintlink{
+  min-height:44px;padding:0 5px;border:0;background:transparent;font-weight:650;
+}
+.rc-one button.rc-hintlink{margin-top:4px;font-size:.8125rem}
+.rc-one button.rc-primary{font-size:.9375rem;font-weight:760}
+.rc-one button.rc-outline{font-size:.8125rem;font-weight:730}
+.rc-one .rc-head-link:hover,.rc-one .rc-hintlink:hover{text-decoration:underline}
+.rc-one .rc-head-actions{flex-wrap:wrap;justify-content:flex-end}
+.rc-one .rc-control-stack .rc-label:not(:first-child){margin-top:10px}
+.rc-one .rc-selectlike{width:100%;min-width:0;height:auto;min-height:45px;font-size:.875rem}
+.rc-one .rc-input{
+  flex:1;width:100%;min-width:0;height:100%;padding:0 10px;border:0;border-radius:8px;
+  background:transparent;color:var(--ink);font-size:1rem;font-weight:650;
+}
+.rc-one .rc-input:focus-visible{outline-offset:-4px}
+.rc-one .rc-inputwrap:has([aria-invalid=true]){border-color:#a23c37}
+.rc-one .rc-fieldhelp,.rc-one .rc-drawing-label,.rc-one .rc-smallmeta,.rc-one .rc-blank p{color:#526976}
+.rc-one .rc-errorline{margin-bottom:0}
+.rc-one .rc-alert{margin-bottom:12px;overflow-wrap:anywhere}
+.rc-one #unsupported{margin:12px 0 0}
+.rc-one #unsupported p{margin:0 0 6px}
+.rc-one #result,.rc-one #details-title,.rc-one #projects-title,.rc-one .rc-input{scroll-margin-top:12px}
+.rc-one .rc-advanced summary,.rc-one .rc-disclose summary,.rc-one .bill-group summary{
+  min-height:44px;align-content:center;
+}
+.rc-one .rc-disclose-content p{margin:0 0 6px}
+.rc-one .rc-sheet-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-bottom:10px}
+.rc-one .rc-sheet-controls label select{display:block;margin-top:6px}
+.rc-one .rc-detailbar{flex-wrap:wrap}
+.rc-one #drawing .rc-original-verified-geometry{min-width:0}
+.rc-one #drawing .rc-original-verified-geometry [data-rc-selected=true]>.stock-metal{fill:#c9e6f3}
+.rc-one #cut-view{overflow-wrap:anywhere}
+.rc-one #cut-view .stock-cut-panel h3,.rc-one #cut-view .stock-strip{display:none}
+.rc-one #cut-view .stock-steps li span{display:block}
+.rc-one .bill-group{padding:6px 0;border-bottom:1px solid #dce5eb}
+.rc-one .bill-group button{display:inline-flex;margin:3px 6px 3px 0}
+.rc-one .bill-group button[aria-pressed=true]{border-color:#2366a8;background:#e6f0f6}
+.rc-one .rc-project-list{display:grid;gap:8px;justify-items:start}
+.rc-one .rc-project-list button{max-width:100%;overflow-wrap:anywhere}
+.rc-one #project-note{overflow-wrap:anywhere}
+.rc-one #reset-dialog{border:0;background:transparent;padding:0;width:min(95vw,450px);color:inherit}
+.rc-one #reset-dialog .rc-card{margin:0}
+.rc-one #reset-dialog::backdrop{background:#172e4075}
+@media(max-width:350px){
+  .rc-one .rc-head-inner{padding-inline:10px}
+  .rc-one .rc-head-actions{gap:2px}
+  .rc-one .rc-actions:not(.four){grid-template-columns:1fr}
+}
+@page :first{size:A4 portrait;margin:12mm}
+@media print{
+  #cover-print-root.stock-print{width:auto}
+  #cover-print-root.stock-print .stock-print-intro{width:186mm;max-width:100%;min-width:0}
+}

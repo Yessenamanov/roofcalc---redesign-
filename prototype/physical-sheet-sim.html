@@ -152,6 +152,11 @@ import {mountProjectLibrary} from '/prototype/project-library.mjs';
 import {PRELIMINARY_WARNING,faceLabel,fieldNames,dimensionHelp,roofingText,diagnosticText,inputErrorText} from '/prototype/roofing-language.mjs';
 const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';let snapshot=null,workspaceUI=null;const session=createPhysicalSession(),draftSession=createDraftSession(),trapezoidSession=createTrapezoidSession(),connectedSession=createConnectedSession();
 const format=(n,d=3)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(n);
+const labSummary = document.body.classList.contains('lab-full');
+function summaryMm(value){
+  if(!labSummary)return format(value,6);
+  return (Number.isInteger(value)?'':'≈ ')+format(value,0);
+}
 const number=q=>Number(q.a)+Number(q.b)*Math.sqrt(34);
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=roofingText(text);if(cls)n.className=cls;return n;}
 function svg(tag,attrs={},text){const n=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=roofingText(text);return n;}
@@ -161,7 +166,7 @@ function select(id,scroll=false){if(!snapshot)return;const row=snapshot.schedule
   $('drawing').querySelectorAll('[data-sheet-id]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.sheetId===id)));
   $('schedule').querySelectorAll('tr').forEach(n=>n.setAttribute('aria-selected',String(n.dataset.sheetId===id)));
   if(snapshot.supply){workspaceUI?.trackSheet(id);stockUI.select(id);return;}
-  $('selection').textContent=id+' · '+format(row.lengthMm,6)+' мм · позиция '+(row.installationSequence??row.sequence)+' · '+(row.cuts.map(c=>cutText(c)).join(', ')||'без резов');
+  $('selection').textContent=id+' · '+summaryMm(row.lengthMm)+' мм · позиция '+(row.installationSequence??row.sequence)+' · '+(row.cuts.map(c=>cutText(c)).join(', ')||'без резов');
 }
 function selectFace(faceId,scroll=true){if(physicalMetalUI.available||snapshot?.supply){const row=snapshot.schedule.find(r=>r.faceId===faceId);if(row)select(row.id,false);return;}if(!snapshot||snapshot.kind!=='CONNECTED_ROOF_DRAFT')return;
   $('drawing').querySelectorAll('[data-plan-face]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.planFace===faceId)));
@@ -184,6 +189,8 @@ function setupConnectedParams(){const t=connectedTemplates.find(t=>t.id===$('fam
   // never the entered value; the existing project DTO already includes all six.
   if(!$('connected-params').children.length){const defaults={};for(const model of connectedTemplates)for(const [key,value]of Object.entries(model.defaults))if(!Object.hasOwn(defaults,key))defaults[key]=value;
   for(const [key,value]of Object.entries(defaults)){const field=node('div',undefined,'field'),label=node('label'),input=node('input');label.textContent=paramLabels[key];field.dataset.roofParam=key;label.htmlFor='connected-'+key;input.id='connected-'+key;input.type='text';input.inputMode='numeric';input.value=String(value);const hint=node('p',undefined,'hint');hint.textContent=dimensionHelp[key];hint.id=input.id+'-help';input.setAttribute('aria-describedby',hint.id+' connected-help');field.append(label,input,hint);$('connected-params').append(field);for(const event of ['input','change'])input.addEventListener(event,invalidate);input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();calculate();}});}
+    // The start offset precedes the end offset when both apply to S12.
+    $('connected-a').closest('.field').after($('connected-c').closest('.field'));
   }
   for(const field of $('connected-params').children)field.hidden=!t||!Object.hasOwn(t.defaults,field.dataset.roofParam);
   if(!t){$('connected-help').textContent='Сохранённая форма крыши не поддерживается. Выберите доступную форму; исходный черновик сохранён.';return;}
@@ -282,7 +289,7 @@ function renderSurveySummary(r){
     const block=node('section',undefined,'survey-evidence');block.append(node('h3',faceLabel(f.faceId)));
     for(const o of f.observations)block.append(node('p',o.name+' · '+format(o.positionMm,6)+' мм от левого края: замер '+format(o.measuredLengthMm,6)+' мм; поправка выпуска '+format(o.additionalEaveMm,6)+' мм; верхняя поправка '+format(o.upperCorrectionMm,6)+' мм; покрытие '+format(o.coverageLengthMm,6)+' мм.','hint'));
     block.append(node('p','Разница приведённых замеров '+format(f.spreadMm,6)+' мм. Огибающая покрытия '+format(f.coverageLengthMm,6)+' мм + запас '+format(f.trimAllowanceMm,6)+' мм → заготовка '+format(f.blankLengthMm,6)+' мм после правил длины.'));
-    summary.insertBefore(node('p',faceLabel(f.faceId)+': огибающая '+format(f.coverageLengthMm,6)+' мм; разница '+format(f.spreadMm,6)+' мм; запас '+format(f.trimAllowanceMm,6)+' мм; заготовка '+format(f.blankLengthMm,6)+' мм.','survey-length-result'),details);details.append(block);
+    summary.insertBefore(node('p',faceLabel(f.faceId)+': огибающая '+summaryMm(f.coverageLengthMm)+' мм; разница '+summaryMm(f.spreadMm)+' мм; запас '+summaryMm(f.trimAllowanceMm)+' мм; заготовка '+summaryMm(f.blankLengthMm)+' мм.','survey-length-result'),details);details.append(block);
   }
   summary.append(node('p','Площадь огибающей не равна точной площади неровного ската. Участки между наблюдениями не подтверждены. Запас заготовки не увеличивает обязательный контур покрытия.','hint'));
 }
@@ -303,10 +310,10 @@ function renderDraft(r,preset){
   $('diagnostics').replaceChildren(...r.diagnostics.map(d=>diagnosticItem(d)));
   if(r.factoryStatus==='EXPLICIT_LENGTH_RULES_FAILED')$('diagnostics').append(node('li','Ведомость ниже показывает математическую потребность. Листы с отказом не удовлетворяют явным правилам и не являются допустимыми заказными длинами. Для этого режима проверьте возможность расчёта составных рядов.'));
   $('profile').replaceChildren(node('p',roofingText(r.source),'hint'),node('p',hasContour?'Прямоугольные заготовки идут слева направо с шагом рабочей ширины. Длина по максимуму ВСЕЙ физической полосы, контур содержит геометрические резы. Измеренный контур и требуемое покрытие показаны отдельно. Повторное применение обрезков выключено. Монтаж и допустимость резов не подтверждены.':'Первый лист покрывает полную ширину, следующие идут на рабочую ширину слева направо. Последний подрезается справа. Это геометрическое допущение, право на рез/кромки не подтверждено.','hint'),node('p',roofingText(r.lengthRules),'hint'));
-  const summary=$('draft-summary');if(isConnected){for(const f of r.faces){const rows=r.schedule.filter(row=>row.faceId===f.faceId),lengths=rows.map(row=>row.lengthMm);summary.append(node('p',faceLabel(f.faceId)+': '+f.count+' шт. · длины '+format(Math.min(...lengths),6)+'–'+format(Math.max(...lengths),6)+' мм · площадь '+format((f.metrics.coverAreaMm2??f.metrics.roofAreaMm2)/1e6,6)+' м²'+(rows.some(row=>row.exceedsMax)?' · БОЛЬШЕ МАКСИМУМА':''),'hint'));}}else if(isTrap)summary.append(node('p','Скат 1: '+r.schedule.length+' листов. Длины ниже вычислены для каждой полосы; геометрическое покрытие и баланс проверены.','hint'));else for(const f of r.faces)summary.append(node('p',faceLabel(f.faceId)+': '+f.count+' шт. · покрытие '+format(f.requiredLengthMm,6)+' мм · заготовка '+format(f.lengthMm,6)+' мм'+(r.schedule[0].conditionalLength?' по заданным ограничениям':' без заводской сетки')+(f.exceedsMax?' · БОЛЬШЕ МАКСИМУМА':''),'hint'));
+  const summary=$('draft-summary');if(isConnected){for(const f of r.faces){const rows=r.schedule.filter(row=>row.faceId===f.faceId),lengths=rows.map(row=>row.lengthMm);summary.append(node('p',faceLabel(f.faceId)+': '+f.count+' шт. · длины '+summaryMm(Math.min(...lengths))+'–'+summaryMm(Math.max(...lengths))+' мм · площадь '+format((f.metrics.coverAreaMm2??f.metrics.roofAreaMm2)/1e6,6)+' м²'+(rows.some(row=>row.exceedsMax)?' · БОЛЬШЕ МАКСИМУМА':''),'hint'));}}else if(isTrap)summary.append(node('p','Скат 1: '+r.schedule.length+' листов. Длины ниже вычислены для каждой полосы; геометрическое покрытие и баланс проверены.','hint'));else for(const f of r.faces)summary.append(node('p',faceLabel(f.faceId)+': '+f.count+' шт. · покрытие '+summaryMm(f.requiredLengthMm)+' мм · заготовка '+summaryMm(f.lengthMm)+' мм'+(r.schedule[0].conditionalLength?' по заданным ограничениям':' без заводской сетки')+(f.exceedsMax?' · БОЛЬШЕ МАКСИМУМА':''),'hint'));
   renderSurveySummary(r);
   $('length-groups').append(node('h3','Группы одинаковых длин'));
-  for(const g of r.groups)$('length-groups').append(node('p',format(g.lengthMm,6)+(g.lengthRulesPassed===false?' мм · ОТКАЗ':' мм')+' × '+g.count+' шт. · '+g.ids.join(', '),'hint group'));
+  for(const g of r.groups)$('length-groups').append(node('p',summaryMm(g.lengthMm)+(g.lengthRulesPassed===false?' мм · ОТКАЗ':' мм')+' × '+g.count+' шт. · '+g.ids.join(', '),'hint group'));
   draw(r);$('schedule').replaceChildren();for(const row of r.schedule){const tr=node('tr');tr.dataset.sheetId=row.id;tr.dataset.faceId=row.faceId;tr.setAttribute('aria-selected','false');const td=node('td'),b=node('button',row.id);b.addEventListener('click',()=>select(row.id,false));td.append(b);tr.append(td,node('td',faceLabel(row.faceId)+' / '+(row.installationSequence??row.sequence)+(row.parts>1?' · '+row.part+'/'+row.parts:'')),node('td',format(row.origin.u,6)+' / '+format(row.origin.v??0,6)),node('td',format(row.widthMm,6)),node('td',format(row.lengthMm,6)+(row.lengthRulesPassed===false?' · ОТКАЗ':row.exceedsMax?' > максимума':'')),node('td',row.cuts.map(c=>cutText(c)).join(', ')||'без резов'));$('schedule').append(tr);}
   $('schedule-note').textContent='Длины предварительные: учитываются введённые ограничения. Уточните допустимые длины и площадь для оплаты у поставщика.';
 }

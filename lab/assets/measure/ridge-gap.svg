@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 192" role="img" aria-labelledby="title">
+  <title id="title">Расстояние от линии конька до верхнего края листа по скату</title>
+  <rect width="360" height="192" rx="12" fill="#F5F9FC"/>
+  <path d="M28 104L100 62 322 174" fill="none" stroke="#92B1C3" stroke-width="2"/>
+  <path d="M163 94L322 174" fill="none" stroke="#11699C" stroke-width="8"/>
+  <path d="M100 62L87 88M163 94L150 120M87 88L150 120M97 88L87 88 93 96M140 120L150 120 144 112"
+        fill="none" stroke="#91531E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 62V37H25M163 94L188 54H333" fill="none" stroke="#547084" stroke-width="1.5"/>
+  <circle cx="100" cy="62" r="4" fill="#193448"/>
+  <circle cx="163" cy="94" r="4" fill="#193448"/>
+  <g font-family="Arial, sans-serif" font-size="15" fill="#193448">
+    <text x="24" y="29">Линия конька</text>
+    <text x="188" y="46">Верхний край листа</text>
+    <text x="48" y="139" fill="#91531E" font-weight="700">Отступ по скату</text>
+    <text x="254" y="124" fill="#11699C">Лист</text>
+  </g>
+</svg>
