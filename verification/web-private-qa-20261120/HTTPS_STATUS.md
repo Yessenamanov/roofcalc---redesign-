@@ -1,5 +1,7 @@
 # RoofCalc HTTPS: временный открытый тест
 
+**Исторический отчёт первоначальной публикации.** 20.11.2026 основной адрес получил серверный password gate; актуальная проверка и ограничение старого открытого deployment: [BAZIS_PASSWORD_STATUS.md](BAZIS_PASSWORD_STATUS.md).
+
 20.11.2026, +05:00. **DEPLOYED + LIVE VERIFIED (LIMITED).**
 
 Стабильная ссылка: **https://roofcalc-web-test-20261120.pages.dev/**. Корень перенаправляет на `/lab/`. Вход и email-код не требуются. Сайт и его JavaScript доступны посторонним, получившим адрес.

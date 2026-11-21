@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "1440px: main link, 29/28, conditional wording, 25+3 sources, 11+11+4 cuts, diagram, labels/no overflow, stale, no-fit 29, exact-fit zero leftovers, invalid input",
+    "Existing S19 example remains 22 sheets; clean context only",
+    "390px: main link, 29/28, conditional wording, 25+3 sources, 11+11+4 cuts, diagram, labels/no overflow, stale, no-fit 29, exact-fit zero leftovers, invalid input",
+    "320px: main link, 29/28, conditional wording, 25+3 sources, 11+11+4 cuts, diagram, labels/no overflow, stale, no-fit 29, exact-fit zero leftovers, invalid input"
+  ],
+  "errors": [],
+  "failedResponses": [],
+  "browser": "158.0.8127.36",
+  "status": "PASS"
+}
