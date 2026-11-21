@@ -41,6 +41,27 @@ node prototype/serve-preview.mjs 4282
 
 ## Опубликованные среды на момент снимка
 
+## Отдельная зашифрованная копия доступа, 21.11.2026
+
+Google Drive, папка владельца без общего доступа:
+https://drive.google.com/drive/folders/1_70uCHM40rEZt4fBcXxPR56BBVctUJdH
+
+В ней `RoofCalc-access-20261121.encrypted`, `Restore-RoofCalc-Access.ps1`
+и отдельная инструкция «Как открыть архив и ограничения». Пароль владелец ввёл
+локально; в GitHub и облачной папке он не сохранялся. Найденные 4 файла:
+конфигурация Wrangler, Studio REAL studio.dpapi/issuer.txt, Desktop REAL device.id.
+Архив: AES-256-GCM / PBKDF2-SHA256, 600000 итераций. Локальный криптографический
+roundtrip прошёл; архив скачан обратно из Drive, SHA256 совпал:
+`8AF943BCE0768F125DB55E9F6E3309556E310D60AA8F2C79D0A6DA6EB85FDF5E`.
+
+**Это частичная копия доступа, а не все пароли и не проверенное восстановление
+Studio на другом ПК.** DPAPI может зависеть от прежней Windows; токены истекают.
+Пароли аккаунтов, 2FA, серверный пароль BAZIS и проекты браузера не извлечены.
+До очистки ноутбука остаются отдельный JSON-экспорт проектов и проверка
+необходимых способов входа/переносимости ключей.
+
+## Адреса сред
+
 - Dev: https://roofcalc-dev.pages.dev/lab/gable-6m.html (открытый тест).
 - Старый тест с BAZIS gate: https://roofcalc-web-test-20261120.pages.dev/ .
   Его ограничения доступа описаны в `verification/web-private-qa-20261120/BAZIS_PASSWORD_STATUS.md`.
